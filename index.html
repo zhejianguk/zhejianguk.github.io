@@ -5,9 +5,9 @@
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="author" content="Zhe Jiang">
-  <meta name="description" content="Zhe Jiang researches dependable processor architecture and architecture-guided, LLM-aided RTL implementation and verification.">
+  <meta name="description" content="Zhe Jiang studies how computer architecture, runtime protection and LLM-assisted design and verification can keep increasingly powerful computers dependable.">
 
-  <title>Zhe Jiang &middot; Architecture &amp; Design Automation</title>
+  <title>Zhe Jiang &middot; Computer Architecture and Dependable Systems</title>
 
   <link rel="preconnect" href="https://gc.zgo.at" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="fonts/Inter.woff2" crossorigin>
@@ -28,6 +28,7 @@
       </div>
       <div class="topnav__links">
         <a href="./index.html" class="is-active">About</a>
+        <a href="./index.html#research">Research</a>
         <a href="./group.html">Group</a>
         <a href="./publications.html">Publications</a>
         <a href="./awards.html">Awards</a>
@@ -51,22 +52,22 @@
           &middot; Nanjing, China
         </p>
 
-        <p>
-          I lead a research group on
-          <strong>processor architecture for dependable, high-performance computing</strong>.
-          Parallel and heterogeneous execution improve CPU and NPU throughput but enlarge the state
-          space requiring protection and verification. We develop microarchitectures that pair
-          high-performance execution with independent observation, fault containment and recovery.
-          Their architectural contracts guide <strong>LLM-aided RTL implementation and
-          verification</strong>, allowing simulation and coverage evidence to refine both the
-          implementation and the architecture. My research is informed by a decade at Cambridge,
-          York, Arm and Renesas, including contributions to production automotive and data-centre silicon.
+        <h2 class="hero__research-heading">Building increasingly powerful computers we can depend on</h2>
+        <p class="research-intro">
+          How can we keep computing systems dependable as they become more parallel, more heterogeneous
+          and harder to understand? I study how computer architecture can help us manage this growing
+          complexity. My group connects parallel and heterogeneous architectures, dependable execution,
+          and agile design and verification. We aim to turn architectural advances into useful
+          performance, contain the effects of faults, and make complex designs practical to implement,
+          check and revise. This includes <strong>LLM-assisted development</strong> guided by architectural
+          knowledge and verification feedback.
         </p>
 
         <div class="hero__links">
           <a href="mailto:zhejiang.arch@gmail.com">Email</a><span class="sep">/</span>
           <a href="./publications.html">Publications</a><span class="sep">/</span>
           <a href="./group.html">Group</a><span class="sep">/</span>
+          <a href="#recruiting">Open positions</a><span class="sep">/</span>
           <a href="./mentors.html">Mentors</a><span class="sep">/</span>
           <a href="https://scholar.google.com/citations?hl=en&amp;user=V5e-7hcAAAAJ&amp;view_op=list_works&amp;sortby=pubdate" rel="noopener">Google&nbsp;Scholar</a>
         </div>
@@ -77,8 +78,111 @@
       </div>
     </section>
 
+    <!-- ============== Research ========================================= -->
+    <section class="section research" id="research" aria-labelledby="research-title" tabindex="-1">
+      <h2 class="section__title" id="research-title">Research</h2>
+      <p>
+        A new accelerator or more concurrent execution can increase capability while changing data
+        movement, shared state and the assumptions made by software. Components that work in isolation
+        must also be checked in combination. As designs evolve, changes introduce new interactions and
+        can invalidate earlier checks. Our research asks how architectural structure can help
+        performance scale while keeping protection and verification practical. We study processors,
+        memory systems, accelerators and supporting system software, with the aim of making each
+        generation more capable and its behaviour easier to understand, protect and improve.
+      </p>
+
+      <section class="research-direction" id="parallel-heterogeneous" aria-labelledby="parallel-title">
+        <h3 id="parallel-title">Parallel and Heterogeneous Architectures</h3>
+        <p class="research-direction__question">How can growing parallelism and heterogeneity deliver useful performance?</p>
+        <p>
+          We investigate how computation and data movement should be organised across cores, memory
+          systems and accelerators. We seek architectures that turn concurrency and specialisation
+          into performance and efficiency, accounting for the coordination, communication and resource
+          constraints that determine application benefit.
+        </p>
+      </section>
+
+      <section class="research-direction" id="dependable-execution" aria-labelledby="dependable-title">
+        <h3 id="dependable-title">Dependable Execution</h3>
+        <p class="research-direction__question">How can local faults be kept from becoming system failures?</p>
+        <p>
+          We study error detection, containment, recovery and isolation during execution. The aim is
+          to preserve required behaviour under specified faults and violations, with modest
+          performance, energy and hardware costs. Protection requirements also guide how components
+          interact and share state.
+        </p>
+      </section>
+
+      <section class="research-direction" id="agile-design-verification" aria-labelledby="agile-title">
+        <h3 id="agile-title">Agile Design and Verification</h3>
+        <p class="research-direction__question">How can development and verification keep pace with architectural complexity?</p>
+        <p>
+          We develop methods to explore, implement, check and revise complex designs.
+          <strong>LLM-assisted generation and debugging</strong> work alongside performance modelling,
+          simulation and verification. Architectural knowledge and tool feedback guide these activities,
+          aiming to shorten iterations while retaining meaningful checks against explicit requirements.
+        </p>
+      </section>
+
+      <figure class="research-triangle" aria-labelledby="research-triangle-title" aria-describedby="research-relationships">
+        <figcaption id="research-triangle-title">
+          <strong>Keeping growing systems dependable</strong>
+          <span>Three research directions that inform one another</span>
+        </figcaption>
+
+        <div class="research-triangle__canvas">
+          <svg class="research-triangle__outline" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+            <defs>
+              <marker id="research-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto-start-reverse" markerUnits="strokeWidth">
+                <path class="research-triangle__arrowhead" d="M 0 0 L 7 3.5 L 0 7 Z"></path>
+              </marker>
+            </defs>
+            <path class="research-triangle__edge" d="M 42 32 L 16 70" marker-start="url(#research-arrow)" marker-end="url(#research-arrow)"></path>
+            <path class="research-triangle__edge" d="M 32 84 L 68 84" marker-start="url(#research-arrow)" marker-end="url(#research-arrow)"></path>
+            <path class="research-triangle__edge" d="M 84 70 L 58 32" marker-start="url(#research-arrow)" marker-end="url(#research-arrow)"></path>
+          </svg>
+
+          <div class="research-triangle__node research-triangle__node--architecture">
+            <a href="#parallel-heterogeneous">Parallel &amp; heterogeneous architectures</a>
+            <p>Turn concurrency into useful performance</p>
+          </div>
+          <div class="research-triangle__node research-triangle__node--execution">
+            <a href="#dependable-execution">Dependable execution</a>
+            <p>Detect, contain and recover</p>
+          </div>
+          <div class="research-triangle__node research-triangle__node--development">
+            <a href="#agile-design-verification">Agile design &amp; verification</a>
+            <p>LLM assistance and tool feedback</p>
+          </div>
+
+          <div class="research-triangle__interface research-triangle__interface--protection">
+            <span class="research-triangle__pair">Architectures &harr; Dependable execution</span>
+            Performance and protection
+          </div>
+          <div class="research-triangle__interface research-triangle__interface--design">
+            <span class="research-triangle__pair">Architectures &harr; Design and verification</span>
+            Design choices and evidence
+          </div>
+          <div class="research-triangle__interface research-triangle__interface--validation">
+            <span class="research-triangle__pair">Dependable execution &harr; Design and verification</span>
+            Protection requirements and checks
+          </div>
+        </div>
+      </figure>
+
+      <p id="research-relationships">
+        Our research agenda connects these directions through feedback. Architectural choices
+        shape performance, protection boundaries and what must be implemented and checked.
+        Protection requirements influence those choices; implementation and verification results
+        reveal assumptions that need revisiting. Development verification checks implementations
+        against stated requirements, while runtime mechanisms address specified problems during
+        operation. We aim to make advances practical to build, dependable in use, and easier to
+        carry into the next generation.
+      </p>
+    </section>
+
     <!-- ============== Recruiting / News ================================ -->
-    <section class="section">
+    <section class="section" id="recruiting">
       <div class="callout" role="note" aria-label="Recruiting announcement">
         <p>
           <span class="callout__badge">Recruiting</span>
@@ -91,9 +195,9 @@
           and hardware/software engineers on the following projects:
         </p>
         <ul>
-          <li>Dependable architectures for out-of-order CPUs, NPUs and SoCs</li>
-          <li>Parallel and heterogeneous microarchitectures for performance and assurance</li>
-          <li>LLM-aided RTL design and verification</li>
+          <li>Parallel and Heterogeneous Architectures</li>
+          <li>Dependable Execution</li>
+          <li>Agile Design and Verification, including LLM-assisted development</li>
         </ul>
         <p class="callout__contact">
           Prospective applicants should <a href="mailto:zhejiang.arch@gmail.com"><strong>email me</strong></a>
@@ -108,9 +212,9 @@
     <section class="section">
       <h2 class="section__title">Short biography</h2>
       <p>
-        I am an academic faculty member researching dependable processor architecture and agile
-        hardware development. My group combines parallel and heterogeneous microarchitecture with
-        architecture-guided RTL implementation and verification. My appointments are summarised below:
+        I work on computer architecture and the methods used to keep increasingly complex systems
+        dependable. My research connects performance, runtime protection, and design and verification.
+        My appointments are summarised below:
       </p>
 
       <ul class="bio">
@@ -123,8 +227,8 @@
             <a href="https://www.seu.edu.cn/english/main.htm" rel="noopener">Southeast University</a>, Nanjing, China.
           </span>
           <span class="bio__detail">
-            Leading research on dependable processor architecture, with emphasis on heterogeneous
-            parallelism and architecture-guided RTL design and verification.
+            Leading research on parallel and heterogeneous architectures, dependable execution,
+            and agile design and verification.
           </span>
         </li>
 
@@ -195,80 +299,6 @@
           </span>
         </li>
       </ul>
-    </section>
-
-    <!-- ============== Research Vision =================================== -->
-    <section class="section">
-      <h2 class="section__title">Research vision</h2>
-      <p>
-        Modern processors obtain performance by executing many operations concurrently and
-        speculatively. Their state is distributed across pipelines, memory hierarchies, accelerators
-        and interconnects, making faults and security violations difficult to observe where they
-        originate. Our research treats dependability as an architectural property: the execution
-        model must specify both useful computation and the evidence required to detect, localise and
-        recover from incorrect behaviour.
-      </p>
-
-      <figure class="research-triangle" aria-labelledby="research-triangle-title">
-        <figcaption class="visually-hidden" id="research-triangle-title">
-          Research framework relating architecture, microarchitecture, and LLM-aided design and verification.
-        </figcaption>
-
-        <div class="research-triangle__canvas">
-          <svg class="research-triangle__outline" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-            <defs>
-              <marker id="research-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto" markerUnits="strokeWidth">
-                <path class="research-triangle__arrowhead" d="M 0 0 L 7 3.5 L 0 7 Z"></path>
-              </marker>
-            </defs>
-            <path class="research-triangle__edge" d="M 44 20 L 19 76" marker-end="url(#research-arrow)"></path>
-            <path class="research-triangle__edge" d="M 29 82 L 71 82" marker-end="url(#research-arrow)"></path>
-            <path class="research-triangle__edge" d="M 81 76 L 56 20" marker-end="url(#research-arrow)"></path>
-          </svg>
-
-          <section class="research-triangle__node research-triangle__node--architecture">
-            <h3>Architecture</h3>
-            <p>Defines performance and dependability contracts</p>
-          </section>
-
-          <section class="research-triangle__node research-triangle__node--microarchitecture">
-            <h3>Microarchitecture</h3>
-            <p>Produces runtime evidence through observation, isolation and recovery</p>
-          </section>
-
-          <section class="research-triangle__node research-triangle__node--development">
-            <h3>LLM-aided design &amp; verification</h3>
-            <p>Produces implementation evidence from RTL, simulation and coverage</p>
-          </section>
-
-          <div class="research-triangle__objective">
-            <strong>Dependable, high-performance processors</strong>
-            <small>Performance &middot; Safety &middot; Security &middot; Reliability</small>
-          </div>
-
-          <span class="research-triangle__interface research-triangle__interface--contracts">Contracts</span>
-          <span class="research-triangle__interface research-triangle__interface--rtl">RTL + traces</span>
-          <span class="research-triangle__interface research-triangle__interface--evidence">Evidence + constraints</span>
-        </div>
-      </figure>
-
-      <p>
-        At run time, heterogeneous parallelism produces this evidence. Independent, privileged
-        execution contexts accompany the primary computation and observe selected instructions,
-        dataflows or accelerator stages without duplicating the entire processor. This principle
-        supports fine-grained security analysis in out-of-order cores, privileged error detection in
-        safety-critical processors and targeted protection in NPUs. The microarchitecture integrates
-        observation, isolation and recovery with the pipeline and memory system, preserving throughput
-        while bounding assurance cost.
-      </p>
-      <p>
-        The same evidence requirement extends to implementation. Architectural contracts become
-        specifications, RTL properties and verification goals; compilers, simulators and coverage
-        tools expose deviations from those contracts. LLM-based agents use this executable feedback
-        for RTL generation, UVM construction and debugging. Verification results also identify weak
-        interfaces and under-specified behaviour, returning measured constraints to the next
-        architectural revision.
-      </p>
     </section>
 
     <!-- ============== Footer =========================================== -->
