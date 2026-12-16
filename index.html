@@ -2,23 +2,45 @@
 <html lang="en-GB">
 <head>
   <meta charset="UTF-8">
-  <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="author" content="Zhe Jiang">
-  <meta name="description" content="Zhe Jiang researches dependable processor architecture and architecture-guided, LLM-aided RTL implementation and verification.">
+  <meta name="description" content="Zhe Jiang (Southeast University) works on computer architecture and design automation: self-checking processors and accelerators, efficient architectures for AI, and LLM-driven hardware design and verification.">
+  <meta name="theme-color" content="#0b1f3a">
+  <link rel="canonical" href="https://zhejianguk.github.io/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Zhe Jiang &middot; Computer Architecture &amp; Design Automation">
+  <meta property="og:description" content="Zhe Jiang (Southeast University) works on computer architecture and design automation: self-checking processors and accelerators, efficient architectures for AI, and LLM-driven hardware design and verification.">
+  <meta property="og:url" content="https://zhejianguk.github.io/">
+  <meta property="og:image" content="https://zhejianguk.github.io/images/zhejiang.jpeg">
 
-  <title>Zhe Jiang &middot; Architecture &amp; Design Automation</title>
+  <title>Zhe Jiang &middot; Computer Architecture &amp; Design Automation</title>
 
+  <link rel="icon" type="image/png" href="images/dragonite.png">
   <link rel="preconnect" href="https://gc.zgo.at" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="fonts/Inter.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="fonts/SourceSerifPro-400.woff2" crossorigin>
   <link rel="stylesheet" type="text/css" href="stylesheet.css">
   <link rel="preload" as="image" href="images/zhejiang.jpeg" fetchpriority="high">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Zhe Jiang",
+    "alternateName": "江哲",
+    "url": "https://zhejianguk.github.io/",
+    "image": "https://zhejianguk.github.io/images/zhejiang.jpeg",
+    "jobTitle": "Academic Faculty",
+    "worksFor": { "@type": "CollegeOrUniversity", "name": "Southeast University", "department": "School of Integrated Circuits" },
+    "alumniOf": [ { "@type": "CollegeOrUniversity", "name": "University of York" }, { "@type": "CollegeOrUniversity", "name": "University of Cambridge" } ],
+    "knowsAbout": ["Computer architecture", "Design automation", "Hardware verification", "Dependable computing", "AI accelerators"],
+    "sameAs": ["https://scholar.google.com/citations?user=V5e-7hcAAAAJ"]
+  }
+  </script>
 </head>
-
 <body>
 
-  <!-- ============== Top navigation =================================== -->
+  <a class="skip-link" href="#main">Skip to content</a>
+
   <nav class="topnav" aria-label="Primary">
     <div class="topnav__inner">
       <div class="topnav__brand">
@@ -27,133 +49,297 @@
         <span class="topnav__alias"></span>
       </div>
       <div class="topnav__links">
-        <a href="./index.html" class="is-active">About</a>
-        <a href="./group.html">Group</a>
+        <a href="./index.html" aria-current="page">Home</a>
+        <a href="./research.html">Research</a>
         <a href="./publications.html">Publications</a>
+        <a href="./group.html">Group</a>
         <a href="./awards.html">Awards</a>
-        <a href="./mentors.html">Mentors</a>
         <a href="./service.html">Service</a>
-        <a href="https://scholar.google.com/citations?hl=en&amp;user=V5e-7hcAAAAJ&amp;view_op=list_works&amp;sortby=pubdate" rel="noopener">Scholar</a>
-        <a href="mailto:zhejiang.arch@gmail.com">Email</a>
+        <a href="./mentors.html">Mentors</a>
+        <span class="topnav__divider" aria-hidden="true"></span>
+        <a class="topnav__ext" href="https://scholar.google.com/citations?hl=en&amp;user=V5e-7hcAAAAJ&amp;view_op=list_works&amp;sortby=pubdate" rel="noopener">Scholar</a>
+        <a class="topnav__ext" href="mailto:zhejiang.arch@gmail.com">Email</a>
       </div>
     </div>
   </nav>
 
-  <main class="site">
+  <main class="site" id="main">
 
     <!-- ============== Hero ============================================= -->
-    <section class="hero">
+    <section class="hero" aria-labelledby="name">
       <div class="hero__intro">
-        <h1 class="hero__name">Zhe Jiang <span class="cn">江哲</span></h1>
+        <h1 class="hero__name" id="name">Zhe Jiang <span class="cn" lang="zh-CN">江哲</span></h1>
         <p class="hero__role">
           Academic Faculty &middot;
           <a href="https://www.seu.edu.cn/english/main.htm" rel="noopener">School of Integrated Circuits, Southeast University</a>
           &middot; Nanjing, China
         </p>
 
-        <p>
-          I lead a research group on
-          <strong>processor architecture for dependable, high-performance computing</strong>.
-          Parallel and heterogeneous execution improve CPU and NPU throughput but enlarge the state
-          space requiring protection and verification. We develop microarchitectures that pair
-          high-performance execution with independent observation, fault containment and recovery.
-          Their architectural contracts guide <strong>LLM-aided RTL implementation and
-          verification</strong>, allowing simulation and coverage evidence to refine both the
-          implementation and the architecture. My research is informed by a decade at Cambridge,
-          York, Arm and Renesas, including contributions to production automotive and data-centre silicon.
+        <p class="hero__lede">
+          I work on <strong>computer architecture and design automation</strong>: how to make fast
+          hardware trustworthy, and how to design and verify it at the pace that modern computing demands.
+        </p>
+        <p class="hero__sub">
+          The group builds its ideas as RTL on open-source RISC-V systems and evaluates them on FPGAs
+          and in silicon. The work draws on a decade across York, Renesas, Arm and Cambridge, including
+          contributions to production automotive and data-centre silicon.
         </p>
 
         <div class="hero__links">
-          <a href="mailto:zhejiang.arch@gmail.com">Email</a><span class="sep">/</span>
-          <a href="./publications.html">Publications</a><span class="sep">/</span>
-          <a href="./group.html">Group</a><span class="sep">/</span>
-          <a href="./mentors.html">Mentors</a><span class="sep">/</span>
+          <a class="is-primary" href="mailto:zhejiang.arch@gmail.com">Email</a>
           <a href="https://scholar.google.com/citations?hl=en&amp;user=V5e-7hcAAAAJ&amp;view_op=list_works&amp;sortby=pubdate" rel="noopener">Google&nbsp;Scholar</a>
+          <a href="./research.html">Research</a>
+          <a href="./publications.html">Publications</a>
+          <a href="./group.html">Group</a>
+          <a href="#join">Open positions</a>
         </div>
       </div>
 
       <div class="hero__photo">
-        <img alt="Portrait of Zhe Jiang" src="images/zhejiang.jpeg" fetchpriority="high" decoding="async" width="200" height="200">
+        <img alt="Portrait of Zhe Jiang" src="images/zhejiang.jpeg" fetchpriority="high" decoding="async" width="196" height="196">
       </div>
     </section>
 
-    <!-- ============== Recruiting / News ================================ -->
-    <section class="section">
+    <div class="glance" role="list" aria-label="At a glance">
+      <div class="glance__item" role="listitem">
+        <span class="glance__value">2</span>
+        <span class="glance__label">Best Paper Awards &middot; <a href="./awards.html">RTSS 2026, CODES+ISSS 2025</a></span>
+      </div>
+      <div class="glance__item" role="listitem">
+        <span class="glance__value">22</span>
+        <span class="glance__label">papers at <a href="./publications.html">DAC 2025 and 2026</a></span>
+      </div>
+      <div class="glance__item" role="listitem">
+        <span class="glance__value">MICRO &middot; HPCA</span>
+        <span class="glance__label"><a href="./publications.html#peek">PEEK</a> (2026) and <a href="./publications.html#iss-guided-dut-parallelism">CPU verification</a> (2027)</span>
+      </div>
+      <div class="glance__item" role="listitem">
+        <span class="glance__value">ISCA &middot; HPCA</span>
+        <span class="glance__label"><a href="./service.html">programme committees</a>, 2026&ndash;27</span>
+      </div>
+    </div>
+
+    <!-- ============== Research ========================================= -->
+    <section class="section" id="research" aria-labelledby="research-title">
+      <div class="section__head">
+        <h2 class="section__title" id="research-title">Research</h2>
+        <a class="section__more" href="./research.html">Research programme &rarr;</a>
+      </div>
+
+      <div class="story">
+        <p>
+          Future performance will come from parallelism, speculation and specialisation rather than
+          from transistor scaling. Each makes hardware harder to trust and harder to build. Speculative
+          cores and AI accelerators expose ever more state to faults and attacks; each new design widens
+          the gap between what can be specified and what can be verified; and the language models now
+          entering the design flow are fast but fallible.
+        </p>
+        <p class="principle">
+          Speculate aggressively; verify independently.
+          <small>Let a fast engine run ahead, and let a lightweight, independent mechanism establish what is correct.</small>
+        </p>
+        <p>
+          My group applies this principle at three levels of the stack: processors that check
+          themselves as they run, accelerators whose efficiency comes with bounded and guarded errors,
+          and design flows in which language-model agents propose hardware while executable references
+          decide what is correct. The goal is computing systems that check themselves, built by design
+          flows that check their own output, so that performance, dependability and design productivity
+          can scale together.
+        </p>
+      </div>
+
+      <figure class="flow" aria-labelledby="flow-caption">
+        <figcaption class="flow__caption" id="flow-caption">
+          <span><strong>One principle, three levels.</strong> Fast, speculative engines paired with independent checks.</span>
+        </figcaption>
+        <div class="flow__head" aria-hidden="true">
+          <span>Level</span><span>Speculate (fast)</span><span></span><span>Verify (independent)</span>
+        </div>
+        <div class="flow__row" data-theme="hw">
+          <div class="flow__level"><a href="./research.html#dependable">Processors</a><small>dependable &amp; secure</small></div>
+          <div class="flow__cell flow__cell--engine"><strong>Out-of-order core</strong>executes speculatively at full speed</div>
+          <div class="flow__arrow" aria-hidden="true">&rarr;</div>
+          <div class="flow__cell flow__cell--check"><strong>Checker cores</strong>replay or analyse its committed state in parallel</div>
+        </div>
+        <div class="flow__row" data-theme="perf">
+          <div class="flow__level"><a href="./research.html#efficient">Accelerators</a><small>efficient AI &amp; irregular workloads</small></div>
+          <div class="flow__cell flow__cell--engine"><strong>Runahead &amp; narrow formats</strong>prefetch ahead of demand; compute at low precision</div>
+          <div class="flow__arrow" aria-hidden="true">&rarr;</div>
+          <div class="flow__cell flow__cell--check"><strong>Bounded, guarded results</strong>only verified work commits; errors bounded and checked</div>
+        </div>
+        <div class="flow__row" data-theme="eda">
+          <div class="flow__level"><a href="./research.html#design-automation">Design flow</a><small>automation &amp; verification</small></div>
+          <div class="flow__cell flow__cell--engine"><strong>LLM agents</strong>generate RTL, reference models and testbenches</div>
+          <div class="flow__arrow" aria-hidden="true">&rarr;</div>
+          <div class="flow__cell flow__cell--check"><strong>Executable references</strong>simulators, coverage and ISA models decide correctness</div>
+        </div>
+      </figure>
+
+      <ul class="directions">
+        <li class="direction" data-theme="hw">
+          <span class="direction__label">Architecture</span>
+          <h3><a href="./research.html#dependable">Dependable &amp; secure architectures</a></h3>
+          <p>
+            Heterogeneous parallel checking for out-of-order cores, extended to privileged execution
+            and many-core real-time systems, and failure-mode-aware protection for NPUs.
+          </p>
+          <ul class="direction__papers">
+            <li><a href="./publications.html#peek">PEEK</a> &middot; MICRO 2026</li>
+            <li><a href="./publications.html#meek">MEEK</a>, <a href="./publications.html#fireguard">FireGuard</a>, <a href="./publications.html#flexstep">FlexStep</a> &middot; DAC 2025</li>
+            <li><a href="./publications.html#strix">Strix</a> &middot; DAC 2026</li>
+          </ul>
+        </li>
+        <li class="direction" data-theme="perf">
+          <span class="direction__label">Architecture</span>
+          <h3><a href="./research.html#efficient">Efficient architectures</a></h3>
+          <p>
+            Runahead execution that hides memory latency in NPUs, CGRAs and embedded cores, and number
+            formats co-designed with datapaths for accurate low-precision LLM inference.
+          </p>
+          <ul class="direction__papers">
+            <li><a href="./publications.html#rethinking-cgra-memory">Memory-bound CGRAs</a> &middot; CODES+ISSS 2025, Best Paper</li>
+            <li><a href="./publications.html#nvr">NVR</a>, <a href="./publications.html#bbal">BBAL</a> &middot; DAC 2025</li>
+            <li><a href="./publications.html#nli">NLI</a> &middot; ICLR 2026</li>
+          </ul>
+        </li>
+        <li class="direction" data-theme="eda">
+          <span class="direction__label">Design automation</span>
+          <h3><a href="./research.html#design-automation">Design automation &amp; verification</a></h3>
+          <p>
+            Language-model agents for RTL generation, debugging and UVM verification, grounded in
+            executable feedback, and faster verification of the processors themselves.
+          </p>
+          <ul class="direction__papers">
+            <li><a href="./publications.html#iss-guided-dut-parallelism">ISS-Guided DUT Parallelism</a> &middot; HPCA 2027</li>
+            <li><a href="./publications.html#uvmarvel">UVMarvel</a>, <a href="./publications.html#chipmodeler">ChipModeler</a> &middot; DAC 2026</li>
+            <li><a href="./publications.html#meic">MEIC</a> &middot; ICCAD 2024</li>
+          </ul>
+        </li>
+      </ul>
+      <p class="note">
+        The programme grows out of earlier work on <a href="./research.html#foundations">time-predictable SoCs</a>,
+        and the same generate-and-check discipline now extends to <a href="./research.html#software">safe software and
+        machine-checked proofs</a>.
+      </p>
+    </section>
+
+    <!-- ============== Highlights ======================================= -->
+    <section class="section" id="news" aria-labelledby="news-title">
+      <div class="section__head">
+        <h2 class="section__title" id="news-title">Highlights</h2>
+        <a class="section__more" href="./awards.html">Awards &rarr;</a>
+      </div>
+      <ul class="news">
+        <li>
+          <span class="news__when">2026</span>
+          <span><a href="./publications.html#prosabuddy">ProsaBuddy</a>, LLM agents for mechanised real-time schedulability analysis, receives the <strong>Best Paper Award at RTSS 2026</strong>.</span>
+        </li>
+        <li>
+          <span class="news__when">2026</span>
+          <span><a href="./publications.html#iss-guided-dut-parallelism">ISS-Guided DUT Parallelism for CPU Verification</a> is accepted at <strong>HPCA 2027</strong>, and <a href="./publications.html#stone">STONE</a> at DATE 2027.</span>
+        </li>
+        <li>
+          <span class="news__when">2026</span>
+          <span><a href="./publications.html#peek">PEEK</a> at <strong>MICRO 2026</strong> extends heterogeneous parallel error detection to privileged execution, demonstrated with a 28&nbsp;nm tape-out.</span>
+        </li>
+        <li>
+          <span class="news__when">2026</span>
+          <span>Eleven papers at <strong>DAC 2026</strong>, with <a href="./publications.html#chipmodeler">ChipModeler</a> a Best Paper Candidate; second place at <a href="./awards.html#award-hackdac-2026">Hack@DAC 2026</a>.</span>
+        </li>
+        <li>
+          <span class="news__when">2026</span>
+          <span>Two papers at <strong>ICCAD 2026</strong> on agentic RTL <a href="./publications.html#work-smarter">generation</a> and <a href="./publications.html#stay-on-the-right-track">debugging</a>; <a href="./publications.html#symnlo">SymNLO</a> is a Best Paper Candidate at CASES 2026.</span>
+        </li>
+        <li>
+          <span class="news__when">2026</span>
+          <span>Serving on the programme committees of <a href="./service.html">ISCA 2026 and HPCA 2027</a>.</span>
+        </li>
+        <li>
+          <span class="news__when">2025</span>
+          <span><a href="./publications.html#rethinking-cgra-memory">Re-thinking Memory-Bound Limitations in CGRAs</a> receives the <strong>Best Paper Award at CODES+ISSS 2025</strong>.</span>
+        </li>
+        <li>
+          <span class="news__when">2025</span>
+          <span>Eleven papers at <strong>DAC 2025</strong>, including <a href="./publications.html#meek">MEEK</a>, <a href="./publications.html#fireguard">FireGuard</a> and <a href="./publications.html#flexstep">FlexStep</a> on heterogeneous parallel checking.</span>
+        </li>
+      </ul>
+    </section>
+
+    <!-- ============== Recruiting ======================================= -->
+    <section class="section" id="join" aria-labelledby="join-title">
+      <h2 class="visually-hidden" id="join-title">Open positions</h2>
       <div class="callout" role="note" aria-label="Recruiting announcement">
         <p>
           <span class="callout__badge">Recruiting</span>
           <span class="callout__title">Research positions available.</span>
-          The group is recruiting
-          <strong>2027</strong> PhD students,
-          <strong>2027</strong> Master's students
-          (ideally starting from the final year of their undergraduate degree),
-          and <strong>2026</strong> research assistants, postdoctoral fellows,
-          and hardware/software engineers on the following projects:
+          The group is recruiting <strong>2027</strong> PhD students, <strong>2027</strong> Master's
+          students (ideally from the final year of their undergraduate degree), and <strong>2026</strong>
+          research assistants, postdoctoral fellows and hardware/software engineers, on:
         </p>
         <ul>
-          <li>Dependable architectures for out-of-order CPUs, NPUs and SoCs</li>
-          <li>Parallel and heterogeneous microarchitectures for performance and assurance</li>
-          <li>LLM-aided RTL design and verification</li>
+          <li><a href="./research.html#dependable">Dependable architectures</a> for out-of-order CPUs, NPUs and SoCs</li>
+          <li><a href="./research.html#efficient">Parallel and heterogeneous microarchitectures</a> for performance and assurance</li>
+          <li><a href="./research.html#design-automation">LLM-aided RTL design and verification</a></li>
         </ul>
         <p class="callout__contact">
           Prospective applicants should <a href="mailto:zhejiang.arch@gmail.com"><strong>email me</strong></a>
-          with a CV and brief statement of research interests.
+          with a CV and a brief statement of research interests. You can read about current members on the
+          <a href="./group.html">group page</a>.
         </p>
       </div>
-
       <p class="note">Please visit my friend Prof.&nbsp;<a href="https://wrwei.github.io/" rel="noopener">Ran&nbsp;Wei</a> &mdash; we collaborate, and apparently, so do our homepages.</p>
     </section>
 
-    <!-- ============== Short Bio ======================================== -->
-    <section class="section">
-      <h2 class="section__title">Short biography</h2>
+    <!-- ============== Biography ======================================== -->
+    <section class="section" id="biography" aria-labelledby="bio-title">
+      <div class="section__head">
+        <h2 class="section__title" id="bio-title">Biography</h2>
+        <a class="section__more" href="./mentors.html">Mentors &rarr;</a>
+      </div>
       <p>
-        I am an academic faculty member researching dependable processor architecture and agile
-        hardware development. My group combines parallel and heterogeneous microarchitecture with
-        architecture-guided RTL implementation and verification. My appointments are summarised below:
+        Before joining Southeast University, I worked across academia and industry on real-time
+        systems, safety-critical microcontrollers, server SoCs and processor microarchitecture. That
+        path explains the shape of the group: architecture ideas are built as RTL, evaluated on real
+        systems, and carried through to verification.
       </p>
 
       <ul class="bio">
         <li>
           <span class="bio__role">Academic Faculty</span>
-          <a class="bio__org" data-org="seu" href="https://www.seu.edu.cn/english/main.htm" rel="noopener">Southeast University</a>
+          <a class="bio__org" href="https://www.seu.edu.cn/english/main.htm" rel="noopener">Southeast University</a>
           <span class="bio__period">2024&ndash;present</span>
-          <span class="bio__where">
-            <a href="https://www.seu.edu.cn/english/main.htm" rel="noopener">School of Integrated Circuits</a>,
-            <a href="https://www.seu.edu.cn/english/main.htm" rel="noopener">Southeast University</a>, Nanjing, China.
-          </span>
+          <span class="bio__where">School of Integrated Circuits, Southeast University, Nanjing, China.</span>
           <span class="bio__detail">
-            Leading research on dependable processor architecture, with emphasis on heterogeneous
-            parallelism and architecture-guided RTL design and verification.
+            Leading research on <a href="./research.html#dependable">dependable</a> and
+            <a href="./research.html#efficient">efficient</a> architectures and on
+            <a href="./research.html#design-automation">design automation and verification</a>.
           </span>
         </li>
 
         <li>
           <span class="bio__role">Postdoctoral Scholar</span>
-          <a class="bio__org" data-org="cambridge" href="https://www.cam.ac.uk" rel="noopener">University of Cambridge</a>
+          <a class="bio__org" href="https://www.cam.ac.uk" rel="noopener">University of Cambridge</a>
           <span class="bio__period">2021&ndash;2024</span>
           <span class="bio__where">
             <a href="https://www.cl.cam.ac.uk/research/comparch/" rel="noopener">Computer Architecture Group</a>,
-            <a href="https://www.cst.cam.ac.uk" rel="noopener">Department of Computer Science and Technology</a>,
-            <a href="https://www.cam.ac.uk" rel="noopener">University of Cambridge</a>, United Kingdom.
+            <a href="https://www.cst.cam.ac.uk" rel="noopener">Department of Computer Science and Technology</a>, United Kingdom.
           </span>
           <span class="bio__detail">
-            Worked with <a href="https://www.cl.cam.ac.uk/~tmj32/" rel="noopener">Timothy M. Jones</a> and
+            Worked with <a href="./mentors.html#timothy-jones">Timothy M. Jones</a> and
             <a href="https://samainsworth.github.io" rel="noopener">Sam Ainsworth</a> on microarchitectural
-            support for the security and reliability of out-of-order superscalar processors.
+            support for the security and reliability of out-of-order superscalar processors, the origin of
+            the group's <a href="./research.html#dependable">heterogeneous parallel checking</a>.
           </span>
         </li>
 
         <li>
           <span class="bio__role">Design Engineer</span>
-          <a class="bio__org" data-org="arm" href="https://www.arm.com" rel="noopener">Arm Ltd.</a>
+          <a class="bio__org" href="https://www.arm.com" rel="noopener">Arm Ltd.</a>
           <span class="bio__period">2020&ndash;2022</span>
-          <span class="bio__where">
-            Department of Central Engineering, <a href="https://www.arm.com" rel="noopener">Arm</a>, United Kingdom.
-          </span>
+          <span class="bio__where">Central Engineering, Arm, United Kingdom.</span>
           <span class="bio__detail">
-            Worked on the architecture and microarchitecture of server System-on-Chips (SoCs).
-            Our team successfully delivered several many-core (128- and 256-core) SoCs based on
+            Worked on the architecture and microarchitecture of server systems-on-chip. The team delivered
+            several many-core (128- and 256-core) SoCs based on
             <a href="https://www.arm.com/products/silicon-ip-cpu/neoverse/neoverse-n2" rel="noopener">Neoverse</a>
             processors (<a href="https://www.arm.com/architecture/learn-the-architecture/a-profile" rel="noopener">Armv9</a>),
             including <em>Genesis</em> (5&nbsp;nm) and <em>Bravo</em> (3&nbsp;nm) for Microsoft's and ByteDance's data centres.
@@ -162,119 +348,53 @@
 
         <li>
           <span class="bio__role">Safety Architect</span>
-          <a class="bio__org" data-org="renesas" href="https://www.renesas.com/" rel="noopener">Renesas Electronics</a>
+          <a class="bio__org" href="https://www.renesas.com/" rel="noopener">Renesas Electronics</a>
           <span class="bio__period">2018&ndash;2020</span>
-          <span class="bio__where">
-            Functional Safety Competency Centre (FSCC), <a href="https://www.renesas.com/" rel="noopener">Renesas Electronics</a>, United Kingdom.
-          </span>
+          <span class="bio__where">Functional Safety Competency Centre, Renesas Electronics, United Kingdom.</span>
           <span class="bio__detail">
-            Worked on the architecture and safety architecture of automotive micro-controllers.
-            Our team successfully delivered several
+            Worked on the architecture and safety architecture of automotive microcontrollers. The team
+            delivered several
             <a href="https://en.wikipedia.org/wiki/Automotive_Safety_Integrity_Level" rel="noopener">ASIL</a>-D
-            micro-controllers for Bosch's and Denso's ECUs, including
-            <a href="https://www.renesas.com/in/en/products/microcontrollers-microprocessors/rh850-automotive-mcus/rh850u2a16-automotive-microcontrollers-features-four-400mhz-cpu-cores-dual-core-lock-step-structure-coming-soon" rel="noopener">RH850/U216 (28&nbsp;nm)</a>
-            &mdash;
-            <a href="https://www.renesas.com/us/en/about/press-room/renesas-electronics-accelerates-automotive-ecu-integration-worlds-first-28nm-cross-domain-flash-mcu" rel="noopener">the <strong>world's first</strong> 28&nbsp;nm cross-domain MCU featuring virtualisation</a>.
+            microcontrollers for Bosch's and Denso's ECUs, including
+            <a href="https://www.renesas.com/in/en/products/microcontrollers-microprocessors/rh850-automotive-mcus/rh850u2a16-automotive-microcontrollers-features-four-400mhz-cpu-cores-dual-core-lock-step-structure-coming-soon" rel="noopener">RH850/U2A16 (28&nbsp;nm)</a>,
+            <a href="https://www.renesas.com/us/en/about/press-room/renesas-electronics-accelerates-automotive-ecu-integration-worlds-first-28nm-cross-domain-flash-mcu" rel="noopener">the world's first 28&nbsp;nm cross-domain MCU with virtualisation</a>.
           </span>
         </li>
 
         <li>
           <span class="bio__role">PhD Student</span>
-          <a class="bio__org" data-org="york" href="https://www.york.ac.uk" rel="noopener">University of York</a>
+          <a class="bio__org" href="https://www.york.ac.uk" rel="noopener">University of York</a>
           <span class="bio__period">2014&ndash;2018</span>
           <span class="bio__where">
             <a href="https://www.cs.york.ac.uk/rts/" rel="noopener">Real-Time Systems Group</a>,
-            <a href="https://www.cs.york.ac.uk" rel="noopener">Department of Computer Science</a>,
-            <a href="https://www.york.ac.uk" rel="noopener">University of York</a>, United Kingdom.
+            <a href="https://www.cs.york.ac.uk" rel="noopener">Department of Computer Science</a>, United Kingdom.
           </span>
           <span class="bio__detail">
-            Supervised by <a href="https://scholar.google.com/citations?user=VRCt1_0AAAAJ&amp;hl=en" rel="noopener">Neil Audsley</a>
-            on the architecture and microarchitecture of real-time Networks-on-Chip and
-            input/output (I/O) sub-systems
-            &nbsp;[<a href="https://etheses.whiterose.ac.uk/22608/1/Thesis_Final_V4.pdf" rel="noopener">Thesis: Real-Time I/O System for Many-core Embedded Systems</a>].
+            Supervised by <a href="./mentors.html#neil-audsley">Neil Audsley</a> on real-time
+            Networks-on-Chip and input/output sub-systems
+            [<a href="https://etheses.whiterose.ac.uk/22608/1/Thesis_Final_V4.pdf" rel="noopener">thesis: Real-Time I/O System for Many-core Embedded Systems</a>],
+            the start of the work on <a href="./research.html#foundations">time-predictable SoCs</a>.
           </span>
         </li>
       </ul>
     </section>
 
-    <!-- ============== Research Vision =================================== -->
-    <section class="section">
-      <h2 class="section__title">Research vision</h2>
-      <p>
-        Modern processors obtain performance by executing many operations concurrently and
-        speculatively. Their state is distributed across pipelines, memory hierarchies, accelerators
-        and interconnects, making faults and security violations difficult to observe where they
-        originate. Our research treats dependability as an architectural property: the execution
-        model must specify both useful computation and the evidence required to detect, localise and
-        recover from incorrect behaviour.
-      </p>
-
-      <figure class="research-triangle" aria-labelledby="research-triangle-title">
-        <figcaption class="visually-hidden" id="research-triangle-title">
-          Research framework relating architecture, microarchitecture, and LLM-aided design and verification.
-        </figcaption>
-
-        <div class="research-triangle__canvas">
-          <svg class="research-triangle__outline" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-            <defs>
-              <marker id="research-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto" markerUnits="strokeWidth">
-                <path class="research-triangle__arrowhead" d="M 0 0 L 7 3.5 L 0 7 Z"></path>
-              </marker>
-            </defs>
-            <path class="research-triangle__edge" d="M 44 20 L 19 76" marker-end="url(#research-arrow)"></path>
-            <path class="research-triangle__edge" d="M 29 82 L 71 82" marker-end="url(#research-arrow)"></path>
-            <path class="research-triangle__edge" d="M 81 76 L 56 20" marker-end="url(#research-arrow)"></path>
-          </svg>
-
-          <section class="research-triangle__node research-triangle__node--architecture">
-            <h3>Architecture</h3>
-            <p>Defines performance and dependability contracts</p>
-          </section>
-
-          <section class="research-triangle__node research-triangle__node--microarchitecture">
-            <h3>Microarchitecture</h3>
-            <p>Produces runtime evidence through observation, isolation and recovery</p>
-          </section>
-
-          <section class="research-triangle__node research-triangle__node--development">
-            <h3>LLM-aided design &amp; verification</h3>
-            <p>Produces implementation evidence from RTL, simulation and coverage</p>
-          </section>
-
-          <div class="research-triangle__objective">
-            <strong>Dependable, high-performance processors</strong>
-            <small>Performance &middot; Safety &middot; Security &middot; Reliability</small>
-          </div>
-
-          <span class="research-triangle__interface research-triangle__interface--contracts">Contracts</span>
-          <span class="research-triangle__interface research-triangle__interface--rtl">RTL + traces</span>
-          <span class="research-triangle__interface research-triangle__interface--evidence">Evidence + constraints</span>
-        </div>
-      </figure>
-
-      <p>
-        At run time, heterogeneous parallelism produces this evidence. Independent, privileged
-        execution contexts accompany the primary computation and observe selected instructions,
-        dataflows or accelerator stages without duplicating the entire processor. This principle
-        supports fine-grained security analysis in out-of-order cores, privileged error detection in
-        safety-critical processors and targeted protection in NPUs. The microarchitecture integrates
-        observation, isolation and recovery with the pipeline and memory system, preserving throughput
-        while bounding assurance cost.
-      </p>
-      <p>
-        The same evidence requirement extends to implementation. Architectural contracts become
-        specifications, RTL properties and verification goals; compilers, simulators and coverage
-        tools expose deviations from those contracts. LLM-based agents use this executable feedback
-        for RTL generation, UVM construction and debugging. Verification results also identify weak
-        interfaces and under-specified behaviour, returning measured constraints to the next
-        architectural revision.
-      </p>
-    </section>
-
-    <!-- ============== Footer =========================================== -->
     <footer class="footer">
-      <div>&copy; Zhe Jiang &middot; School of Integrated Circuits, Southeast University.</div>
-      <div>Layout inspired by <a href="https://jonbarron.info/" rel="noopener">Jon Barron's template</a>.</div>
+      <div>
+        <p>&copy; 2026 Zhe Jiang &middot; School of Integrated Circuits, Southeast University, Nanjing</p>
+      <p>Layout inspired by <a href="https://jonbarron.info/" rel="noopener">Jon Barron&rsquo;s template</a>.</p>
+      </div>
+      <nav aria-label="Site">
+        <a href="./index.html">Home</a>
+        <a href="./research.html">Research</a>
+        <a href="./publications.html">Publications</a>
+        <a href="./group.html">Group</a>
+        <a href="./awards.html">Awards</a>
+        <a href="./service.html">Service</a>
+        <a href="./mentors.html">Mentors</a>
+        <a href="https://scholar.google.com/citations?hl=en&amp;user=V5e-7hcAAAAJ&amp;view_op=list_works&amp;sortby=pubdate" rel="noopener">Google&nbsp;Scholar</a>
+        <a href="mailto:zhejiang.arch@gmail.com">Email</a>
+      </nav>
     </footer>
 
   </main>

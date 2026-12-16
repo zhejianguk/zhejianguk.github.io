@@ -2,19 +2,28 @@
 <html lang="en-GB">
 <head>
   <meta charset="UTF-8">
-  <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="author" content="Zhe Jiang">
-  <meta name="description" content="Zhe Jiang's research group studies dependable processor architecture and architecture-guided RTL implementation and verification.">
+  <meta name="description" content="Members of Zhe Jiang's research group at Southeast University, working on dependable and efficient computer architecture and on design automation and verification.">
+  <meta name="theme-color" content="#0b1f3a">
+  <link rel="canonical" href="https://zhejianguk.github.io/group.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Group &middot; Zhe Jiang">
+  <meta property="og:description" content="Members of Zhe Jiang's research group at Southeast University, working on dependable and efficient computer architecture and on design automation and verification.">
+  <meta property="og:url" content="https://zhejianguk.github.io/group.html">
+  <meta property="og:image" content="https://zhejianguk.github.io/images/zhejiang.jpeg">
 
-  <title>Group &middot; Zhe Jiang &middot; Architecture &amp; Design Automation</title>
+  <title>Group &middot; Zhe Jiang</title>
 
+  <link rel="icon" type="image/png" href="images/dragonite.png">
   <link rel="preconnect" href="https://gc.zgo.at" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="fonts/Inter.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="fonts/SourceSerifPro-400.woff2" crossorigin>
   <link rel="stylesheet" type="text/css" href="stylesheet.css">
 </head>
 <body>
+
+  <a class="skip-link" href="#main">Skip to content</a>
 
   <nav class="topnav" aria-label="Primary">
     <div class="topnav__inner">
@@ -24,33 +33,38 @@
         <span class="topnav__alias"></span>
       </div>
       <div class="topnav__links">
-        <a href="./index.html">About</a>
-        <a href="./group.html" class="is-active">Group</a>
+        <a href="./index.html">Home</a>
+        <a href="./research.html">Research</a>
         <a href="./publications.html">Publications</a>
+        <a href="./group.html" aria-current="page">Group</a>
         <a href="./awards.html">Awards</a>
-        <a href="./mentors.html">Mentors</a>
         <a href="./service.html">Service</a>
-        <a href="https://scholar.google.com/citations?hl=en&amp;user=V5e-7hcAAAAJ&amp;view_op=list_works&amp;sortby=pubdate" rel="noopener">Scholar</a>
-        <a href="mailto:zhejiang.arch@gmail.com">Email</a>
+        <a href="./mentors.html">Mentors</a>
+        <span class="topnav__divider" aria-hidden="true"></span>
+        <a class="topnav__ext" href="https://scholar.google.com/citations?hl=en&amp;user=V5e-7hcAAAAJ&amp;view_op=list_works&amp;sortby=pubdate" rel="noopener">Scholar</a>
+        <a class="topnav__ext" href="mailto:zhejiang.arch@gmail.com">Email</a>
       </div>
     </div>
   </nav>
 
-  <main class="site">
+  <main class="site" id="main">
 
     <header class="page-header">
-      <h1>Group</h1>
-      <p>I am lucky enough to work with a wonderful range of people across several research domains &mdash; from processor architecture and reliability through to LLM-aided RTL design and verification.</p>
+      <span class="kicker">Group</span>
+      <h1>Research group</h1>
+      <p>I am lucky to work with a wonderful group of students and engineers at the School of Integrated Circuits, Southeast University. Each member's card shows their <a href="./research.html">research direction</a> and recent papers, for example <a href="./research.html#dependable">dependable &amp; secure architectures</a>, <a href="./research.html#efficient">efficient architectures</a>, or <a href="./research.html#design-automation">design automation &amp; verification</a>.</p>
+      <p>We are <a href="./index.html#join">recruiting</a> PhD and Master's students, research assistants, postdoctoral fellows and engineers.</p>
     </header>
 
     <!-- ============== PhD students ===================================== -->
     <header class="role-header">
       <h2 class="role-header__title">PhD students</h2>
+      <span class="role-header__count">12</span>
     </header>
 
     <ul class="group-list">
 
-      <li class="member">
+      <li class="member" id="jie-zhou">
         <img class="member__photo" loading="lazy" decoding="async" src="./images/zhoujie.jpg" alt="Jie Zhou">
         <div class="member__body">
           <div class="member__head">
@@ -62,10 +76,14 @@
             Description Languages (HDLs), with a focus on automating the generation and debugging
             processes.
           </p>
-        </div>
-      </li>
+            <div class="member__meta">
+              <a class="tag" data-theme="eda" href="./research.html#design-automation">Design automation &amp; verification</a>
+              <span class="member__papers">Papers: <a href="./publications.html#stay-on-the-right-track">Stay on the Right Track</a> (ICCAD 2026), <a href="./publications.html#work-smarter">Work Smarter, Not Harder</a> (ICCAD 2026), <a href="./publications.html#assertsolver">AssertSolver</a> (DAC 2025), <a href="./publications.html#uvmarvel">UVMarvel</a> (DAC 2026)</span>
+            </div>
+          </div>
+        </li>
 
-      <li class="member">
+      <li class="member" id="xiaomeng-han">
         <img class="member__photo" loading="lazy" decoding="async" src="./images/xiaomeng.jpg" alt="Xiaomeng Han">
         <div class="member__body">
           <div class="member__head">
@@ -77,10 +95,14 @@
             deployment of LLMs through software/hardware co-design, accelerating the application of
             LLMs in real-world scenarios.
           </p>
-        </div>
-      </li>
+            <div class="member__meta">
+              <a class="tag" data-theme="perf" href="./research.html#efficient">Efficient architectures</a>
+              <span class="member__papers">Papers: <a href="./publications.html#vq-edge-llm">Vector Quantisation for Edge LLMs</a> (ICCD 2026), <a href="./publications.html#bbal">BBAL</a> (DAC 2025), <a href="./publications.html#symnlo">SymNLO</a> (CASES 2026), <a href="./publications.html#bfp-npu">Reliable BFP-based NPU</a> (DAC 2026)</span>
+            </div>
+          </div>
+        </li>
 
-      <li class="member">
+      <li class="member" id="renshuang-jiang">
         <img class="member__photo" loading="lazy" decoding="async" src="./images/renshuang.jpg" alt="Renshuang Jiang">
         <div class="member__body">
           <div class="member__head">
@@ -93,10 +115,14 @@
             and refactoring systems. She has previously worked on enhancing the safety of the Rust
             programming language and is also interested in using Rust to rewrite operating systems.
           </p>
-        </div>
-      </li>
+            <div class="member__meta">
+              <a class="tag" data-theme="sw" href="./research.html#software">Safe software &amp; assurance</a>
+              <span class="member__papers">Papers: <a href="./publications.html#akirarust">AkiraRust</a> (DAC 2026), <a href="./publications.html#rustbrain">RustBrain</a> (DAC 2025), <a href="./publications.html#thetis-lathe">Thetis-Lathe</a> (TECS 2025), <a href="./publications.html#peek">PEEK</a> (MICRO 2026)</span>
+            </div>
+          </div>
+        </li>
 
-      <li class="member">
+      <li class="member" id="ke-xu">
         <img class="member__photo" loading="lazy" decoding="async" src="./images/kexu.jpg" alt="Ke Xu">
         <div class="member__body">
           <div class="member__head">
@@ -110,10 +136,14 @@
             simulation.
             <a href="https://github.com/Satan-23333" rel="noopener">GitHub</a>.
           </p>
-        </div>
-      </li>
+            <div class="member__meta">
+              <a class="tag" data-theme="eda" href="./research.html#design-automation">Design automation &amp; verification</a>
+              <span class="member__papers">Papers: <a href="./publications.html#meic">MEIC</a> (ICCAD 2024), <a href="./publications.html#uvmarvel">UVMarvel</a> (DAC 2026), <a href="./publications.html#uvm-machine">UVM²</a> (ICCAD 2025), <a href="./publications.html#uvllm">UVLLM</a> (DAC 2025)</span>
+            </div>
+          </div>
+        </li>
 
-      <li class="member">
+      <li class="member" id="yuchen-hu">
         <img class="member__photo" loading="lazy" decoding="async" src="./images/yuchen.jpg" alt="Yuchen Hu">
         <div class="member__body">
           <div class="member__head">
@@ -128,10 +158,14 @@
             code, aiming to improve verification efficiency and overcome the limitations of
             existing methods.
           </p>
-        </div>
-      </li>
+            <div class="member__meta">
+              <a class="tag" data-theme="eda" href="./research.html#design-automation">Design automation &amp; verification</a>
+              <span class="member__papers">Papers: <a href="./publications.html#beyond-fuzzer-islands">Beyond Fuzzer Islands</a> (DAC 2026), <a href="./publications.html#uvllm">UVLLM</a> (DAC 2025), <a href="./publications.html#iss-guided-dut-parallelism">ISS-Guided DUT Parallelism</a> (HPCA 2027), <a href="./publications.html#stone">STONE</a> (DATE 2027)</span>
+            </div>
+          </div>
+        </li>
 
-      <li class="member">
+      <li class="member" id="tinglue-wang">
         <img class="member__photo" loading="lazy" decoding="async" src="./images/tinglve.jpg" alt="Tinglue Wang">
         <div class="member__body">
           <div class="member__head">
@@ -144,10 +178,14 @@
             and is working on a safety-critical multi-core CPU architecture project based on the
             Berkeley Chipyard platform.
           </p>
-        </div>
-      </li>
+            <div class="member__meta">
+              <a class="tag" data-theme="hw" href="./research.html#dependable">Dependable &amp; secure architectures</a>
+              <span class="member__papers">Papers: <a href="./publications.html#peek">PEEK</a> (MICRO 2026), <a href="./publications.html#flexstep">FlexStep</a> (DAC 2025), <a href="./publications.html#strix">Strix</a> (DAC 2026), <a href="./publications.html#bfp-npu">Reliable BFP-based NPU</a> (DAC 2026)</span>
+            </div>
+          </div>
+        </li>
 
-      <li class="member">
+      <li class="member" id="zhenghui-zheng">
         <img class="member__photo" loading="lazy" decoding="async" src="./images/zhenghui.jpg" alt="Zhenghui Zheng">
         <div class="member__body">
           <div class="member__head">
@@ -155,14 +193,17 @@
             <span class="member__role">PhD Student</span>
           </div>
           <p class="member__bio">
-            Hui is interested in computer-architecture design, real-time operating systems, and
+            Zhenghui is interested in computer-architecture design, real-time operating systems, and
             computer theory such as scheduling, while also enjoying history, literature and
             philosophy.
           </p>
-        </div>
-      </li>
+            <div class="member__meta">
+              <a class="tag" data-theme="rt" href="./research.html#foundations">Real-time systems</a>
+            </div>
+          </div>
+        </li>
 
-      <li class="member">
+      <li class="member" id="hui-wang">
         <img class="member__photo" loading="lazy" decoding="async" src="./images/hui.jpg" alt="Hui Wang">
         <div class="member__body">
           <div class="member__head">
@@ -174,10 +215,14 @@
             through the study of machine-learning algorithms and software/hardware infrastructure.
             <a href="https://github.com/shirohasuki" rel="noopener">GitHub</a>.
           </p>
-        </div>
-      </li>
+            <div class="member__meta">
+              <a class="tag" data-theme="perf" href="./research.html#efficient">Efficient architectures</a>
+              <span class="member__papers">Papers: <a href="./publications.html#nvr">NVR</a> (DAC 2025), <a href="./publications.html#db-attn">DB-Attn</a> (AAAI 2025), <a href="./publications.html#iss-guided-dut-parallelism">ISS-Guided DUT Parallelism</a> (HPCA 2027), <a href="./publications.html#vq-edge-llm">Vector Quantisation for Edge LLMs</a> (ICCD 2026)</span>
+            </div>
+          </div>
+        </li>
 
-      <li class="member">
+      <li class="member" id="dean-you">
         <img class="member__photo" loading="lazy" decoding="async" src="./images/dean.jpg" alt="Dean You">
         <div class="member__body">
           <div class="member__head">
@@ -189,10 +234,14 @@
             irregular memory-access patterns in hardware; run-time hardware support for processor
             security and reliability; and fine-grained pre-emptive techniques for NPUs.
           </p>
-        </div>
-      </li>
+            <div class="member__meta">
+              <a class="tag" data-theme="hw" href="./research.html#dependable">Dependable &amp; secure architectures</a>
+              <span class="member__papers">Papers: <a href="./publications.html#mere">MERE</a> (CODES+ISSS 2025), <a href="./publications.html#iss-guided-dut-parallelism">ISS-Guided DUT Parallelism</a> (HPCA 2027), <a href="./publications.html#prelude">Prelude</a> (DAC 2026), <a href="./publications.html#strix">Strix</a> (DAC 2026)</span>
+            </div>
+          </div>
+        </li>
 
-      <li class="member">
+      <li class="member" id="junhao-ye">
         <img class="member__photo" loading="lazy" decoding="async" src="./images/junhao.jpg" alt="Junhao Ye">
         <div class="member__body">
           <div class="member__head">
@@ -206,10 +255,14 @@
             <a href="https://rrrichard-yjh.github.io/" rel="noopener">Homepage</a> &middot;
             <a href="https://space.bilibili.com/674491625?spm_id_from=333.1007.0.0" rel="noopener">Bilibili</a>.
           </p>
-        </div>
-      </li>
+            <div class="member__meta">
+              <a class="tag" data-theme="eda" href="./research.html#design-automation">Design automation &amp; verification</a>
+              <span class="member__papers">Papers: <a href="./publications.html#uvmarvel">UVMarvel</a> (DAC 2026), <a href="./publications.html#uvm-machine">UVM²</a> (ICCAD 2025), <a href="./publications.html#work-smarter">Work Smarter, Not Harder</a> (ICCAD 2026), <a href="./publications.html#uvllm">UVLLM</a> (DAC 2025)</span>
+            </div>
+          </div>
+        </li>
 
-      <li class="member">
+      <li class="member" id="jialin-sun">
         <img class="member__photo" loading="lazy" decoding="async" src="./images/jialin.jpg" alt="Jialin Sun">
         <div class="member__body">
           <div class="member__head">
@@ -219,10 +272,14 @@
           <p class="member__bio">
             Jialin currently focuses on hardware/software co-simulation accelerators.
           </p>
-        </div>
-      </li>
+            <div class="member__meta">
+              <a class="tag" data-theme="eda" href="./research.html#design-automation">Design automation &amp; verification</a>
+              <span class="member__papers">Papers: <a href="./publications.html#iss-guided-dut-parallelism">ISS-Guided DUT Parallelism</a> (HPCA 2027), <a href="./publications.html#prelude">Prelude</a> (DAC 2026), <a href="./publications.html#beyond-fuzzer-islands">Beyond Fuzzer Islands</a> (DAC 2026), <a href="./publications.html#uvllm">UVLLM</a> (DAC 2025)</span>
+            </div>
+          </div>
+        </li>
 
-      <li class="member">
+      <li class="member" id="jiapeng-guan">
         <img class="member__photo" loading="lazy" decoding="async" src="./images/jiapeng.jpg" alt="Jiapeng Guan">
         <div class="member__body">
           <div class="member__head">
@@ -233,19 +290,24 @@
             Jiapeng is committed to exploring LLM-based performance modelling for NPUs, drawing on
             his prior experience in NPU design and real-time systems.
           </p>
-        </div>
-      </li>
+            <div class="member__meta">
+              <a class="tag" data-theme="perf" href="./research.html#efficient">Efficient architectures</a>
+              <span class="member__papers">Papers: <a href="./publications.html#strix">Strix</a> (DAC 2026), <a href="./publications.html#mesc">MESC</a> (RTSS 2024), <a href="./publications.html#peek">PEEK</a> (MICRO 2026), <a href="./publications.html#bfp-npu">Reliable BFP-based NPU</a> (DAC 2026)</span>
+            </div>
+          </div>
+        </li>
 
     </ul>
 
     <!-- ============== Master's students ================================ -->
     <header class="role-header">
       <h2 class="role-header__title">Master's students</h2>
+      <span class="role-header__count">13</span>
     </header>
 
     <ul class="group-list">
 
-      <li class="member">
+      <li class="member" id="zhihang-tan">
         <img class="member__photo" loading="lazy" decoding="async" src="./images/zhihang.jpg" alt="Zhihang Tan">
         <div class="member__body">
           <div class="member__head">
@@ -258,10 +320,14 @@
             processing. Future work may extend to using simulators for broader evaluation and
             optimisation.
           </p>
-        </div>
-      </li>
+            <div class="member__meta">
+              <a class="tag" data-theme="perf" href="./research.html#efficient">Efficient architectures</a>
+              <span class="member__papers">Papers: <a href="./publications.html#mere">MERE</a> (CODES+ISSS 2025)</span>
+            </div>
+          </div>
+        </li>
 
-      <li class="member">
+      <li class="member" id="xiaoxuan-wang">
         <img class="member__photo" loading="lazy" decoding="async" src="./images/xiaoxuan.jpg" alt="Xiaoxuan Wang">
         <div class="member__body">
           <div class="member__head">
@@ -273,10 +339,14 @@
             execution order of instructions and the access patterns of data. Future work may extend
             to the architecture and optimisation of out-of-order processors.
           </p>
-        </div>
-      </li>
+            <div class="member__meta">
+              <a class="tag" data-theme="perf" href="./research.html#efficient">Efficient architectures</a>
+              <span class="member__papers">Papers: <a href="./publications.html#mcs3">MCS3</a> (TCAD 2026), <a href="./publications.html#mere">MERE</a> (CODES+ISSS 2025)</span>
+            </div>
+          </div>
+        </li>
 
-      <li class="member">
+      <li class="member" id="shiyue-zhang">
         <img class="member__photo" loading="lazy" decoding="async" src="./images/shiyue.jpg" alt="Shiyue Zhang">
         <div class="member__body">
           <div class="member__head">
@@ -289,10 +359,14 @@
             circuits and digital circuit design, and is conducting research on the application of
             LLMs in circuits.
           </p>
-        </div>
-      </li>
+            <div class="member__meta">
+              <a class="tag" data-theme="eda" href="./research.html#design-automation">Design automation &amp; verification</a>
+              <span class="member__papers">Papers: <a href="./publications.html#stay-on-the-right-track">Stay on the Right Track</a> (ICCAD 2026), <a href="./publications.html#work-smarter">Work Smarter, Not Harder</a> (ICCAD 2026), <a href="./publications.html#uvllm">UVLLM</a> (DAC 2025)</span>
+            </div>
+          </div>
+        </li>
 
-      <li class="member">
+      <li class="member" id="jie-zhang">
         <img class="member__photo" loading="lazy" decoding="async" src="./images/jiezhang.jpg" alt="Jie Zhang">
         <div class="member__body">
           <div class="member__head">
@@ -304,10 +378,14 @@
             reliable AI accelerator design, and optimisation techniques for large language model
             inference.
           </p>
-        </div>
-      </li>
+            <div class="member__meta">
+              <a class="tag" data-theme="perf" href="./research.html#efficient">Efficient architectures</a>
+              <span class="member__papers">Papers: <a href="./publications.html#bfp-npu">Reliable BFP-based NPU</a> (DAC 2026), <a href="./publications.html#peek">PEEK</a> (MICRO 2026), <a href="./publications.html#strix">Strix</a> (DAC 2026), <a href="./publications.html#s2vd">S2VD</a> (ICASSP 2026)</span>
+            </div>
+          </div>
+        </li>
 
-      <li class="member">
+      <li class="member" id="bing-guo">
         <img class="member__photo" loading="lazy" decoding="async" src="./images/bingguo.jpg" alt="Bing Guo">
         <div class="member__body">
           <div class="member__head">
@@ -319,10 +397,14 @@
             prefetching, replacement algorithms and branch prediction. He focuses on developing
             efficient hardware techniques to improve processor performance and dependability.
           </p>
-        </div>
-      </li>
+            <div class="member__meta">
+              <a class="tag" data-theme="perf" href="./research.html#efficient">Efficient architectures</a>
+              <span class="member__papers">Papers: <a href="./publications.html#peek">PEEK</a> (MICRO 2026), <a href="./publications.html#nvr">NVR</a> (DAC 2025)</span>
+            </div>
+          </div>
+        </li>
 
-      <li class="member">
+      <li class="member" id="zhenyuan-wang">
         <img class="member__photo" loading="lazy" decoding="async" src="./images/zhenyuan.jpg" alt="Zhenyuan Wang">
         <div class="member__body">
           <div class="member__head">
@@ -334,10 +416,14 @@
             prefetching for irregular access patterns. His work aims to improve processor
             performance through advanced prefetching techniques and architectural optimisations.
           </p>
-        </div>
-      </li>
+            <div class="member__meta">
+              <a class="tag" data-theme="perf" href="./research.html#efficient">Efficient architectures</a>
+              <span class="member__papers">Papers: <a href="./publications.html#mere">MERE</a> (CODES+ISSS 2025)</span>
+            </div>
+          </div>
+        </li>
 
-      <li class="member">
+      <li class="member" id="junyang-lu">
         <img class="member__photo" loading="lazy" decoding="async" src="./images/junyang.jpg" alt="Junyang Lu">
         <div class="member__body">
           <div class="member__head">
@@ -351,10 +437,14 @@
             semantic gaps through iterative retrieval, seeking to enhance the performance and
             reliability of large language models in complex RTL development.
           </p>
-        </div>
-      </li>
+            <div class="member__meta">
+              <a class="tag" data-theme="eda" href="./research.html#design-automation">Design automation &amp; verification</a>
+              <span class="member__papers">Papers: <a href="./publications.html#bbal">BBAL</a> (DAC 2025)</span>
+            </div>
+          </div>
+        </li>
 
-      <li class="member">
+      <li class="member" id="xinyao-jiao">
         <img class="member__photo" loading="lazy" decoding="async" src="./images/xinyao.jpg" alt="Xinyao Jiao">
         <div class="member__body">
           <div class="member__head">
@@ -367,10 +457,14 @@
             of hardware design. Her research combines code, specifications and simulation signals
             to improve the accuracy and reliability of RTL development.
           </p>
-        </div>
-      </li>
+            <div class="member__meta">
+              <a class="tag" data-theme="eda" href="./research.html#design-automation">Design automation &amp; verification</a>
+              <span class="member__papers">Papers: <a href="./publications.html#stay-on-the-right-track">Stay on the Right Track</a> (ICCAD 2026), <a href="./publications.html#uvllm">UVLLM</a> (DAC 2025), <a href="./publications.html#assertsolver">AssertSolver</a> (DAC 2025)</span>
+            </div>
+          </div>
+        </li>
 
-      <li class="member">
+      <li class="member" id="jiaming-suo">
         <img class="member__photo" loading="lazy" decoding="async" src="./images/jiaming.jpg" alt="Jiaming Suo">
         <div class="member__body">
           <div class="member__head">
@@ -383,10 +477,13 @@
             improving the reliability of quantised neural-network computation, with an emphasis on
             low-overhead error-detection and protection mechanisms for AI accelerators.
           </p>
-        </div>
-      </li>
+            <div class="member__meta">
+              <a class="tag" data-theme="hw" href="./research.html#dependable">Dependable &amp; secure architectures</a>
+            </div>
+          </div>
+        </li>
 
-      <li class="member">
+      <li class="member" id="yongyuan-dai">
         <img class="member__photo" loading="lazy" decoding="async" src="./images/yongyuan.jpg" alt="Yongyuan Dai">
         <div class="member__body">
           <div class="member__head">
@@ -398,10 +495,13 @@
             testing across different levels of abstraction. His current work explores efficient
             co-simulation and verification methodologies for NPU architectures.
           </p>
-        </div>
-      </li>
+            <div class="member__meta">
+              <a class="tag" data-theme="eda" href="./research.html#design-automation">Design automation &amp; verification</a>
+            </div>
+          </div>
+        </li>
 
-      <li class="member">
+      <li class="member" id="shiwen-gao">
         <img class="member__photo" loading="lazy" decoding="async" src="./images/shiwen.jpg" alt="Shiwen Gao">
         <div class="member__body">
           <div class="member__head">
@@ -412,10 +512,13 @@
             Shiwen is a Master's student at the School of Integrated Circuits, Southeast
             University. Her research focuses on leveraging LLMs for RTL code debugging.
           </p>
-        </div>
-      </li>
+            <div class="member__meta">
+              <a class="tag" data-theme="eda" href="./research.html#design-automation">Design automation &amp; verification</a>
+            </div>
+          </div>
+        </li>
 
-      <li class="member">
+      <li class="member" id="sen-wang">
         <img class="member__photo" loading="lazy" decoding="async" src="./images/sen.jpg" alt="Sen Wang">
         <div class="member__body">
           <div class="member__head">
@@ -427,10 +530,13 @@
             work aims to improve processor performance through advanced branch-prediction
             techniques and reduce energy consumption through low-power architectural techniques.
           </p>
-        </div>
-      </li>
+            <div class="member__meta">
+              <a class="tag" data-theme="perf" href="./research.html#efficient">Efficient architectures</a>
+            </div>
+          </div>
+        </li>
 
-      <li class="member">
+      <li class="member" id="hanyuan-liu">
         <img class="member__photo" loading="lazy" decoding="async" src="./images/hanyuan.jpg" alt="Hanyuan Liu's anime avatar">
         <div class="member__body">
           <div class="member__head">
@@ -442,19 +548,24 @@
             generation, UVM testbench automation, and coverage-driven stimulus generation and
             refinement. Outside of his research, he enjoys anime and AI-assisted video creation.
           </p>
-        </div>
-      </li>
+            <div class="member__meta">
+              <a class="tag" data-theme="eda" href="./research.html#design-automation">Design automation &amp; verification</a>
+              <span class="member__papers">Papers: <a href="./publications.html#uvmarvel">UVMarvel</a> (DAC 2026)</span>
+            </div>
+          </div>
+        </li>
 
     </ul>
 
     <!-- ============== Engineers ======================================== -->
     <header class="role-header">
       <h2 class="role-header__title">Engineers</h2>
+      <span class="role-header__count">4</span>
     </header>
 
     <ul class="group-list">
 
-      <li class="member">
+      <li class="member" id="dingrong-pan">
         <img class="member__photo" loading="lazy" decoding="async" src="./images/dingrong.jpg" alt="Dingrong Pan">
         <div class="member__body">
           <div class="member__head">
@@ -466,10 +577,14 @@
             applies LLM-based methods to SoC verification and RTL debugging, informed by prior
             experience in IP-level verification.
           </p>
-        </div>
-      </li>
+            <div class="member__meta">
+              <a class="tag" data-theme="eda" href="./research.html#design-automation">Design automation &amp; verification</a>
+              <span class="member__papers">Papers: <a href="./publications.html#uvmarvel">UVMarvel</a> (DAC 2026), <a href="./publications.html#uvm-machine">UVM²</a> (ICCAD 2025), <a href="./publications.html#uvllm">UVLLM</a> (DAC 2025)</span>
+            </div>
+          </div>
+        </li>
 
-      <li class="member">
+      <li class="member" id="youshu-ji">
         <img class="member__photo" loading="lazy" decoding="async" src="./images/youshu.jpg" alt="Youshu Ji">
         <div class="member__body">
           <div class="member__head">
@@ -481,10 +596,14 @@
             hardware design and verification.
             <a href="https://github.com/lvzii" rel="noopener">GitHub</a>.
           </p>
-        </div>
-      </li>
+            <div class="member__meta">
+              <a class="tag" data-theme="eda" href="./research.html#design-automation">Design automation &amp; verification</a>
+              <span class="member__papers">Papers: <a href="./publications.html#stay-on-the-right-track">Stay on the Right Track</a> (ICCAD 2026), <a href="./publications.html#work-smarter">Work Smarter, Not Harder</a> (ICCAD 2026), <a href="./publications.html#assertsolver">AssertSolver</a> (DAC 2025)</span>
+            </div>
+          </div>
+        </li>
 
-      <li class="member">
+      <li class="member" id="yushu-du">
         <img class="member__photo" loading="lazy" decoding="async" src="./images/yushu.jpg" alt="Yushu Du">
         <div class="member__body">
           <div class="member__head">
@@ -496,10 +615,14 @@
             His current work focuses on UVM testbench development and functional verification
             of processor RTL.
           </p>
-        </div>
-      </li>
+            <div class="member__meta">
+              <a class="tag" data-theme="eda" href="./research.html#design-automation">Design automation &amp; verification</a>
+              <span class="member__papers">Papers: <a href="./publications.html#iss-guided-dut-parallelism">ISS-Guided DUT Parallelism</a> (HPCA 2027), <a href="./publications.html#beyond-fuzzer-islands">Beyond Fuzzer Islands</a> (DAC 2026), <a href="./publications.html#prelude">Prelude</a> (DAC 2026), <a href="./publications.html#mere">MERE</a> (CODES+ISSS 2025)</span>
+            </div>
+          </div>
+        </li>
 
-      <li class="member">
+      <li class="member" id="chuanwang-xiong">
         <img class="member__photo" loading="lazy" decoding="async" src="./images/chuanwang.jpg" alt="Chuanwang Xiong">
         <div class="member__body">
           <div class="member__head">
@@ -512,8 +635,11 @@
             design verification, with an emphasis on automating verification tasks and improving
             debugging efficiency.
           </p>
-        </div>
-      </li>
+            <div class="member__meta">
+              <a class="tag" data-theme="eda" href="./research.html#design-automation">Design automation &amp; verification</a>
+            </div>
+          </div>
+        </li>
 
     </ul>
 
@@ -526,34 +652,37 @@
 
     <ul class="alumni">
 
-      <li>
+      <li id="wei-tang">
         <span class="alumni__name">Wei Tang</span>
         <span class="alumni__role">&middot; former Master's Student</span>
         <p class="alumni__detail">
           Now a CPU design engineer at Xiaomi. Wei worked on safety-critical RISC-V SoCs,
           microarchitectural RTL, and checker hardware between primary and redundant cores.
+          Papers: <a href="./publications.html#flexstep">FlexStep</a> (DAC 2025).
         </p>
       </li>
 
-      <li>
+      <li id="yiming-li">
         <span class="alumni__name">Yiming Li</span>
         <span class="alumni__role">&middot; former Master's Student</span>
         <p class="alumni__detail">
           Now a design engineer at OmniVision Group. Yiming worked on safety-critical RISC-V
           processor microarchitecture, including redundant execution and error-detection mechanisms.
+          Papers: <a href="./publications.html#flexstep">FlexStep</a> (DAC 2025).
         </p>
       </li>
 
-      <li>
+      <li id="jing-wang">
         <span class="alumni__name">Jing Wang</span>
         <span class="alumni__role">&middot; former Research Assistant</span>
         <p class="alumni__detail">
           Now a PhD researcher at Huazhong University of Science &amp; Technology (HUST). Jing
           worked on prefetching and quantisation for NPUs.
+          Papers: <a href="./publications.html#nvr">NVR</a> (DAC 2025), <a href="./publications.html#bbal">BBAL</a> (DAC 2025).
         </p>
       </li>
 
-      <li>
+      <li id="yunpeng-zhu">
         <span class="alumni__name">Yunpeng Zhu</span>
         <span class="alumni__role">&middot; former Master's Student</span>
         <p class="alumni__detail">
@@ -563,7 +692,7 @@
         </p>
       </li>
 
-      <li>
+      <li id="hongtao-liu">
         <span class="alumni__name">Hongtao Liu</span>
         <span class="alumni__role">&middot; former Master's Student</span>
         <p class="alumni__detail">
@@ -576,8 +705,20 @@
     </ul>
 
     <footer class="footer">
-      <div>&copy; Zhe Jiang &middot; School of Integrated Circuits, Southeast University.</div>
-      <div><a href="./index.html">&larr; Home</a></div>
+      <div>
+        <p>&copy; 2026 Zhe Jiang &middot; School of Integrated Circuits, Southeast University, Nanjing</p>
+      </div>
+      <nav aria-label="Site">
+        <a href="./index.html">Home</a>
+        <a href="./research.html">Research</a>
+        <a href="./publications.html">Publications</a>
+        <a href="./group.html">Group</a>
+        <a href="./awards.html">Awards</a>
+        <a href="./service.html">Service</a>
+        <a href="./mentors.html">Mentors</a>
+        <a href="https://scholar.google.com/citations?hl=en&amp;user=V5e-7hcAAAAJ&amp;view_op=list_works&amp;sortby=pubdate" rel="noopener">Google&nbsp;Scholar</a>
+        <a href="mailto:zhejiang.arch@gmail.com">Email</a>
+      </nav>
     </footer>
 
   </main>
