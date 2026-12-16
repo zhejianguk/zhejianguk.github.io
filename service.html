@@ -52,7 +52,7 @@
     <header class="page-header">
       <span class="kicker">Service</span>
       <h1>Service to the community</h1>
-      <p>I am grateful to give back to the communities in which our <a href="./research.html">research</a> is published, through programme-committee work in computer architecture, design automation and real-time systems. Selected technical programme committees are listed below.</p>
+      <p>I serve on technical programme committees in computer architecture (ISCA, HPCA), design automation (DAC, DATE), real-time systems (RTSS, RTAS) and artificial intelligence (AAAI), the communities in which our <a href="./research.html">research</a> appears.</p>
     </header>
 
     <!-- ============== Conference TPC ================================== -->
@@ -126,6 +126,16 @@
 
   </main>
 
+  <script>
+  /* On narrow screens, scroll the navigation so the current page is visible. */
+  (function () {
+    var nav = document.querySelector('.topnav__links');
+    var cur = nav && nav.querySelector('[aria-current="page"]');
+    if (cur && nav.scrollWidth > nav.clientWidth) {
+      nav.scrollLeft = cur.offsetLeft - nav.offsetLeft - (nav.clientWidth - cur.offsetWidth) / 2;
+    }
+  })();
+  </script>
   <script data-goatcounter="https://zhejiang7777.goatcounter.com/count"
           async src="https://gc.zgo.at/count.js"></script>
 

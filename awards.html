@@ -52,7 +52,7 @@
     <header class="page-header">
       <span class="kicker">Awards</span>
       <h1>Awards and honours</h1>
-      <p>Paper awards are listed with the work they recognise; each links to the paper and to the <a href="./research.html">research direction</a> it belongs to.</p>
+      <p>Paper awards are listed with the work they recognise and its <a href="./research.html">research direction</a>.</p>
     </header>
 
     <section class="section" aria-labelledby="paper-awards">
@@ -75,8 +75,8 @@
         </li>
         <li id="award-hackdac-2026">
           <span class="award-list__year">2026</span>
-          <span><span class="award-list__what">2nd Place, Hack@DAC</span>
-          <span class="award-list__for">The world's largest hardware hacking competition &middot; <a class="tag" data-theme="eda" href="./research.html#design-automation">Design automation &amp; verification</a></span></span>
+          <span><span class="award-list__what">Second place, Hack@DAC</span>
+          <span class="award-list__for">The hardware security competition held at the Design Automation Conference &middot; <a class="tag" data-theme="eda" href="./research.html#design-automation">Design automation &amp; verification</a></span></span>
         </li>
         <li id="award-codes-2025">
           <span class="award-list__year">2025</span>
@@ -116,6 +116,16 @@
 
   </main>
 
+  <script>
+  /* On narrow screens, scroll the navigation so the current page is visible. */
+  (function () {
+    var nav = document.querySelector('.topnav__links');
+    var cur = nav && nav.querySelector('[aria-current="page"]');
+    if (cur && nav.scrollWidth > nav.clientWidth) {
+      nav.scrollLeft = cur.offsetLeft - nav.offsetLeft - (nav.clientWidth - cur.offsetWidth) / 2;
+    }
+  })();
+  </script>
   <script data-goatcounter="https://zhejiang7777.goatcounter.com/count"
           async src="https://gc.zgo.at/count.js"></script>
 

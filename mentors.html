@@ -52,7 +52,7 @@
     <header class="page-header">
       <span class="kicker">Mentors</span>
       <h1>Mentors</h1>
-      <p>I am grateful for the academic and industrial mentorship that has shaped my research. The colleagues below made particularly important contributions to my development as a researcher and mentor, and their influence runs through the group's <a href="./research.html">research programme</a>.</p>
+      <p>Four mentors, two in academia and two in industry, shaped how I work as a researcher and as a mentor. Their influence runs through the group's <a href="./research.html">research programme</a>.</p>
     </header>
 
     <ul class="mentor-list">
@@ -66,10 +66,10 @@
           <p class="mentor-card__title">Professor &middot; University of Cambridge</p>
           <p class="mentor-card__role">Postdoctoral mentor &middot; 2021&ndash;2024</p>
           <p class="mentor-card__text">
-            Prof. Timothy M. Jones is a Professor at the University of Cambridge Computer Laboratory,
+            Prof. Timothy M. Jones is a Professor in the Department of Computer Science and Technology at the University of Cambridge,
             as well as a Fellow and 1956 College Lecturer at Gonville and Caius College, where he is
             joint Director of Studies (DoS) for Computer Science. Tim's research focuses on
-            extracting the many forms of parallelism present in applications (e.g., thread-level,
+            extracting the many forms of parallelism present in applications (e.g. thread-level,
             data-level, memory-level) to increase performance and to address energy-efficiency and
             reliability challenges within compilers, binary translators and microarchitectures.
           </p>
@@ -85,12 +85,12 @@
         <img class="mentor-card__photo" loading="lazy" decoding="async" src="./images/dayu.jpeg" alt="Dayu Shi">
         <div class="mentor-card__body">
           <h2 class="mentor-card__name">
-            <a href="https://www.linkedin.com/in/dayu-shi-986991142/" rel="noopener">Dr. Dayu Shi</a>
+            <a href="https://www.linkedin.com/in/dayu-shi-986991142/" rel="noopener">Dr Dayu Shi</a>
           </h2>
           <p class="mentor-card__title">Principal Architect &middot; Arm Ltd.</p>
           <p class="mentor-card__role">Industry mentor &middot; 2020&ndash;2022</p>
           <p class="mentor-card__text">
-            Dr. Dayu Shi is a Principal Architect at Arm Ltd. and has over 15 years of experience
+            Dr Dayu Shi is a Principal Architect at Arm Ltd. and has over 15 years of experience
             in electronic-system and IC design. During his tenure at Arm, he has held various
             leadership roles &mdash; including product lead, technical lead, design lead and
             security lead &mdash; for IC design projects in IoT, mobile and server computing.
@@ -110,12 +110,12 @@
         <img class="mentor-card__photo" loading="lazy" decoding="async" src="./images/rabih.jpg" alt="Rabih ah">
         <div class="mentor-card__body">
           <h2 class="mentor-card__name">
-            <a href="https://www.linkedin.com/in/rabih-ah-25b20a228/" rel="noopener">Mr. Rabih ah</a>
+            <a href="https://www.linkedin.com/in/rabih-ah-25b20a228/" rel="noopener">Mr Rabih ah</a>
           </h2>
           <p class="mentor-card__title">Senior Manager &middot; Renesas Electronics</p>
           <p class="mentor-card__role">Industry mentor &middot; 2018&ndash;2020</p>
           <p class="mentor-card__text">
-            Mr. Rabih ah is a Senior Manager at Renesas Electronics with more than 30 years of
+            Mr Rabih ah is a Senior Manager at Renesas Electronics with more than 30 years of
             experience in architecture, design and verification. He has led the development of
             innovative automotive products that are now widely used by industry leaders such as
             Bosch and BMW. His deep expertise in IC architecture and verification ensures that
@@ -176,6 +176,16 @@
 
   </main>
 
+  <script>
+  /* On narrow screens, scroll the navigation so the current page is visible. */
+  (function () {
+    var nav = document.querySelector('.topnav__links');
+    var cur = nav && nav.querySelector('[aria-current="page"]');
+    if (cur && nav.scrollWidth > nav.clientWidth) {
+      nav.scrollLeft = cur.offsetLeft - nav.offsetLeft - (nav.clientWidth - cur.offsetWidth) / 2;
+    }
+  })();
+  </script>
   <script data-goatcounter="https://zhejiang7777.goatcounter.com/count"
           async src="https://gc.zgo.at/count.js"></script>
 

@@ -194,8 +194,8 @@
 /* ---------- Reset / base ------------------------------------------------ */
 *, *::before, *::after { box-sizing: border-box; }
 
-html { -webkit-text-size-adjust: 100%; overflow-y: scroll; scroll-behavior: smooth; scroll-padding-top: 84px; }
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+html { -webkit-text-size-adjust: 100%; overflow-y: scroll; scroll-padding-top: 84px; }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 
 body {
   margin: 0;
@@ -226,6 +226,9 @@ a:hover {
 :focus-visible { outline: 2px solid var(--c-hover); outline-offset: 2px; border-radius: 2px; }
 
 p { margin: 0 0 1em 0; }
+/* Progressive enhancement: even heading lines, no one-word last lines. */
+h1, h2, h3, .principle { text-wrap: balance; }
+p, li, figcaption { text-wrap: pretty; }
 strong { font-weight: 600; }
 em     { font-style: italic; }
 ::selection { background: var(--c-mark); color: var(--c-text); }
@@ -256,6 +259,7 @@ em     { font-style: italic; }
   position: sticky;
   top: 0;
   z-index: 50;
+  background: var(--c-bg);   /* fallback where color-mix() is unsupported */
   background: color-mix(in srgb, var(--c-bg) 88%, transparent);
   border-top: 3px solid var(--c-accent);
   border-bottom: 1px solid var(--c-border);
@@ -281,12 +285,14 @@ em     { font-style: italic; }
   letter-spacing: -0.005em;
   color: var(--c-accent);
   white-space: nowrap;
+  flex-shrink: 0;            /* never let the links squeeze the wordmark */
 }
 .topnav__brand a { color: inherit; }
 .topnav__brand a:hover { text-decoration: none; color: var(--c-link); }
 .topnav__mascot {
   height: 26px;
   width: auto;
+  aspect-ratio: 176 / 126;   /* reserve width before the image loads */
   image-rendering: pixelated;
 }
 .topnav__alias {
@@ -306,6 +312,10 @@ em     { font-style: italic; }
   font-weight: 500;
   overflow-x: auto;
   scrollbar-width: none;
+  /* Room inside the scroll container so focus rings are not clipped;
+     the negative margin keeps the layout unchanged. */
+  padding: 4px;
+  margin: -4px;
 }
 .topnav__links::-webkit-scrollbar { display: none; }
 .topnav__links a {
@@ -448,7 +458,7 @@ em     { font-style: italic; }
 }
 .hero__links a:hover { color: var(--c-accent); border-color: var(--c-accent); text-decoration: none; }
 .hero__links a.is-primary { background: var(--c-accent); border-color: var(--c-accent); color: var(--c-bg); }
-.hero__links a.is-primary:hover { background: var(--c-link); border-color: var(--c-link); color: #fff; }
+.hero__links a.is-primary:hover { background: var(--c-link); border-color: var(--c-link); color: var(--c-bg); }
 
 /* ---------- At-a-glance figures ----------------------------------------- */
 .glance {
@@ -557,7 +567,7 @@ em     { font-style: italic; }
 }
 .flow__cell strong { display: block; color: var(--c-text); font-weight: 600; font-size: 0.86rem; margin-bottom: 1px; }
 .flow__cell--engine { border-left: 3px solid #c47a1c; }
-.flow__cell--check  { border-left: 3px solid #138a72; }
+.flow__cell--check  { border-left: 3px solid var(--c-accent); }
 .flow__arrow {
   display: flex;
   align-items: center;
@@ -622,12 +632,21 @@ em     { font-style: italic; }
 }
 .direction__papers li { margin: 3px 0; color: var(--c-soft); }
 .direction__papers a { font-weight: 600; }
+/* Three-up layout: share rows across cards so titles, text and the rule
+   above each paper list line up. Falls back to the flex column above. */
+@media (min-width: 861px) {
+  @supports (grid-template-rows: subgrid) {
+    .directions { row-gap: 0; }
+    .direction { display: grid; grid-row: span 4; grid-template-rows: subgrid; row-gap: 0; }
+    .direction__papers { margin-top: 0; }
+  }
+}
 
 /* ---------- News / highlights ------------------------------------------ */
 .news { list-style: none; margin: 0; padding: 0; }
 .news li {
   display: grid;
-  grid-template-columns: 92px 1fr;
+  grid-template-columns: 64px 1fr;   /* same year gutter as the awards list */
   gap: 14px;
   padding: 9px 0;
   border-bottom: 1px solid var(--c-border);
@@ -676,7 +695,7 @@ em     { font-style: italic; }
   white-space: nowrap;
 }
 .tag::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
-a.tag:hover { text-decoration: none; background: color-mix(in srgb, var(--t, var(--c-soft)) 15%, transparent); }
+a.tag:hover { text-decoration: none; color: var(--t, var(--c-soft)); background: color-mix(in srgb, var(--t, var(--c-soft)) 15%, transparent); }
 [data-theme="hw"]  > .tag, .tag[data-theme="hw"]  { --t: var(--t-hw); }
 [data-theme="perf"]  > .tag, .tag[data-theme="perf"]  { --t: var(--t-perf); }
 [data-theme="eda"] > .tag, .tag[data-theme="eda"] { --t: var(--t-eda); }
@@ -799,6 +818,7 @@ a.bio__org:hover { text-decoration: none; color: var(--c-hover); border-color: v
   list-style: none;
 }
 .toc a { text-decoration: none; }
+.toc .tag { font-size: 0.78rem; padding: 2px 11px; }   /* in-page navigation: readable, 24px+ targets */
 
 .rdir {
   margin: 60px 0 0 0;
@@ -959,13 +979,17 @@ a.bio__org:hover { text-decoration: none; color: var(--c-hover); border-color: v
   display: flex;
   flex-direction: column;
   gap: 3px;
-  padding: 13px 0 13px 14px;
-  border-bottom: 1px solid var(--c-border);
-  border-left: 3px solid transparent;
-  margin-left: -17px;
+  padding: 13px 0;
+  border-bottom: 1px solid var(--c-border);   /* rules align with the year heading */
 }
 .pub[hidden] { display: none; }
-.pub:target { background: color-mix(in srgb, var(--c-mark) 55%, transparent); border-left-color: var(--c-award-br); }
+/* Highlight a linked paper; the shadows extend the band into the left
+   margin (with a 3px marker) without shifting the text or the rules. */
+.pub:target {
+  --pub-hl: color-mix(in srgb, var(--c-mark) 55%, var(--c-bg));
+  background: var(--pub-hl);
+  box-shadow: -14px 0 0 var(--pub-hl), -17px 0 0 var(--c-award-br);
+}
 .pub__title   { order: 1; }
 .pub__authors { order: 2; }
 .pub__venue   { order: 3; }
@@ -1177,6 +1201,24 @@ a.bio__org:hover { text-decoration: none; color: var(--c-hover); border-color: v
 }
 
 /* ---------- Responsive -------------------------------------------------- */
+/* Below ~900px the wordmark and the full link row no longer fit on one
+   line: stack them, and let the links scroll between soft edge fades
+   (the padding lets the first and last links clear the fades). */
+@media (max-width: 900px) {
+  html { scroll-padding-top: 110px; }
+  .topnav__inner { flex-direction: column; align-items: stretch; gap: 4px; padding-top: 9px; padding-bottom: 9px; }
+  .topnav__links {
+    gap: 16px;
+    font-size: 0.85rem;
+    padding-left: 16px;
+    padding-right: 32px;
+    margin-left: -16px;
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 16px, #000 calc(100% - 32px), transparent);
+            mask-image: linear-gradient(to right, transparent, #000 16px, #000 calc(100% - 32px), transparent);
+  }
+  .topnav__divider { display: none; }
+}
+
 @media (max-width: 860px) {
   .directions, .bridges { grid-template-columns: 1fr; }
   .glance { grid-template-columns: repeat(2, 1fr); }
@@ -1187,10 +1229,7 @@ a.bio__org:hover { text-decoration: none; color: var(--c-hover); border-color: v
 @media (max-width: 760px) {
   body { font-size: 16.5px; }
   .site { padding: 0 18px 40px 18px; }
-  .topnav__inner { padding: 9px 18px; flex-direction: column; align-items: stretch; gap: 4px; }
-  .topnav__links { gap: 16px; font-size: 0.85rem; padding-bottom: 2px; }
-  .topnav__divider { display: none; }
-  html { scroll-padding-top: 110px; }
+  .topnav__inner { padding: 9px 18px; }
 
   .hero { grid-template-columns: 1fr; gap: 22px; padding-top: 30px; }
   .hero__photo { order: -1; }
@@ -1224,13 +1263,34 @@ a.bio__org:hover { text-decoration: none; color: var(--c-hover); border-color: v
   .group-list { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 14px; }
   .mentor-card { grid-template-columns: 84px 1fr; gap: 12px; padding: 12px; }
   .mentor-card__photo { width: 84px; height: 84px; }
-  .pub { margin-left: -12px; padding-left: 9px; }
 }
 
 @media (max-width: 480px) {
   .topnav__alias { display: none; }
   .glance { grid-template-columns: 1fr 1fr; }
+  .glance__value { font-size: 1.22rem; }   /* keeps "MICRO · HPCA" on one line */
   .page-header h1 { font-size: 1.8rem; }
+
+  /* Biography: role on its own line, so wrapped pills do not inherit an indent. */
+  .bio__role { display: block; }
+  .bio__org { margin: 3px 0 0 0; }
+
+  /* Group and mentor cards: photo beside the name, text full width below. */
+  .group-list { grid-template-columns: 1fr; }
+  .member { display: grid; grid-template-columns: 72px 1fr; column-gap: 14px; align-items: center; }
+  .member__photo { width: 72px; margin: 0; }
+  .member__body { display: contents; }
+  .member__head { margin: 0; }
+  .member__bio, .member__meta { grid-column: 1 / -1; }
+  .member__bio { margin-top: 12px; }
+
+  .mentor-card { grid-template-columns: 72px 1fr; column-gap: 14px; row-gap: 0; }
+  .mentor-card__photo { width: 72px; height: 72px; grid-row: span 3; }
+  .mentor-card__body { display: contents; }
+  .mentor-card__name, .mentor-card__title, .mentor-card__role { grid-column: 2; }
+  .mentor-card__text { grid-column: 1 / -1; }
+  .mentor-card__role + .mentor-card__text { margin-top: 6px; }
+
   .service-table thead { display: none; }
   .service-table tbody td { display: block; padding: 2px 0; border: 0; }
   .service-table tbody tr { display: block; padding: 10px 0; border-bottom: 1px solid var(--c-border); }

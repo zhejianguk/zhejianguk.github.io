@@ -52,7 +52,7 @@
     <header class="page-header">
       <span class="kicker">Group</span>
       <h1>Research group</h1>
-      <p>I am lucky to work with a wonderful group of students and engineers at the School of Integrated Circuits, Southeast University. Each member's card shows their <a href="./research.html">research direction</a> and recent papers, for example <a href="./research.html#dependable">dependable &amp; secure architectures</a>, <a href="./research.html#efficient">efficient architectures</a>, or <a href="./research.html#design-automation">design automation &amp; verification</a>.</p>
+      <p>I am fortunate to work with the students and engineers below at the School of Integrated Circuits, Southeast University. Each card gives a member's <a href="./research.html">research direction</a> and selected papers.</p>
       <p>We are <a href="./index.html#join">recruiting</a> PhD and Master's students, research assistants, postdoctoral fellows and engineers.</p>
     </header>
 
@@ -249,7 +249,7 @@
             <span class="member__role">PhD Student</span>
           </div>
           <p class="member__bio">
-            Junhao's research interests center on LLM-aided RTL verification. He is currently
+            Junhao's research interests centre on LLM-aided RTL verification. He is currently
             working on UVM-based automation covering testbench and stimulus generation, as well as
             simulation feedback and refinement. He is also a content creator on social media.
             <a href="https://rrrichard-yjh.github.io/" rel="noopener">Homepage</a> &middot;
@@ -723,6 +723,16 @@
 
   </main>
 
+  <script>
+  /* On narrow screens, scroll the navigation so the current page is visible. */
+  (function () {
+    var nav = document.querySelector('.topnav__links');
+    var cur = nav && nav.querySelector('[aria-current="page"]');
+    if (cur && nav.scrollWidth > nav.clientWidth) {
+      nav.scrollLeft = cur.offsetLeft - nav.offsetLeft - (nav.clientWidth - cur.offsetWidth) / 2;
+    }
+  })();
+  </script>
   <script data-goatcounter="https://zhejiang7777.goatcounter.com/count"
           async src="https://gc.zgo.at/count.js"></script>
 

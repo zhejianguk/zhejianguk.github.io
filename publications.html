@@ -52,7 +52,7 @@
     <header class="page-header">
       <span class="kicker">Publications</span>
       <h1>Papers and articles</h1>
-      <p>Grouped by year and tagged by <a href="./research.html">research direction</a>. I am fortunate to work with many talented students and collaborators; names of current and former <a href="./group.html">group members</a> appear throughout. See <a href="https://scholar.google.com/citations?hl=en&amp;user=V5e-7hcAAAAJ&amp;view_op=list_works&amp;sortby=pubdate" rel="noopener">Google&nbsp;Scholar</a> for citations and the most recent record.</p>
+      <p>Grouped by year and tagged by <a href="./research.html">research direction</a>. Most first authors are members of the <a href="./group.html">group</a>. See <a href="https://scholar.google.com/citations?hl=en&amp;user=V5e-7hcAAAAJ&amp;view_op=list_works&amp;sortby=pubdate" rel="noopener">Google&nbsp;Scholar</a> for citations and the most recent record.</p>
     </header>
 
     <div class="pub-tools">
@@ -1716,9 +1716,21 @@
     });
     var m = /[?&]theme=(hw|perf|eda|rt|sw)\b/.exec(location.search);
     apply(m ? m[1] : 'all', false);
+    var target = location.hash && document.getElementById(location.hash.slice(1));
+    if (target && target.closest('[hidden]')) apply('all', true);
   })();
   </script>
 
+  <script>
+  /* On narrow screens, scroll the navigation so the current page is visible. */
+  (function () {
+    var nav = document.querySelector('.topnav__links');
+    var cur = nav && nav.querySelector('[aria-current="page"]');
+    if (cur && nav.scrollWidth > nav.clientWidth) {
+      nav.scrollLeft = cur.offsetLeft - nav.offsetLeft - (nav.clientWidth - cur.offsetWidth) / 2;
+    }
+  })();
+  </script>
   <script data-goatcounter="https://zhejiang7777.goatcounter.com/count"
           async src="https://gc.zgo.at/count.js"></script>
 
