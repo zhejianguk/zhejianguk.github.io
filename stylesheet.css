@@ -106,7 +106,7 @@
 /*
   A restrained, paper-like palette. Typography, white space and rule weight
   carry the hierarchy; colour is reserved for links and for the five
-  research directions, which are colour-coded consistently on every page.
+  three research thrusts, which are colour-coded consistently on every page.
 */
 :root {
   --c-bg:        #ffffff;
@@ -134,12 +134,10 @@
   --c-news-bg:   #fdf3f3;
   --c-news-br:   #f3c9c9;
 
-  /* Research directions */
-  --t-hw:  #1f4fa3;   /* Dependable and secure architectures   */
-  --t-perf:  #0e7064;   /* Efficient architectures                */
-  --t-eda: #6a3fb5;   /* Design automation and verification     */
-  --t-rt:  #5b6472;   /* Real-time and mixed-criticality systems */
-  --t-sw:  #8a4b12;   /* Safe software and assurance            */
+  /* Research thrusts */
+  --t-perf: #0e7064;  /* 1 Efficient AI hardware              */
+  --t-hw:   #1f4fa3;  /* 2 Trustworthy systems                */
+  --t-eda:  #6a3fb5;  /* 3 AI-driven design and verification  */
 
   --font-serif:  "Source Serif Pro", "Charter", "Cambria", Georgia, "Noto Serif SC", serif;
   --font-sans:   "Inter", -apple-system, "Helvetica Neue", Arial, "Noto Sans SC", sans-serif;
@@ -179,11 +177,9 @@
     --c-news-bg:   #2a1517;
     --c-news-br:   #5a2a2e;
 
-    --t-hw:  #86aef5;
-    --t-perf:  #5fd0bf;
-    --t-eda: #b9a0f0;
-    --t-rt:  #aab3c0;
-    --t-sw:  #e0a46a;
+    --t-perf: #5fd0bf;
+    --t-hw:   #86aef5;
+    --t-eda:  #b9a0f0;
 
     --shadow-sm:   0 1px 2px rgba(0, 0, 0, 0.4);
     --shadow-md:   0 6px 20px rgba(0, 0, 0, 0.45);
@@ -227,7 +223,7 @@ a:hover {
 
 p { margin: 0 0 1em 0; }
 /* Progressive enhancement: even heading lines, no one-word last lines. */
-h1, h2, h3, .principle { text-wrap: balance; }
+h1, h2, h3 { text-wrap: balance; }
 p, li, figcaption { text-wrap: pretty; }
 strong { font-weight: 600; }
 em     { font-style: italic; }
@@ -460,187 +456,148 @@ em     { font-style: italic; }
 .hero__links a.is-primary { background: var(--c-accent); border-color: var(--c-accent); color: var(--c-bg); }
 .hero__links a.is-primary:hover { background: var(--c-link); border-color: var(--c-link); color: var(--c-bg); }
 
-/* ---------- At-a-glance figures ----------------------------------------- */
-.glance {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 0;
-  margin: 34px 0 0 0;
-  border-top: 1px solid var(--c-border);
-  border-bottom: 1px solid var(--c-border);
-}
-.glance__item {
-  padding: 14px 16px 12px 0;
-  font-family: var(--font-sans);
-}
-.glance__item + .glance__item { padding-left: 18px; border-left: 1px solid var(--c-border); }
-.glance__value {
-  display: block;
-  font-size: 1.5rem;
-  font-weight: 650;
-  letter-spacing: -0.02em;
-  color: var(--c-accent);
-  line-height: 1.2;
-}
-.glance__label { display: block; font-size: 0.78rem; color: var(--c-soft); line-height: 1.4; margin-top: 2px; }
-.glance__label a { color: inherit; border-bottom: 1px dotted var(--c-rule); }
-.glance__label a:hover { color: var(--c-link); text-decoration: none; }
+/* ---------- Research vision: three thrusts in a loop --------------------- */
+/*
+  The thrusts are stacked cards joined by arrows down the left-hand side;
+  the last arrow turns right and returns up the right-hand side into
+  thrust 1. Each connector blends from the colour of one thrust to the next.
+*/
+.vision { max-width: 70ch; font-size: 1.04rem; }
+.vision__next { max-width: 70ch; margin: 22px 0 0 0; color: var(--c-muted); }
+.vision__next strong { font-family: var(--font-sans); font-size: 0.92rem; color: var(--c-accent); margin-right: 2px; }
 
-/* ---------- Research story ---------------------------------------------- */
-.story { max-width: 74ch; }
-.story p { margin-bottom: 0.9em; }
-.principle {
-  margin: 8px 0 22px 0;
-  padding: 2px 0 2px 18px;
-  border-left: 3px solid var(--c-accent);
-  font-size: 1.36rem;
-  line-height: 1.35;
-  font-weight: 600;
-  letter-spacing: -0.01em;
-  color: var(--c-accent);
+.loop {
+  --gutter: 30px;   /* room on the right for the return path            */
+  --spine: 31px;    /* x of the down arrows, under the thrust numbers    */
+  --hook: 31px;     /* y at which the return path enters thrust 1        */
+  --line: 2px;
+  position: relative;
+  margin: 26px 0 0 0;
+  padding: 0 var(--gutter) 0 0;
 }
-.principle small {
-  display: block;
-  margin-top: 6px;
-  font-size: 0.98rem;
-  font-weight: 400;
-  font-style: italic;
-  letter-spacing: 0;
-  color: var(--c-muted);
+.loop::after {      /* return path: up the right-hand side, into thrust 1 */
+  content: "";
+  position: absolute;
+  top: var(--hook);
+  bottom: 0;
+  right: 8px;
+  width: calc(var(--gutter) - 8px);
+  border: var(--line) solid var(--t-eda);   /* same colour as the path it continues */
+  border-left: 0;
+  border-radius: 0 12px 12px 0;
 }
-
-/* Speculate / verify diagram: one row per level of the stack. */
-.flow {
-  margin: 28px 0 6px 0;
-  border: 1px solid var(--c-border);
-  border-radius: 10px;
-  background: var(--c-surface);
-  padding: 16px 18px 10px 18px;
-  font-family: var(--font-sans);
+.loop::before {     /* its arrowhead, in the colour of thrust 1 */
+  content: "";
+  position: absolute;
+  z-index: 2;
+  top: calc(var(--hook) - 5px);
+  right: calc(var(--gutter) - 9px);
+  border-style: solid;
+  border-width: 6px 9px 6px 0;
+  border-color: transparent var(--t-perf) transparent transparent;
 }
-.flow__caption {
-  display: flex;
-  justify-content: space-between;
-  gap: 12px;
-  flex-wrap: wrap;
-  margin: 0 0 12px 0;
-  font-size: 0.8rem;
-  color: var(--c-soft);
-}
-.flow__caption strong { color: var(--c-accent); font-weight: 600; }
-.flow__head, .flow__row {
+.loop__node {
+  position: relative;
+  z-index: 1;
   display: grid;
-  grid-template-columns: 150px 1fr 34px 1fr;
-  align-items: stretch;
-  gap: 10px;
-}
-.flow__head {
-  font-family: var(--font-mono);
-  font-size: 0.68rem;
-  font-weight: 600;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--c-soft);
-  padding: 0 0 6px 0;
-}
-.flow__row { padding: 8px 0; border-top: 1px dashed var(--c-rule); }
-.flow__level {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  font-weight: 600;
-  font-size: 0.88rem;
-  line-height: 1.3;
-  color: var(--c-accent);
-}
-.flow__level a { color: inherit; }
-.flow__level a:hover { color: var(--c-link); }
-.flow__level small { display: block; font-weight: 400; color: var(--c-soft); font-size: 0.74rem; margin-top: 2px; }
-.flow__cell {
+  grid-template-columns: minmax(0, 1fr) 236px;
+  gap: 0 24px;
+  padding: 16px 18px;
   background: var(--c-bg);
   border: 1px solid var(--c-border);
+  border-top: 3px solid var(--t);
   border-radius: var(--radius);
-  padding: 8px 11px;
-  font-size: 0.84rem;
-  line-height: 1.42;
-  color: var(--c-muted);
+  box-shadow: var(--shadow-sm);
 }
-.flow__cell strong { display: block; color: var(--c-text); font-weight: 600; font-size: 0.86rem; margin-bottom: 1px; }
-.flow__cell--engine { border-left: 3px solid #c47a1c; }
-.flow__cell--check  { border-left: 3px solid var(--c-accent); }
-.flow__arrow {
+.loop__node[data-theme="perf"] { --t: var(--t-perf); }
+.loop__node[data-theme="hw"]   { --t: var(--t-hw); }
+.loop__node[data-theme="eda"]  { --t: var(--t-eda); }
+.loop__node h3 {
   display: flex;
   align-items: center;
-  justify-content: center;
-  color: var(--c-soft);
-  font-size: 1.1rem;
-}
-.flow__row[data-theme="hw"]  .flow__level { border-left: 3px solid var(--t-hw);  padding-left: 9px; }
-.flow__row[data-theme="perf"]  .flow__level { border-left: 3px solid var(--t-perf);  padding-left: 9px; }
-.flow__row[data-theme="eda"] .flow__level { border-left: 3px solid var(--t-eda); padding-left: 9px; }
-
-/* Research direction cards (home) */
-.directions {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 16px;
-  margin: 26px 0 0 0;
-  list-style: none;
-  padding: 0;
-}
-.direction {
-  display: flex;
-  flex-direction: column;
-  border: 1px solid var(--c-border);
-  border-top: 3px solid var(--t, var(--c-accent));
-  border-radius: var(--radius);
-  padding: 16px 16px 14px 16px;
-  background: var(--c-bg);
-  transition: box-shadow .18s ease, transform .18s ease;
-}
-.direction:hover { box-shadow: var(--shadow-md); transform: translateY(-2px); }
-.direction[data-theme="hw"]  { --t: var(--t-hw); }
-.direction[data-theme="perf"]  { --t: var(--t-perf); }
-.direction[data-theme="eda"] { --t: var(--t-eda); }
-.direction__label {
-  font-family: var(--font-mono);
-  font-size: 0.68rem;
-  font-weight: 600;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--t);
-}
-.direction h3 {
+  gap: 10px;
+  margin: 0 0 6px 0;
   font-family: var(--font-sans);
-  font-size: 1.04rem;
+  font-size: 1.1rem;
   font-weight: 650;
-  line-height: 1.3;
   letter-spacing: -0.01em;
-  margin: 6px 0 8px 0;
+  line-height: 1.3;
 }
-.direction h3 a { color: var(--c-accent); }
-.direction h3 a:hover { color: var(--t); text-decoration: none; }
-.direction p { font-size: 0.93rem; line-height: 1.55; color: var(--c-muted); margin: 0 0 12px 0; }
-.direction__papers {
+.loop__node h3 a { color: var(--c-accent); }
+.loop__node h3 a:hover { color: var(--t); text-decoration: none; }
+.loop__num {
+  flex: 0 0 auto;
+  display: inline-grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--t);
+  color: var(--c-bg);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 600;
+  line-height: 1;
+}
+.loop__main p { margin: 0 0 0 36px; color: var(--c-muted); font-size: 0.97rem; line-height: 1.55; }
+.loop__papers {
+  align-self: center;
   list-style: none;
-  margin: auto 0 0 0;
-  padding: 10px 0 0 0;
-  border-top: 1px solid var(--c-border);
+  margin: 0;
+  padding: 2px 0 2px 18px;
+  border-left: 1px solid var(--c-border);
   font-family: var(--font-sans);
   font-size: 0.8rem;
-  line-height: 1.45;
+  line-height: 1.4;
 }
-.direction__papers li { margin: 3px 0; color: var(--c-soft); }
-.direction__papers a { font-weight: 600; }
-/* Three-up layout: share rows across cards so titles, text and the rule
-   above each paper list line up. Falls back to the flex column above. */
-@media (min-width: 861px) {
-  @supports (grid-template-rows: subgrid) {
-    .directions { row-gap: 0; }
-    .direction { display: grid; grid-row: span 4; grid-template-rows: subgrid; row-gap: 0; }
-    .direction__papers { margin-top: 0; }
-  }
+.loop__papers li + li { margin-top: 7px; }
+.loop__papers a { font-weight: 600; }
+.loop__papers span { display: block; color: var(--c-soft); font-size: 0.74rem; }
+
+.loop__link {
+  position: relative;
+  padding: 12px 0 16px calc(var(--spine) + 27px);
+  font-size: 0.92rem;
+  line-height: 1.5;
+  color: var(--c-muted);
 }
+.loop__link p { margin: 0; max-width: 66ch; }
+.loop__link strong { font-family: var(--font-sans); font-size: 0.88rem; font-weight: 600; color: var(--c-accent); }
+.loop__link::before {           /* arrow from one thrust down to the next */
+  content: "";
+  position: absolute;
+  left: var(--spine);
+  top: 0;
+  bottom: 8px;
+  width: var(--line);
+  background: linear-gradient(var(--from), var(--to));
+}
+.loop__link::after {
+  content: "";
+  position: absolute;
+  left: calc(var(--spine) - 5px);
+  bottom: 0;
+  border-style: solid;
+  border-width: 9px 6px 0 6px;
+  border-color: var(--to) transparent transparent transparent;
+}
+.loop__link[data-from="perf"] { --from: var(--t-perf); }
+.loop__link[data-from="hw"]   { --from: var(--t-hw); }
+.loop__link[data-from="eda"]  { --from: var(--t-eda); }
+.loop__link[data-to="perf"]   { --to: var(--t-perf); }
+.loop__link[data-to="hw"]     { --to: var(--t-hw); }
+.loop__link[data-to="eda"]    { --to: var(--t-eda); }
+.loop__link--return { padding-bottom: 18px; }
+.loop__link--return::before {   /* down, then right to meet the return path */
+  right: 0;
+  bottom: 0;
+  width: auto;
+  background: none;
+  border-left: var(--line) solid var(--from);
+  border-bottom: var(--line) solid var(--from);
+  border-bottom-left-radius: 12px;
+}
+.loop__link--return::after { content: none; }
 
 /* ---------- News / highlights ------------------------------------------ */
 .news { list-style: none; margin: 0; padding: 0; }
@@ -699,8 +656,6 @@ a.tag:hover { text-decoration: none; color: var(--t, var(--c-soft)); background:
 [data-theme="hw"]  > .tag, .tag[data-theme="hw"]  { --t: var(--t-hw); }
 [data-theme="perf"]  > .tag, .tag[data-theme="perf"]  { --t: var(--t-perf); }
 [data-theme="eda"] > .tag, .tag[data-theme="eda"] { --t: var(--t-eda); }
-[data-theme="rt"]  > .tag, .tag[data-theme="rt"]  { --t: var(--t-rt); }
-[data-theme="sw"]  > .tag, .tag[data-theme="sw"]  { --t: var(--t-sw); }
 
 .badge {
   display: inline-flex;
@@ -809,28 +764,46 @@ a.bio__org:hover { text-decoration: none; color: var(--c-hover); border-color: v
 .bio__detail { display: block; margin-top: 6px; color: var(--c-text); font-size: 0.97rem; }
 
 /* ---------- Research page ---------------------------------------------- */
-.toc {
+.loopnav ol {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   gap: 8px;
   margin: 0 0 8px 0;
   padding: 0;
   list-style: none;
+  font-family: var(--font-sans);
 }
-.toc a { text-decoration: none; }
-.toc .tag { font-size: 0.78rem; padding: 2px 11px; }   /* in-page navigation: readable, 24px+ targets */
+.loopnav li { display: inline-flex; align-items: center; gap: 8px; }
+.loopnav li + li::before { content: "\2192"; color: var(--c-soft); }
+.loopnav li[data-theme="perf"] { --t: var(--t-perf); }
+.loopnav li[data-theme="hw"]   { --t: var(--t-hw); }
+.loopnav li[data-theme="eda"]  { --t: var(--t-eda); }
+.loopnav a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 12px 4px 5px;
+  border: 1px solid color-mix(in srgb, var(--t, var(--c-soft)) 40%, transparent);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--t, var(--c-soft)) 7%, transparent);
+  color: var(--c-accent);
+  font-size: 0.86rem;
+  font-weight: 600;
+}
+.loopnav a:hover { text-decoration: none; background: color-mix(in srgb, var(--t, var(--c-soft)) 15%, transparent); }
+.loopnav .loop__num { width: 22px; height: 22px; font-size: 0.72rem; }
+.loopnav__back a { padding: 4px 11px; border-style: dashed; color: var(--c-soft); font-weight: 500; }
 
-.rdir {
-  margin: 60px 0 0 0;
-  padding-top: 26px;
-  border-top: 3px solid var(--t, var(--c-accent));
+.thrust {
+  margin: 56px 0 0 0;
+  padding-top: 24px;
+  border-top: 3px solid var(--t);
 }
-.rdir[data-theme="hw"]  { --t: var(--t-hw); }
-.rdir[data-theme="perf"]  { --t: var(--t-perf); }
-.rdir[data-theme="eda"] { --t: var(--t-eda); }
-.rdir[data-theme="rt"]  { --t: var(--t-rt); }
-.rdir[data-theme="sw"]  { --t: var(--t-sw); }
-.rdir__label {
+.thrust[data-theme="perf"] { --t: var(--t-perf); }
+.thrust[data-theme="hw"]   { --t: var(--t-hw); }
+.thrust[data-theme="eda"]  { --t: var(--t-eda); }
+.thrust__label {
   font-family: var(--font-mono);
   font-size: 0.72rem;
   font-weight: 600;
@@ -838,7 +811,7 @@ a.bio__org:hover { text-decoration: none; color: var(--c-hover); border-color: v
   text-transform: uppercase;
   color: var(--t);
 }
-.rdir h2 {
+.thrust h2 {
   font-family: var(--font-sans);
   font-size: 1.6rem;
   font-weight: 700;
@@ -847,76 +820,85 @@ a.bio__org:hover { text-decoration: none; color: var(--c-hover); border-color: v
   color: var(--c-accent);
   margin: 6px 0 10px 0;
 }
-.rdir__question {
-  font-size: 1.12rem;
-  font-style: italic;
-  color: var(--c-muted);
-  margin: 0 0 18px 0;
-}
-.rdir h3 {
+.thrust__question { font-size: 1.12rem; font-style: italic; color: var(--c-muted); margin: 0 0 16px 0; }
+.thrust h3 {
   font-family: var(--font-sans);
   font-size: 0.98rem;
   font-weight: 650;
   color: var(--c-accent);
-  margin: 26px 0 8px 0;
+  margin: 26px 0 12px 0;
 }
-.contrib { list-style: none; margin: 0; padding: 0; }
-.contrib li {
-  display: grid;
-  grid-template-columns: 168px 1fr;
-  gap: 14px;
-  padding: 8px 0;
-  border-bottom: 1px solid var(--c-border);
-  font-size: 0.95rem;
-  line-height: 1.55;
-}
-.contrib li:last-child { border-bottom: 0; }
-.contrib__name { font-family: var(--font-sans); font-size: 0.86rem; font-weight: 600; line-height: 1.4; }
-.contrib__name .chip { margin-top: 3px; font-size: 0.64rem; }
-.contrib__name a { color: var(--c-accent); }
-.contrib__name a:hover { color: var(--t); }
-.contrib__what { color: var(--c-text); }
-.contrib__what em { color: var(--c-muted); }
+.thrust__also { margin: 20px 0 0 0; font-size: 0.92rem; line-height: 1.6; color: var(--c-muted); }
 
-.next {
-  margin: 22px 0 0 0;
-  padding: 14px 18px;
+/* How the work builds: one step per paper, joined by a line. */
+.paths { display: grid; grid-template-columns: 1fr 1fr; gap: 0 32px; }
+.path { list-style: none; margin: 0; padding: 0; }
+.path > li {
+  position: relative;
+  margin-left: 6px;
+  padding: 0 0 16px 22px;
+  border-left: 2px solid color-mix(in srgb, var(--t) 30%, transparent);
+}
+.path > li:last-child { padding-bottom: 0; border-left-color: transparent; }
+.path > li::before {
+  content: "";
+  position: absolute;
+  left: -7px;
+  top: 5px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--c-bg);
+  border: 2px solid var(--t);
+}
+.path__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+  font-family: var(--font-sans);
+  font-size: 0.92rem;
+  font-weight: 650;
+  line-height: 1.4;
+  color: var(--c-accent);
+}
+.path__head .chip { font-size: 0.64rem; }
+.path__what { display: block; margin-top: 3px; font-size: 0.94rem; line-height: 1.55; color: var(--c-text); }
+
+/* How one thrust leads to the next. */
+.handoff {
+  margin: 24px 0 0 0;
+  padding: 14px 18px 14px 20px;
   background: var(--c-surface);
   border: 1px solid var(--c-border);
-  border-left: 3px solid var(--t);
+  border-left: 4px solid var(--to);
   border-radius: 0 var(--radius) var(--radius) 0;
 }
-.next__label {
+.handoff[data-to="perf"] { --to: var(--t-perf); }
+.handoff[data-to="hw"]   { --to: var(--t-hw); }
+.handoff[data-to="eda"]  { --to: var(--t-eda); }
+.handoff__label {
   display: block;
+  margin: 0 0 4px 0;
   font-family: var(--font-mono);
-  font-size: 0.68rem;
+  font-size: 0.7rem;
   font-weight: 600;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: var(--t);
-  margin-bottom: 4px;
+  color: var(--to);
 }
-.next p { margin: 0; }
+.handoff__label::before { content: "\2192\00a0"; }
+.handoff__label a { color: inherit; }
+.handoff p { margin: 0; font-size: 0.96rem; }
+.handoff strong { font-family: var(--font-sans); font-size: 0.92rem; color: var(--c-accent); }
+
 .people {
-  margin: 14px 0 0 0;
+  margin: 16px 0 0 0;
   font-family: var(--font-sans);
   font-size: 0.85rem;
   color: var(--c-soft);
 }
 .people a { font-weight: 500; }
-
-.bridges { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin: 18px 0 0 0; }
-.bridge {
-  border: 1px solid var(--c-border);
-  border-radius: var(--radius);
-  padding: 14px 15px;
-  background: var(--c-bg);
-  font-size: 0.92rem;
-  line-height: 1.55;
-}
-.bridge__pair { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 8px; }
-.bridge h3 { font-family: var(--font-sans); font-size: 0.95rem; font-weight: 650; margin: 0 0 6px 0; color: var(--c-accent); }
-.bridge p { margin: 0; color: var(--c-muted); }
 
 /* ---------- Publications ----------------------------------------------- */
 .pub-tools {
@@ -949,12 +931,10 @@ a.bio__org:hover { text-decoration: none; color: var(--c-hover); border-color: v
   align-items: center;
   gap: 6px;
 }
-.filter button[data-theme]::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--t); }
+.filter button[data-theme]:not([data-theme="all"])::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--t); }
 .filter button[data-theme="hw"]  { --t: var(--t-hw); }
 .filter button[data-theme="perf"]  { --t: var(--t-perf); }
 .filter button[data-theme="eda"] { --t: var(--t-eda); }
-.filter button[data-theme="rt"]  { --t: var(--t-rt); }
-.filter button[data-theme="sw"]  { --t: var(--t-sw); }
 .filter button:hover { border-color: var(--c-accent); color: var(--c-accent); }
 .filter button[aria-pressed="true"] { background: var(--c-accent); border-color: var(--c-accent); color: var(--c-bg); }
 .filter button[aria-pressed="true"]::before { background: var(--c-bg); }
@@ -1220,10 +1200,8 @@ a.bio__org:hover { text-decoration: none; color: var(--c-hover); border-color: v
 }
 
 @media (max-width: 860px) {
-  .directions, .bridges { grid-template-columns: 1fr; }
-  .glance { grid-template-columns: repeat(2, 1fr); }
-  .glance__item:nth-child(3) { padding-left: 0; border-left: 0; }
-  .glance__item:nth-child(n+3) { border-top: 1px solid var(--c-border); }
+  .paths { grid-template-columns: 1fr; }
+  .paths > div + div h3 { margin-top: 22px; }
 }
 
 @media (max-width: 760px) {
@@ -1237,27 +1215,15 @@ a.bio__org:hover { text-decoration: none; color: var(--c-hover); border-color: v
   .hero__name { font-size: 2rem; }
   .hero__lede { font-size: 1.08rem; }
 
-  .principle { font-size: 1.18rem; }
-
-  .flow { padding: 12px; }
-  .flow__head { display: none; }
-  .flow__row { grid-template-columns: 1fr; gap: 6px; padding: 12px 0; }
-  .flow__arrow { transform: rotate(90deg); height: 18px; }
-  .flow__cell--engine::before { content: "Speculate"; }
-  .flow__cell--check::before  { content: "Verify"; }
-  .flow__cell--engine::before, .flow__cell--check::before {
-    display: block;
-    font-family: var(--font-mono);
-    font-size: 0.62rem;
-    font-weight: 600;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--c-soft);
-    margin-bottom: 2px;
-  }
+  .loop { --gutter: 22px; --spine: 27px; --hook: 29px; }
+  .loop__node { grid-template-columns: 1fr; padding: 14px; }
+  .loop__main p { margin: 4px 0 0 0; }
+  .loop__papers { border-left: 0; border-top: 1px solid var(--c-border); margin-top: 12px; padding: 10px 0 0 0; }
+  .loop__papers li + li { margin-top: 4px; }
+  .loop__papers span { display: inline; margin-left: 6px; }
+  .loop__link { padding-left: calc(var(--spine) + 21px); }
 
   .news li { grid-template-columns: 1fr; gap: 0; }
-  .contrib li { grid-template-columns: 1fr; gap: 2px; }
   .award-list li { grid-template-columns: 1fr; gap: 2px; }
 
   .group-list { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 14px; }
@@ -1267,8 +1233,6 @@ a.bio__org:hover { text-decoration: none; color: var(--c-hover); border-color: v
 
 @media (max-width: 480px) {
   .topnav__alias { display: none; }
-  .glance { grid-template-columns: 1fr 1fr; }
-  .glance__value { font-size: 1.22rem; }   /* keeps "MICRO · HPCA" on one line */
   .page-header h1 { font-size: 1.8rem; }
 
   /* Biography: role on its own line, so wrapped pills do not inherit an indent. */
