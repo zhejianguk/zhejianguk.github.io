@@ -456,9 +456,9 @@ em     { font-style: italic; }
 .hero__links a.is-primary { background: var(--c-accent); border-color: var(--c-accent); color: var(--c-bg); }
 .hero__links a.is-primary:hover { background: var(--c-link); border-color: var(--c-link); color: var(--c-bg); }
 
-/* ---------- Research overview: the CPU and three kinds of parallelism ----- */
+/* ---------- Research overview: the CPU and the three fields ------------- */
 /*
-  Desktop: the CPU hub sits above three cards (one per kind of parallelism),
+  Desktop: the CPU hub sits above three cards (one per field),
   joined by a tree; a bus under the cards drops into the two notes that
   connect neighbouring cards. Six equal columns: each card spans two, each
   note spans the two columns between the centres of the cards it joins.
@@ -514,7 +514,7 @@ em     { font-style: italic; }
 
 .cpu__tree, .cpu__bus { display: block; width: 100%; fill: none; overflow: visible; }
 .cpu__tree { grid-row: 2; grid-column: 1 / -1; height: 30px; }
-.cpu__bus  { grid-row: 9; grid-column: 1 / -1; height: 34px; }
+.cpu__bus  { grid-row: 8; grid-column: 1 / -1; height: 34px; }
 .cpu__tree path, .cpu__bus path { stroke-width: 2; vector-effect: non-scaling-stroke; }
 .cpu__trunk { stroke: var(--c-rule); }
 .cpu__twig  { stroke: var(--t); }
@@ -523,7 +523,7 @@ em     { font-style: italic; }
 .cpu__bus .stop-eda  { stop-color: var(--t-eda); }
 
 .cpu__card {
-  grid-row: 3 / span 6;
+  grid-row: 3 / span 5;
   display: grid;
   grid-template-rows: subgrid;
   align-content: start;
@@ -560,11 +560,18 @@ em     { font-style: italic; }
 }
 .cpu__card h3 a { color: var(--c-accent); }
 .cpu__card h3 a:hover { color: var(--t); }
-.cpu__desc { margin: 0 0 10px 0; font-size: 0.93rem; line-height: 1.5; color: var(--c-muted); }
-.cpu__goal { margin: 0 0 12px 0; }
+.cpu__desc { margin: 0 0 12px 0; font-size: 0.93rem; line-height: 1.5; color: var(--c-muted); }
+.cpu__how { margin: 0 0 10px 0; }
+.cpu__approach {
+  margin: 6px 0 0 0;
+  font-family: var(--font-sans);
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--t);
+}
 
 /* Pictograms of each kind of parallelism. */
-.cpu__pic { display: block; width: 100%; max-width: 240px; height: auto; margin: 0 0 12px 0; color: var(--t); overflow: visible; }
+.cpu__pic { display: block; width: 100%; max-width: 240px; height: auto; margin: 2px 0 0 0; color: var(--t); overflow: visible; }
 .cpu__pic text { font-family: var(--font-mono); font-size: 9.5px; fill: var(--c-soft); }
 .cpu__pic .pic-solid { fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; }
 .cpu__pic .pic-dash  { fill: none; stroke: currentColor; stroke-width: 2; stroke-dasharray: 5 4; }
@@ -596,10 +603,12 @@ em     { font-style: italic; }
 .cpu__papers dd + dd { margin-top: 5px; }
 .cpu__papers dd a { font-weight: 600; }
 .cpu__papers dd span { display: block; color: var(--c-soft); font-size: 0.72rem; }
+.cpu__papers dd.cpu__all { margin-top: 10px; }
+.cpu__papers dd.cpu__all a { font-weight: 500; }
 
 /* Notes that connect neighbouring kinds of parallelism. */
 .cpu__link {
-  grid-row: 10;
+  grid-row: 9;
   position: relative;
   margin: 0 8px;
   padding: 11px 15px 12px 15px;
@@ -847,40 +856,56 @@ a.bio__org:hover { text-decoration: none; color: var(--c-hover); border-color: v
 }
 .thrust__also { margin: 20px 0 0 0; font-size: 0.92rem; line-height: 1.6; color: var(--c-muted); }
 
-/* How the work builds: one step per paper, joined by a line. */
-.paths { display: grid; grid-template-columns: 1fr 1fr; gap: 0 32px; }
-.path { list-style: none; margin: 0; padding: 0; }
-.path > li {
+/* Contributions to a field: one per item, joined by a line. */
+.contrib { list-style: none; margin: 0; padding: 0; }
+.contrib > li {
   position: relative;
   margin-left: 6px;
-  padding: 0 0 16px 22px;
+  padding: 0 0 20px 22px;
   border-left: 2px solid color-mix(in srgb, var(--t) 30%, transparent);
 }
-.path > li:last-child { padding-bottom: 0; border-left-color: transparent; }
-.path > li::before {
+.contrib > li:last-child { padding-bottom: 0; border-left-color: transparent; }
+.contrib > li::before {
   content: "";
   position: absolute;
   left: -7px;
-  top: 5px;
+  top: 4px;
   width: 12px;
   height: 12px;
   border-radius: 50%;
   background: var(--c-bg);
   border: 2px solid var(--t);
 }
-.path__head {
+.contrib__where {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--c-soft);
+  line-height: 1.6;
+}
+.contrib__head {
+  display: block;
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  font-weight: 650;
+  line-height: 1.35;
+  color: var(--c-accent);
+}
+.contrib__what { display: block; margin-top: 4px; font-size: 0.96rem; line-height: 1.6; color: var(--c-text); }
+.contrib__papers {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 4px 8px;
+  gap: 4px 6px;
+  margin-top: 7px;
   font-family: var(--font-sans);
-  font-size: 0.92rem;
-  font-weight: 650;
-  line-height: 1.4;
-  color: var(--c-accent);
+  font-size: 0.84rem;
 }
-.path__head .chip { font-size: 0.64rem; }
-.path__what { display: block; margin-top: 3px; font-size: 0.94rem; line-height: 1.55; color: var(--c-text); }
+.contrib__papers a:not(.badge) { font-weight: 600; }
+.contrib__papers .chip { font-size: 0.62rem; margin-right: 6px; }
 
 /* How one thrust leads to the next. */
 .handoff {
@@ -1216,10 +1241,6 @@ a.bio__org:hover { text-decoration: none; color: var(--c-hover); border-color: v
   .topnav__divider { display: none; }
 }
 
-@media (max-width: 860px) {
-  .paths { grid-template-columns: 1fr; }
-  .paths > div + div h3 { margin-top: 22px; }
-}
 
 @media (max-width: 760px) {
   body { font-size: 16.5px; }

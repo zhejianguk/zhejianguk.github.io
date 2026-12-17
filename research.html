@@ -4,12 +4,12 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="author" content="Zhe Jiang">
-  <meta name="description" content="The research of Zhe Jiang's group: three kinds of parallelism, from the CPU outwards, that make processors faster, more dependable and quicker to verify.">
+  <meta name="description" content="The research of Zhe Jiang's group: fast, dependable and verified processors, with contributions to performance and efficiency, dependability and security, and verification and design automation.">
   <meta name="theme-color" content="#0b1f3a">
   <link rel="canonical" href="https://zhejianguk.github.io/research.html">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Research &middot; Zhe Jiang">
-  <meta property="og:description" content="The research of Zhe Jiang's group: three kinds of parallelism, from the CPU outwards, that make processors faster, more dependable and quicker to verify.">
+  <meta property="og:description" content="The research of Zhe Jiang's group: fast, dependable and verified processors, with contributions to performance and efficiency, dependability and security, and verification and design automation.">
   <meta property="og:url" content="https://zhejianguk.github.io/research.html">
   <meta property="og:image" content="https://zhejianguk.github.io/images/zhejiang.jpeg">
 
@@ -51,89 +51,74 @@
 
     <header class="page-header">
       <span class="kicker">Research</span>
-      <h1>Three kinds of parallelism, from the CPU outwards</h1>
+      <h1>Fast, dependable and verified processors</h1>
       <p>
-        The CPU core is the centre of the group&rsquo;s research. Processors have been the thread through
-        my career: lockstep automotive microcontrollers at Renesas, Neoverse server SoCs at Arm,
-        out-of-order cores at Cambridge. A processor core stalls on memory, protecting it in
-        safety-critical systems usually means duplicating it in lockstep, and it is slow to verify. We
-        answer each problem with a different kind of parallelism, each wider in scope than the last:
-        within a core, across cores, and across copies of the design.
+        A modern CPU must be fast, dependable and verified at once, and the three pull against each other:
+        the hardware that makes a core fast also makes it costly to protect and hard to verify. Our group
+        contributes to all three fields. Each line of work centres on the CPU, is built in RTL on
+        open-source RISC-V cores and evaluated on FPGA-based full-system platforms and in silicon, and
+        extends to accelerators and systems-on-chip.
       </p>
       <p>
-        The three are closely linked. Runahead and parallel checking both rest on a checkpoint of the
-        core&rsquo;s registers: <a href="./publications.html#mere">MERE</a>&rsquo;s lets the core run ahead
-        of a cache miss and then resume, and <a href="./publications.html#meek">MEEK</a>&rsquo;s lets small
-        cores re-execute each segment of a large core&rsquo;s work, behind it. Parallel checking and
-        verification both compare a processor with an independent execution of the same program: small
-        cores do so in the field, an instruction-set simulator before tape-out. On the CPU, each idea is
-        built and evaluated in RTL on real RISC-V cores; beyond it, the same aims extend to accelerators
-        and the design flow.
+        One idea connects the fields: parallelism beyond the pipeline. A stalled core can run ahead to
+        fetch its data, small cores can check a large one in parallel, and many copies of a design can be
+        verified at once. Processors have been the thread through my career, from lockstep automotive
+        microcontrollers at Renesas and Neoverse server SoCs at Arm to out-of-order cores at Cambridge.
       </p>
     </header>
 
-    <nav class="thrustnav" aria-label="Research thrusts">
+    <nav class="thrustnav" aria-label="Research fields">
       <ol>
-        <li data-theme="perf"><a href="#performance"><span class="tnum" aria-hidden="true">1</span>Memory-level parallelism</a></li>
-        <li data-theme="hw"><a href="#dependability"><span class="tnum" aria-hidden="true">2</span>Heterogeneous parallelism</a></li>
-        <li data-theme="eda"><a href="#verification"><span class="tnum" aria-hidden="true">3</span>DUT parallelism</a></li>
+        <li data-theme="perf"><a href="#performance"><span class="tnum" aria-hidden="true">1</span>Performance &amp; efficiency</a></li>
+        <li data-theme="hw"><a href="#dependability"><span class="tnum" aria-hidden="true">2</span>Dependability &amp; security</a></li>
+        <li data-theme="eda"><a href="#verification"><span class="tnum" aria-hidden="true">3</span>Verification &amp; design automation</a></li>
       </ol>
     </nav>
 
-    <!-- ============== 1: Memory-level parallelism ======================= -->
+    <!-- ============== 1: Performance and efficiency ===================== -->
     <section class="thrust" id="performance" data-theme="perf" aria-labelledby="performance-title">
-      <span class="thrust__label">1 &middot; Within the core &middot; Performance &amp; efficiency</span>
-      <h2 id="performance-title">Memory-level parallelism</h2>
-      <p class="thrust__question">How can a core keep doing useful work while it waits for memory?</p>
+      <span class="thrust__label">1 &middot; Memory-level parallelism, within the core</span>
+      <h2 id="performance-title">Performance &amp; efficiency</h2>
+      <p class="thrust__question">How can processors and accelerators tolerate memory latency without the cost of out-of-order execution?</p>
       <p>
-        In-order cores stall on long-latency cache misses, and accelerators stall when their data arrive
-        late. Runahead execution turns such stalls into memory-level parallelism: the core checkpoints its registers, keeps executing only to find
-        and prefetch the loads that follow, then restores the checkpoint and resumes with the data already
-        on its way. Runahead began as a technique for CPUs. We make it practical for in-order embedded
-        cores, and carry it to NPUs running sparse workloads and to reconfigurable arrays that had assumed
-        their data fit in a scratchpad.
+        Out-of-order cores hide memory latency by keeping many instructions in flight, with hardware that
+        embedded processors and accelerators cannot afford in area or power. Runahead execution is a
+        cheaper path: when the core stalls on a cache miss, it checkpoints its registers and keeps
+        executing only to prefetch what it will need next. Our contribution has been to make runahead
+        practical where out-of-order execution is not: across the hardware/software stack of embedded
+        cores, and in the datapaths of NPUs and reconfigurable arrays.
       </p>
 
-      <div class="paths">
-        <div>
-          <h3>On the CPU</h3>
-          <ol class="path">
-            <li>
-              <span class="path__head"><a href="./publications.html#mere">MERE</a><span class="chip">CODES+ISSS 2025</span></span>
-              <span class="path__what">Runahead for in-order embedded RISC-V cores, co-designed across the SoC, instruction set, operating system and programming model, with checkpoint circuits built into the register file. It reaches 93.5% of the performance of a two-wide out-of-order core for under 5% extra area and power.</span>
-            </li>
-          </ol>
-        </div>
-        <div>
-          <h3>Beyond the CPU</h3>
-          <ol class="path">
-            <li>
-              <span class="path__head"><a href="./publications.html#nvr">NVR</a><span class="chip">DAC 2025</span></span>
-              <span class="path__what">Vector runahead for NPUs: a lightweight speculative sub-thread prefetches sparse accesses without compiler or algorithm changes, giving a 4&times; average speed-up over an NPU without prefetching for under 5% extra hardware.</span>
-            </li>
-            <li>
-              <span class="path__head"><a href="./publications.html#rethinking-cgra-memory">Memory-bound CGRAs</a><span class="chip">CODES+ISSS 2025</span><a class="badge" href="./awards.html#award-codes-2025">Best Paper</a></span>
-              <span class="path__what">With collaborators: runahead and a cache for coarse-grained reconfigurable arrays, performing comparably to a scratchpad-only design with 1.27% of its storage.</span>
-            </li>
-          </ol>
-        </div>
-      </div>
+      <h3>Contributions</h3>
+      <ul class="contrib">
+        <li>
+          <span class="contrib__where">On the CPU</span>
+          <span class="contrib__head">Runahead for in-order embedded cores</span>
+          <span class="contrib__what">Co-designed across the SoC, instruction set, operating system and programming model, runahead lets an in-order RISC-V core reach 93.5% of the performance of a two-wide out-of-order core for under 5% extra area and power.</span>
+          <span class="contrib__papers"><a href="./publications.html#mere">MERE</a><span class="chip">CODES+ISSS 2025</span></span>
+        </li>
+        <li>
+          <span class="contrib__where">Beyond the CPU</span>
+          <span class="contrib__head">Runahead for accelerators</span>
+          <span class="contrib__what">A lightweight speculative sub-thread lets NPUs prefetch sparse accesses, a 4&times; average speed-up for under 5% extra hardware. With collaborators, runahead and a cache let CGRAs match a scratchpad-only design with 1.27% of its storage.</span>
+          <span class="contrib__papers"><a href="./publications.html#nvr">NVR</a><span class="chip">DAC 2025</span> <a href="./publications.html#rethinking-cgra-memory">Memory-bound CGRAs</a><span class="chip">CODES+ISSS 2025</span><a class="badge" href="./awards.html#award-codes-2025">Best Paper</a></span>
+        </li>
+        <li>
+          <span class="contrib__where">Beyond the CPU</span>
+          <span class="contrib__head">Accurate low-precision datapaths</span>
+          <span class="contrib__what">Number formats co-designed with their hardware keep accelerators accurate at low precision, including a bidirectional block floating point in which the largest value no longer dictates a block&rsquo;s precision.</span>
+          <span class="contrib__papers"><a href="./publications.html#bbal">BBAL</a><span class="chip">DAC 2025</span> <a href="./publications.html#db-attn">DB-Attn</a><span class="chip">AAAI 2025</span> <a href="./publications.html#vq-edge-llm">Vector quantisation</a><span class="chip">ICCD 2026</span></span>
+        </li>
+      </ul>
 
-      <p class="thrust__also">
-        Also in this thrust: low-precision number formats and datapaths for accelerators
-        (<a href="./publications.html#bbal">BBAL</a>, DAC 2025; <a href="./publications.html#db-attn">DB-Attn</a>,
-        AAAI 2025; <a href="./publications.html#vq-edge-llm">vector quantisation</a>, ICCD 2026).
-      </p>
-
-      <aside class="handoff" data-to="hw" aria-label="How memory-level parallelism connects to heterogeneous parallelism">
-        <span class="handoff__label">Connects to 2 &middot; <a href="#dependability">Heterogeneous parallelism</a></span>
+      <aside class="handoff" data-to="hw" aria-label="How performance connects to dependability">
+        <span class="handoff__label">Connects to 2 &middot; <a href="#dependability">Dependability &amp; security</a></span>
         <p>
-          <strong>Ahead of the core, and behind it.</strong> Runahead and parallel checking both rest on a
-          checkpoint of the core&rsquo;s registers. MERE builds checkpoint circuits into the register file
-          so that an in-order core can run ahead of a cache miss and then resume;
-          <a href="./publications.html#meek">MEEK</a> takes register checkpoints so that small cores can
-          re-execute each segment of an out-of-order core&rsquo;s work, behind it. Both are built on the
-          open-source Rocket Chip SoC.
+          <strong>Spare parallelism, used twice.</strong> Running ahead and checking both start from a
+          checkpoint of the core&rsquo;s registers. MERE checkpoints an in-order core so that it can run
+          ahead of a cache miss and then resume; <a href="./publications.html#meek">MEEK</a> checkpoints an
+          out-of-order core so that small cores can re-execute each segment of its work, behind it. Both
+          are built on the open-source Rocket Chip SoC.
         </p>
       </aside>
 
@@ -143,83 +128,61 @@
         <a href="./group.html#xiaoxuan-wang">Xiaoxuan Wang</a>, <a href="./group.html#jie-zhang">Jie Zhang</a>,
         <a href="./group.html#bing-guo">Bing Guo</a>, <a href="./group.html#zhenyuan-wang">Zhenyuan Wang</a>,
         <a href="./group.html#sen-wang">Sen Wang</a> &middot;
-        <a href="./publications.html?theme=perf">All 18 papers in this thrust &rarr;</a>
+        <a href="./publications.html?theme=perf">All 18 papers in this field &rarr;</a>
       </p>
     </section>
 
-    <!-- ============== 2: Heterogeneous parallelism ====================== -->
+    <!-- ============== 2: Dependability and security ===================== -->
     <section class="thrust" id="dependability" data-theme="hw" aria-labelledby="dependability-title">
-      <span class="thrust__label">2 &middot; Across cores &middot; Dependability &amp; security</span>
-      <h2 id="dependability-title">Heterogeneous parallelism</h2>
+      <span class="thrust__label">2 &middot; Heterogeneous parallelism, across cores</span>
+      <h2 id="dependability-title">Dependability &amp; security</h2>
       <p class="thrust__question">How can a fast processor detect its own errors and attacks without duplicating itself?</p>
       <p>
-        Safety-critical processors are commonly protected by dual-core lockstep, which duplicates the
-        core. We replace the copy with several small in-order cores: the large out-of-order core forwards
-        register checkpoints and a log of its loads and stores, taken at commit, and the small cores
-        re-execute each segment in parallel and compare the results. The same commit-stage data can feed
-        security analyses, and checking can be scheduled across the cores of a many-core real-time chip.
-        NPUs fail differently, so there we match protection to the dominant failure modes of the datapath
-        instead.
+        Safety-critical processors are commonly protected by dual-core lockstep, which duplicates the core.
+        Heterogeneous parallel error detection, in which several small cores re-execute a large core&rsquo;s
+        work in parallel, promised strong error coverage at a fraction of that cost, but had largely been
+        evaluated in simulation. Our contribution has been to take it to working hardware, with an
+        operating system and in silicon, and to widen it to security, real-time many-core systems and
+        privileged execution. The field also covers our work on dependable accelerators and on
+        time-predictable many-core SoCs.
       </p>
 
-      <div class="paths">
-        <div>
-          <h3>On the CPU</h3>
-          <ol class="path">
-            <li>
-              <span class="path__head"><a href="./publications.html#meek">MEEK</a><span class="chip">DAC 2025</span></span>
-              <span class="path__what">Heterogeneous parallel error detection built in RTL: a four-wide out-of-order BOOM core checked by four in-order Rocket cores, running Linux on FPGA. Errors are detected in under a microsecond on average, at a 1.4% geometric-mean slowdown on SPEC CPU2006; building it exposed interconnect contention and an OS-level deadlock that earlier, idealised evaluations had missed.</span>
-            </li>
-            <li>
-              <span class="path__head"><a href="./publications.html#fireguard">FireGuard</a><span class="chip">DAC 2025</span></span>
-              <span class="path__what">Commit-stage data from an out-of-order core feeds parallel security analyses, making fine-grained checks practical for under 1% of SoC area.</span>
-            </li>
-            <li>
-              <span class="path__head"><a href="./publications.html#flexstep">FlexStep</a><span class="chip">DAC 2025</span></span>
-              <span class="path__what">Cores are configured at run time as main cores or checkers, and checking is asynchronous and pre-emptive, bringing flexible error detection to multi- and many-core real-time systems.</span>
-            </li>
-            <li>
-              <span class="path__head"><a href="./publications.html#peek">PEEK</a><span class="chip">MICRO 2026</span></span>
-              <span class="path__what">Parallel error detection extended from user code to privileged execution, with negligible slowdown on a full Linux system in FireSim; a reduced configuration has been taped out in 28&nbsp;nm.</span>
-            </li>
-          </ol>
-        </div>
-        <div>
-          <h3>Beyond the CPU</h3>
-          <ol class="path">
-            <li>
-              <span class="path__head"><a href="./publications.html#strix">Strix</a><span class="chip">DAC 2026</span></span>
-              <span class="path__what">NPU reliability from a system perspective: each stage of the inference pipeline is protected against its dominant failure mode, at a 1.04&times; slowdown.</span>
-            </li>
-            <li>
-              <span class="path__head"><a href="./publications.html#bfp-npu">Reliable BFP NPU</a><span class="chip">DAC 2026</span></span>
-              <span class="path__what">An RTL fault-injection study of block-floating-point NPUs leads to a design that protects mantissa and exponent paths differently, reaching near-DMR reliability at 3.55% geometric-mean performance overhead and under 2% extra hardware.</span>
-            </li>
-          </ol>
-        </div>
-      </div>
+      <h3>Contributions</h3>
+      <ul class="contrib">
+        <li>
+          <span class="contrib__where">On the CPU</span>
+          <span class="contrib__head">Parallel error detection in full-system hardware and silicon</span>
+          <span class="contrib__what">A four-wide out-of-order BOOM core checked by four in-order Rocket cores, in RTL, running Linux on FPGA: errors are detected in under a microsecond on average at a 1.4% geometric-mean slowdown on SPEC CPU2006. Extended to privileged execution, the slowdown stays negligible on a full Linux system, and a reduced configuration has been taped out in 28&nbsp;nm.</span>
+          <span class="contrib__papers"><a href="./publications.html#meek">MEEK</a><span class="chip">DAC 2025</span> <a href="./publications.html#peek">PEEK</a><span class="chip">MICRO 2026</span></span>
+        </li>
+        <li>
+          <span class="contrib__where">On the CPU</span>
+          <span class="contrib__head">Security and real time from the same idea</span>
+          <span class="contrib__what">Commit-stage data feeds fine-grained security analyses for under 1% of SoC area, and cores can be configured at run time as main cores or checkers, with asynchronous, pre-emptive checking for many-core real-time systems.</span>
+          <span class="contrib__papers"><a href="./publications.html#fireguard">FireGuard</a><span class="chip">DAC 2025</span> <a href="./publications.html#flexstep">FlexStep</a><span class="chip">DAC 2025</span></span>
+        </li>
+        <li>
+          <span class="contrib__where">Beyond the CPU</span>
+          <span class="contrib__head">Dependable NPUs</span>
+          <span class="contrib__what">Protection matched to how NPU datapaths fail: each stage of the inference pipeline against its dominant failure mode at a 1.04&times; slowdown, and the mantissa and exponent paths of block-floating-point NPUs differently, for near-DMR reliability at 3.55% overhead and under 2% extra hardware.</span>
+          <span class="contrib__papers"><a href="./publications.html#strix">Strix</a><span class="chip">DAC 2026</span> <a href="./publications.html#bfp-npu">Reliable BFP NPU</a><span class="chip">DAC 2026</span></span>
+        </li>
+        <li>
+          <span class="contrib__where">Systems-on-chip</span>
+          <span class="contrib__head">Time-predictable many-core SoCs</span>
+          <span class="contrib__what">Hardware hypervisors, real-time I/O, memory and interconnects, and pre-emptible accelerators that give mixed-criticality systems timing guarantees.</span>
+          <span class="contrib__papers"><a href="./publications.html#hardware-hypervisor">Time-predictable hypervisor</a> <a href="./publications.html#nprc-io">NPRC-I/O</a> <a href="./publications.html#rota-io">ROTA-I/O</a> <a href="./publications.html#bluescale">BlueScale</a> <a href="./publications.html#axi-icrt">AXI-ICRT</a> <a href="./publications.html#hopscotch">Hopscotch</a> <a href="./publications.html#mesc">MESC</a><span class="chip">2022&ndash;2024</span></span>
+        </li>
+      </ul>
 
-      <p class="thrust__also">
-        Also in this thrust: the time-predictable many-core SoCs of 2022&ndash;2024, which FlexStep
-        joins with parallel checking: hardware hypervisors and real-time I/O
-        (<a href="./publications.html#hardware-hypervisor">time-predictable hypervisor</a>,
-        <a href="./publications.html#nprc-io">NPRC-I/O</a>, <a href="./publications.html#rota-io">ROTA-I/O</a>),
-        real-time memory and interconnects (<a href="./publications.html#bluescale">BlueScale</a>,
-        <a href="./publications.html#axi-icrt">AXI-ICRT</a>, <a href="./publications.html#hopscotch">Hopscotch</a>)
-        and pre-emptible accelerators for mixed-criticality systems (<a href="./publications.html#mesc">MESC</a>);
-        and parallel real-time systems (<a href="./publications.html#mcs3">MCS3</a>,
-        <a href="./publications.html#cache-algorithm-codesign">cache/algorithm co-design</a>).
-      </p>
-
-      <aside class="handoff" data-to="eda" aria-label="How heterogeneous parallelism connects to DUT parallelism">
-        <span class="handoff__label">Connects to 3 &middot; <a href="#verification">DUT parallelism</a></span>
+      <aside class="handoff" data-to="eda" aria-label="How dependability connects to verification">
+        <span class="handoff__label">Connects to 3 &middot; <a href="#verification">Verification &amp; design automation</a></span>
         <p>
-          <strong>Checked in the field, verified before tape-out.</strong> Parallel checking compares a
-          core with an independent execution of the same program while it runs; verification compares it
-          with an instruction-set simulator before it is built. Running Linux on MEEK&rsquo;s RTL exposed an
-          OS-level deadlock that earlier work, without OS-level evaluation, had missed. Finding such
-          problems before tape-out requires whole processors, running real software, to be verified and
-          debugged quickly.
+          <strong>Correctness, before and after tape-out.</strong> Checking catches errors while a processor
+          runs; verification catches design bugs before it is built; both compare the processor with an
+          independent execution of the same program. Building MEEK&rsquo;s checkers into a real core with an
+          operating system revealed a deadlock that earlier work, without OS-level evaluation, had missed: a
+          reminder that whole processors must be verified running real software.
         </p>
       </aside>
 
@@ -227,70 +190,50 @@
         People: <a href="./group.html#renshuang-jiang">Renshuang Jiang</a>, <a href="./group.html#tinglue-wang">Tinglue Wang</a>,
         <a href="./group.html#zhenghui-guo">Zhenghui Guo</a>, <a href="./group.html#dean-you">Dean You</a>,
         <a href="./group.html#jiaming-suo">Jiaming Suo</a> &middot;
-        <a href="./publications.html?theme=hw">All 50 papers in this thrust &rarr;</a>
+        <a href="./publications.html?theme=hw">All 50 papers in this field &rarr;</a>
       </p>
     </section>
 
-    <!-- ============== 3: DUT parallelism ================================= -->
+    <!-- ============== 3: Verification and design automation ============= -->
     <section class="thrust" id="verification" data-theme="eda" aria-labelledby="verification-title">
-      <span class="thrust__label">3 &middot; Across copies of the design &middot; Verification &amp; design automation</span>
-      <h2 id="verification-title">DUT parallelism</h2>
-      <p class="thrust__question">How can a whole processor be verified at the scale of real software before tape-out?</p>
+      <span class="thrust__label">3 &middot; DUT parallelism, across copies of the design</span>
+      <h2 id="verification-title">Verification &amp; design automation</h2>
+      <p class="thrust__question">How can a whole processor be verified, running real software, before tape-out?</p>
       <p>
         A CPU is verified by running programs on its RTL and comparing the results with an instruction-set
-        simulator (ISS), and RTL simulation is slow. We parallelise across copies of the design under test
-        (DUT): many instances run at once, guided by the ISS. Around this, we coordinate CPU fuzzers that
-        would otherwise work in isolation, and reconstruct processor state so that failures found on FPGA
-        can be debugged quickly. Beyond the CPU, the same aim drives automated verification of IP blocks
-        and bus-based subsystems, in which language models write the testbenches and repair the RTL, while
-        simulators, coverage and assertions judge the result.
+        simulator, and RTL simulation of a whole processor is slow. Our contribution is to make processor
+        verification parallel and debugging fast, and to automate verification from modules to bus-based
+        subsystems, in which language models write and repair the testbenches while simulators, coverage
+        and assertions judge the result.
       </p>
 
-      <div class="paths">
-        <div>
-          <h3>On the CPU</h3>
-          <ol class="path">
-            <li>
-              <span class="path__head"><a href="./publications.html#prelude">Prelude</a><span class="chip">DAC 2026</span></span>
-              <span class="path__what">Priming-guided reconstruction of processor state for debugging on FPGA, 33&times; faster than DESSERT on an out-of-order core.</span>
-            </li>
-            <li>
-              <span class="path__head"><a href="./publications.html#beyond-fuzzer-islands">Beyond Fuzzer Islands</a><span class="chip">DAC 2026</span></span>
-              <span class="path__what">CPU fuzzers coordinated with one another, rather than run as isolated islands.</span>
-            </li>
-            <li>
-              <span class="path__head"><a href="./publications.html#iss-guided-dut-parallelism">ISS-guided DUT parallelism</a><span class="chip">HPCA 2027</span></span>
-              <span class="path__what">Parallelism across instances of the CPU under test, guided by the instruction-set simulator, for CPU verification.</span>
-            </li>
-          </ol>
-        </div>
-        <div>
-          <h3>Beyond the CPU</h3>
-          <ol class="path">
-            <li>
-              <span class="path__head"><a href="./publications.html#meic">MEIC</a><span class="chip">ICCAD 2024</span></span>
-              <span class="path__what">Automated RTL debugging that fixes 93% of syntax and 78% of functional errors, up to 48&times; faster than experienced engineers.</span>
-            </li>
-            <li>
-              <span class="path__head"><a href="./publications.html#uvm-machine">UVM&sup2;</a><span class="chip">ICCAD 2025</span></span>
-              <span class="path__what">The UVM testbench is generated and refined with coverage feedback, shortening set-up time by up to 38.8&times; against experienced engineers.</span>
-            </li>
-            <li>
-              <span class="path__head"><a href="./publications.html#uvmarvel">UVMarvel</a><span class="chip">DAC 2026</span></span>
-              <span class="path__what">Automated UVM verification scaled from modules to bus-based subsystems, with 95.65% average code coverage.</span>
-            </li>
-          </ol>
-        </div>
-      </div>
-
-      <p class="thrust__also">
-        Also in this thrust: solving assertion failures (<a href="./publications.html#assertsolver">AssertSolver</a>)
-        and RTL generation and debugging (<a href="./publications.html#work-smarter">Work Smarter</a>,
-        <a href="./publications.html#stay-on-the-right-track">Stay on the Right Track</a>). With collaborators:
-        reference models for verification (<a href="./publications.html#chipmodeler">ChipModeler</a>, DAC 2026
-        Best Paper Candidate) and machine-checked real-time proofs
-        (<a href="./publications.html#prosabuddy">ProsaBuddy</a>, <a href="./awards.html#award-rtss-2026">RTSS 2026 Best Paper</a>).
-      </p>
+      <h3>Contributions</h3>
+      <ul class="contrib">
+        <li>
+          <span class="contrib__where">On the CPU</span>
+          <span class="contrib__head">Parallel CPU verification</span>
+          <span class="contrib__what">Many instances of the CPU under test run in parallel, guided by an instruction-set simulator.</span>
+          <span class="contrib__papers"><a href="./publications.html#iss-guided-dut-parallelism">ISS-guided DUT parallelism</a><span class="chip">HPCA 2027</span></span>
+        </li>
+        <li>
+          <span class="contrib__where">On the CPU</span>
+          <span class="contrib__head">Coordinated fuzzing and fast debugging</span>
+          <span class="contrib__what">CPU fuzzers coordinate rather than work as isolated islands, and processor state is reconstructed for FPGA debugging 33&times; faster than DESSERT on an out-of-order core.</span>
+          <span class="contrib__papers"><a href="./publications.html#beyond-fuzzer-islands">Beyond Fuzzer Islands</a><span class="chip">DAC 2026</span> <a href="./publications.html#prelude">Prelude</a><span class="chip">DAC 2026</span></span>
+        </li>
+        <li>
+          <span class="contrib__where">Beyond the CPU</span>
+          <span class="contrib__head">Automated verification, from modules to subsystems</span>
+          <span class="contrib__what">RTL is debugged automatically, fixing 93% of syntax and 78% of functional errors; UVM testbenches are generated and refined with coverage feedback, cutting set-up time by up to 38.8&times; against experienced engineers; and the approach scales to bus-based subsystems with 95.65% average code coverage.</span>
+          <span class="contrib__papers"><a href="./publications.html#meic">MEIC</a><span class="chip">ICCAD 2024</span> <a href="./publications.html#uvm-machine">UVM&sup2;</a><span class="chip">ICCAD 2025</span> <a href="./publications.html#uvmarvel">UVMarvel</a><span class="chip">DAC 2026</span> <a href="./publications.html#assertsolver">AssertSolver</a><span class="chip">DAC 2025</span></span>
+        </li>
+        <li>
+          <span class="contrib__where">With collaborators</span>
+          <span class="contrib__head">Reference models and machine-checked proofs</span>
+          <span class="contrib__what">Reference models for hardware verification, and machine-checked schedulability proofs for real-time systems.</span>
+          <span class="contrib__papers"><a href="./publications.html#chipmodeler">ChipModeler</a><span class="chip">DAC 2026</span><span class="badge badge--candidate">Best Paper Candidate</span> <a href="./publications.html#prosabuddy">ProsaBuddy</a><span class="chip">RTSS 2026</span><a class="badge" href="./awards.html#award-rtss-2026">Best Paper</a></span>
+        </li>
+      </ul>
 
       <p class="people">
         People: <a href="./group.html#jie-zhou">Jie Zhou</a>, <a href="./group.html#ke-xu">Ke Xu</a>,
@@ -301,7 +244,7 @@
         <a href="./group.html#hanyuan-liu">Hanyuan Liu</a>, <a href="./group.html#dingrong-pan">Dingrong Pan</a>,
         <a href="./group.html#youshu-ji">Youshu Ji</a>, <a href="./group.html#yushu-du">Yushu Du</a>,
         <a href="./group.html#chuanwang-xiong">Chuanwang Xiong</a> &middot;
-        <a href="./publications.html?theme=eda">All 29 papers in this thrust &rarr;</a>
+        <a href="./publications.html?theme=eda">All 29 papers in this field &rarr;</a>
       </p>
     </section>
 
@@ -311,10 +254,10 @@
         <h2 class="section__title" id="ahead-title">Looking ahead</h2>
       </div>
       <p class="vision">
-        Our aim is to bring the three kinds of parallelism together on one chip. FlexStep already lets
-        cores switch between computing and checking at run time; the goal is a many-core processor whose
-        cores can compute, run ahead or check as the workload and its safety requirements demand, with its
-        RTL verified at the scale of real software before tape-out.
+        Our aim is to bring the three fields together on one chip. FlexStep already lets cores switch
+        between computing and checking at run time; the goal is a many-core processor whose cores can
+        compute, run ahead or check as the workload and its safety requirements demand, with its RTL
+        verified at the scale of real software before tape-out.
       </p>
     </section>
 
