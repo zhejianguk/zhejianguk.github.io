@@ -212,7 +212,7 @@ a:not([class]):focus-visible { border-radius: 3px; }
 :where(.hero__lead, .hero__context, .page-head__lead, .section__intro, .callout,
        .timeline__detail, .member__bio, .mentor-card__text, .outlook__cta, .alumni__detail,
        .award-list__what, .concept figcaption, .site-footer__meta, .impact dd, .pi__item,
-       .mech__text, .open-q__text, .theme-section__foundations) a {
+       .mech__text, .open-q__text, .connect p) a {
   text-decoration-line: underline;
   text-decoration-thickness: 1px;
   text-underline-offset: 0.2em;
@@ -222,7 +222,7 @@ a:not([class]):focus-visible { border-radius: 3px; }
 :where(.hero__lead, .hero__context, .page-head__lead, .section__intro, .callout,
        .timeline__detail, .member__bio, .mentor-card__text, .outlook__cta, .alumni__detail,
        .award-list__what, .concept figcaption, .site-footer__meta, .impact dd, .pi__item,
-       .mech__text, .open-q__text, .theme-section__foundations) a:hover {
+       .mech__text, .open-q__text, .connect p) a:hover {
   text-decoration-color: currentColor;
 }
 
@@ -519,8 +519,8 @@ ul, ol { margin: 0; padding: 0; }
    labels, titles, the evidence rows and the links line up from card to card. */
 @media (min-width: 981px) {
   @supports (grid-template-rows: subgrid) {
-    .theme-grid { grid-template-rows: repeat(6, auto); row-gap: 0; }
-    .theme-card { display: grid; grid-row: span 6; grid-template-rows: subgrid; }
+    .theme-grid { grid-template-rows: repeat(7, auto); row-gap: 0; }
+    .theme-card { display: grid; grid-row: span 7; grid-template-rows: subgrid; }
     .theme-card__kw { align-self: end; }
     .theme-card__links { align-self: end; }
   }
@@ -556,7 +556,11 @@ ul, ol { margin: 0; padding: 0; }
   padding-top: 12px;
   border-top: 1px dashed var(--rule-2);
 }
-.theme-card__proof { font-size: 0.95rem; line-height: 1.55; color: var(--ink); margin-bottom: 18px; }
+.theme-card__topics { list-style: none; margin: 0 0 18px; display: grid; gap: 5px; font-family: var(--font-sans); font-size: 0.86rem; line-height: 1.4; }
+.theme-card__topics li { position: relative; padding-left: 14px; }
+.theme-card__topics li::before { content: ""; position: absolute; left: 0; top: 0.55em; width: 6px; height: 6px; border-radius: 50%; background: var(--c); }
+.theme-card__topics a { color: var(--ink-2); }
+.theme-card__topics a:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 0.2em; }
 .theme-card__links {
   margin: auto 0 0;
   display: flex;
@@ -571,6 +575,24 @@ ul, ol { margin: 0; padding: 0; }
 .theme-card__more, .theme-card__more:hover { color: var(--c); }
 .theme-card__papers-link { color: var(--ink-3); font-weight: 550; }
 .theme-card__papers-link:hover { color: var(--ink); }
+.theme-card__diagram { max-width: 360px; margin: 4px 0 16px; }
+
+/* ---------- Architecture-style diagrams --------------------------------
+   Boxes: the systems or design stages a direction addresses (solid: current
+   work; dashed: future directions). Bar: the shared mechanism beneath them.
+   Colours come from the direction (--c, --c-bg), so dark mode follows. */
+.dg { display: block; width: 100%; height: auto; overflow: visible; font-family: var(--font-mono); }
+.dg__box { fill: var(--c-bg); stroke: var(--c); stroke-width: 1.6; }
+.dg__box--next { fill: var(--bg-raised); stroke-dasharray: 4 3; }
+.dg__label { fill: var(--ink); font-size: 13px; font-weight: 500; }
+.dg__label--next { fill: var(--ink-2); }
+.dg__arrow { fill: none; stroke: var(--c); stroke-width: 1.6; }
+.dg__arrow--next { stroke-dasharray: 4 3; }
+.dg__head { fill: var(--c); }
+.dg__bar { fill: var(--bg-soft); stroke: var(--rule-2); stroke-width: 1.2; }
+.dg__bar-label { fill: var(--ink-2); font-size: 12.5px; }
+.dg__tag { fill: var(--ink-3); font-size: 12px; }
+.theme-section__diagram { max-width: 420px; margin: -2px 0 28px 80px; }
 
 /* ---------- Selected publications (home) ------------------------------ */
 .sel-pubs { list-style: none; border-top: 1px solid var(--rule); }
@@ -936,7 +958,9 @@ a.theme-chip--eda:hover { color: var(--eda); }
   font-size: 0.8rem;
   line-height: 1.35;
 }
-.mech__figure { font-weight: 600; color: var(--c); background: var(--c-bg); border-radius: 4px; padding: 4px 8px; margin-right: 4px; }
+.mech__label { font-size: 0.72rem; font-weight: 650; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-3); margin-right: 4px; }
+.mech__all { font-weight: 600; color: var(--c); margin-left: 4px; white-space: nowrap; }
+.mech__all:hover { color: var(--c); text-decoration: underline; text-underline-offset: 0.2em; }
 .cite {
   display: inline-flex;
   align-items: baseline;
@@ -952,8 +976,6 @@ a.theme-chip--eda:hover { color: var(--eda); }
 .cite span { font-family: var(--font-mono); font-size: 0.68rem; font-weight: 500; color: var(--ink-3); }
 .cite:hover { text-decoration: none; border-color: var(--c); color: var(--c); }
 
-.theme-section__foundations { margin: 20px 0 0; max-width: var(--measure); color: var(--ink-2); font-size: 0.98rem; }
-.theme-section__foundations span { font-family: var(--font-sans); font-weight: 650; font-size: 0.82rem; letter-spacing: 0.04em; text-transform: uppercase; color: var(--ink-3); margin-right: 4px; }
 
 .subhead {
   font-family: var(--font-sans);
@@ -968,6 +990,7 @@ a.theme-chip--eda:hover { color: var(--eda); }
 .subhead.subhead--flush { margin-left: 0; }
 
 .connect { margin: 0 0 34px; }
+.connect--beyond { margin: 56px 0 0; }
 .connect p { max-width: var(--measure); margin: 0; font-size: 1.04rem; line-height: 1.65; color: var(--ink); }
 
 .open-q { margin: 22px 0 0; padding: 14px 18px 15px; border-radius: 6px; border-left: 3px solid var(--c); background: var(--c-bg); }
@@ -982,26 +1005,8 @@ a.theme-chip--eda:hover { color: var(--eda); }
 }
 .open-q__text { margin: 0; max-width: var(--measure); font-size: 1.02rem; font-style: italic; color: var(--ink); }
 
-/* Section foot: papers by topic, then the link to the whole theme. The chips
-   take the full width, so they wrap into even rows instead of a narrow column. */
-.theme-section__foot .subhead { margin: 26px 0 10px; }
-.theme-section__foot .section__link { display: inline-block; margin-top: 14px; color: var(--c); }
-.topic-links { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; font-family: var(--font-sans); font-size: 0.84rem; }
-/* Inline-block with a fixed radius: a single line is a full pill, and a label
-   too long for a phone wraps as a rounded box with its count after the last word. */
-.topic-links a {
-  display: inline-block;
-  text-wrap: balance;
-  padding: 5px 11px;
-  border-radius: 18px;
-  border: 1px solid var(--ctl-br);
-  background: var(--bg-raised);
-  color: var(--ink-2);
-  font-weight: 550;
-  transition: border-color .15s, color .15s;
-}
-.topic-links a span { margin-left: 3px; font-family: var(--font-mono); font-size: 0.72rem; font-weight: 500; color: var(--ink-3); white-space: nowrap; }
-.topic-links a:hover { text-decoration: none; border-color: var(--c); color: var(--ink); }
+/* Section foot: the link to every publication in the direction. */
+.theme-section__foot .section__link { display: inline-block; margin-top: 18px; color: var(--c); }
 
 .outlook {
   margin-top: 64px;
@@ -1011,7 +1016,7 @@ a.theme-chip--eda:hover { color: var(--eda); }
   border: 1px solid var(--rule);
 }
 .outlook .section__title { margin-bottom: 20px; }
-.outlook__list { list-style: none; counter-reset: o; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
+.outlook__list { list-style: none; counter-reset: o; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 36px; }
 .outlook__list li { counter-increment: o; }
 .outlook__list h3 { font-size: 1.02rem; font-weight: 650; margin-bottom: 8px; line-height: 1.35; }
 .outlook__list h3::before {
@@ -1381,16 +1386,17 @@ html:has(.page--pubs) { --filter-h: 92px; scroll-padding-top: calc(var(--mast-h)
   .theme-card {
     display: grid;
     grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
-    grid-template-rows: auto auto 1fr auto;
+    grid-template-rows: auto auto auto 1fr auto;
     column-gap: 36px;
     padding: 24px 24px 20px;
   }
   .theme-card__label { grid-column: 1; grid-row: 1; }
   .theme-card__title { grid-column: 1; grid-row: 2; }
-  .theme-card__text  { grid-column: 1; grid-row: 3; }
-  .theme-card__links { grid-column: 1 / -1; grid-row: 4; margin-top: 8px; justify-content: flex-start; gap: 6px 24px; }
+  .theme-card__diagram { grid-column: 1; grid-row: 3; }
+  .theme-card__text  { grid-column: 1; grid-row: 4; }
+  .theme-card__links { grid-column: 1 / -1; grid-row: 5; margin-top: 8px; justify-content: flex-start; gap: 6px 24px; }
   .theme-card__kw    { grid-column: 2; grid-row: 1; align-self: end; margin: 0 0 10px; padding-top: 0; border-top: 0; }
-  .theme-card__proof { grid-column: 2; grid-row: 2 / span 2; align-self: start; margin: 0; padding-left: 16px; border-left: 2px solid var(--c); }
+  .theme-card__topics { grid-column: 2; grid-row: 2 / span 3; align-self: start; margin: 0; }
 
   /* Principles: the number and name on the left, the text beside the name,
      instead of three full-width paragraphs of 100+ characters a line. */
@@ -1431,6 +1437,7 @@ html:has(.page--pubs) { --filter-h: 92px; scroll-padding-top: calc(var(--mast-h)
   .theme-section__head { grid-template-columns: 1fr; }
   .theme-section__num { font-size: 1.1rem; }
   .theme-section__body, .subhead { padding-left: 0; margin-left: 0; }
+  .theme-section__diagram { margin-left: 0; }
   .outlook { padding: 26px 22px 22px; }
   .alumni { grid-template-columns: 1fr; }
   .site-footer__nav { justify-content: flex-start; }
@@ -1554,7 +1561,7 @@ html:has(.page--pubs) { --filter-h: 92px; scroll-padding-top: calc(var(--mast-h)
   .page { padding: 0; max-width: none; }
   .section { margin-top: 26pt; }
   .theme-card, .member, .callout, .outlook, .sel-pub, .pub, .timeline__item, .mech, .principle,
-  .mentor-card, .award-list li, .impact__row, .concept, .open-q { box-shadow: none; break-inside: avoid; }
+  .mentor-card, .award-list li, .impact__row, .concept, .open-q, .dg { box-shadow: none; break-inside: avoid; }
   h1, h2, h3, .section__head, .role-title, .year-block__title { break-after: avoid; }
   /* Keep a section's number with its title, and a heading with its intro. */
   .section__head, .theme-section__head, .callout__title, .theme-section__foot { break-inside: avoid; }
