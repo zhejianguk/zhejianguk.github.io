@@ -62,8 +62,8 @@
         <p>
           For four decades, gains in computing performance were driven largely by transistor scaling. They
           now derive increasingly from parallelism, heterogeneity and domain-specific acceleration, in the
-          form of wider out-of-order cores, many-core systems-on-chip and AI accelerators, while the design
-          of such hardware increasingly relies on artificial intelligence. These developments make the
+          form of wider out-of-order cores, many-core systems-on-chip and AI accelerators such as neural
+          processing units (NPUs), while the design of such hardware increasingly relies on artificial intelligence. These developments make the
           supply of data, rather than computation, the factor that limits many workloads, and raise the cost
           of establishing that computing systems are correct, safe and secure. Hyperscale operators report
           that <a href="https://doi.org/10.1145/3458336.3465297" rel="noopener">a few cores per several
@@ -79,12 +79,13 @@
           to make their assurance scale with that performance. At run time, checking, monitoring and
           pre-execution should be decoupled from the main computation and performed in parallel on
           lightweight heterogeneous resources, rather than on duplicated cores or costly out-of-order
-          machinery. Before tape-out, verification should be accelerated through parallel simulation and
-          fuzzing, and automated through agents based on large language models (LLMs) whose outputs are
-          validated against executable evidence. The group
+          machinery; in safety-critical systems, timing guarantees should be designed into the hardware
+          together with the analysis that bounds its behaviour. Before tape-out, verification should be
+          accelerated through parallel simulation and fuzzing, and automated through large language models
+          (LLMs) and LLM agents whose outputs are validated against executable evidence. The group
           evaluates its architectural work in RTL, in open-source systems-on-chip running full-system
           software and, where appropriate, in silicon. The research is organised into three complementary
-          directions, which share the methodology set out below.
+          directions, which draw on the methodological principles set out below.
         </p>
       </div>
     </header>
@@ -95,12 +96,12 @@
         <li class="principle">
           <p class="principle__num">01</p>
           <h3 class="principle__title">Decoupled heterogeneous parallelism</h3>
-          <p class="principle__text">Checking, monitoring and pre-execution are performed alongside the main computation rather than within it, on lightweight heterogeneous resources: checker cores and analysis engines operate on committed execution, while runahead threads pre-execute future memory accesses. Removing this work from the critical path allows it to scale with the computation.</p>
+          <p class="principle__text">Checker cores and analysis engines operate on a processor's committed execution, and runahead threads pre-execute its future memory accesses, in each case on lightweight resources alongside the main computation rather than within it. Removing this work from the critical path allows it to scale with the computation.</p>
         </li>
         <li class="principle">
           <p class="principle__num">02</p>
           <h3 class="principle__title">Cross-layer co-design</h3>
-          <p class="principle__text">Mechanisms are designed across the hardware/software stack, from microarchitecture and instruction set to operating system, programming model and number format. Architectural state, in the form of register checkpoints and logs of the values a program reads, provides a common interface through which the program can be re-executed by checker cores at run time, or in RTL simulation when an FPGA prototype fails.</p>
+          <p class="principle__text">Mechanisms are designed across the hardware/software stack, from microarchitecture and instruction set to operating system, programming model and number format. Examples include the co-design of hardware with real-time scheduling and analysis for input/output (I/O), caches, virtualisation and accelerator integration; of error detection with operating-system and scheduling support; and of number formats with their datapaths and fault-tolerance mechanisms.</p>
         </li>
         <li class="principle">
           <p class="principle__num">03</p>
@@ -114,27 +115,70 @@
       <div class="concept__grid">
         <div class="concept__panel">
           <p class="concept__where">In silicon <span>at run time</span></p>
-          <div class="concept__primary">High-performance core, NPU or many-core system-on-chip</div>
-          <ul class="concept__companions">
-            <li><a class="concept__link concept__link--dep" href="#dependable"><strong>Checker cores</strong> re-execute committed segments to detect errors</a></li>
-            <li><a class="concept__link concept__link--dep" href="#dependable"><strong>Analysis engines</strong> perform run-time security analysis</a></li>
-            <li><a class="concept__link concept__link--eff" href="#efficient"><strong>Runahead threads</strong> pre-execute to prefetch data</a></li>
-          </ul>
+          <svg class="dg dg--runtime" viewBox="0 0 360 106" role="img" aria-labelledby="dg-r-runtime">
+      <title id="dg-r-runtime">At run time, lightweight engines operate in parallel with the main computation of a core, neural processing unit (NPU) or system-on-chip: checker cores and monitoring engines (dependable architecture) and runahead threads (efficient architecture).</title>
+      <g class="dg-c--dep">
+        <rect class="dg__box" x="2.0" y="4" width="109.3" height="30" rx="5"/>
+        <text class="dg__label" x="56.7" y="23.5" text-anchor="middle">checker</text>
+        <path class="dg__arrow" d="M56.7 73V42.0"/>
+        <path class="dg__head" d="M56.7 36.0l-4 7h8z"/>
+      </g>
+      <g class="dg-c--dep">
+        <rect class="dg__box" x="125.3" y="4" width="109.3" height="30" rx="5"/>
+        <text class="dg__label" x="180.0" y="23.5" text-anchor="middle">monitor</text>
+        <path class="dg__arrow" d="M180.0 73V42.0"/>
+        <path class="dg__head" d="M180.0 36.0l-4 7h8z"/>
+      </g>
+      <g class="dg-c--eff">
+        <rect class="dg__box" x="248.7" y="4" width="109.3" height="30" rx="5"/>
+        <text class="dg__label" x="303.3" y="23.5" text-anchor="middle">runahead</text>
+        <path class="dg__arrow" d="M303.3 73V42.0"/>
+        <path class="dg__head" d="M303.3 36.0l-4 7h8z"/>
+      </g>
+      <rect class="dg__bar" x="2" y="74" width="356" height="28" rx="5"/>
+      <text class="dg__bar-label" x="13" y="92.5">main computation: core &#183; NPU &#183; SoC</text>
+      <text class="dg__tag" x="118.3" y="59.0" text-anchor="middle">in parallel</text>
+    </svg>
+          <p class="concept__key">
+            <a class="concept__key-item concept__key-item--dep" href="#dependable">Dependable architecture</a>
+            <a class="concept__key-item concept__key-item--eff" href="#efficient">Efficient architecture</a>
+          </p>
         </div>
         <div class="concept__panel">
           <p class="concept__where">In the design flow <span>before tape-out</span></p>
-          <div class="concept__primary">Specification, golden model and RTL under development</div>
-          <ul class="concept__companions">
-            <li><a class="concept__link concept__link--eda" href="#design-automation"><strong>Simulator-guided parallelism</strong> accelerates CPU verification</a></li>
-            <li><a class="concept__link concept__link--eda" href="#design-automation"><strong>Coordinated fuzzers</strong> explore corner cases</a></li>
-            <li><a class="concept__link concept__link--eda" href="#design-automation"><strong>LLM agents</strong> generate, verify and repair designs against executable evidence</a></li>
-          </ul>
+          <svg class="dg dg--designtime" viewBox="0 0 360 106" role="img" aria-labelledby="dg-r-designtime">
+      <title id="dg-r-designtime">Before tape-out, parallel simulation, coordinated fuzzers and LLM agents operate in parallel on the design under test, from specification and golden model to RTL (design automation).</title>
+      <g class="dg-c--eda">
+        <rect class="dg__box" x="2.0" y="4" width="109.3" height="30" rx="5"/>
+        <text class="dg__label" x="56.7" y="23.5" text-anchor="middle">parallel sim</text>
+        <path class="dg__arrow" d="M56.7 73V42.0"/>
+        <path class="dg__head" d="M56.7 36.0l-4 7h8z"/>
+      </g>
+      <g class="dg-c--eda">
+        <rect class="dg__box" x="125.3" y="4" width="109.3" height="30" rx="5"/>
+        <text class="dg__label" x="180.0" y="23.5" text-anchor="middle">fuzzers</text>
+        <path class="dg__arrow" d="M180.0 73V42.0"/>
+        <path class="dg__head" d="M180.0 36.0l-4 7h8z"/>
+      </g>
+      <g class="dg-c--eda">
+        <rect class="dg__box" x="248.7" y="4" width="109.3" height="30" rx="5"/>
+        <text class="dg__label" x="303.3" y="23.5" text-anchor="middle">LLM agents</text>
+        <path class="dg__arrow" d="M303.3 73V42.0"/>
+        <path class="dg__head" d="M303.3 36.0l-4 7h8z"/>
+      </g>
+      <rect class="dg__bar" x="2" y="74" width="356" height="28" rx="5"/>
+      <text class="dg__bar-label" x="13" y="92.5">design under test: spec &#183; model &#183; RTL</text>
+      <text class="dg__tag" x="118.3" y="59.0" text-anchor="middle">in parallel</text>
+    </svg>
+          <p class="concept__key">
+            <a class="concept__key-item concept__key-item--eda" href="#design-automation">Design automation</a>
+          </p>
         </div>
       </div>
       <figcaption id="concept-caption">
-        The same principle at run time and before tape-out: checking, protection and pre-execution are
-        removed from the critical path and performed in parallel, so that assurance scales with performance
-        rather than at its expense.
+        The same principle at run time and before tape-out: lightweight engines operate in parallel with
+        the main computation, or with the design under test, rather than on its critical path, so that
+        efficiency is sustained and assurance scales as performance and design complexity grow.
       </figcaption>
     </figure>
 
@@ -142,17 +186,62 @@
       <h2 class="subhead subhead--flush" id="connect-title">Connections between the directions</h2>
       <p>
         The three directions are closely related. Lightweight engines operating alongside a computation
-        serve both dependability, as checker cores and analysis engines, and efficiency, as runahead threads.
-        The number formats and datapaths that reduce the cost of LLM inference also alter
+        serve both dependability, as checker cores and analysis engines, and efficiency, as runahead threads;
+        in real-time systems, checking capacity is itself a resource that must be scheduled with timing
+        guarantees. The number formats and datapaths that reduce the cost of LLM inference also alter
         how hardware faults manifest, so efficiency and reliability must be co-designed. Finally, an
         architecture that exposes its state efficiently is easier both to check in the field and to verify
         and debug before tape-out, which links the architectural directions to design automation.
       </p>
+      <figure class="connect__figure" aria-labelledby="interface-caption">
+        <div class="connect__diagram"><svg class="dg dg--interface" viewBox="0 0 360 106" role="img" aria-labelledby="dg-r-interface">
+      <title id="dg-r-interface">One interface to architectural state, in the form of checkpoints, commit traces and load-value logs, serves verification and FPGA-based debugging before tape-out and error detection in the field; next, it could carry evidence from deployed systems into the following generation of designs.</title>
+      <g class="dg-c--eda">
+        <rect class="dg__box" x="2.0" y="4" width="77.0" height="30" rx="5"/>
+        <text class="dg__label" x="40.5" y="23.5" text-anchor="middle">verify</text>
+        <path class="dg__arrow" d="M40.5 73V42.0"/>
+        <path class="dg__head" d="M40.5 36.0l-4 7h8z"/>
+      </g>
+      <g class="dg-c--eda">
+        <rect class="dg__box" x="95.0" y="4" width="77.0" height="30" rx="5"/>
+        <text class="dg__label" x="133.5" y="23.5" text-anchor="middle">debug</text>
+        <path class="dg__arrow" d="M133.5 73V42.0"/>
+        <path class="dg__head" d="M133.5 36.0l-4 7h8z"/>
+      </g>
+      <g class="dg-c--dep">
+        <rect class="dg__box" x="188.0" y="4" width="77.0" height="30" rx="5"/>
+        <text class="dg__label" x="226.5" y="23.5" text-anchor="middle">check</text>
+        <path class="dg__arrow" d="M226.5 73V42.0"/>
+        <path class="dg__head" d="M226.5 36.0l-4 7h8z"/>
+      </g>
+      <g class="dg-c--eda">
+        <rect class="dg__box dg__box--next" x="281.0" y="4" width="77.0" height="30" rx="5" stroke-dasharray="4.05 3.04"/>
+        <text class="dg__label dg__label--next" x="319.5" y="23.5" text-anchor="middle">next gen</text>
+        <path class="dg__arrow dg__arrow--next" d="M319.5 73V42.0"/>
+        <path class="dg__head" d="M319.5 36.0l-4 7h8z"/>
+      </g>
+      <path class="dg__arrow dg__arrow--ink" d="M80.5 19.0H88.5"/>
+      <path class="dg__head dg__head--ink" d="M93.5 19.0l-6 -3.5v7z"/>
+      <path class="dg__arrow dg__arrow--ink" d="M173.5 19.0H181.5"/>
+      <path class="dg__head dg__head--ink" d="M186.5 19.0l-6 -3.5v7z"/>
+      <path class="dg__arrow dg__arrow--ink" d="M266.5 19.0H274.5"/>
+      <path class="dg__head dg__head--ink" d="M279.5 19.0l-6 -3.5v7z"/>
+      <rect class="dg__bar" x="2" y="74" width="356" height="28" rx="5"/>
+      <text class="dg__bar-label" x="13" y="92.5">checkpoints &#183; commit traces &#183; load logs</text>
+      <text class="dg__tag" x="87.0" y="59.0" text-anchor="middle">now</text>
+      <text class="dg__tag" x="326.5" y="59.0">next</text>
+    </svg></div>
+        <figcaption id="interface-caption">
+          One interface to architectural state serves verification and FPGA-based debugging before tape-out
+          and error detection in the field; evidence gathered from deployed systems could then inform the
+          next generation of designs.
+        </figcaption>
+      </figure>
     </section>
 
     <section class="arc-wrap" aria-labelledby="arc-title">
       <h2 class="subhead subhead--flush" id="arc-title">Research trajectory</h2>
-      <p class="arc__lead">My research has progressed from the timing assurance of real-time many-core systems, through the run-time assurance of high-performance processors, to the dependability, efficiency and verification of computing systems at scale.</p>
+      <p class="arc__lead">My research began with the timing assurance of real-time many-core systems and has broadened, through the run-time assurance of high-performance processors, to the dependability, efficiency and verification of computing systems at scale.</p>
       <ol class="arc">
         <li class="arc__step">
           <p class="arc__when">2014&ndash;2020</p>
@@ -167,7 +256,7 @@
         <li class="arc__step">
           <p class="arc__when">2024&ndash;present</p>
           <p class="arc__where">Southeast University</p>
-          <p class="arc__what">Dependable and efficient processors and AI accelerators; automated hardware design and verification</p>
+          <p class="arc__what">Dependable and efficient processors, AI accelerators and real-time systems; automated design, verification and assurance</p>
         </li>
       </ol>
     </section>
@@ -188,64 +277,64 @@
           </div>
         </header>
         <div class="theme-section__diagram"><svg class="dg dg--dep" viewBox="0 0 360 106" role="img" aria-labelledby="dg-r-dep">
-      <title id="dg-r-dep">Dependable architecture: checking, fault tolerance and timing guarantees, applied now to CPUs, NPUs and on-chip interconnect and I/O, and next to chiplet-based systems.</title>
+      <title id="dg-r-dep">Dependable architecture: checking, fault tolerance and real-time guarantees, applied now to CPUs, NPUs and systems-on-chip, and next to chiplet-based systems.</title>
       <rect class="dg__box" x="2.0" y="4" width="78.5" height="30" rx="5"/>
       <text class="dg__label" x="41.2" y="23.5" text-anchor="middle">CPU</text>
-      <rect class="dg__box" x="94.5" y="4" width="78.5" height="30" rx="5"/>
-      <text class="dg__label" x="133.8" y="23.5" text-anchor="middle">NPU</text>
-      <rect class="dg__box" x="187.0" y="4" width="78.5" height="30" rx="5"/>
-      <text class="dg__label" x="226.2" y="23.5" text-anchor="middle">NoC &#183; I/O</text>
-      <rect class="dg__box dg__box--next" x="279.5" y="4" width="78.5" height="30" rx="5"/>
-      <text class="dg__label dg__label--next" x="318.8" y="23.5" text-anchor="middle">chiplet</text>
-      <rect class="dg__bar" x="2" y="74" width="356" height="28" rx="5"/>
-      <text class="dg__bar-label" x="13" y="92.5">checking &#183; fault tolerance &#183; timing</text>
       <path class="dg__arrow" d="M41.2 73V42.0"/>
       <path class="dg__head" d="M41.2 36.0l-4 7h8z"/>
+      <rect class="dg__box" x="94.5" y="4" width="78.5" height="30" rx="5"/>
+      <text class="dg__label" x="133.8" y="23.5" text-anchor="middle">NPU</text>
       <path class="dg__arrow" d="M133.8 73V42.0"/>
       <path class="dg__head" d="M133.8 36.0l-4 7h8z"/>
+      <rect class="dg__box" x="187.0" y="4" width="78.5" height="30" rx="5"/>
+      <text class="dg__label" x="226.2" y="23.5" text-anchor="middle">SoC</text>
       <path class="dg__arrow" d="M226.2 73V42.0"/>
       <path class="dg__head" d="M226.2 36.0l-4 7h8z"/>
+      <rect class="dg__box dg__box--next" x="279.5" y="4" width="78.5" height="30" rx="5" stroke-dasharray="3.97 2.98"/>
+      <text class="dg__label dg__label--next" x="318.8" y="23.5" text-anchor="middle">chiplet</text>
       <path class="dg__arrow dg__arrow--next" d="M318.8 73V42.0"/>
       <path class="dg__head" d="M318.8 36.0l-4 7h8z"/>
+      <rect class="dg__bar" x="2" y="74" width="356" height="28" rx="5"/>
+      <text class="dg__bar-label" x="13" y="92.5">checking &#183; fault tolerance &#183; real-time</text>
       <text class="dg__tag" x="87.5" y="59.0" text-anchor="middle">now</text>
       <text class="dg__tag" x="325.8" y="59.0">next</text>
     </svg></div>
         <div class="theme-section__body">
           <div class="pi">
-            <div class="pi__item"><h3 class="pi__label">Motivation</h3><p>Processors deployed in data centres, and in vehicles and other safety-critical systems, must detect hardware faults and security violations, yet the prevailing mechanisms are costly. Dual-core lockstep, the established means of meeting the highest automotive safety integrity levels, duplicates every protected core: it doubles area and power, binds cores into fixed pairs and cannot detect software-level violations such as memory-safety attacks, which both cores execute identically. AI accelerators introduce failure modes that conventional end-to-end checks do not capture, and mixed-criticality systems must, in addition, guarantee timing.</p></div>
-            <div class="pi__item"><h3 class="pi__label">Approach</h3><p>Our approach decouples assurance from the protected computation and distributes it over lightweight heterogeneous resources. Small in-order checker cores and programmable analysis engines operate on the committed execution of a high-performance core; accelerators are protected according to the vulnerability of each datapath and inference stage; and timing guarantees are established through dedicated hardware, virtualisation and schedulability analysis.</p></div>
-            <div class="pi__item pi__item--new"><h3 class="pi__label">Relation to prior work</h3><p>DIVA (Austin, 1999) established that a simple core can verify the execution of a complex one, and Ainsworth and Jones (2018) demonstrated in simulation that several small cores, each re-executing a segment of a program, can keep pace with a wide out-of-order core. Our work addresses the requirements for deploying these ideas in real systems: logging at commit without degrading a wide pipeline; the protection of privileged execution under a full operating system; and integration with operating-system and real-time scheduling.</p></div>
+            <div class="pi__item"><h3 class="pi__label">Motivation</h3><p>Processors deployed in data centres, and in vehicles and other safety-critical systems, must detect hardware faults and security violations, yet the prevailing mechanisms are costly. Dual-core lockstep, the established means of meeting the highest automotive safety integrity levels, doubles area and power, binds cores into fixed pairs and cannot detect software-level violations such as memory-safety attacks, which both cores execute identically. AI accelerators introduce failure modes that conventional end-to-end checks do not capture, and mixed-criticality systems must, in addition, guarantee timing.</p></div>
+            <div class="pi__item"><h3 class="pi__label">Approach</h3><p>Our approach tailors assurance to each class of system and, where possible, decouples it from the protected computation. Small in-order checker cores and programmable analysis engines operate on the committed execution of a high-performance core; accelerators are protected according to the vulnerability of each datapath and inference stage; and timing guarantees are established through dedicated hardware, virtualisation and schedulability analysis.</p></div>
+            <div class="pi__item pi__item--new"><h3 class="pi__label">Relation to prior work</h3><p>DIVA (Austin, 1999) established that a simple core can verify the execution of a complex one, and Ainsworth and Jones (2018) demonstrated in simulation that several small cores, each re-executing a segment of a program, can keep pace with a wide out-of-order core. Our work addresses the requirements for deploying these ideas in real systems: logging at commit without degrading a wide pipeline; the protection of privileged execution under a full operating system; and integration with operating-system and real-time scheduling. For safety-critical systems, we build on mixed-criticality scheduling, introduced by Vestal (2007), and on the case for time-predictable architectures made by Edwards and Lee (2007), extending predictability from processors to I/O, interconnects, virtualisation and accelerators and co-designing this hardware with the analysis that bounds its timing.</p></div>
           </div>
           <h3 class="subhead">Research topics</h3>
           <ol class="mechs">
           <li class="mech" id="area-error-detection">
             <h4 class="mech__title">Parallel error detection and security analysis</h4>
-            <p class="mech__text">In heterogeneous parallel error detection, lightweight in-order checker cores re-execute segments of a high-performance core's committed execution from register checkpoints and logged load values, detecting errors without duplicating the core. We develop full-RTL implementations for out-of-order superscalar cores, extend protection to privileged execution under full-system operating systems and make checking flexible and pre-emptible for multi-core real-time systems; a prototype has been taped out in 28&nbsp;nm. We also forward committed instructions to programmable engines that perform fine-grained security analyses, such as shadow stacks and AddressSanitizer, in parallel with execution.</p>
+            <p class="mech__text">In heterogeneous parallel error detection, lightweight in-order checker cores re-execute segments of a high-performance core's committed execution from register checkpoints and logged load values, detecting errors without duplicating the core. We develop full-RTL implementations for out-of-order superscalar cores, extend protection to privileged execution on full systems running Linux and make checking flexible and pre-emptible for multi-core real-time systems; a prototype of privileged parallel error detection has been taped out in 28&nbsp;nm. We also forward committed instructions to programmable engines that perform fine-grained security analyses, such as shadow stacks and AddressSanitizer, in parallel with execution.</p>
             <p class="mech__evidence"><span class="mech__label">Publications</span> <a class="cite" href="./publications.html#peek">PEEK<span>MICRO&nbsp;2026</span></a> <a class="cite" href="./publications.html#flexstep">FlexStep<span>DAC&nbsp;2025</span></a> <a class="cite" href="./publications.html#meek">MEEK<span>DAC&nbsp;2025</span></a> <a class="cite" href="./publications.html#fireguard">FireGuard<span>DAC&nbsp;2025</span></a>
               <a class="mech__all" href="./publications.html#topic-error-detection">View in the publication list <span aria-hidden="true">&rarr;</span></a></p>
           </li>
           <li class="mech" id="area-reliable-npu">
             <h4 class="mech__title">Reliable AI accelerators</h4>
-            <p class="mech__text">Fault propagation in neural processing units (NPUs) differs from that in general-purpose processors: vulnerability varies across datapaths and inference stages, and in block floating-point datapaths a fault in a shared exponent affects an entire block of values. We characterise these effects through RTL fault injection and design fault-tolerance mechanisms, spanning microarchitecture, instruction set and programming model, that detect, localise and correct errors at low performance and area cost. Current work addresses low-overhead error detection for quantised AI accelerators.</p>
+            <p class="mech__text">Fault propagation in neural processing units (NPUs) differs from that in general-purpose processors: vulnerability varies across datapaths and inference stages, and in block floating-point datapaths a fault in a shared exponent affects an entire block of values. We characterise these effects through RTL fault injection and, on that basis, design fault-tolerance mechanisms that detect, localise and correct errors at low performance and area cost, spanning microarchitecture, instruction set and programming model. Current work addresses low-overhead error detection for quantised AI accelerators.</p>
             <p class="mech__evidence"><span class="mech__label">Publications</span> <a class="cite" href="./publications.html#strix">Strix<span>DAC&nbsp;2026</span></a> <a class="cite" href="./publications.html#reliable-bfp-npu">Reliable BFP NPU<span>DAC&nbsp;2026</span></a>
               <a class="mech__all" href="./publications.html#topic-reliable-npu">View in the publication list <span aria-hidden="true">&rarr;</span></a></p>
           </li>
           <li class="mech" id="area-predictable-hw">
             <h4 class="mech__title">Time-predictable hardware and virtualisation</h4>
-            <p class="mech__text">Safety-critical many-core systems require predictable timing as well as functional correctness. We design the hardware of such systems together with the analysis that bounds its timing behaviour: hardware hypervisors, I/O virtualisation and TrustZone-based hybrid-criticality systems; real-time interconnects, timing-accurate I/O controllers and scalable memory and cache architectures; the integration and instruction-level pre-emption of accelerators in real-time systems; and resilient mixed-criticality architectures, including architectures for the automotive industry.</p>
+            <p class="mech__text">Safety-critical many-core systems require predictable timing as well as functional correctness. We have designed the hardware of such systems together with the analysis that bounds its timing behaviour: hardware hypervisors, I/O virtualisation and TrustZone-based hybrid-criticality systems; real-time interconnects, timing-accurate I/O controllers and scalable memory and cache architectures; the integration and instruction-level pre-emption of accelerators in real-time systems; and mixed-criticality architectures, from high-resilience imprecise-computing designs to architectures for the automotive industry. Recent work co-designs caches and real-time I/O control with their scheduling algorithms, and addresses priority and criticality inversion when accelerators are shared in heterogeneous mixed-criticality systems.</p>
             <p class="mech__evidence"><span class="mech__label">Representative publications</span> <a class="cite" href="./publications.html#mesc">MESC<span>RTSS&nbsp;2024</span></a> <a class="cite" href="./publications.html#rota-io">ROTA-I/O<span>RTSS&nbsp;2024</span></a> <a class="cite" href="./publications.html#axi-icrt">AXI-ICRT<span>TC&nbsp;2023</span></a> <a class="cite" href="./publications.html#bluescale">BlueScale<span>DAC&nbsp;2022</span></a> <a class="cite" href="./publications.html#io-guard">I/O-GUARD<span>DAC&nbsp;2021</span></a> <a class="cite" href="./publications.html#bluevisor">BlueVisor<span>RTAS&nbsp;2018</span></a>
               <a class="mech__all" href="./publications.html#topic-predictable-hw">All 25 publications on this topic <span aria-hidden="true">&rarr;</span></a></p>
           </li>
           <li class="mech" id="area-rt-analysis">
             <h4 class="mech__title">Real-time scheduling and analysis</h4>
-            <p class="mech__text">We develop scheduling algorithms and timing analyses for real-time systems on multi-core platforms. For mixed-criticality systems, these include quarter- and semi-clairvoyant, suspension-aware and energy-efficient scheduling, and schedulability analysis with stack-size minimisation; for parallel real-time tasks, they include the response-time analysis of probabilistic and conditional directed acyclic graph (DAG) tasks and the analysis of their degree of parallelism.</p>
+            <p class="mech__text">We develop scheduling algorithms and timing analyses for mixed-criticality and parallel real-time systems. For mixed-criticality systems, these include quarter- and semi-clairvoyant, suspension-aware and energy-efficient scheduling, and schedulability analysis with stack-size minimisation. For parallel real-time tasks, we have developed, with collaborators, the response-time analysis of probabilistic and conditional directed acyclic graph (DAG) tasks and the analysis of their degree of parallelism.</p>
             <p class="mech__evidence"><span class="mech__label">Representative publications</span> <a class="cite" href="./publications.html#mcs3">MCS³<span>TCAD&nbsp;2026</span></a> <a class="cite" href="./publications.html#probabilistic-dag-rta">Probabilistic DAG analysis<span>RTSS&nbsp;2025</span></a> <a class="cite" href="./publications.html#multi-path-bound">Multi-path bound<span>TC&nbsp;2025</span></a> <a class="cite" href="./publications.html#pythia-mcs">Pythia-MCS<span>RTSS&nbsp;2020</span></a>
               <a class="mech__all" href="./publications.html#topic-rt-analysis">All 7 publications on this topic <span aria-hidden="true">&rarr;</span></a></p>
           </li>
           </ol>
           <div class="open-q">
             <p class="open-q__label">Future directions</p>
-            <p class="open-q__text">A central question for future work is how run-time checking can be extended to accelerators and chiplet-based systems, whose execution cannot be captured as a single instruction stream that is logged and re-executed.</p>
+            <p class="open-q__text">A central question for future work is how checking by re-execution, which relies on a single instruction stream that can be logged, can be extended to accelerators and chiplet-based systems, and how checking capacity can be scheduled with timing guarantees.</p>
           </div>
           <div class="theme-section__foot">
             <a class="section__link" href="./publications.html#theme-dep">All 38 publications in this direction <span aria-hidden="true">&rarr;</span></a>
@@ -261,25 +350,25 @@
           </div>
         </header>
         <div class="theme-section__diagram"><svg class="dg dg--eff" viewBox="0 0 360 106" role="img" aria-labelledby="dg-r-eff">
-      <title id="dg-r-eff">Efficient architecture: pre-execution and co-designed number formats, applied now to in-order cores, NPUs and CGRAs, and next to heterogeneous systems-on-chip.</title>
+      <title id="dg-r-eff">Efficient architecture: runahead execution, prefetching and co-designed number formats, applied now to in-order cores, NPUs and CGRAs, and next to heterogeneous systems-on-chip in which CPUs and NPUs share a memory hierarchy.</title>
       <rect class="dg__box" x="2.0" y="4" width="78.5" height="30" rx="5"/>
       <text class="dg__label" x="41.2" y="23.5" text-anchor="middle">in-order</text>
-      <rect class="dg__box" x="94.5" y="4" width="78.5" height="30" rx="5"/>
-      <text class="dg__label" x="133.8" y="23.5" text-anchor="middle">NPU</text>
-      <rect class="dg__box" x="187.0" y="4" width="78.5" height="30" rx="5"/>
-      <text class="dg__label" x="226.2" y="23.5" text-anchor="middle">CGRA</text>
-      <rect class="dg__box dg__box--next" x="279.5" y="4" width="78.5" height="30" rx="5"/>
-      <text class="dg__label dg__label--next" x="318.8" y="23.5" text-anchor="middle">SoC</text>
-      <rect class="dg__bar" x="2" y="74" width="356" height="28" rx="5"/>
-      <text class="dg__bar-label" x="13" y="92.5">pre-execution &#183; number formats</text>
       <path class="dg__arrow" d="M41.2 73V42.0"/>
       <path class="dg__head" d="M41.2 36.0l-4 7h8z"/>
+      <rect class="dg__box" x="94.5" y="4" width="78.5" height="30" rx="5"/>
+      <text class="dg__label" x="133.8" y="23.5" text-anchor="middle">NPU</text>
       <path class="dg__arrow" d="M133.8 73V42.0"/>
       <path class="dg__head" d="M133.8 36.0l-4 7h8z"/>
+      <rect class="dg__box" x="187.0" y="4" width="78.5" height="30" rx="5"/>
+      <text class="dg__label" x="226.2" y="23.5" text-anchor="middle">CGRA</text>
       <path class="dg__arrow" d="M226.2 73V42.0"/>
       <path class="dg__head" d="M226.2 36.0l-4 7h8z"/>
+      <rect class="dg__box dg__box--next" x="279.5" y="4" width="78.5" height="30" rx="5" stroke-dasharray="3.97 2.98"/>
+      <text class="dg__label dg__label--next" x="318.8" y="23.5" text-anchor="middle">CPU+NPU</text>
       <path class="dg__arrow dg__arrow--next" d="M318.8 73V42.0"/>
       <path class="dg__head" d="M318.8 36.0l-4 7h8z"/>
+      <rect class="dg__bar" x="2" y="74" width="356" height="28" rx="5"/>
+      <text class="dg__bar-label" x="13" y="92.5">runahead &#183; prefetching &#183; number formats</text>
       <text class="dg__tag" x="87.5" y="59.0" text-anchor="middle">now</text>
       <text class="dg__tag" x="325.8" y="59.0">next</text>
     </svg></div>
@@ -293,26 +382,26 @@
           <ol class="mechs">
           <li class="mech" id="area-memory">
             <h4 class="mech__title">Runahead, prefetching and memory systems</h4>
-            <p class="mech__text">We investigate runahead execution and prefetching for engines without out-of-order machinery, namely scalar in-order cores and NPUs, together with the memory systems that support them, including cache resizing in multi-core systems-on-chip and the NUMA-aware organisation of deep-neural-network computing systems. Mechanisms are co-designed with the instruction set, operating system and programming model, so that they can be deployed in real systems. Current work extends to hardware prefetching, cache replacement and branch prediction for irregular workloads on general-purpose processors.</p>
+            <p class="mech__text">We investigate runahead execution and prefetching for processors and accelerators without out-of-order machinery, namely scalar in-order cores and NPUs, as well as memory-system design, including cache resizing in multi-core systems-on-chip and the optimisation of deep-neural-network computing systems for non-uniform memory access. Mechanisms are co-designed with the instruction set, operating system and programming model, so that they can be deployed in real systems. Current work extends to hardware prefetching, cache replacement and branch prediction for irregular workloads on general-purpose processors.</p>
             <p class="mech__evidence"><span class="mech__label">Representative publications</span> <a class="cite" href="./publications.html#mere">MERE<span>CODES+ISSS&nbsp;2025</span></a> <a class="cite" href="./publications.html#nvr">NVR<span>DAC&nbsp;2025</span></a> <a class="cite" href="./publications.html#hopscotch">Hopscotch<span>TPDS&nbsp;2024</span></a>
               <a class="mech__all" href="./publications.html#topic-memory">All 4 publications on this topic <span aria-hidden="true">&rarr;</span></a></p>
           </li>
           <li class="mech" id="area-numerics">
             <h4 class="mech__title">Number formats and efficient LLM inference</h4>
-            <p class="mech__text">Narrow number formats are central to efficient LLM inference. We co-design number formats, quantisation methods and hardware datapaths: bidirectional block floating-point, which preserves the precision of small and moderate values; block floating-point with lookup tables, and non-uniform linear interpolation, for softmax and other nonlinear operators; post-training quantisation of LLMs, through orthogonal and scaling transformations and down to ternary weights, and of re-parameterised convolutional networks; subspace-aware low-rank compression; and vector quantisation, re-examined from an architectural perspective for edge devices.</p>
+            <p class="mech__text">Narrow number formats are central to efficient LLM inference. We develop number formats and model-compression methods, in several cases together with the hardware datapaths that implement them. The formats include bidirectional block floating-point, which preserves the precision of small and moderate values, and block floating-point with lookup tables for softmax and other nonlinear operators, which we also approximate by non-uniform linear interpolation. The compression methods, several of them developed with collaborating groups, include post-training quantisation of LLMs, through orthogonal and scaling transformations and down to ternary weights, and of re-parameterised convolutional networks; subspace-aware low-rank compression; and vector quantisation, re-examined from an architectural perspective for edge devices.</p>
             <p class="mech__evidence"><span class="mech__label">Representative publications</span> <a class="cite" href="./publications.html#nli">NLI<span>ICLR&nbsp;2026</span></a> <a class="cite" href="./publications.html#vq-edge-llm">Vector quantisation for edge LLMs<span>ICCD&nbsp;2026</span></a> <a class="cite" href="./publications.html#s2vd">S2VD<span>ICASSP&nbsp;2026</span></a> <a class="cite" href="./publications.html#bbal">BBAL<span>DAC&nbsp;2025</span></a> <a class="cite" href="./publications.html#db-attn">DB-Attn<span>AAAI&nbsp;2025</span></a>
               <a class="mech__all" href="./publications.html#topic-numerics">All 8 publications on this topic <span aria-hidden="true">&rarr;</span></a></p>
           </li>
           <li class="mech" id="area-accelerators">
             <h4 class="mech__title">Accelerator and reconfigurable architecture</h4>
-            <p class="mech__text">We study the memory systems and resource balance of domain-specific accelerators: CGRAs, whose utilisation falls sharply when irregular data exceed scratchpad capacity and which we equip with a small cache and runahead execution; and SRAM compute-in-memory accelerators, whose compute and storage capacity are balanced through the co-exploration of hardware and mapping. Current work addresses the performance modelling of NPUs with LLMs.</p>
+            <p class="mech__text">With collaborating groups, we study the memory systems and resource balance of domain-specific accelerators: CGRAs, whose utilisation falls sharply when irregular data exceed scratchpad capacity and which we equip with a small cache and runahead execution; and SRAM compute-in-memory accelerators, whose compute and storage capacity are balanced through the co-exploration of hardware and mapping. Current work addresses LLM-based performance modelling of NPUs.</p>
             <p class="mech__evidence"><span class="mech__label">Publications</span> <a class="cite" href="./publications.html#cim-tuner">CIM-Tuner<span>DATE&nbsp;2026</span></a> <a class="cite" href="./publications.html#rethinking-cgra-memory">Memory-bound CGRAs<span>CODES+ISSS&nbsp;2025</span></a>
               <a class="mech__all" href="./publications.html#topic-accelerators">View in the publication list <span aria-hidden="true">&rarr;</span></a></p>
           </li>
           </ol>
           <div class="open-q">
             <p class="open-q__label">Future directions</p>
-            <p class="open-q__text">A central question for future work is how latency tolerance can be provided without out-of-order execution on heterogeneous systems-on-chip, in which processors and accelerators share a memory hierarchy.</p>
+            <p class="open-q__text">Future work will examine how heterogeneous systems-on-chip, in which processors and accelerators share a memory hierarchy, can tolerate memory latency without out-of-order execution.</p>
           </div>
           <div class="theme-section__foot">
             <a class="section__link" href="./publications.html#theme-eff">All 14 publications in this direction <span aria-hidden="true">&rarr;</span></a>
@@ -324,85 +413,85 @@
           <p class="theme-section__num" aria-hidden="true">03</p>
           <div>
             <h2 class="theme-section__title" id="design-automation-title">Design automation</h2>
-            <p class="theme-section__question">The automation of the design, verification and assurance of hardware and systems software, grounded in executable evidence.</p>
+            <p class="theme-section__question">The automation of the design, verification and assurance of hardware and systems software, grounded in executable and machine-checked evidence.</p>
           </div>
         </header>
         <div class="theme-section__diagram"><svg class="dg dg--eda" viewBox="0 0 360 106" role="img" aria-labelledby="dg-r-eda">
       <title id="dg-r-eda">Design automation: LLM agents and accelerated simulation, applied now to RTL generation, verification and debugging, and next to specification and architecture.</title>
-      <rect class="dg__box dg__box--next" x="2.0" y="4" width="53.6" height="30" rx="5"/>
-      <text class="dg__label dg__label--next" x="28.8" y="23.5" text-anchor="middle">spec</text>
-      <rect class="dg__box dg__box--next" x="77.6" y="4" width="53.6" height="30" rx="5"/>
-      <text class="dg__label dg__label--next" x="104.4" y="23.5" text-anchor="middle">arch</text>
-      <rect class="dg__box" x="153.2" y="4" width="53.6" height="30" rx="5"/>
+      <rect class="dg__box dg__box--next" x="2.0" y="4" width="58.4" height="30" rx="5" stroke-dasharray="4.01 3.00"/>
+      <text class="dg__label dg__label--next" x="31.2" y="23.5" text-anchor="middle">spec</text>
+      <path class="dg__arrow dg__arrow--next" d="M31.2 73V42.0"/>
+      <path class="dg__head" d="M31.2 36.0l-4 7h8z"/>
+      <rect class="dg__box dg__box--next" x="76.4" y="4" width="58.4" height="30" rx="5" stroke-dasharray="4.01 3.00"/>
+      <text class="dg__label dg__label--next" x="105.6" y="23.5" text-anchor="middle">arch</text>
+      <path class="dg__arrow dg__arrow--next" d="M105.6 73V42.0"/>
+      <path class="dg__head" d="M105.6 36.0l-4 7h8z"/>
+      <rect class="dg__box" x="150.8" y="4" width="58.4" height="30" rx="5"/>
       <text class="dg__label" x="180.0" y="23.5" text-anchor="middle">RTL</text>
-      <rect class="dg__box" x="228.8" y="4" width="53.6" height="30" rx="5"/>
-      <text class="dg__label" x="255.6" y="23.5" text-anchor="middle">verify</text>
-      <rect class="dg__box" x="304.4" y="4" width="53.6" height="30" rx="5"/>
-      <text class="dg__label" x="331.2" y="23.5" text-anchor="middle">debug</text>
-      <path class="dg__arrow" d="M57.6 19.0H69.6"/>
-      <path class="dg__head" d="M75.6 19.0l-7 -4v8z"/>
-      <path class="dg__arrow" d="M133.2 19.0H145.2"/>
-      <path class="dg__head" d="M151.2 19.0l-7 -4v8z"/>
-      <path class="dg__arrow" d="M208.8 19.0H220.8"/>
-      <path class="dg__head" d="M226.8 19.0l-7 -4v8z"/>
-      <path class="dg__arrow" d="M284.4 19.0H296.4"/>
-      <path class="dg__head" d="M302.4 19.0l-7 -4v8z"/>
-      <rect class="dg__bar" x="2" y="74" width="356" height="28" rx="5"/>
-      <text class="dg__bar-label" x="13" y="92.5">LLM agents &#183; accelerated simulation</text>
-      <path class="dg__arrow dg__arrow--next" d="M28.8 73V42.0"/>
-      <path class="dg__head" d="M28.8 36.0l-4 7h8z"/>
-      <path class="dg__arrow dg__arrow--next" d="M104.4 73V42.0"/>
-      <path class="dg__head" d="M104.4 36.0l-4 7h8z"/>
       <path class="dg__arrow" d="M180.0 73V42.0"/>
       <path class="dg__head" d="M180.0 36.0l-4 7h8z"/>
-      <path class="dg__arrow" d="M255.6 73V42.0"/>
-      <path class="dg__head" d="M255.6 36.0l-4 7h8z"/>
-      <path class="dg__arrow" d="M331.2 73V42.0"/>
-      <path class="dg__head" d="M331.2 36.0l-4 7h8z"/>
-      <text class="dg__tag" x="66.6" y="59.0" text-anchor="middle">next</text>
-      <text class="dg__tag" x="217.8" y="59.0" text-anchor="middle">now</text>
+      <rect class="dg__box" x="225.2" y="4" width="58.4" height="30" rx="5"/>
+      <text class="dg__label" x="254.4" y="23.5" text-anchor="middle">verify</text>
+      <path class="dg__arrow" d="M254.4 73V42.0"/>
+      <path class="dg__head" d="M254.4 36.0l-4 7h8z"/>
+      <rect class="dg__box" x="299.6" y="4" width="58.4" height="30" rx="5"/>
+      <text class="dg__label" x="328.8" y="23.5" text-anchor="middle">debug</text>
+      <path class="dg__arrow" d="M328.8 73V42.0"/>
+      <path class="dg__head" d="M328.8 36.0l-4 7h8z"/>
+      <path class="dg__arrow" d="M61.9 19.0H69.9"/>
+      <path class="dg__head" d="M74.9 19.0l-6 -3.5v7z"/>
+      <path class="dg__arrow" d="M136.3 19.0H144.3"/>
+      <path class="dg__head" d="M149.3 19.0l-6 -3.5v7z"/>
+      <path class="dg__arrow" d="M210.7 19.0H218.7"/>
+      <path class="dg__head" d="M223.7 19.0l-6 -3.5v7z"/>
+      <path class="dg__arrow" d="M285.1 19.0H293.1"/>
+      <path class="dg__head" d="M298.1 19.0l-6 -3.5v7z"/>
+      <rect class="dg__bar" x="2" y="74" width="356" height="28" rx="5"/>
+      <text class="dg__bar-label" x="13" y="92.5">LLM agents &#183; accelerated simulation</text>
+      <text class="dg__tag" x="68.4" y="59.0" text-anchor="middle">next</text>
+      <text class="dg__tag" x="217.2" y="59.0" text-anchor="middle">now</text>
     </svg></div>
         <div class="theme-section__body">
           <div class="pi">
             <div class="pi__item"><h3 class="pi__label">Motivation</h3><p>Verification already accounts for the largest share of chip-development effort, and AI-assisted RTL generation is likely to produce designs faster than they can be verified. Language models can generate plausible designs, testbenches and repairs, but plausibility does not imply correctness; at the same time, the simulation and fuzzing of complex processors remain slow.</p></div>
-            <div class="pi__item"><h3 class="pi__label">Approach</h3><p>We organise LLM agents around the tools that produce evidence of correctness, namely simulators, coverage metrics, assertions, reference models and proof checkers, and we accelerate those tools themselves through parallel simulation, coordinated fuzzing and state reconstruction for FPGA-based debugging.</p></div>
+            <div class="pi__item"><h3 class="pi__label">Approach</h3><p>We organise LLMs and LLM agents around the tools that produce evidence of correctness, namely compilers, simulators, coverage metrics, assertions, reference models and proof checkers, and we accelerate processor verification itself through parallel simulation, coordinated fuzzing and state reconstruction for FPGA-based debugging.</p></div>
             <div class="pi__item pi__item--new"><h3 class="pi__label">Relation to prior work</h3><p>Much of the work on language models for hardware asks whether a model can write RTL. We also ask whether it can produce the evidence that RTL is correct, namely testbenches, assertions, reference models and diagnoses; we use verification outcomes as a training signal for generation models; and we accelerate the simulation and fuzzing that produce this evidence.</p></div>
           </div>
           <h3 class="subhead">Research topics</h3>
           <ol class="mechs">
           <li class="mech" id="area-llm-verification">
             <h4 class="mech__title">LLM-aided verification</h4>
-            <p class="mech__text">We use LLM agents to automate the construction of verification environments. Our work combines LLMs with the Universal Verification Methodology (UVM) to test and repair RTL, and generates UVM testbenches from specifications, refined by coverage feedback, from individual modules to subsystems with protocol-compliant bus agents. With collaborating groups, we also develop LLM-aided reference models, coverage-enhanced testbench generation and benchmarks for the end-to-end evaluation of LLM-aided verification. Current work addresses the generation of SystemVerilog assertions and coverage-driven stimulus refinement.</p>
+            <p class="mech__text">We use LLM agents to automate the construction of verification environments. Our work combines LLMs with the Universal Verification Methodology (UVM) to test and repair RTL, and generates UVM testbenches from specifications, refined by coverage feedback, for designs ranging from individual modules to subsystems with protocol-compliant UVM bus agents. With collaborating groups, we also develop LLM-aided reference models, coverage-enhanced testbench generation and benchmarks for the end-to-end evaluation of LLM-aided verification. Current work addresses the generation of SystemVerilog assertions and coverage-driven stimulus refinement.</p>
             <p class="mech__evidence"><span class="mech__label">Representative publications</span> <a class="cite" href="./publications.html#uvmarvel">UVMarvel<span>DAC&nbsp;2026</span></a> <a class="cite" href="./publications.html#chipmodeler">ChipModeler<span>DAC&nbsp;2026</span></a> <a class="cite" href="./publications.html#uvllm">UVLLM<span>DAC&nbsp;2025</span></a> <a class="cite" href="./publications.html#uvm2">UVM²<span>ICCAD&nbsp;2025</span></a>
               <a class="mech__all" href="./publications.html#topic-llm-verification">All 6 publications on this topic <span aria-hidden="true">&rarr;</span></a></p>
           </li>
           <li class="mech" id="area-llm-debug">
             <h4 class="mech__title">LLM-aided debugging and repair</h4>
-            <p class="mech__text">A failing compilation, simulation or assertion is evidence that helps to localise a fault. We therefore develop LLM-based techniques that locate and repair syntactic and functional bugs in RTL under the guidance of such evidence: iterative debugging with compilers and simulators in the loop; a specialised model for resolving SystemVerilog assertion failures; functional bug localisation and unified debugging models for Verilog; reasoning-aware dual-agent debugging; and repair through the semantic partitioning of designs.</p>
+            <p class="mech__text">A failing compilation, simulation or assertion is evidence that helps to localise a fault. We therefore develop LLM-aided techniques that locate and repair syntactic and functional bugs in RTL under the guidance of such evidence: iterative debugging with compilers and simulators in the loop; a specialised model for resolving SystemVerilog assertion failures; functional bug localisation and unified debugging models for Verilog; reasoning-aware dual-agent debugging; and repair through the semantic partitioning of designs.</p>
             <p class="mech__evidence"><span class="mech__label">Representative publications</span> <a class="cite" href="./publications.html#rtl-debug-dual-agent">Dual-agent RTL debugging<span>ICCAD&nbsp;2026</span></a> <a class="cite" href="./publications.html#assertsolver">AssertSolver<span>DAC&nbsp;2025</span></a> <a class="cite" href="./publications.html#veridebug">VeriDebug<span>ICLAD&nbsp;2025</span></a> <a class="cite" href="./publications.html#meic">MEIC<span>ICCAD&nbsp;2024</span></a>
               <a class="mech__all" href="./publications.html#topic-llm-debug">All 6 publications on this topic <span aria-hidden="true">&rarr;</span></a></p>
           </li>
           <li class="mech" id="area-llm-generation">
             <h4 class="mech__title">LLM-aided generation and synthesis</h4>
-            <p class="mech__text">We investigate the automated generation and synthesis of hardware, principally with LLMs: agentic RTL generation; reinforcement learning guided by code structure and by testbench feedback; Chisel generation with reflection; retrieval-augmented reasoning over long design specifications; design-space exploration for high-level synthesis; hardware synthesis for general nonlinear operators; the transfer of netlist knowledge to RTL through graph denoising diffusion; and Verilog-A modelling for design&ndash;technology co-optimisation. Current work addresses repository-level RTL generation and completion with retrieval-augmented generation.</p>
+            <p class="mech__text">With collaborating groups, we investigate the automated generation and synthesis of hardware, principally with LLMs: agentic RTL generation; reinforcement learning guided by code structure and by testbench feedback; Chisel generation with reflection; retrieval-augmented reasoning over long design specifications; design-space exploration for high-level synthesis; hardware synthesis for general nonlinear operators; the transfer of netlist knowledge to RTL through graph denoising diffusion; and Verilog-A modelling for design&ndash;technology co-optimisation. Current work addresses repository-level RTL generation and completion with retrieval-augmented generation.</p>
             <p class="mech__evidence"><span class="mech__label">Representative publications</span> <a class="cite" href="./publications.html#agentic-rtl-generation">Agentic RTL generation and debugging<span>ICCAD&nbsp;2026</span></a> <a class="cite" href="./publications.html#verilog-rl-testbench-feedback">Verilog LLM with testbench feedback<span>DAC&nbsp;2026</span></a> <a class="cite" href="./publications.html#circuitdiff">CircuitDiff<span>DAC&nbsp;2026</span></a> <a class="cite" href="./publications.html#symnlo">SymNLO<span>CASES&nbsp;2026</span></a>
               <a class="mech__all" href="./publications.html#topic-llm-generation">All 9 publications on this topic <span aria-hidden="true">&rarr;</span></a></p>
           </li>
           <li class="mech" id="area-verification-acceleration">
             <h4 class="mech__title">Accelerated simulation, fuzzing and FPGA debugging</h4>
-            <p class="mech__text">We accelerate the verification of processors. An instruction-set simulator guides the parallel execution of the CPU under test; multiple CPU fuzzers coordinate their exploration rather than operating in isolation; and FPGA prototypes are debugged by reconstructing processor state in simulation from snapshots of architectural state. Current work extends these techniques to multi-server simulation, dedicated accelerators for hardware/software co-simulation and the differential testing of NPUs across levels of abstraction.</p>
+            <p class="mech__text">We accelerate the verification of processors. An instruction-set simulator guides the parallel execution of the CPU under test; multiple CPU fuzzers coordinate their exploration rather than operating in isolation; and FPGA prototypes are debugged by recording only essential architectural state on the FPGA and reconstructing the remaining processor state in simulation. Current work addresses multi-server simulation, the acceleration of hardware/software co-simulation and the differential testing of NPUs across levels of abstraction.</p>
             <p class="mech__evidence"><span class="mech__label">Publications</span> <a class="cite" href="./publications.html#iss-guided-dut-parallelism">ISS-guided DUT parallelism<span>HPCA&nbsp;2027</span></a> <a class="cite" href="./publications.html#cpu-fuzzing-coordination">Coordinated CPU fuzzing<span>DAC&nbsp;2026</span></a> <a class="cite" href="./publications.html#prelude">Prelude<span>DAC&nbsp;2026</span></a>
               <a class="mech__all" href="./publications.html#topic-verification-acceleration">View in the publication list <span aria-hidden="true">&rarr;</span></a></p>
           </li>
           <li class="mech" id="area-safe-software">
             <h4 class="mech__title">Safe systems software</h4>
-            <p class="mech__text">Memory-safe languages reduce, but do not eliminate, safety obstacles in systems software. We develop methods and tools for building safer systems in Rust, including guidance for reducing residual safety obstacles and LLM-based, feedback-guided repair of undefined behaviour. Current work addresses modular operating-system architectures with flexible isolation.</p>
+            <p class="mech__text">Memory-safe languages reduce, but do not eliminate, safety obstacles in systems software. We develop methods and tools for building safer systems in Rust, including guidance for reducing residual safety obstacles and LLM-aided, feedback-guided repair of undefined behaviour. Current work addresses modular operating-system architectures with flexible isolation.</p>
             <p class="mech__evidence"><span class="mech__label">Publications</span> <a class="cite" href="./publications.html#akirarust">AkiraRust<span>DAC&nbsp;2026</span></a> <a class="cite" href="./publications.html#thetis-lathe">Thetis-Lathe<span>TECS&nbsp;2025</span></a> <a class="cite" href="./publications.html#rust-fast-slow-thinking">Rust UB repair with LLMs<span>DAC&nbsp;2025</span></a> <a class="cite" href="./publications.html#thetis">Thetis<span>AS&nbsp;2023</span></a>
               <a class="mech__all" href="./publications.html#topic-safe-software">View in the publication list <span aria-hidden="true">&rarr;</span></a></p>
           </li>
           <li class="mech" id="area-assurance-automation">
             <h4 class="mech__title">Safety assurance and analysis automation</h4>
-            <p class="mech__text">With collaborators in safety engineering and real-time systems, we automate safety assurance and schedulability analysis for critical systems: iterative, automated safety analysis integrated into system design; model-based management of assurance cases expressed in constrained natural language; and LLM-based agents that assist in the construction of machine-checked schedulability proofs.</p>
+            <p class="mech__text">With collaborators in safety engineering and real-time systems, we automate safety assurance and support schedulability analysis for critical systems: iterative, automated safety analysis integrated into system design; model-based management of assurance cases expressed in constrained natural language; and LLM-based agents that assist in the construction of machine-checked schedulability proofs.</p>
             <p class="mech__evidence"><span class="mech__label">Representative publications</span> <a class="cite" href="./publications.html#prosabuddy">ProsaBuddy<span>RTSS&nbsp;2026</span></a> <a class="cite" href="./publications.html#decisive-tcad">DECISIVE<span>TCAD&nbsp;2023</span></a> <a class="cite" href="./publications.html#assurance-case-management">Assurance-case management<span>TCAD&nbsp;2023</span></a>
               <a class="mech__all" href="./publications.html#topic-assurance-automation">All 4 publications on this topic <span aria-hidden="true">&rarr;</span></a></p>
           </li>
@@ -435,21 +524,23 @@
         <li>
           <h3>Self-checking systems at scale</h3>
           <p>Hyperscale data centres already encounter cores that silently corrupt data, and autonomous
-          systems require functional safety without the duplication of every accelerator. Both motivate
-          continuous checking in the field. We anticipate that checking capacity will become a provisioned
-          and schedulable resource of systems-on-chip and chiplet-based systems, comparable to memory
-          bandwidth or power.</p>
+          systems require functional safety and bounded timing without the duplication of every
+          accelerator. Both motivate continuous checking in the field. We anticipate that checking capacity
+          will become a provisioned and schedulable resource of systems-on-chip and chiplet-based systems,
+          comparable to memory bandwidth or power, whose allocation is analysed together with the timing of
+          the computation it protects.</p>
         </li>
         <li>
           <h3>Efficient and dependable AI at the edge</h3>
           <p>As large language models move to edge devices, number formats, memory hierarchies and fault
-          tolerance should be addressed as a single design problem, because the formats that reduce
-          bandwidth also determine how faults propagate and what their protection costs.</p>
+          tolerance should be addressed as a single design problem. Processors and accelerators that share
+          a memory hierarchy must tolerate memory latency without out-of-order execution, and the formats
+          that reduce bandwidth also determine how faults propagate and what their protection costs.</p>
         </li>
         <li>
           <h3>Evidence-driven agentic design</h3>
           <p>Design flows that close the loop from specification to RTL through simulation, coverage and
-          formal feedback will determine the extent to which hardware design can be automated safely. We
+          assertion feedback will determine the extent to which hardware design can be automated safely. We
           aim to make the production of such evidence, through testbenches, assertions, reference models
           and parallel simulation, keep pace with the rate at which agents generate designs.</p>
         </li>

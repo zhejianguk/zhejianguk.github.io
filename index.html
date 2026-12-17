@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="author" content="Zhe Jiang">
-  <meta name="description" content="Zhe Jiang (江哲), Southeast University: computer architecture and electronic design automation, covering dependable and efficient processor and accelerator architectures and the automation of hardware design and verification.">
+  <meta name="description" content="Zhe Jiang (江哲), Southeast University: computer architecture and electronic design automation, covering dependable and efficient processor and accelerator architectures and the automation of hardware design, verification and assurance.">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#121418" media="(prefers-color-scheme: dark)">
@@ -15,7 +15,7 @@
   <meta property="og:type" content="profile">
   <meta property="og:site_name" content="Zhe Jiang">
   <meta property="og:title" content="Zhe Jiang &middot; Computer Architecture &amp; Design Automation">
-  <meta property="og:description" content="Zhe Jiang (江哲), Southeast University: computer architecture and electronic design automation, covering dependable and efficient processor and accelerator architectures and the automation of hardware design and verification.">
+  <meta property="og:description" content="Zhe Jiang (江哲), Southeast University: computer architecture and electronic design automation, covering dependable and efficient processor and accelerator architectures and the automation of hardware design, verification and assurance.">
   <meta property="og:url" content="https://zhejianguk.github.io/">
   <meta property="og:image" content="https://zhejianguk.github.io/images/zhejiang.jpeg">
   <meta name="twitter:card" content="summary">
@@ -69,23 +69,23 @@
         <p class="hero__tagline">Dependable, efficient and verifiable computing systems</p>
         <p class="hero__lead">
           My research spans computer architecture and electronic design automation, with the aim of
-          developing computing systems that are efficient, dependable and verifiable at scale. As
-          performance increasingly derives from parallelism, heterogeneity and domain-specific
-          acceleration, two costs have become first-order design constraints: the cost of supplying data
-          to computation, which limits memory-bound and AI workloads, and the cost of establishing that a
-          system is correct, safe and secure, which rises with design complexity and with the growing use
-          of artificial intelligence in hardware design. My group addresses these constraints in three
-          complementary directions: dependable architectures for processors, AI accelerators and many-core
-          systems; efficient architectures for memory-bound and AI workloads; and the automation of
-          hardware design and verification.
+          developing computing systems that are efficient, dependable and verifiable at scale. In highly
+          parallel, heterogeneous and domain-specific systems, two costs have become first-order design
+          constraints. The first is the cost of supplying data to computation, which limits the performance
+          of memory-bound and AI workloads; the second is the cost of establishing that a system is correct,
+          safe and secure, which rises with design complexity and with the growing use of AI in hardware
+          design. Our group addresses these constraints in three complementary directions: dependable
+          architectures for processors, AI accelerators and real-time many-core systems; efficient
+          architectures for memory-bound and AI workloads; and the automation of design, verification and
+          assurance for hardware and systems software.
         </p>
 
         <p class="hero__context">
           Prior to joining Southeast University, I was a postdoctoral researcher at the
-          <a href="https://www.cl.cam.ac.uk/research/comparch/" rel="noopener">University of Cambridge</a>, a design
-          engineer at <a href="https://www.arm.com" rel="noopener">Arm</a> and a safety architect at
-          <a href="https://www.renesas.com/" rel="noopener">Renesas</a>, contributing to production data-centre and
-          automotive silicon. I received my PhD from the <a href="https://www.york.ac.uk" rel="noopener">University of York</a>.
+          <a href="https://www.cl.cam.ac.uk/research/comparch/" rel="noopener">University of Cambridge</a> and, in
+          industry, a design engineer at <a href="https://www.arm.com" rel="noopener">Arm</a> and a safety architect at
+          <a href="https://www.renesas.com/" rel="noopener">Renesas</a>, where I contributed to production data-centre
+          and automotive silicon. I received my PhD from the <a href="https://www.york.ac.uk" rel="noopener">University of York</a>.
         </p>
 
         <ul class="hero__links">
@@ -108,10 +108,10 @@
         <p class="eyebrow">Research</p>
         <h2 class="section__title" id="research-title">Research directions</h2>
         <p class="section__intro">
-          The three directions share a methodology: checking and pre-execution are decoupled from
-          the main computation and performed in parallel on lightweight heterogeneous resources; mechanisms
-          are co-designed across the hardware/software stack; and automated design steps are validated
-          against executable evidence.
+          The directions draw on three methodological principles: decoupled heterogeneous parallelism, in
+          which checking, monitoring and pre-execution run alongside the main computation; cross-layer
+          co-design of hardware and software; and evidence-driven automation, in which automated steps are
+          validated against executable evidence.
         </p>
       </header>
       <div class="theme-grid">
@@ -119,29 +119,29 @@
             <p class="theme-card__label">Direction 01</p>
             <h3 class="theme-card__title">Dependable architecture</h3>
             <div class="theme-card__diagram"><svg class="dg dg--dep" viewBox="0 0 360 106" role="img" aria-labelledby="dg-h-dep">
-      <title id="dg-h-dep">Dependable architecture: checking, fault tolerance and timing guarantees, applied now to CPUs, NPUs and on-chip interconnect and I/O, and next to chiplet-based systems.</title>
+      <title id="dg-h-dep">Dependable architecture: checking, fault tolerance and real-time guarantees, applied now to CPUs, NPUs and systems-on-chip, and next to chiplet-based systems.</title>
       <rect class="dg__box" x="2.0" y="4" width="78.5" height="30" rx="5"/>
       <text class="dg__label" x="41.2" y="23.5" text-anchor="middle">CPU</text>
-      <rect class="dg__box" x="94.5" y="4" width="78.5" height="30" rx="5"/>
-      <text class="dg__label" x="133.8" y="23.5" text-anchor="middle">NPU</text>
-      <rect class="dg__box" x="187.0" y="4" width="78.5" height="30" rx="5"/>
-      <text class="dg__label" x="226.2" y="23.5" text-anchor="middle">NoC &#183; I/O</text>
-      <rect class="dg__box dg__box--next" x="279.5" y="4" width="78.5" height="30" rx="5"/>
-      <text class="dg__label dg__label--next" x="318.8" y="23.5" text-anchor="middle">chiplet</text>
-      <rect class="dg__bar" x="2" y="74" width="356" height="28" rx="5"/>
-      <text class="dg__bar-label" x="13" y="92.5">checking &#183; fault tolerance &#183; timing</text>
       <path class="dg__arrow" d="M41.2 73V42.0"/>
       <path class="dg__head" d="M41.2 36.0l-4 7h8z"/>
+      <rect class="dg__box" x="94.5" y="4" width="78.5" height="30" rx="5"/>
+      <text class="dg__label" x="133.8" y="23.5" text-anchor="middle">NPU</text>
       <path class="dg__arrow" d="M133.8 73V42.0"/>
       <path class="dg__head" d="M133.8 36.0l-4 7h8z"/>
+      <rect class="dg__box" x="187.0" y="4" width="78.5" height="30" rx="5"/>
+      <text class="dg__label" x="226.2" y="23.5" text-anchor="middle">SoC</text>
       <path class="dg__arrow" d="M226.2 73V42.0"/>
       <path class="dg__head" d="M226.2 36.0l-4 7h8z"/>
+      <rect class="dg__box dg__box--next" x="279.5" y="4" width="78.5" height="30" rx="5" stroke-dasharray="3.97 2.98"/>
+      <text class="dg__label dg__label--next" x="318.8" y="23.5" text-anchor="middle">chiplet</text>
       <path class="dg__arrow dg__arrow--next" d="M318.8 73V42.0"/>
       <path class="dg__head" d="M318.8 36.0l-4 7h8z"/>
+      <rect class="dg__bar" x="2" y="74" width="356" height="28" rx="5"/>
+      <text class="dg__bar-label" x="13" y="92.5">checking &#183; fault tolerance &#183; real-time</text>
       <text class="dg__tag" x="87.5" y="59.0" text-anchor="middle">now</text>
       <text class="dg__tag" x="325.8" y="59.0">next</text>
     </svg></div>
-            <p class="theme-card__text">Architectural and system-level support for the reliability, safety, security and timing predictability of processors, AI accelerators and many-core systems: heterogeneous parallel error detection and run-time security analysis; fault-tolerant AI accelerators; and time-predictable hardware, virtualisation and scheduling for mixed-criticality systems.</p>
+            <p class="theme-card__text">Architectural and system-level support for the reliability, safety, security and timing predictability of processors, AI accelerators and many-core systems: heterogeneous parallel error detection and run-time security analysis; fault-tolerant AI accelerators; and time-predictable hardware, virtualisation and scheduling for real-time and mixed-criticality systems.</p>
             <p class="theme-card__kw">Research topics</p>
             <ul class="theme-card__topics">
               <li><a href="./research.html#area-error-detection">Parallel error detection and security analysis</a></li>
@@ -158,25 +158,25 @@
             <p class="theme-card__label">Direction 02</p>
             <h3 class="theme-card__title">Efficient architecture</h3>
             <div class="theme-card__diagram"><svg class="dg dg--eff" viewBox="0 0 360 106" role="img" aria-labelledby="dg-h-eff">
-      <title id="dg-h-eff">Efficient architecture: pre-execution and co-designed number formats, applied now to in-order cores, NPUs and CGRAs, and next to heterogeneous systems-on-chip.</title>
+      <title id="dg-h-eff">Efficient architecture: runahead execution, prefetching and co-designed number formats, applied now to in-order cores, NPUs and CGRAs, and next to heterogeneous systems-on-chip in which CPUs and NPUs share a memory hierarchy.</title>
       <rect class="dg__box" x="2.0" y="4" width="78.5" height="30" rx="5"/>
       <text class="dg__label" x="41.2" y="23.5" text-anchor="middle">in-order</text>
-      <rect class="dg__box" x="94.5" y="4" width="78.5" height="30" rx="5"/>
-      <text class="dg__label" x="133.8" y="23.5" text-anchor="middle">NPU</text>
-      <rect class="dg__box" x="187.0" y="4" width="78.5" height="30" rx="5"/>
-      <text class="dg__label" x="226.2" y="23.5" text-anchor="middle">CGRA</text>
-      <rect class="dg__box dg__box--next" x="279.5" y="4" width="78.5" height="30" rx="5"/>
-      <text class="dg__label dg__label--next" x="318.8" y="23.5" text-anchor="middle">SoC</text>
-      <rect class="dg__bar" x="2" y="74" width="356" height="28" rx="5"/>
-      <text class="dg__bar-label" x="13" y="92.5">pre-execution &#183; number formats</text>
       <path class="dg__arrow" d="M41.2 73V42.0"/>
       <path class="dg__head" d="M41.2 36.0l-4 7h8z"/>
+      <rect class="dg__box" x="94.5" y="4" width="78.5" height="30" rx="5"/>
+      <text class="dg__label" x="133.8" y="23.5" text-anchor="middle">NPU</text>
       <path class="dg__arrow" d="M133.8 73V42.0"/>
       <path class="dg__head" d="M133.8 36.0l-4 7h8z"/>
+      <rect class="dg__box" x="187.0" y="4" width="78.5" height="30" rx="5"/>
+      <text class="dg__label" x="226.2" y="23.5" text-anchor="middle">CGRA</text>
       <path class="dg__arrow" d="M226.2 73V42.0"/>
       <path class="dg__head" d="M226.2 36.0l-4 7h8z"/>
+      <rect class="dg__box dg__box--next" x="279.5" y="4" width="78.5" height="30" rx="5" stroke-dasharray="3.97 2.98"/>
+      <text class="dg__label dg__label--next" x="318.8" y="23.5" text-anchor="middle">CPU+NPU</text>
       <path class="dg__arrow dg__arrow--next" d="M318.8 73V42.0"/>
       <path class="dg__head" d="M318.8 36.0l-4 7h8z"/>
+      <rect class="dg__bar" x="2" y="74" width="356" height="28" rx="5"/>
+      <text class="dg__bar-label" x="13" y="92.5">runahead &#183; prefetching &#183; number formats</text>
       <text class="dg__tag" x="87.5" y="59.0" text-anchor="middle">now</text>
       <text class="dg__tag" x="325.8" y="59.0">next</text>
     </svg></div>
@@ -197,40 +197,40 @@
             <h3 class="theme-card__title">Design automation</h3>
             <div class="theme-card__diagram"><svg class="dg dg--eda" viewBox="0 0 360 106" role="img" aria-labelledby="dg-h-eda">
       <title id="dg-h-eda">Design automation: LLM agents and accelerated simulation, applied now to RTL generation, verification and debugging, and next to specification and architecture.</title>
-      <rect class="dg__box dg__box--next" x="2.0" y="4" width="53.6" height="30" rx="5"/>
-      <text class="dg__label dg__label--next" x="28.8" y="23.5" text-anchor="middle">spec</text>
-      <rect class="dg__box dg__box--next" x="77.6" y="4" width="53.6" height="30" rx="5"/>
-      <text class="dg__label dg__label--next" x="104.4" y="23.5" text-anchor="middle">arch</text>
-      <rect class="dg__box" x="153.2" y="4" width="53.6" height="30" rx="5"/>
+      <rect class="dg__box dg__box--next" x="2.0" y="4" width="58.4" height="30" rx="5" stroke-dasharray="4.01 3.00"/>
+      <text class="dg__label dg__label--next" x="31.2" y="23.5" text-anchor="middle">spec</text>
+      <path class="dg__arrow dg__arrow--next" d="M31.2 73V42.0"/>
+      <path class="dg__head" d="M31.2 36.0l-4 7h8z"/>
+      <rect class="dg__box dg__box--next" x="76.4" y="4" width="58.4" height="30" rx="5" stroke-dasharray="4.01 3.00"/>
+      <text class="dg__label dg__label--next" x="105.6" y="23.5" text-anchor="middle">arch</text>
+      <path class="dg__arrow dg__arrow--next" d="M105.6 73V42.0"/>
+      <path class="dg__head" d="M105.6 36.0l-4 7h8z"/>
+      <rect class="dg__box" x="150.8" y="4" width="58.4" height="30" rx="5"/>
       <text class="dg__label" x="180.0" y="23.5" text-anchor="middle">RTL</text>
-      <rect class="dg__box" x="228.8" y="4" width="53.6" height="30" rx="5"/>
-      <text class="dg__label" x="255.6" y="23.5" text-anchor="middle">verify</text>
-      <rect class="dg__box" x="304.4" y="4" width="53.6" height="30" rx="5"/>
-      <text class="dg__label" x="331.2" y="23.5" text-anchor="middle">debug</text>
-      <path class="dg__arrow" d="M57.6 19.0H69.6"/>
-      <path class="dg__head" d="M75.6 19.0l-7 -4v8z"/>
-      <path class="dg__arrow" d="M133.2 19.0H145.2"/>
-      <path class="dg__head" d="M151.2 19.0l-7 -4v8z"/>
-      <path class="dg__arrow" d="M208.8 19.0H220.8"/>
-      <path class="dg__head" d="M226.8 19.0l-7 -4v8z"/>
-      <path class="dg__arrow" d="M284.4 19.0H296.4"/>
-      <path class="dg__head" d="M302.4 19.0l-7 -4v8z"/>
-      <rect class="dg__bar" x="2" y="74" width="356" height="28" rx="5"/>
-      <text class="dg__bar-label" x="13" y="92.5">LLM agents &#183; accelerated simulation</text>
-      <path class="dg__arrow dg__arrow--next" d="M28.8 73V42.0"/>
-      <path class="dg__head" d="M28.8 36.0l-4 7h8z"/>
-      <path class="dg__arrow dg__arrow--next" d="M104.4 73V42.0"/>
-      <path class="dg__head" d="M104.4 36.0l-4 7h8z"/>
       <path class="dg__arrow" d="M180.0 73V42.0"/>
       <path class="dg__head" d="M180.0 36.0l-4 7h8z"/>
-      <path class="dg__arrow" d="M255.6 73V42.0"/>
-      <path class="dg__head" d="M255.6 36.0l-4 7h8z"/>
-      <path class="dg__arrow" d="M331.2 73V42.0"/>
-      <path class="dg__head" d="M331.2 36.0l-4 7h8z"/>
-      <text class="dg__tag" x="66.6" y="59.0" text-anchor="middle">next</text>
-      <text class="dg__tag" x="217.8" y="59.0" text-anchor="middle">now</text>
+      <rect class="dg__box" x="225.2" y="4" width="58.4" height="30" rx="5"/>
+      <text class="dg__label" x="254.4" y="23.5" text-anchor="middle">verify</text>
+      <path class="dg__arrow" d="M254.4 73V42.0"/>
+      <path class="dg__head" d="M254.4 36.0l-4 7h8z"/>
+      <rect class="dg__box" x="299.6" y="4" width="58.4" height="30" rx="5"/>
+      <text class="dg__label" x="328.8" y="23.5" text-anchor="middle">debug</text>
+      <path class="dg__arrow" d="M328.8 73V42.0"/>
+      <path class="dg__head" d="M328.8 36.0l-4 7h8z"/>
+      <path class="dg__arrow" d="M61.9 19.0H69.9"/>
+      <path class="dg__head" d="M74.9 19.0l-6 -3.5v7z"/>
+      <path class="dg__arrow" d="M136.3 19.0H144.3"/>
+      <path class="dg__head" d="M149.3 19.0l-6 -3.5v7z"/>
+      <path class="dg__arrow" d="M210.7 19.0H218.7"/>
+      <path class="dg__head" d="M223.7 19.0l-6 -3.5v7z"/>
+      <path class="dg__arrow" d="M285.1 19.0H293.1"/>
+      <path class="dg__head" d="M298.1 19.0l-6 -3.5v7z"/>
+      <rect class="dg__bar" x="2" y="74" width="356" height="28" rx="5"/>
+      <text class="dg__bar-label" x="13" y="92.5">LLM agents &#183; accelerated simulation</text>
+      <text class="dg__tag" x="68.4" y="59.0" text-anchor="middle">next</text>
+      <text class="dg__tag" x="217.2" y="59.0" text-anchor="middle">now</text>
     </svg></div>
-            <p class="theme-card__text">The automation of hardware design and verification: LLM agents grounded in simulation, coverage, assertions and formal feedback; accelerated CPU simulation, fuzzing and FPGA-based debugging; and automated safety assurance, together with methods for safer systems software in Rust.</p>
+            <p class="theme-card__text">The automation of the design, verification and assurance of hardware and systems software: LLMs and LLM agents grounded in compilation, simulation, coverage and assertion feedback; accelerated CPU simulation, fuzzing and FPGA-based debugging; automated safety assurance; and methods for safer systems software in Rust.</p>
             <p class="theme-card__kw">Research topics</p>
             <ul class="theme-card__topics">
               <li><a href="./research.html#area-llm-verification">LLM-aided verification</a></li>
@@ -342,15 +342,14 @@
         <div class="impact__row">
           <dt>Honours</dt>
           <dd>Early Career Award (Overseas), National Natural Science Foundation of China, 2022; ACM SIGBED China
-          Rising Star Award, 2023.</dd>
+          Rising Star Award, 2023; second place, Hack@DAC&nbsp;2026.</dd>
         </div>
         <div class="impact__row">
           <dt>Awards</dt>
           <dd>Co-authored papers received the <strong>Outstanding Paper Award</strong> at RTSS&nbsp;2026
           (<a href="./publications.html#prosabuddy">ProsaBuddy</a>) and the <strong>Best Paper Award</strong> at CODES+ISSS&nbsp;2025
           (<a href="./publications.html#rethinking-cgra-memory">memory-bound CGRAs</a>), and were Best Paper candidates at DAC&nbsp;2026
-          (<a href="./publications.html#chipmodeler">ChipModeler</a>) and CASES&nbsp;2026 (<a href="./publications.html#symnlo">SymNLO</a>);
-          second place at Hack@DAC&nbsp;2026.</dd>
+          (<a href="./publications.html#chipmodeler">ChipModeler</a>) and CASES&nbsp;2026 (<a href="./publications.html#symnlo">SymNLO</a>).</dd>
         </div>
         <div class="impact__row">
           <dt>Venues</dt>
@@ -489,11 +488,12 @@
         <h3 class="bio-short__label">Short biography <span>for talk announcements</span></h3>
         <p>
           Zhe Jiang, Academic Faculty at the School of Integrated Circuits, Southeast University, Nanjing,
-          leads a research group working on dependable and efficient processor and accelerator architectures
-          and on the automation of hardware design and verification. After receiving a PhD from
+          leads a research group working on dependable, efficient and real-time processor and accelerator
+          architectures and on the automation of design, verification and assurance for hardware and systems
+          software. After receiving a PhD from
           the University of York, Zhe Jiang was a safety architect on Renesas ASIL-D automotive
           microcontrollers, a design engineer on Arm Neoverse server compute subsystems and a postdoctoral
-          researcher in the Computer Architecture Group at the University of Cambridge. This research has
+          researcher in the Computer Architecture Group at the University of Cambridge. The group's research has
           appeared at MICRO, DAC and ICCAD, with a paper to appear at HPCA&nbsp;2027, and co-authored papers
           have received awards at CODES+ISSS&nbsp;2025 and RTSS&nbsp;2026. Zhe Jiang received the ACM SIGBED
           China Rising Star Award in 2023 and has served on the programme committees of ISCA&nbsp;2026 and

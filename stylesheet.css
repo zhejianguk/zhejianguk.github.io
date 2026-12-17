@@ -517,7 +517,7 @@ ul, ol { margin: 0; padding: 0; }
 }
 /* Wide screens: share row tracks across the three cards (CSS subgrid), so
    labels, titles, the evidence rows and the links line up from card to card. */
-@media (min-width: 981px) {
+@media (min-width: 1101px) {
   @supports (grid-template-rows: subgrid) {
     .theme-grid { grid-template-rows: repeat(7, auto); row-gap: 0; }
     .theme-card { display: grid; grid-row: span 7; grid-template-rows: subgrid; }
@@ -583,15 +583,22 @@ ul, ol { margin: 0; padding: 0; }
    Colours come from the direction (--c, --c-bg), so dark mode follows. */
 .dg { display: block; width: 100%; height: auto; overflow: visible; font-family: var(--font-mono); }
 .dg__box { fill: var(--c-bg); stroke: var(--c); stroke-width: 1.6; }
-.dg__box--next { fill: var(--bg-raised); stroke-dasharray: 4 3; }
-.dg__label { fill: var(--ink); font-size: 13px; font-weight: 500; }
+.dg__box--next { fill: var(--bg-raised); }   /* dashes set per box, so that they close evenly */
+.dg__label { fill: var(--ink); font-size: 13px; font-weight: 600; }
 .dg__label--next { fill: var(--ink-2); }
 .dg__arrow { fill: none; stroke: var(--c); stroke-width: 1.6; }
-.dg__arrow--next { stroke-dasharray: 4 3; }
+.dg__arrow--next { stroke-dasharray: 5 4; }
 .dg__head { fill: var(--c); }
 .dg__bar { fill: var(--bg-soft); stroke: var(--rule-2); stroke-width: 1.2; }
-.dg__bar-label { fill: var(--ink-2); font-size: 12.5px; }
-.dg__tag { fill: var(--ink-3); font-size: 12px; }
+.dg__bar-label { fill: var(--ink-2); font-size: 13px; }
+.dg__tag { fill: var(--ink-3); font-size: 12.5px; }
+.dg__arrow--ink { stroke: var(--ink-3); }
+.dg__head--ink { fill: var(--ink-3); }
+.dg-c--dep { --c: var(--dep); --c-bg: var(--dep-bg); }
+.dg-c--eff { --c: var(--eff); --c-bg: var(--eff-bg); }
+.dg-c--eda { --c: var(--eda); --c-bg: var(--eda-bg); }
+/* In dark mode --bg-soft is barely lighter than a card, so the bar takes its own tone. */
+@media (prefers-color-scheme: dark) { .dg__bar { fill: #23272e; } }
 .theme-section__diagram { max-width: 420px; margin: -2px 0 28px 80px; }
 
 /* ---------- Selected publications (home) ------------------------------ */
@@ -809,7 +816,7 @@ a.theme-chip--eda:hover { color: var(--eda); }
   padding: 22px 22px 22px;
   border-radius: var(--radius);
   border: 1px solid var(--rule);
-  background: var(--bg-soft);
+  background: var(--bg-raised);
 }
 .concept__where {
   font-family: var(--font-sans);
@@ -819,66 +826,22 @@ a.theme-chip--eda:hover { color: var(--eda); }
   margin-bottom: 12px;
 }
 .concept__where span { font-weight: 500; color: var(--ink-3); font-size: 0.82rem; margin-left: 6px; }
-/* The primary computation: an outlined block, drawn heavier than its companions. */
-.concept__primary {
-  font-family: var(--font-sans);
-  font-size: 0.9rem;
-  font-weight: 600;
-  line-height: 1.45;
-  color: var(--ink);
-  background: var(--bg-raised);
-  border: 1.5px solid var(--ink);
-  border-radius: 6px;
-  padding: 11px 14px;
-  position: relative;
-  text-wrap: balance;
-}
-/* Two panels side by side: share row tracks so both primary blocks have the
-   same height and the companion rows line up across the figure. */
-@media (min-width: 821px) {
-  @supports (grid-template-rows: subgrid) {
-    .concept__grid { grid-template-rows: repeat(3, auto); row-gap: 0; }
-    .concept__panel { display: grid; grid-row: span 3; grid-template-rows: subgrid; }
-    .concept__primary { display: flex; align-items: center; }
-  }
-}
-/* Companion engines hang off the primary block on a tree connector that
-   ends at the last branch. Each is tinted with the theme it belongs to. */
-.concept__companions { --line: color-mix(in srgb, var(--ink-3) 60%, transparent); list-style: none; margin: 0 0 0 18px; padding: 0; }
-.concept__companions li { position: relative; padding: 8px 0 0 20px; }
-.concept__companions li::before {          /* vertical rail */
+/* Key: the research direction of each engine, linked to its section. */
+.concept__key { display: flex; flex-wrap: wrap; gap: 4px 20px; margin: 14px 0 0; font-family: var(--font-sans); font-size: 0.86rem; line-height: 1.5; }
+.concept__key-item { display: inline-flex; align-items: center; gap: 8px; color: var(--ink-2); }
+.concept__key-item::before {
   content: "";
-  position: absolute;
-  left: 0; top: 0; bottom: 0;
-  border-left: 1px solid var(--line);
+  flex: none;
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+  background: var(--c-bg);
+  border: 1.5px solid var(--c);
 }
-.concept__companions li:last-child::before { bottom: auto; height: 29px; }
-.concept__companions li::after {           /* branch */
-  content: "";
-  position: absolute;
-  left: 0; top: 28px;
-  width: 16px;
-  border-top: 1px solid var(--line);
-}
-.concept__companions a {
-  --c: var(--ink-3);
-  display: block;
-  font-family: var(--font-sans);
-  font-size: 0.88rem;
-  line-height: 1.45;
-  color: var(--ink-2);
-  background: var(--bg-raised);
-  border: 1px solid var(--rule);
-  border-left: 3px solid var(--c);
-  border-radius: 5px;
-  padding: 9px 12px;
-  transition: border-color .15s, color .15s;
-}
-.concept__companions .concept__link--dep { --c: var(--dep); }
-.concept__companions .concept__link--eff { --c: var(--eff); }
-.concept__companions .concept__link--eda { --c: var(--eda); }
-.concept__companions a:hover { text-decoration: none; border-color: var(--rule-2); border-left-color: var(--c); color: var(--ink); }
-.concept__companions strong { color: var(--ink); }
+.concept__key-item--dep { --c: var(--dep); --c-bg: var(--dep-bg); }
+.concept__key-item--eff { --c: var(--eff); --c-bg: var(--eff-bg); }
+.concept__key-item--eda { --c: var(--eda); --c-bg: var(--eda-bg); }
+.concept__key-item:hover { color: var(--ink); }
 .concept figcaption { margin-top: 14px; font-size: 0.95rem; color: var(--ink-3); font-style: italic; max-width: var(--measure); }
 
 .theme-index {
@@ -992,6 +955,9 @@ a.theme-chip--eda:hover { color: var(--eda); }
 .connect { margin: 0 0 34px; }
 .connect--beyond { margin: 56px 0 0; }
 .connect p { max-width: var(--measure); margin: 0; font-size: 1.04rem; line-height: 1.65; color: var(--ink); }
+.connect__figure { margin: 26px 0 0; }
+.connect__diagram { max-width: 420px; }
+.connect__figure figcaption { margin-top: 12px; font-size: 0.95rem; color: var(--ink-3); font-style: italic; max-width: var(--measure); }
 
 .open-q { margin: 22px 0 0; padding: 14px 18px 15px; border-radius: 6px; border-left: 3px solid var(--c); background: var(--c-bg); }
 .open-q__label {
@@ -1369,20 +1335,21 @@ html:has(.page--pubs) { --filter-h: 92px; scroll-padding-top: calc(var(--mast-h)
 
 /* ---------- Responsive ------------------------------------------------- */
 @media (max-width: 1100px) {
+  .theme-grid { grid-template-columns: 1fr; gap: 16px; }
   .hero { grid-template-columns: minmax(0, 1fr) 188px; gap: 44px; }
   .hero__photo img { width: 188px; height: 188px; }
 }
 
 @media (max-width: 980px) {
-  .theme-grid { grid-template-columns: 1fr; gap: 16px; }
   .outlook__list { grid-template-columns: 1fr; gap: 18px; }
   .principles { grid-template-columns: 1fr; gap: 18px; }
   .group-list { grid-template-columns: 1fr; }
 }
 
-/* Tablet: each theme card reads in two columns, the outcome and mechanism on
-   the left and the evidence on the right, instead of one very wide column. */
-@media (min-width: 601px) and (max-width: 980px) {
+/* Tablet and narrow desktop: each theme card reads in two columns, the outcome,
+   diagram and mechanism on the left and the evidence on the right, instead of
+   one very wide column. */
+@media (min-width: 601px) and (max-width: 1100px) {
   .theme-card {
     display: grid;
     grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
@@ -1397,7 +1364,9 @@ html:has(.page--pubs) { --filter-h: 92px; scroll-padding-top: calc(var(--mast-h)
   .theme-card__links { grid-column: 1 / -1; grid-row: 5; margin-top: 8px; justify-content: flex-start; gap: 6px 24px; }
   .theme-card__kw    { grid-column: 2; grid-row: 1; align-self: end; margin: 0 0 10px; padding-top: 0; border-top: 0; }
   .theme-card__topics { grid-column: 2; grid-row: 2 / span 3; align-self: start; margin: 0; }
+}
 
+@media (min-width: 601px) and (max-width: 980px) {
   /* Principles: the number and name on the left, the text beside the name,
      instead of three full-width paragraphs of 100+ characters a line. */
   .principle { display: grid; grid-template-columns: minmax(0, 12.5rem) minmax(0, 1fr); column-gap: 28px; align-items: baseline; }
