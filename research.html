@@ -63,8 +63,8 @@
           For four decades, computers became faster largely because transistors did. Today performance
           comes from parallelism and specialisation (wider out-of-order cores, many-core SoCs and AI
           accelerators), and these machines are increasingly designed with the help of AI. The cost of
-          trusting them grows with them. Hyperscalers report <a href="https://doi.org/10.1145/3458336.3465297" rel="noopener">a
-          few cores in every several thousand machines</a> that silently corrupt data; the highest
+          trusting them grows with them. Hyperscalers report that <a href="https://doi.org/10.1145/3458336.3465297" rel="noopener">a
+          few cores in every several thousand machines</a> silently corrupt data; the highest
           automotive safety levels are still met largely by dual-core lockstep; and in the
           <a href="https://blogs.sw.siemens.com/verificationhorizons/2026/09/08/the-2026-functional-verification-study/" rel="noopener">2026
           Wilson Research Group study</a>, only 5% of IC/ASIC projects reported first-silicon success,
@@ -181,19 +181,19 @@
           <div class="pi">
             <div class="pi__item"><h3 class="pi__label">The problem</h3><p>Dual-core lockstep, still the standard route to the highest automotive safety levels, runs a second identical core in step with the first. It doubles area and power, binds cores into fixed pairs, and is blind to software-level violations such as memory-safety attacks, which both copies execute identically.</p></div>
             <div class="pi__item"><h3 class="pi__label">The insight</h3><p>Checking a computation is cheaper than producing it. Given a segment's starting registers and logged load values, a simple in-order core can replay it without speculation; several such cores, each on its own segment, keep pace with one wide core.</p></div>
-            <div class="pi__item pi__item--new"><h3 class="pi__label">What is new</h3><p>That a simple core can check a complex one has been known since the late 1990s, and that several small cores, each replaying its own segment, can keep pace with a wide one was shown by Sam Ainsworth and Timothy Jones at Cambridge. What has kept both ideas out of products is everything around the core: logging at commit without slowing a wide pipeline, privileged code, traps and page faults, operating-system scheduling, and accelerators that are not processors. That is where our work sits.</p></div>
+            <div class="pi__item pi__item--new"><h3 class="pi__label">What is new</h3><p>That a simple core can check a complex one has been known since DIVA (Austin, 1999), and Sam Ainsworth and Timothy Jones at Cambridge showed in simulation that several small cores, each replaying its own segment, can keep pace with a wide one. Taking either idea into products depends on everything around the core: logging at commit without slowing a wide pipeline, privileged code, traps and page faults, operating-system scheduling, and accelerators that are not processors. That is where our work sits.</p></div>
           </div>
           <h3 class="subhead">How we pursue it</h3>
           <ol class="mechs">
           <li class="mech">
             <h4 class="mech__title">Segment-parallel checking on real out-of-order RTL</h4>
-            <p class="mech__text">The first full-RTL implementation for a mature out-of-order superscalar core, integrated into an open-source SoC and co-designed across microarchitecture, ISA, operating system and programming model, so that the core itself changes only lightly.</p>
-            <p class="mech__evidence"><span class="mech__figure">Microsecond-level detection latency</span> <a class="cite" href="./publications.html#meek">MEEK<span>DAC&nbsp;2025</span></a></p>
+            <p class="mech__text">The first full-RTL implementation for a mature out-of-order superscalar core (BOOM), integrated into an open-source SoC and co-designed across microarchitecture, ISA, operating system and programming model, so that the core itself changes only lightly.</p>
+            <p class="mech__evidence"><span class="mech__figure">Four checker cores: 1.4% (SPEC) and 4.4% (PARSEC) geometric-mean slowdown, 25.8% area overhead; detection in under 1&nbsp;&micro;s on average</span> <a class="cite" href="./publications.html#meek">MEEK<span>DAC&nbsp;2025</span></a></p>
           </li>
           <li class="mech">
             <h4 class="mech__title">Protection of privileged execution</h4>
             <p class="mech__text">Extending checking to privileged code exposes costly traps, lock contention with the main core and even deadlock. A redesigned checking pipeline protects all privilege levels under full-system Linux.</p>
-            <p class="mech__evidence"><span class="mech__figure">About 2% slowdown (geometric mean); prototype taped out in 28&nbsp;nm</span> <a class="cite" href="./publications.html#peek">PEEK<span>MICRO&nbsp;2026</span></a></p>
+            <p class="mech__evidence"><span class="mech__figure">About 2% geometric-mean slowdown across SPECint, PARSEC and MiBench; prototype taped out in 28&nbsp;nm</span> <a class="cite" href="./publications.html#peek">PEEK<span>MICRO&nbsp;2026</span></a></p>
           </li>
           <li class="mech">
             <h4 class="mech__title">Checking as a schedulable resource</h4>
@@ -208,7 +208,7 @@
           <li class="mech">
             <h4 class="mech__title">Fault tolerance for NPUs</h4>
             <p class="mech__text">Vulnerability is uneven across an NPU's datapaths and inference stages, and the nonlinear block scaling of block floating-point defeats conventional end-to-end checks. We guard each stage of the inference pipeline against its dominant failure modes, and protect the mantissa and shared-exponent paths of block floating-point datapaths separately.</p>
-            <p class="mech__evidence"><span class="mech__figure">Sub-microsecond detection and correction at a 1.04&times; slowdown; near dual-modular-redundancy reliability at 3.55% overhead</span> <a class="cite" href="./publications.html#strix">Strix<span>DAC&nbsp;2026</span></a> <a class="cite" href="./publications.html#reliable-bfp-npu">Reliable BFP NPU<span>DAC&nbsp;2026</span></a></p>
+            <p class="mech__evidence"><span class="mech__figure">Sub-microsecond detection and correction at a 1.04&times; slowdown; reliability close to dual modular redundancy at a 3.55% performance overhead and under 2% area</span> <a class="cite" href="./publications.html#strix">Strix<span>DAC&nbsp;2026</span></a> <a class="cite" href="./publications.html#reliable-bfp-npu">Reliable BFP NPU<span>DAC&nbsp;2026</span></a></p>
           </li>
           </ol>
         <p class="theme-section__foundations"><span>Foundations.</span> This theme grows out of a decade of work on time-predictable many-core systems: hardware hypervisors and I/O virtualisation (<a href="./publications.html#bluevisor">BlueVisor</a>, <a href="./publications.html#blueio">BlueIO</a>), real-time interconnect and memory (<a href="./publications.html#axi-icrt">AXI-ICRT</a>, <a href="./publications.html#bluescale">BlueScale</a>) and resilient mixed-criticality architectures (<a href="./publications.html#hiart-mcs">HIART-MCS</a>), together with the scheduling theory that makes such systems analysable.</p>
@@ -238,16 +238,16 @@
         </header>
         <div class="theme-section__body">
           <div class="pi">
-            <div class="pi__item"><h3 class="pi__label">The problem</h3><p>Sparse, irregular and LLM workloads are bound by memory rather than arithmetic. Out-of-order cores hide some of the latency at a high cost in area and power, while the scalar in-order cores, NPUs and CGRAs common in embedded and edge systems simply stall. Narrow number formats save bandwidth and energy, but they lose accuracy and change how hardware errors must be detected.</p></div>
+            <div class="pi__item"><h3 class="pi__label">The problem</h3><p>Sparse and irregular workloads, and LLM decoding, are bound by memory rather than arithmetic. Out-of-order cores hide some of the latency at a high cost in area and power, while the scalar in-order cores, NPUs and CGRAs common in embedded and edge systems simply stall. Narrow number formats save bandwidth and energy, but they lose accuracy and change how hardware errors must be detected.</p></div>
             <div class="pi__item"><h3 class="pi__label">The insight</h3><p>Latency tolerance need not come from out-of-order complexity. A computation already encodes the addresses it will need next; pre-executing it, in the stall shadow or on a small decoupled sub-thread, turns a simple core, an NPU or a CGRA into its own prefetcher. Precision, likewise, is cheapest when a number format and its datapath are designed together.</p></div>
-            <div class="pi__item pi__item--new"><h3 class="pi__label">What is new</h3><p>Runahead has been developed mainly for out-of-order cores, and block floating-point largely for linear layers. We bring runahead to engines without out-of-order machinery (scalar in-order cores, NPUs and CGRAs), carry block floating-point into nonlinear operators, and design number formats together with the checks that keep them reliable.</p></div>
+            <div class="pi__item pi__item--new"><h3 class="pi__label">What is new</h3><p>Runahead was first proposed for a scalar in-order pipeline (Dundas and Mudge, 1997), but its later forms target superscalar cores, most of them out-of-order; block floating-point has served mainly linear layers. We build runahead into scalar in-order cores across the full stack, extend it to NPUs and CGRAs, carry block floating-point into nonlinear operators, and design number formats together with the checks that keep them reliable.</p></div>
           </div>
           <h3 class="subhead">How we pursue it</h3>
           <ol class="mechs">
           <li class="mech">
             <h4 class="mech__title">Runahead for scalar in-order cores</h4>
             <p class="mech__text">A full-stack design spanning SoC, ISA, operating system and programming model brings runahead to scalar in-order cores, with an adaptive mechanism that limits the cache contention they suffer.</p>
-            <p class="mech__evidence"><span class="mech__figure">93.5% of a two-wide out-of-order core's performance at under 5% area and power</span> <a class="cite" href="./publications.html#mere">MERE<span>CODES+ISSS&nbsp;2025</span></a></p>
+            <p class="mech__evidence"><span class="mech__figure">93.5% of a two-wide out-of-order core's performance, for 4.8% extra area and 3.8% extra power</span> <a class="cite" href="./publications.html#mere">MERE<span>CODES+ISSS&nbsp;2025</span></a></p>
           </li>
           <li class="mech">
             <h4 class="mech__title">Runahead for NPUs</h4>
@@ -256,8 +256,8 @@
           </li>
           <li class="mech">
             <h4 class="mech__title">Runahead for reconfigurable arrays</h4>
-            <p class="mech__text">When irregular data spill out of the scratchpad, a CGRA's utilisation can fall below 1.5%. A cache, CGRA-specific runahead and cache reconfiguration recover scratchpad-only performance with 1.27% of its storage.</p>
-            <p class="mech__evidence"><span class="mech__figure">3.04&times; average speedup from runahead; Best Paper, CODES+ISSS&nbsp;2025</span> <a class="cite" href="./publications.html#rethinking-cgra-memory">Memory-bound CGRAs<span>CODES+ISSS&nbsp;2025</span></a></p>
+            <p class="mech__text">When irregular data spill out of the scratchpad, a CGRA's utilisation can fall below 1.5%. A small cache beside the scratchpad matches scratchpad-only performance with 1.27% of its storage, and CGRA-specific runahead and cache reconfiguration speed it up further.</p>
+            <p class="mech__evidence"><span class="mech__figure">Runahead: 3.04&times; average speedup (up to 6.91&times;) over cache and scratchpad alone; Best Paper, CODES+ISSS&nbsp;2025</span> <a class="cite" href="./publications.html#rethinking-cgra-memory">Memory-bound CGRAs<span>CODES+ISSS&nbsp;2025</span></a></p>
           </li>
           <li class="mech">
             <h4 class="mech__title">Block floating-point, end to end</h4>
@@ -290,7 +290,7 @@
         </header>
         <div class="theme-section__body">
           <div class="pi">
-            <div class="pi__item"><h3 class="pi__label">The problem</h3><p>Verification already takes the largest share of chip-development effort, and AI-generated RTL will add hardware to be checked faster than the capacity to check it.</p></div>
+            <div class="pi__item"><h3 class="pi__label">The problem</h3><p>Verification already takes the largest share of chip-development effort, and AI-generated RTL is likely to add hardware to be checked faster than the capacity to check it.</p></div>
             <div class="pi__item"><h3 class="pi__label">The insight</h3><p>Generation is cheap; evidence is scarce. Agents should be organised around the tools that produce evidence (simulators, coverage, assertions and golden models), and those tools must themselves become faster and more parallel.</p></div>
             <div class="pi__item pi__item--new"><h3 class="pi__label">What is new</h3><p>Most work on LLMs for hardware asks whether a model can write RTL. We also ask whether it can produce the evidence that RTL is correct (testbenches, assertions, reference models and diagnoses), we train generators on that evidence, and we make the simulators and fuzzers that produce it faster.</p></div>
           </div>
@@ -299,12 +299,12 @@
           <li class="mech">
             <h4 class="mech__title">Debugging and repair grounded in feedback</h4>
             <p class="mech__text">Language models iterate with compilers and simulators instead of answering once. A specialised model resolves SystemVerilog assertion failures, and a dual-agent design keeps long debugging sessions on track.</p>
-            <p class="mech__evidence"><span class="mech__figure">93% of syntax and 78% of functional bugs fixed; 88.54% pass@1 on assertion failures, up to 11.97 points above o1-preview</span> <a class="cite" href="./publications.html#meic">MEIC<span>ICCAD&nbsp;2024</span></a> <a class="cite" href="./publications.html#assertsolver">AssertSolver<span>DAC&nbsp;2025</span></a> <a class="cite" href="./publications.html#rtl-debug-dual-agent">Dual-agent RTL debugging<span>ICCAD&nbsp;2026</span></a></p>
+            <p class="mech__evidence"><span class="mech__figure">93% of syntax and 78% of functional bugs fixed; 88.54% pass@1 on assertion failures, 11.97 points above o1-preview</span> <a class="cite" href="./publications.html#meic">MEIC<span>ICCAD&nbsp;2024</span></a> <a class="cite" href="./publications.html#assertsolver">AssertSolver<span>DAC&nbsp;2025</span></a> <a class="cite" href="./publications.html#rtl-debug-dual-agent">Dual-agent RTL debugging<span>ICCAD&nbsp;2026</span></a></p>
           </li>
           <li class="mech">
             <h4 class="mech__title">Verification environments built automatically</h4>
             <p class="mech__text">UVM testbenches are generated from specifications and refined by coverage, from single modules to subsystems with protocol-correct bus agents. With collaborators, we also generate reference models and coverage-driven tests.</p>
-            <p class="mech__evidence"><span class="mech__figure">95.65% average code coverage on subsystem-level designs; days of manual UVM work reduced to a 4.5-hour run</span> <a class="cite" href="./publications.html#uvmarvel">UVMarvel<span>DAC&nbsp;2026</span></a> <a class="cite" href="./publications.html#uvm2">UVM²<span>ICCAD&nbsp;2025</span></a> <a class="cite" href="./publications.html#chipmodeler">ChipModeler<span>DAC&nbsp;2026</span></a> <a class="cite" href="./publications.html#chattest">ChatTest<span>DATE&nbsp;2026</span></a></p>
+            <p class="mech__evidence"><span class="mech__figure">95.65% average code coverage on subsystem-level designs; 90% coverage in 4.5 hours, about 20&times; faster than manual verification</span> <a class="cite" href="./publications.html#uvmarvel">UVMarvel<span>DAC&nbsp;2026</span></a> <a class="cite" href="./publications.html#uvm2">UVM²<span>ICCAD&nbsp;2025</span></a> <a class="cite" href="./publications.html#chipmodeler">ChipModeler<span>DAC&nbsp;2026</span></a> <a class="cite" href="./publications.html#chattest">ChatTest<span>DATE&nbsp;2026</span></a></p>
           </li>
           <li class="mech">
             <h4 class="mech__title">Parallel CPU verification</h4>
@@ -312,9 +312,9 @@
             <p class="mech__evidence"><span class="mech__figure">FPGA debugging 32.88&times; faster than the DESSERT framework on BOOM</span> <a class="cite" href="./publications.html#iss-guided-dut-parallelism">ISS-guided DUT parallelism<span>HPCA&nbsp;2027</span></a> <a class="cite" href="./publications.html#cpu-fuzzing-coordination">Coordinated CPU fuzzing<span>DAC&nbsp;2026</span></a> <a class="cite" href="./publications.html#prelude">Prelude<span>DAC&nbsp;2026</span></a></p>
           </li>
           <li class="mech">
-            <h4 class="mech__title">Evidence as training signal</h4>
-            <p class="mech__text">Verification outcomes become training signal: Verilog generators are aligned with testbench results, and an assertion-repair model learns from its own wrong answers on hard cases. Beyond hardware, the same loop repairs undefined behaviour in Rust.</p>
-            <p class="mech__evidence"><span class="mech__figure">About 92% of Rust repairs semantically correct</span> <a class="cite" href="./publications.html#verilog-rl-testbench-feedback">Verilog LLM with testbench feedback<span>DAC&nbsp;2026</span></a> <a class="cite" href="./publications.html#assertsolver">AssertSolver<span>DAC&nbsp;2025</span></a> <a class="cite" href="./publications.html#akirarust">AkiraRust<span>DAC&nbsp;2026</span></a></p>
+            <h4 class="mech__title">Evidence as the signal, in hardware and beyond</h4>
+            <p class="mech__text">Verification outcomes become training signal: Verilog generators are aligned with testbench results, and an assertion-repair model learns from its own wrong answers on hard cases. Beyond hardware, the same feedback, used at inference time, steers agents that repair undefined behaviour in Rust and that write machine-checked schedulability proofs.</p>
+            <p class="mech__evidence"><span class="mech__figure">17 of 24 schedulability lemmas proved in Prosa, against 3 for the strongest baselines (Outstanding Paper, RTSS&nbsp;2026); about 92% of Rust repairs semantically correct</span> <a class="cite" href="./publications.html#verilog-rl-testbench-feedback">Verilog LLM with testbench feedback<span>DAC&nbsp;2026</span></a> <a class="cite" href="./publications.html#assertsolver">AssertSolver<span>DAC&nbsp;2025</span></a> <a class="cite" href="./publications.html#akirarust">AkiraRust<span>DAC&nbsp;2026</span></a> <a class="cite" href="./publications.html#prosabuddy">ProsaBuddy<span>RTSS&nbsp;2026</span></a></p>
           </li>
           </ol>
           <div class="open-q">

@@ -1187,6 +1187,29 @@ html:has(.page--pubs) { --filter-h: 92px; scroll-padding-top: calc(var(--mast-h)
 }
 .pub-empty p { margin: 0 0 14px; }
 .pub-empty[hidden] { display: none; }
+/* Phones and tablets: the filter bar scrolls away, and this brings it back. */
+.to-filters {
+  position: fixed;
+  right: 16px;
+  bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+  z-index: 30;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 9px 16px;
+  border: 1px solid var(--ctl-br);
+  border-radius: 999px;
+  background: var(--bg-raised);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 0.86rem;
+  font-weight: 600;
+  line-height: 1.2;
+  box-shadow: var(--shadow);
+  cursor: pointer;
+}
+.to-filters:hover { border-color: var(--ink-3); }
+.to-filters[hidden] { display: none; }
 .topic-block__count { margin-left: 2px; font-family: var(--font-mono); font-size: 0.76rem; font-weight: 500; color: var(--ink-3); white-space: nowrap; }
 /* Within a theme's own section, each paper's theme chip would only repeat the heading. */
 #topic-view .pub__meta .theme-chip { display: none; }
@@ -1524,7 +1547,7 @@ html:has(.page--pubs) { --filter-h: 92px; scroll-padding-top: calc(var(--mast-h)
     --news: #a5261d; --news-bg: #fdf4f3; --news-br: #f1cdc9;
     --mast-h: 0px; --filter-h: 0px;
   }
-  .masthead, .skip-link, .pub-filter, .year-nav, .topic-nav, .hero__links, .site-footer__nav,
+  .masthead, .skip-link, .pub-filter, .year-nav, .topic-nav, .to-filters, .hero__links, .site-footer__nav,
   .theme-index, .group-jump { display: none !important; }
   body { font-size: 10.5pt; color: #000; background: #fff; }
   a { color: inherit; }

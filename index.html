@@ -70,12 +70,11 @@
         <p class="hero__lead">
           Performance now comes from parallelism and specialisation, and chips are increasingly designed
           with the help of AI. Assurance has not kept pace: lockstep still duplicates every core it
-          protects, and verification, already the largest share of chip-development effort, must now keep
-          up with AI-assisted design. My group starts from a simple premise: <strong>checking should be
-          cheaper than computing</strong>, and should scale in the same way, through parallelism. In
-          silicon, small engines run beside a computation, behind it to check what it has committed or
-          ahead of it to fetch what it will need. In the design flow, CPU simulation and fuzzing run in
-          parallel, and AI agents are judged by evidence rather than plausibility.
+          protects, and verification already takes the largest share of chip-development effort. My group
+          starts from a simple premise: <strong>checking should be cheaper than computing</strong>, and
+          should scale in the same way, through parallelism. Small engines run beside a computation, behind
+          it to check or ahead of it to prefetch, and AI agents in the design flow are judged by evidence.
+          The long-term aim is machines designed to be checked.
         </p>
 
         <p class="hero__context">
@@ -105,18 +104,16 @@
         <p class="eyebrow">Research</p>
         <h2 class="section__title" id="research-title">One premise, three themes</h2>
         <p class="section__intro">
-          Three building blocks recur. Small engines run beside a computation, off its critical path,
-          trailing it to check what it has committed or leading it to fetch what it will need.
-          Architectural state is the interface through which a machine is checked, in silicon or in
-          simulation. And every automated step is judged by executable evidence. The long-term aim is
-          machines designed to be checked.
+          Three principles run through all three themes: decouple checking and pre-execution from the
+          computation they serve; anchor checking at architectural state, in silicon and in simulation; and
+          close the loop with executable evidence, trusting automation only as far as that evidence supports it.
         </p>
       </header>
       <div class="theme-grid">
           <article class="theme-card theme-card--dep">
             <p class="theme-card__label">Dependable architecture</p>
             <h3 class="theme-card__title">Processors that check themselves</h3>
-            <p class="theme-card__text">Small checker cores replay logged segments of a wide out-of-order core's execution in parallel, instead of duplicating the core. The same commit stream feeds small security-analysis engines, and NPUs are protected stage by stage.</p>
+            <p class="theme-card__text">We take parallel error detection, in which small checker cores replay logged segments of a wide out-of-order core's execution, from simulation to full RTL, privileged code and silicon. The same commit stream feeds small security-analysis engines, and NPUs are protected stage by stage.</p>
             <p class="theme-card__kw">Evidence</p>
             <p class="theme-card__proof">Privileged error detection under full-system Linux at about 2% slowdown, with a prototype taped out in 28&nbsp;nm.</p>
             <p class="theme-card__links">
@@ -140,7 +137,7 @@
             <h3 class="theme-card__title">Verification at the speed of design</h3>
             <p class="theme-card__text">LLM agents generate, debug and verify RTL inside loops of simulation, coverage and assertions. Simulator-guided parallelism and coordinated fuzzing accelerate CPU verification.</p>
             <p class="theme-card__kw">Evidence</p>
-            <p class="theme-card__proof">Subsystem-level UVM testbenches generated automatically at 95.65% average code coverage, reducing days of manual effort to a 4.5-hour run.</p>
+            <p class="theme-card__proof">Automatically generated subsystem-level UVM testbenches reach 95.65% average code coverage, and 90% coverage in 4.5 hours, about 20 times faster than manual verification.</p>
             <p class="theme-card__links">
               <a class="theme-card__more" href="./research.html#design-automation">The theme in depth <span aria-hidden="true">&rarr;</span></a>
               <a class="theme-card__papers-link" href="./publications.html#theme-eda">32 papers</a>
@@ -231,7 +228,7 @@
         </div>
         <div class="impact__row">
           <dt>Industry</dt>
-          <dd>Member of the teams that delivered Arm Neoverse many-core server SoCs (<em>Genesis</em>, 5&nbsp;nm; <em>Bravo</em>, 3&nbsp;nm)
+          <dd>Member of the teams that delivered Arm Neoverse compute subsystems for many-core server SoCs (<em>Genesis</em>, 5&nbsp;nm; <em>Bravo</em>, 3&nbsp;nm)
           and the Renesas RH850/U2A16 automotive MCU (28&nbsp;nm); see <a href="#bio">career</a>.</dd>
         </div>
         <div class="impact__row">
@@ -263,10 +260,8 @@
         <p class="callout__badge">Recruiting</p>
         <h2 class="callout__title" id="join-title">Join the group</h2>
         <p>
-          The group is recruiting PhD and Master's students for <strong>2027</strong> entry (Master's
-          students ideally starting from the final year of their undergraduate degree), together with
-          research assistants, postdoctoral fellows and hardware/software engineers for <strong>2026</strong>,
-          in three areas:
+          The group is recruiting PhD and Master's students for <strong>2027</strong> entry, together with
+          research assistants, postdoctoral fellows and hardware/software engineers, in three areas:
         </p>
         <ul class="callout__list">
           <li><a href="./research.html#dependable">Dependable architectures</a> for out-of-order CPUs, NPUs and SoCs,
@@ -278,7 +273,8 @@
         </ul>
         <p class="callout__contact">
           To apply, email me at <a href="mailto:zhejiang.arch@gmail.com">zhejiang.arch@gmail.com</a> with a CV and a brief statement of
-          research interests. The <a href="./group.html">group page</a> shows what current members work on.
+          research interests. Prospective Master's students are welcome to join as final-year
+          undergraduates. The <a href="./group.html">group page</a> shows what current members work on.
         </p>
       </div>
     </section>
@@ -357,7 +353,7 @@
             <a href="https://en.wikipedia.org/wiki/Automotive_Safety_Integrity_Level" rel="noopener">ASIL</a>-D
             microcontrollers for Bosch's and Denso's ECUs, including
             <a href="https://www.renesas.com/in/en/products/microcontrollers-microprocessors/rh850-automotive-mcus/rh850u2a16-automotive-microcontrollers-features-four-400mhz-cpu-cores-dual-core-lock-step-structure-coming-soon" rel="noopener">RH850/U2A16 (28&nbsp;nm)</a>,
-            <a href="https://www.renesas.com/us/en/about/press-room/renesas-electronics-accelerates-automotive-ecu-integration-worlds-first-28nm-cross-domain-flash-mcu" rel="noopener">the world's first 28&nbsp;nm cross-domain MCU featuring virtualisation</a>.
+            <a href="https://www.renesas.com/us/en/about/press-room/renesas-electronics-accelerates-automotive-ecu-integration-worlds-first-28nm-cross-domain-flash-mcu" rel="noopener">the world's first 28&nbsp;nm cross-domain flash MCU featuring virtualisation</a>.
           </p>
         </li>
 
@@ -387,10 +383,11 @@
           leading a group that works on assurance that scales with performance: dependable and efficient
           processor and accelerator architecture, and AI-assisted hardware design and verification. Before
           joining Southeast University, Zhe was a postdoctoral researcher in the Computer Architecture Group at
-          the University of Cambridge, a design engineer on Arm Neoverse server SoCs and a safety architect on
-          Renesas ASIL-D automotive microcontrollers, and received a PhD from the University of York. The work
-          has appeared at MICRO, HPCA, DAC and ICCAD, with paper awards at CODES+ISSS&nbsp;2025 and
-          RTSS&nbsp;2026, and Zhe has served on the programme committees of ISCA&nbsp;2026 and HPCA&nbsp;2027.
+          the University of Cambridge, a design engineer on Arm Neoverse server compute subsystems and a safety
+          architect on Renesas ASIL-D automotive microcontrollers, and received a PhD from the University of
+          York. Zhe's work has appeared at MICRO, DAC and ICCAD, with a paper to appear at HPCA&nbsp;2027;
+          co-authored papers have received awards at CODES+ISSS&nbsp;2025 and RTSS&nbsp;2026, and Zhe has
+          served on the programme committees of ISCA&nbsp;2026 and HPCA&nbsp;2027.
         </p>
       </div>
     </section>

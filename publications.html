@@ -920,10 +920,30 @@
     lead.addEventListener('change', function () { change(function () { apply('replace'); }); });
     award.addEventListener('change', function () { change(function () { apply('replace'); }); });
     clearBtn.addEventListener('click', function () {
-      change(function () { theme = 'all'; lead.checked = false; award.checked = false; apply('replace'); });
+      change(function () { theme = 'all'; lead.checked = false; award.checked = false; apply('push'); });
       // The button has gone; keep the focus in the filter bar.
       themeBtns[0].focus({preventScroll: true});
     });
+
+    // Where the filter bar scrolls away with the page, a small button brings it back.
+    var toFilters = document.createElement('button');
+    toFilters.type = 'button';
+    toFilters.className = 'to-filters';
+    toFilters.hidden = true;
+    toFilters.innerHTML = 'Filters <span aria-hidden="true">\u2191</span>';
+    document.body.appendChild(toFilters);
+    toFilters.addEventListener('click', function () {
+      box.scrollIntoView({block: 'start'});
+      var pressed = themeBtns.filter(function (b) { return b.getAttribute('aria-pressed') === 'true'; })[0];
+      (pressed || themeBtns[0]).focus({preventScroll: true});
+    });
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (entries) {
+        var e = entries[entries.length - 1];
+        var sticky = window.getComputedStyle(box).position === 'sticky';
+        toFilters.hidden = sticky || e.isIntersecting || e.boundingClientRect.top > 0;
+      }).observe(box);
+    }
 
     // On wide screens the topic index is always open; on phones it starts folded.
     if (topicFold && window.matchMedia) {
