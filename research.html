@@ -55,17 +55,52 @@
 
   <main id="main" class="page page--research">
 
-    <header class="page-head">
+    <header class="page-head page-head--wide">
       <p class="eyebrow">Research statement</p>
       <h1 class="page-head__title">Assurance that scales with performance</h1>
-      <p class="page-head__lead">
-        Future processors and AI accelerators will be judged not only by how fast they compute, but by
-        how efficiently their correct operation can be checked, both before tape-out and in the field. My group
-        works on the premise that assurance should scale through the same means as performance:
-        decoupled, heterogeneous parallelism. We pursue this in two places, in silicon and in the
-        design flow, across three connected themes.
-      </p>
+      <div class="page-head__lead">
+        <p>
+          For four decades, computers became faster largely because transistors did. Today performance
+          comes from parallelism and specialisation (wider out-of-order cores, many-core SoCs and AI
+          accelerators), increasingly designed with the help of AI. The cost of trusting these machines
+          grows with them. Hyperscalers report <a href="https://doi.org/10.1145/3458336.3465297" rel="noopener">a
+          few cores in every several thousand machines</a> that silently corrupt data; the highest
+          automotive safety levels are still met largely by dual-core lockstep; and in the
+          <a href="https://blogs.sw.siemens.com/verificationhorizons/2026/09/08/the-2026-functional-verification-study/" rel="noopener">2026
+          Wilson Research Group study</a>, only 5% of IC/ASIC projects reported first-silicon success,
+          down from 14.4% in 2024.
+        </p>
+        <p>
+          Today checking costs at least as much as computing: a second core at run time, and the largest
+          share of effort before tape-out. My research aims to invert this. <strong>Checking should be
+          cheaper than computing, and should scale in the same way, through parallelism.</strong> Much of
+          our architecture work is built as industry builds: in RTL, in open-source SoCs running
+          full-system software and, for privileged error detection, in 28&nbsp;nm silicon. Three
+          principles guide it, at run time and before tape-out.
+        </p>
+      </div>
     </header>
+
+    <section class="principles-wrap" aria-labelledby="principles-title">
+      <h2 class="visually-hidden" id="principles-title">Principles</h2>
+      <ol class="principles">
+        <li class="principle">
+          <p class="principle__num">01</p>
+          <h3 class="principle__title">Decouple</h3>
+          <p class="principle__text">Checking and pre-execution run beside a computation, not inside it. Checkers trail the main pipeline, consuming what it has committed; runahead leads it, in the stall shadow or on a small decoupled sub-thread, fetching what it will need. Both keep the extra work off the critical path.</p>
+        </li>
+        <li class="principle">
+          <p class="principle__num">02</p>
+          <h3 class="principle__title">Anchor at architectural state</h3>
+          <p class="principle__text">A register checkpoint and a log of the memory values a segment reads make that segment self-contained, so a long execution splits into pieces that can be replayed elsewhere and in parallel: on small checker cores at run time, or in RTL simulation when an FPGA prototype fails. Architectural state becomes the interface between a machine and whatever checks it.</p>
+        </li>
+        <li class="principle">
+          <p class="principle__num">03</p>
+          <h3 class="principle__title">Close the loop with evidence</h3>
+          <p class="principle__text">Automation is trusted only as far as executable evidence supports it. Every generated design, testbench or repair is judged by compilers, simulators, coverage and assertions, not by its plausibility.</p>
+        </li>
+      </ol>
+    </section>
 
     <figure class="concept" aria-labelledby="concept-caption">
       <div class="concept__grid">
@@ -73,27 +108,60 @@
           <p class="concept__where">In silicon <span>at run time</span></p>
           <div class="concept__primary">High-performance core, NPU or many-core SoC</div>
           <ul class="concept__companions">
-            <li><a class="concept__link concept__link--dep" href="#dependable"><strong>Checker cores</strong> detect errors</a></li>
+            <li><a class="concept__link concept__link--dep" href="#dependable"><strong>Checker cores</strong> replay segments to detect errors</a></li>
             <li><a class="concept__link concept__link--dep" href="#dependable"><strong>Analysis engines</strong> monitor security</a></li>
-            <li><a class="concept__link concept__link--eff" href="#efficient"><strong>Runahead threads</strong> fetch data ahead of need</a></li>
+            <li><a class="concept__link concept__link--eff" href="#efficient"><strong>Runahead</strong> pre-executes to fetch data before it is needed</a></li>
           </ul>
         </div>
         <div class="concept__panel">
           <p class="concept__where">In the design flow <span>before tape-out</span></p>
           <div class="concept__primary">Specification, golden model and RTL under development</div>
           <ul class="concept__companions">
-            <li><a class="concept__link concept__link--eda" href="#design-automation"><strong>Parallel CPU instances</strong> follow the instruction-set simulator</a></li>
+            <li><a class="concept__link concept__link--eda" href="#design-automation"><strong>Simulator-guided parallelism</strong> accelerates CPU verification</a></li>
             <li><a class="concept__link concept__link--eda" href="#design-automation"><strong>Coordinated fuzzers</strong> explore corner cases</a></li>
             <li><a class="concept__link concept__link--eda" href="#design-automation"><strong>LLM agents</strong> generate, verify and repair</a></li>
           </ul>
         </div>
       </div>
       <figcaption id="concept-caption">
-        One method in two places: the work of checking, protecting or preparing a computation is separated
-        from the computation itself and run in parallel, so that assurance grows with performance rather
-        than at its expense.
+        The same separation in two places: checking, protecting or preparing a computation is taken off
+        its critical path and run in parallel, so that assurance grows with performance rather than at its
+        expense.
       </figcaption>
     </figure>
+
+    <section class="connect" aria-labelledby="connect-title">
+      <h2 class="subhead subhead--flush" id="connect-title">How the themes connect</h2>
+      <p>
+        Small, simple engines recur: in-order checker cores, small programmable security-analysis engines,
+        and the scalar cores, NPUs and CGRAs that runahead makes fast without out-of-order complexity.
+        Architectural state is the common interface: a checkpoint plus logged memory values lets a wide core
+        be checked at run time and a failing FPGA prototype be replayed in simulation. The open questions
+        meet too: narrow number formats change how hardware errors must be detected, and a machine that
+        exposes its state cheaply is cheaper to verify.
+      </p>
+    </section>
+
+    <section class="arc-wrap" aria-labelledby="arc-title">
+      <h2 class="subhead subhead--flush" id="arc-title">The arc of the work</h2>
+      <ol class="arc">
+        <li class="arc__step">
+          <p class="arc__when">2014&ndash;2020</p>
+          <p class="arc__where">York &middot; Renesas</p>
+          <p class="arc__what">Time-predictable many-core systems and automotive functional safety</p>
+        </li>
+        <li class="arc__step">
+          <p class="arc__when">2020&ndash;2024</p>
+          <p class="arc__where">Arm &middot; Cambridge</p>
+          <p class="arc__what">Server SoCs and self-checking out-of-order processors</p>
+        </li>
+        <li class="arc__step">
+          <p class="arc__when">2024&ndash;present</p>
+          <p class="arc__where">Southeast University</p>
+          <p class="arc__what">Dependable and efficient AI accelerators; AI-assisted design and verification</p>
+        </li>
+      </ol>
+    </section>
 
     <nav class="theme-index" aria-label="Research themes">
       <a class="theme-index__item theme-index__item--dep" href="#dependable"><span>01</span> Dependable architecture</a>
@@ -110,52 +178,56 @@
             <p class="theme-section__question">Can a processor check itself without duplicating itself?</p>
           </div>
         </header>
-        <div class="theme-section__body prose">
-          <p>Safety-critical processors have long relied on lockstep duplication, which doubles core area and power yet reveals only whether two copies agree. We replace duplication with <em>heterogeneous parallelism</em>: a high-performance core streams its execution to small, power-efficient checker cores or analysis engines, which re-execute or inspect it in parallel and flag errors with microsecond-scale latency.</p>
-          <p>We have taken this principle from concept to tape-out: the first full-RTL design for a real out-of-order superscalar core (<a href="./publications.html#meek">MEEK</a>), flexible and pre-emptible detection for multi- and many-core real-time systems (<a href="./publications.html#flexstep">FlexStep</a>), protection of privileged execution taped out in 28&nbsp;nm (<a href="./publications.html#peek">PEEK</a>), and fine-grained security analysis (<a href="./publications.html#fireguard">FireGuard</a>). The same aim, assurance without wholesale duplication, now extends to NPUs: we partition the inference pipeline and guard its dominant failure modes (<a href="./publications.html#strix">Strix</a>), and design fault-tolerant block floating-point datapaths (<a href="./publications.html#reliable-bfp-npu">reliable BFP NPU</a>).</p>
-          <p class="theme-section__foundations"><span>Foundations.</span> This theme grows out of our earlier work on time-predictable architecture for mixed-criticality systems: hardware hypervisors and I/O virtualisation (<a href="./publications.html#bluevisor">BlueVisor</a>, <a href="./publications.html#blueio">BlueIO</a>, <a href="./publications.html#io-guard">I/O-GUARD</a>), real-time interconnect and memory (<a href="./publications.html#axi-icrt">AXI-ICRT</a>, <a href="./publications.html#bluescale">BlueScale</a>, <a href="./publications.html#nprc-io">NPRC-I/O</a>), and resilient mixed-criticality architectures (<a href="./publications.html#hiart-mcs">HIART-MCS</a>, <a href="./publications.html#high-resilience-imprecise-mcs">TC&nbsp;2023</a>).</p>
-        </div>
-        <h3 class="subhead">Representative results</h3>
-        <ul class="results">
-            <li class="result">
-              <p class="result__head"><a class="result__name" href="./publications.html#peek">PEEK</a> <span class="venue-tag">MICRO&nbsp;2026</span></p>
-              <p class="result__text">Extends heterogeneous parallel error detection to privileged execution, avoiding the synchronisation slowdowns and deadlocks of a naïve extension; evaluated on full-system Linux and taped out in 28&nbsp;nm.</p>
-            </li>
-            <li class="result">
-              <p class="result__head"><a class="result__name" href="./publications.html#meek">MEEK</a> <span class="venue-tag">DAC&nbsp;2025</span></p>
-              <p class="result__text">The first full-RTL heterogeneous parallel error-detection design for a real out-of-order superscalar core, spanning microarchitecture, ISA, operating system and programming model, with microsecond-level detection.</p>
-            </li>
-            <li class="result">
-              <p class="result__head"><a class="result__name" href="./publications.html#fireguard">FireGuard</a> <span class="venue-tag">DAC&nbsp;2025</span></p>
-              <p class="result__text">Fine-grained instruction analysis, such as shadow stacks and AddressSanitizer, on a real out-of-order core; estimated at under 1% of the silicon area of commercial SoCs.</p>
-            </li>
-            <li class="result">
-              <p class="result__head"><a class="result__name" href="./publications.html#flexstep">FlexStep</a> <span class="venue-tag">DAC&nbsp;2025</span></p>
-              <p class="result__text">Asynchronous, pre-emptible error detection with dynamically configured checker cores for multi- and many-core real-time systems, at a 1.07% slowdown and 2.21% area overhead.</p>
-            </li>
-            <li class="result">
-              <p class="result__head"><a class="result__name" href="./publications.html#strix">Strix</a> <span class="venue-tag">DAC&nbsp;2026</span></p>
-              <p class="result__text">Repartitions the NPU along the inference pipeline and guards its dominant failure modes, localising, detecting and correcting faults in under a microsecond at a 1.04&times; slowdown.</p>
-            </li>
-            <li class="result">
-              <p class="result__head"><a class="result__name" href="./publications.html#reliable-bfp-npu">Reliable BFP NPU</a> <span class="venue-tag">DAC&nbsp;2026</span></p>
-              <p class="result__text">An RTL fault-injection study of block floating-point NPUs, and a fault-tolerant microarchitecture that approaches dual-modular-redundancy reliability at a 3.55% performance overhead and under 2% area overhead.</p>
-            </li>
-        </ul>
-        <div class="theme-section__foot">
-          <div class="people">
-            <h3 class="subhead">People</h3>
-            <ul class="people__list">
-            <li><a class="avatar" href="./group.html#tinglue-wang" title="Tinglue Wang"><img src="./images/thumbs/tinglve.jpg" alt="" loading="lazy" decoding="async" width="40" height="40"><span>Tinglue Wang</span></a></li>
-            <li><a class="avatar" href="./group.html#zhenghui-zheng" title="Zhenghui Zheng"><img src="./images/thumbs/zhenghui.jpg" alt="" loading="lazy" decoding="async" width="40" height="40"><span>Zhenghui Zheng</span></a></li>
-            <li><a class="avatar" href="./group.html#dean-you" title="Dean You"><img src="./images/thumbs/dean.jpg" alt="" loading="lazy" decoding="async" width="40" height="40"><span>Dean You</span></a></li>
-            <li><a class="avatar" href="./group.html#jiapeng-guan" title="Jiapeng Guan"><img src="./images/thumbs/jiapeng.jpg" alt="" loading="lazy" decoding="async" width="40" height="40"><span>Jiapeng Guan</span></a></li>
-            <li><a class="avatar" href="./group.html#jie-zhang" title="Jie Zhang"><img src="./images/thumbs/jiezhang.jpg" alt="" loading="lazy" decoding="async" width="40" height="40"><span>Jie Zhang</span></a></li>
-            <li><a class="avatar" href="./group.html#bing-guo" title="Bing Guo"><img src="./images/thumbs/bingguo.jpg" alt="" loading="lazy" decoding="async" width="40" height="40"><span>Bing Guo</span></a></li>
-            <li><a class="avatar" href="./group.html#jiaming-suo" title="Jiaming Suo"><img src="./images/thumbs/jiaming.jpg" alt="" loading="lazy" decoding="async" width="40" height="40"><span>Jiaming Suo</span></a></li>
-            </ul>
+        <div class="theme-section__body">
+          <div class="pi">
+            <div class="pi__item"><h3 class="pi__label">The problem</h3><p>The highest automotive safety levels are still met largely by dual-core lockstep, in which a second identical core executes every instruction in step. It doubles area and power, binds cores into fixed pairs, and is blind to software-level violations such as memory-safety attacks, which both copies execute identically.</p></div>
+            <div class="pi__item"><h3 class="pi__label">The insight</h3><p>Checking a computation is cheaper than producing it. Given a segment's starting registers and logged load values, a simple in-order core can replay it without speculation; several such cores, each on its own segment, keep pace with one wide core.</p></div>
+            <div class="pi__item pi__item--new"><h3 class="pi__label">What is new</h3><p>That a simple checker can verify a complex core has been known since the late 1990s. What has kept the idea out of products is everything around the core: logging at commit without slowing a wide pipeline, privileged code, traps and page faults, operating-system scheduling, and accelerators that are not processors. That is where our work sits.</p></div>
           </div>
-          <a class="section__link" href="./publications.html?theme=dep">All 38 papers in this theme <span aria-hidden="true">&rarr;</span></a>
+          <h3 class="subhead">How we pursue it</h3>
+          <ol class="mechs">
+          <li class="mech">
+            <h4 class="mech__title">Segment-parallel checking on real out-of-order RTL</h4>
+            <p class="mech__text">The first full-RTL implementation for a mature out-of-order superscalar core, integrated into an open-source SoC and co-designed across microarchitecture, ISA, operating system and programming model, so that the core itself changes only lightly.</p>
+            <p class="mech__evidence"><span class="mech__figure">Microsecond-level detection latency</span> <a class="cite" href="./publications.html#meek">MEEK<span>DAC&nbsp;2025</span></a></p>
+          </li>
+          <li class="mech">
+            <h4 class="mech__title">Protection of privileged execution</h4>
+            <p class="mech__text">Extending checking to privileged code exposes costly traps, lock contention with the main core and even deadlock. A redesigned checking pipeline protects all privilege levels under full-system Linux.</p>
+            <p class="mech__evidence"><span class="mech__figure">About 2% slowdown (geometric mean); prototype taped out in 28&nbsp;nm</span> <a class="cite" href="./publications.html#peek">PEEK<span>MICRO&nbsp;2026</span></a></p>
+          </li>
+          <li class="mech">
+            <h4 class="mech__title">Checking as a schedulable resource</h4>
+            <p class="mech__text">Any core can become a main or a checker core at run time. Checking is asynchronous and pre-emptible, so tasks with different reliability requirements share cores instead of reserving fixed lockstep pairs, which opens the way to new real-time scheduling algorithms.</p>
+            <p class="mech__evidence"><span class="mech__figure">1.07% slowdown (geometric mean, PARSEC); 2.21% area</span> <a class="cite" href="./publications.html#flexstep">FlexStep<span>DAC&nbsp;2025</span></a></p>
+          </li>
+          <li class="mech">
+            <h4 class="mech__title">Security analysis beside the pipeline</h4>
+            <p class="mech__text">Committed instructions are filtered and forwarded to small programmable analysis engines, which run shadow stacks, AddressSanitizer or use-after-free detection in parallel with execution. Adding engines lowers the overhead.</p>
+            <p class="mech__evidence"><span class="mech__figure">AddressSanitizer overhead falls from 39% with four engines to 6% with twelve; under 1% of SoC area (estimated)</span> <a class="cite" href="./publications.html#fireguard">FireGuard<span>DAC&nbsp;2025</span></a></p>
+          </li>
+          <li class="mech">
+            <h4 class="mech__title">Fault tolerance for NPUs</h4>
+            <p class="mech__text">Vulnerability is uneven across an NPU's datapaths and inference stages, and the nonlinear block scaling of block floating-point defeats conventional end-to-end checks. We guard each stage of the inference pipeline against its dominant failure modes, and protect the mantissa and shared-exponent paths of block floating-point datapaths separately.</p>
+            <p class="mech__evidence"><span class="mech__figure">Sub-microsecond detection and correction at a 1.04&times; slowdown; near dual-modular-redundancy reliability at 3.55% overhead</span> <a class="cite" href="./publications.html#strix">Strix<span>DAC&nbsp;2026</span></a> <a class="cite" href="./publications.html#reliable-bfp-npu">Reliable BFP NPU<span>DAC&nbsp;2026</span></a></p>
+          </li>
+          </ol>
+        <p class="theme-section__foundations"><span>Foundations.</span> This theme grows out of a decade of work on time-predictable many-core systems: hardware hypervisors and I/O virtualisation (<a href="./publications.html#bluevisor">BlueVisor</a>, <a href="./publications.html#blueio">BlueIO</a>), real-time interconnect and memory (<a href="./publications.html#axi-icrt">AXI-ICRT</a>, <a href="./publications.html#bluescale">BlueScale</a>) and resilient mixed-criticality architectures (<a href="./publications.html#hiart-mcs">HIART-MCS</a>), together with the scheduling theory that makes such systems analysable.</p>
+          <div class="open-q">
+            <p class="open-q__label">Open question</p>
+            <p class="open-q__text">How should checking capacity be provisioned across cores, accelerators and chiplets, so that a system can trade it against performance at run time, as it already trades power?</p>
+          </div>
+          <div class="theme-section__foot">
+            <h3 class="subhead">Papers by topic</h3>
+            <ul class="topic-links">
+            <li><a href="./publications.html#topic-error-detection">Parallel error detection <span>3</span></a></li>
+            <li><a href="./publications.html#topic-security-analysis">Run-time security analysis <span>1</span></a></li>
+            <li><a href="./publications.html#topic-reliable-npu">Reliable AI accelerators <span>2</span></a></li>
+            <li><a href="./publications.html#topic-predictable-hw">Time-predictable hardware and virtualisation <span>24</span></a></li>
+            <li><a href="./publications.html#topic-rt-analysis">Real-time scheduling and analysis <span>8</span></a></li>
+            </ul>
+            <a class="section__link" href="./publications.html#theme-dep">All 38 papers in this theme <span aria-hidden="true">&rarr;</span></a>
+          </div>
         </div>
       </section>
       <section class="theme-section theme-section--eff" id="efficient" aria-labelledby="efficient-title">
@@ -166,50 +238,48 @@
             <p class="theme-section__question">Where does performance come from when memory and precision dominate?</p>
           </div>
         </header>
-        <div class="theme-section__body prose">
-          <p>For irregular and AI workloads, time is lost less in arithmetic than in waiting for memory and in carrying more precision than the task requires. We address both by co-designing microarchitecture, number formats and system software.</p>
-          <p>Runahead execution uses the time a processor would spend stalled on a cache miss to pre-execute upcoming instructions and prefetch their data: <a href="./publications.html#mere">MERE</a> brings it to scalar in-order embedded cores, and <a href="./publications.html#nvr">NVR</a> adapts it to NPUs as a lightweight speculative sub-thread. For large language models, block floating-point formats and accelerators (<a href="./publications.html#bbal">BBAL</a>, <a href="./publications.html#db-attn">DB-Attn</a>) and architecture-aware vector quantisation (<a href="./publications.html#vq-edge-llm">ICCD&nbsp;2026</a>) reduce precision while preserving accuracy. For reconfigurable fabrics, we revisit the memory-bound limitations of CGRAs (<a href="./publications.html#rethinking-cgra-memory">Best Paper, CODES+ISSS&nbsp;2025</a>).</p>
-          <p class="theme-section__foundations"><span>Foundations.</span> Earlier work on cache and memory management for multi-core SoCs (<a href="./publications.html#hopscotch">Hopscotch</a>, <a href="./publications.html#cache-algorithm-codesign">DAC&nbsp;2024</a>) informs this theme.</p>
-        </div>
-        <h3 class="subhead">Representative results</h3>
-        <ul class="results">
-            <li class="result">
-              <p class="result__head"><a class="result__name" href="./publications.html#nvr">NVR</a> <span class="venue-tag">DAC&nbsp;2025</span></p>
-              <p class="result__text">Runahead execution for NPUs as a lightweight speculative sub-thread: about 90% fewer cache misses than state-of-the-art general-purpose prefetchers and an average 4&times; speedup over an NPU without prefetching on sparse workloads, for under 5% hardware overhead.</p>
-            </li>
-            <li class="result">
-              <p class="result__head"><a class="result__name" href="./publications.html#mere">MERE</a> <span class="venue-tag">CODES+ISSS&nbsp;2025</span></p>
-              <p class="result__text">The first full-stack runahead system for scalar in-order embedded cores, reaching 93.5% of the performance of a two-wide out-of-order core with under 5% area and power overhead.</p>
-            </li>
-            <li class="result">
-              <p class="result__head"><a class="result__name" href="./publications.html#bbal">BBAL</a> <span class="venue-tag">DAC&nbsp;2025</span></p>
-              <p class="result__text">A bidirectional block floating-point format and accelerator for LLM inference, achieving 22% higher accuracy than an outlier-aware accelerator at similar efficiency.</p>
-            </li>
-            <li class="result">
-              <p class="result__head"><a class="result__name" href="./publications.html#db-attn">DB-Attn</a> <span class="venue-tag">AAAI&nbsp;2025</span></p>
-              <p class="result__text">Brings block floating-point to nonlinear operations such as attention by co-designing the number format, a look-up-table algorithm and an RTL engine, giving a 74% GPU speedup on LLaMA softmax.</p>
-            </li>
-            <li class="result">
-              <p class="result__head"><a class="result__name" href="./publications.html#rethinking-cgra-memory">Memory-bound CGRAs</a> <span class="venue-tag">CODES+ISSS&nbsp;2025</span></p>
-              <p class="result__text">Revisits the memory-bound limitations of coarse-grained reconfigurable arrays. Best Paper Award.</p>
-            </li>
-        </ul>
-        <div class="theme-section__foot">
-          <div class="people">
-            <h3 class="subhead">People</h3>
-            <ul class="people__list">
-            <li><a class="avatar" href="./group.html#xiaomeng-han" title="Xiaomeng Han"><img src="./images/thumbs/xiaomeng.jpg" alt="" loading="lazy" decoding="async" width="40" height="40"><span>Xiaomeng Han</span></a></li>
-            <li><a class="avatar" href="./group.html#hui-wang" title="Hui Wang"><img src="./images/thumbs/hui.jpg" alt="" loading="lazy" decoding="async" width="40" height="40"><span>Hui Wang</span></a></li>
-            <li><a class="avatar" href="./group.html#dean-you" title="Dean You"><img src="./images/thumbs/dean.jpg" alt="" loading="lazy" decoding="async" width="40" height="40"><span>Dean You</span></a></li>
-            <li><a class="avatar" href="./group.html#zhihang-tan" title="Zhihang Tan"><img src="./images/thumbs/zhihang.jpg" alt="" loading="lazy" decoding="async" width="40" height="40"><span>Zhihang Tan</span></a></li>
-            <li><a class="avatar" href="./group.html#xiaoxuan-wang" title="Xiaoxuan Wang"><img src="./images/thumbs/xiaoxuan.jpg" alt="" loading="lazy" decoding="async" width="40" height="40"><span>Xiaoxuan Wang</span></a></li>
-            <li><a class="avatar" href="./group.html#jie-zhang" title="Jie Zhang"><img src="./images/thumbs/jiezhang.jpg" alt="" loading="lazy" decoding="async" width="40" height="40"><span>Jie Zhang</span></a></li>
-            <li><a class="avatar" href="./group.html#bing-guo" title="Bing Guo"><img src="./images/thumbs/bingguo.jpg" alt="" loading="lazy" decoding="async" width="40" height="40"><span>Bing Guo</span></a></li>
-            <li><a class="avatar" href="./group.html#zhenyuan-wang" title="Zhenyuan Wang"><img src="./images/thumbs/zhenyuan.jpg" alt="" loading="lazy" decoding="async" width="40" height="40"><span>Zhenyuan Wang</span></a></li>
-            <li><a class="avatar" href="./group.html#sen-wang" title="Sen Wang"><img src="./images/thumbs/sen.jpg" alt="" loading="lazy" decoding="async" width="40" height="40"><span>Sen Wang</span></a></li>
-            </ul>
+        <div class="theme-section__body">
+          <div class="pi">
+            <div class="pi__item"><h3 class="pi__label">The problem</h3><p>Sparse, irregular and LLM workloads are bound by memory rather than arithmetic. Out-of-order cores hide some of the latency at a high cost in area and power, while the scalar in-order cores, NPUs and CGRAs common in embedded and edge systems simply stall. Narrow number formats save bandwidth and energy, but they lose accuracy and change how hardware errors must be detected.</p></div>
+            <div class="pi__item"><h3 class="pi__label">The insight</h3><p>Latency tolerance need not come from out-of-order complexity. A computation already encodes the addresses it will need next; pre-executing it, in the stall shadow or on a small decoupled sub-thread, turns a simple core, an NPU or a CGRA into its own prefetcher, and keeps the engine simple enough to check and verify. Precision, likewise, is cheapest when a number format and its datapath are designed together.</p></div>
+            <div class="pi__item pi__item--new"><h3 class="pi__label">What is new</h3><p>Runahead had been limited to superscalar cores, and block floating-point mainly to linear layers. We bring runahead to scalar in-order cores, NPUs and CGRAs, carry block floating-point into nonlinear operators, and design number formats together with the checks that keep them reliable.</p></div>
           </div>
-          <a class="section__link" href="./publications.html?theme=eff">All 14 papers in this theme <span aria-hidden="true">&rarr;</span></a>
+          <h3 class="subhead">How we pursue it</h3>
+          <ol class="mechs">
+          <li class="mech">
+            <h4 class="mech__title">Runahead for scalar in-order cores</h4>
+            <p class="mech__text">A full-stack design spanning SoC, ISA, operating system and programming model brings runahead to scalar in-order cores, with an adaptive mechanism that limits the cache contention they suffer.</p>
+            <p class="mech__evidence"><span class="mech__figure">93.5% of a two-wide out-of-order core's performance at under 5% area and power</span> <a class="cite" href="./publications.html#mere">MERE<span>CODES+ISSS&nbsp;2025</span></a></p>
+          </li>
+          <li class="mech">
+            <h4 class="mech__title">Runahead for NPUs</h4>
+            <p class="mech__text">A speculative sub-thread beside the NPU resolves the indirect accesses of sparse models ahead of use, with no compiler or algorithm changes.</p>
+            <p class="mech__evidence"><span class="mech__figure">4&times; average speedup over an NPU without prefetching; 90% fewer cache misses than general-purpose prefetchers</span> <a class="cite" href="./publications.html#nvr">NVR<span>DAC&nbsp;2025</span></a></p>
+          </li>
+          <li class="mech">
+            <h4 class="mech__title">Runahead for reconfigurable arrays</h4>
+            <p class="mech__text">When irregular data spill out of the scratchpad, a CGRA's utilisation can fall below 1.5%. A cache, CGRA-specific runahead and cache reconfiguration recover scratchpad-only performance with 1.27% of its storage.</p>
+            <p class="mech__evidence"><span class="mech__figure">3.04&times; average speedup from runahead; Best Paper, CODES+ISSS&nbsp;2025</span> <a class="cite" href="./publications.html#rethinking-cgra-memory">Memory-bound CGRAs<span>CODES+ISSS&nbsp;2025</span></a></p>
+          </li>
+          <li class="mech">
+            <h4 class="mech__title">Block floating-point, end to end</h4>
+            <p class="mech__text">A bidirectional format makes the block maximum less likely to set the shared exponent, so small and moderate values keep their precision. Lookup-table operators carry block floating-point into softmax and other nonlinear layers, and vector quantisation is re-examined from the hardware's side for edge LLMs.</p>
+            <p class="mech__evidence"><span class="mech__figure">22% higher accuracy than an outlier-aware accelerator at similar efficiency</span> <a class="cite" href="./publications.html#bbal">BBAL<span>DAC&nbsp;2025</span></a> <a class="cite" href="./publications.html#db-attn">DB-Attn<span>AAAI&nbsp;2025</span></a> <a class="cite" href="./publications.html#vq-edge-llm">Vector quantisation for edge LLMs<span>ICCD&nbsp;2026</span></a></p>
+          </li>
+          </ol>
+          <div class="open-q">
+            <p class="open-q__label">Open question</p>
+            <p class="open-q__text">As models move to the edge, can number format, memory hierarchy and fault tolerance be designed as one problem rather than three?</p>
+          </div>
+          <div class="theme-section__foot">
+            <h3 class="subhead">Papers by topic</h3>
+            <ul class="topic-links">
+            <li><a href="./publications.html#topic-memory">Runahead, prefetching and memory systems <span>4</span></a></li>
+            <li><a href="./publications.html#topic-numerics">Number formats and efficient LLM inference <span>8</span></a></li>
+            <li><a href="./publications.html#topic-accelerators">Accelerator and reconfigurable architecture <span>2</span></a></li>
+            </ul>
+            <a class="section__link" href="./publications.html#theme-eff">All 14 papers in this theme <span aria-hidden="true">&rarr;</span></a>
+          </div>
         </div>
       </section>
       <section class="theme-section theme-section--eda" id="design-automation" aria-labelledby="design-automation-title">
@@ -220,68 +290,51 @@
             <p class="theme-section__question">Can verification keep pace when design itself is automated?</p>
           </div>
         </header>
-        <div class="theme-section__body prose">
-          <p>Verification consumes most of the effort in chip development, and LLM-generated RTL sharpens the imbalance. We therefore treat verification as the organising discipline of AI-assisted design: agents should not only write hardware but also test, debug and repair it, guided by simulation and coverage feedback.</p>
-          <p>Our LLM-based methods debug RTL (<a href="./publications.html#meic">MEIC</a>, <a href="./publications.html#rtl-debug-dual-agent">dual-agent debugging</a>), resolve assertion failures (<a href="./publications.html#assertsolver">AssertSolver</a>), test and repair RTL within UVM (<a href="./publications.html#uvllm">UVLLM</a>), and construct UVM testbenches from module to subsystem level (<a href="./publications.html#uvm2">UVM²</a>, <a href="./publications.html#uvmarvel">UVMarvel</a>). In parallel, we accelerate the verification of processors themselves: simulator-guided parallelism across instances of the CPU under test (<a href="./publications.html#iss-guided-dut-parallelism">HPCA&nbsp;2027</a>), coordinated rather than isolated CPU fuzzing (<a href="./publications.html#cpu-fuzzing-coordination">DAC&nbsp;2026</a>), and lightweight state reconstruction for debugging FPGA prototypes (<a href="./publications.html#prelude">Prelude</a>). With collaborators, the agenda extends to reference models (<a href="./publications.html#chipmodeler">ChipModeler</a>), Verilog generation trained with testbench feedback (<a href="./publications.html#verilog-rl-testbench-feedback">DAC&nbsp;2026</a>) and hardware synthesis (<a href="./publications.html#paretopilot">ParetoPilot</a>, <a href="./publications.html#symnlo">SymNLO</a>); beyond hardware, feedback-guided agents repair undefined behaviour in Rust programs (<a href="./publications.html#akirarust">AkiraRust</a>).</p>
-        </div>
-        <h3 class="subhead">Representative results</h3>
-        <ul class="results">
-            <li class="result">
-              <p class="result__head"><a class="result__name" href="./publications.html#iss-guided-dut-parallelism">ISS-guided DUT parallelism</a> <span class="venue-tag">HPCA&nbsp;2027</span></p>
-              <p class="result__text">An instruction-set simulator guides multiple instances of the CPU under test in parallel, accelerating CPU verification.</p>
-            </li>
-            <li class="result">
-              <p class="result__head"><a class="result__name" href="./publications.html#uvmarvel">UVMarvel</a> <span class="venue-tag">DAC&nbsp;2026</span></p>
-              <p class="result__text">Builds subsystem-level UVM testbenches automatically across mainstream bus protocols, reaching 95.65% average code coverage and turning days of manual work into a 4.5-hour run.</p>
-            </li>
-            <li class="result">
-              <p class="result__head"><a class="result__name" href="./publications.html#prelude">Prelude</a> <span class="venue-tag">DAC&nbsp;2026</span></p>
-              <p class="result__text">Records only essential architectural state on FPGA prototypes and reconstructs the rest in simulation, debugging BOOM 32.88&times; faster than DESSERT.</p>
-            </li>
-            <li class="result">
-              <p class="result__head"><a class="result__name" href="./publications.html#uvm2">UVM²</a> <span class="venue-tag">ICCAD&nbsp;2025</span></p>
-              <p class="result__text">LLM-generated UVM testbenches refined by coverage feedback, reducing testbench set-up time by up to 38.82&times; compared with experienced engineers.</p>
-            </li>
-            <li class="result">
-              <p class="result__head"><a class="result__name" href="./publications.html#meic">MEIC</a> <span class="venue-tag">ICCAD&nbsp;2024</span></p>
-              <p class="result__text">Iterative LLM-based RTL debugging that fixes 93% of syntax errors and 78% of functional errors, up to 48&times; faster than experienced engineers.</p>
-            </li>
-            <li class="result">
-              <p class="result__head"><a class="result__name" href="./publications.html#assertsolver">AssertSolver</a> <span class="venue-tag">DAC&nbsp;2025</span></p>
-              <p class="result__text">An open-source LLM that resolves SystemVerilog assertion failures, with 88.54% pass@1.</p>
-            </li>
-            <li class="result">
-              <p class="result__head"><a class="result__name" href="./publications.html#cpu-fuzzing-coordination">Coordinated CPU fuzzing</a> <span class="venue-tag">DAC&nbsp;2026</span></p>
-              <p class="result__text">Coordinates multiple CPU fuzzers instead of running them as isolated islands.</p>
-            </li>
-            <li class="result">
-              <p class="result__head"><a class="result__name" href="./publications.html#akirarust">AkiraRust</a> <span class="venue-tag">DAC&nbsp;2026</span></p>
-              <p class="result__text">Feedback-guided switching between fast and slow reasoning for repairing undefined behaviour in Rust, with about 92% semantic correctness.</p>
-            </li>
-        </ul>
-        <div class="theme-section__foot">
-          <div class="people">
-            <h3 class="subhead">People</h3>
-            <ul class="people__list">
-            <li><a class="avatar" href="./group.html#jie-zhou" title="Jie Zhou"><img src="./images/thumbs/zhoujie.jpg" alt="" loading="lazy" decoding="async" width="40" height="40"><span>Jie Zhou</span></a></li>
-            <li><a class="avatar" href="./group.html#renshuang-jiang" title="Renshuang Jiang"><img src="./images/thumbs/renshuang.jpg" alt="" loading="lazy" decoding="async" width="40" height="40"><span>Renshuang Jiang</span></a></li>
-            <li><a class="avatar" href="./group.html#ke-xu" title="Ke Xu"><img src="./images/thumbs/kexu.jpg" alt="" loading="lazy" decoding="async" width="40" height="40"><span>Ke Xu</span></a></li>
-            <li><a class="avatar" href="./group.html#yuchen-hu" title="Yuchen Hu"><img src="./images/thumbs/yuchen.jpg" alt="" loading="lazy" decoding="async" width="40" height="40"><span>Yuchen Hu</span></a></li>
-            <li><a class="avatar" href="./group.html#junhao-ye" title="Junhao Ye"><img src="./images/thumbs/junhao.jpg" alt="" loading="lazy" decoding="async" width="40" height="40"><span>Junhao Ye</span></a></li>
-            <li><a class="avatar" href="./group.html#jialin-sun" title="Jialin Sun"><img src="./images/thumbs/jialin.jpg" alt="" loading="lazy" decoding="async" width="40" height="40"><span>Jialin Sun</span></a></li>
-            <li><a class="avatar" href="./group.html#shiyue-zhang" title="Shiyue Zhang"><img src="./images/thumbs/shiyue.jpg" alt="" loading="lazy" decoding="async" width="40" height="40"><span>Shiyue Zhang</span></a></li>
-            <li><a class="avatar" href="./group.html#junyang-lu" title="Junyang Lu"><img src="./images/thumbs/junyang.jpg" alt="" loading="lazy" decoding="async" width="40" height="40"><span>Junyang Lu</span></a></li>
-            <li><a class="avatar" href="./group.html#xinyao-jiao" title="Xinyao Jiao"><img src="./images/thumbs/xinyao.jpg" alt="" loading="lazy" decoding="async" width="40" height="40"><span>Xinyao Jiao</span></a></li>
-            <li><a class="avatar" href="./group.html#yongyuan-dai" title="Yongyuan Dai"><img src="./images/thumbs/yongyuan.jpg" alt="" loading="lazy" decoding="async" width="40" height="40"><span>Yongyuan Dai</span></a></li>
-            <li><a class="avatar" href="./group.html#shiwen-gao" title="Shiwen Gao"><img src="./images/thumbs/shiwen.jpg" alt="" loading="lazy" decoding="async" width="40" height="40"><span>Shiwen Gao</span></a></li>
-            <li><a class="avatar" href="./group.html#hanyuan-liu" title="Hanyuan Liu"><img src="./images/thumbs/hanyuan.jpg" alt="" loading="lazy" decoding="async" width="40" height="40"><span>Hanyuan Liu</span></a></li>
-            <li><a class="avatar" href="./group.html#dingrong-pan" title="Dingrong Pan"><img src="./images/thumbs/dingrong.jpg" alt="" loading="lazy" decoding="async" width="40" height="40"><span>Dingrong Pan</span></a></li>
-            <li><a class="avatar" href="./group.html#youshu-ji" title="Youshu Ji"><img src="./images/thumbs/youshu.jpg" alt="" loading="lazy" decoding="async" width="40" height="40"><span>Youshu Ji</span></a></li>
-            <li><a class="avatar" href="./group.html#yushu-du" title="Yushu Du"><img src="./images/thumbs/yushu.jpg" alt="" loading="lazy" decoding="async" width="40" height="40"><span>Yushu Du</span></a></li>
-            <li><a class="avatar" href="./group.html#chuanwang-xiong" title="Chuanwang Xiong"><img src="./images/thumbs/chuanwang.jpg" alt="" loading="lazy" decoding="async" width="40" height="40"><span>Chuanwang Xiong</span></a></li>
-            </ul>
+        <div class="theme-section__body">
+          <div class="pi">
+            <div class="pi__item"><h3 class="pi__label">The problem</h3><p>Verification already takes the largest share of chip-development effort, and AI-generated RTL will add hardware to be checked faster than the capacity to check it.</p></div>
+            <div class="pi__item"><h3 class="pi__label">The insight</h3><p>Generation is cheap; evidence is scarce. Agents should be organised around the tools that produce evidence (simulators, coverage, assertions and golden models), and those tools must themselves become faster and more parallel.</p></div>
+            <div class="pi__item pi__item--new"><h3 class="pi__label">What is new</h3><p>Most work on LLMs for hardware asks whether a model can write RTL. We ask whether it can produce the evidence that RTL is correct, namely testbenches, assertions, reference models and diagnoses, and we accelerate the simulators and fuzzers that judge it.</p></div>
           </div>
-          <a class="section__link" href="./publications.html?theme=eda">All 32 papers in this theme <span aria-hidden="true">&rarr;</span></a>
+          <h3 class="subhead">How we pursue it</h3>
+          <ol class="mechs">
+          <li class="mech">
+            <h4 class="mech__title">Debugging and repair grounded in feedback</h4>
+            <p class="mech__text">Language models iterate with compilers and simulators instead of answering once. A specialised model resolves SystemVerilog assertion failures, and a dual-agent design keeps long debugging sessions on track.</p>
+            <p class="mech__evidence"><span class="mech__figure">93% of syntax and 78% of functional bugs fixed; 88.54% pass@1 on assertion failures, up to 11.97 points above o1-preview</span> <a class="cite" href="./publications.html#meic">MEIC<span>ICCAD&nbsp;2024</span></a> <a class="cite" href="./publications.html#assertsolver">AssertSolver<span>DAC&nbsp;2025</span></a> <a class="cite" href="./publications.html#rtl-debug-dual-agent">Dual-agent RTL debugging<span>ICCAD&nbsp;2026</span></a></p>
+          </li>
+          <li class="mech">
+            <h4 class="mech__title">Verification environments built automatically</h4>
+            <p class="mech__text">UVM testbenches are generated from specifications and refined by coverage, from single modules to subsystems with protocol-correct bus agents. With collaborators, we also generate reference models and coverage-driven tests.</p>
+            <p class="mech__evidence"><span class="mech__figure">95.65% average code coverage on subsystem-level designs; days of manual UVM work reduced to a 4.5-hour run</span> <a class="cite" href="./publications.html#uvmarvel">UVMarvel<span>DAC&nbsp;2026</span></a> <a class="cite" href="./publications.html#uvm2">UVM²<span>ICCAD&nbsp;2025</span></a> <a class="cite" href="./publications.html#chipmodeler">ChipModeler<span>DAC&nbsp;2026</span></a> <a class="cite" href="./publications.html#chattest">ChatTest<span>DATE&nbsp;2026</span></a></p>
+          </li>
+          <li class="mech">
+            <h4 class="mech__title">Parallel CPU verification</h4>
+            <p class="mech__text">Guidance from an instruction-set simulator parallelises execution of the CPU under test, and CPU fuzzers coordinate instead of searching in isolation. FPGA prototypes are debugged from snapshots of architectural state and touched memory alone; a short warm-up in simulation rebuilds most of the microarchitectural state.</p>
+            <p class="mech__evidence"><span class="mech__figure">FPGA debugging 32.88&times; faster than the DESSERT framework on BOOM</span> <a class="cite" href="./publications.html#iss-guided-dut-parallelism">ISS-guided DUT parallelism<span>HPCA&nbsp;2027</span></a> <a class="cite" href="./publications.html#cpu-fuzzing-coordination">Coordinated CPU fuzzing<span>DAC&nbsp;2026</span></a> <a class="cite" href="./publications.html#prelude">Prelude<span>DAC&nbsp;2026</span></a></p>
+          </li>
+          <li class="mech">
+            <h4 class="mech__title">Evidence as training signal</h4>
+            <p class="mech__text">Verification outcomes become training signal: Verilog generators are aligned with testbench results, and an assertion-repair model learns from its own wrong answers on hard cases. Beyond hardware, the same loop repairs undefined behaviour in Rust.</p>
+            <p class="mech__evidence"><span class="mech__figure">About 92% of Rust repairs semantically correct</span> <a class="cite" href="./publications.html#verilog-rl-testbench-feedback">Verilog LLM with testbench feedback<span>DAC&nbsp;2026</span></a> <a class="cite" href="./publications.html#assertsolver">AssertSolver<span>DAC&nbsp;2025</span></a> <a class="cite" href="./publications.html#akirarust">AkiraRust<span>DAC&nbsp;2026</span></a></p>
+          </li>
+          </ol>
+          <div class="open-q">
+            <p class="open-q__label">Open question</p>
+            <p class="open-q__text">What is the minimum evidence that lets an agent-designed block be signed off, and can architectures be designed so that this evidence is cheap to produce?</p>
+          </div>
+          <div class="theme-section__foot">
+            <h3 class="subhead">Papers by topic</h3>
+            <ul class="topic-links">
+            <li><a href="./publications.html#topic-llm-verification">LLM-aided verification <span>6</span></a></li>
+            <li><a href="./publications.html#topic-llm-debug">LLM-aided debugging and repair <span>6</span></a></li>
+            <li><a href="./publications.html#topic-llm-generation">LLM-aided generation and synthesis <span>9</span></a></li>
+            <li><a href="./publications.html#topic-verification-acceleration">Accelerated simulation, fuzzing and FPGA debugging <span>3</span></a></li>
+            <li><a href="./publications.html#topic-safe-software">Safe systems software <span>4</span></a></li>
+            <li><a href="./publications.html#topic-assurance-automation">Safety assurance and analysis automation <span>4</span></a></li>
+            </ul>
+            <a class="section__link" href="./publications.html#theme-eda">All 32 papers in this theme <span aria-hidden="true">&rarr;</span></a>
+          </div>
         </div>
       </section>
 
@@ -290,26 +343,30 @@
       <h2 class="section__title" id="outlook-title">Where the work is going</h2>
       <ol class="outlook__list">
         <li>
-          <h3>Checking as an architectural resource</h3>
-          <p>As SoCs and chiplets integrate ever more heterogeneous engines, assurance should be provisioned,
-          scheduled and scaled like any other resource, rather than added afterwards as duplication.</p>
+          <h3>Self-checking systems at scale</h3>
+          <p>Hyperscalers already find cores that silently corrupt data, and autonomous machines need
+          functional safety without duplicating every accelerator. Both call for continuous checking in the
+          field. We expect checking capacity to become a provisioned, schedulable resource of SoCs and
+          chiplets, like bandwidth or power.</p>
         </li>
         <li>
-          <h3>Verification-led agentic design</h3>
+          <h3>Evidence-driven agentic design</h3>
           <p>In AI-assisted hardware design the scarce resource is evidence, not code. Flows that close the
-          loop from specification to RTL through simulation, coverage and formal feedback will determine how
-          far automation can safely go.</p>
+          loop from specification to RTL through simulation, coverage and formal feedback, at parallel scale,
+          will decide how far automation can safely go.</p>
         </li>
         <li>
-          <h3>Architectures designed to be verified</h3>
-          <p>The observation channels that let a chip check itself at run time can also make it easier to
-          verify before tape-out. We aim to design the two together, so that each generation of hardware is
-          easier to trust than the last.</p>
+          <h3>Machines designed to be checked</h3>
+          <p>The checkpoints, commit traces and logs that let a machine be checked at run time are what
+          pre-silicon verification and FPGA debugging need too. Designing them once, and feeding evidence
+          from the field back into the next design, would make each generation of hardware easier to trust
+          than the last.</p>
         </li>
       </ol>
       <p class="outlook__cta">
-        Interested in contributing? See <a href="./index.html#join">open positions</a>, meet the
-        <a href="./group.html">group</a> or browse the <a href="./publications.html">publications</a>.
+        This work is carried out by the <a href="./group.html">group</a> with many collaborators. Interested in
+        contributing? See <a href="./index.html#join">open positions</a> or browse the
+        <a href="./publications.html">publications</a>.
       </p>
     </section>
 
@@ -327,7 +384,7 @@
       </nav>
     </div>
     <div class="site-footer__meta">
-      <p>Please visit my friend Prof.&nbsp;<a href="https://wrwei.github.io/" rel="noopener">Ran&nbsp;Wei</a> &mdash; we collaborate, and apparently, so do our homepages.</p>
+      <p>Please visit my friend Prof&nbsp;<a href="https://wrwei.github.io/" rel="noopener">Ran&nbsp;Wei</a> &mdash; we collaborate, and apparently, so do our homepages.</p>
       <p>&copy; Zhe Jiang &middot; Design inspired by <a href="https://jonbarron.info/" rel="noopener">Jon Barron's template</a>.</p>
     </div>
   </footer>

@@ -66,15 +66,16 @@
           Academic Faculty, <a href="https://www.seu.edu.cn/english/main.htm" rel="noopener">School of Integrated Circuits, Southeast University</a>, Nanjing
         </p>
 
+        <p class="hero__tagline">Assurance that scales with performance.</p>
         <p class="hero__lead">
-          Processors and AI accelerators are growing wider and more heterogeneous, and are increasingly
-          designed with the help of AI. Each advance adds state that can fail and behaviour that must
-          be verified. My research asks how <strong>assurance can scale with performance</strong>, and
-          answers with <em>decoupled parallelism</em>. In silicon, lightweight companion engines run
-          alongside high-performance cores and NPUs to detect errors, monitor security and fetch data
-          ahead of need. In the design flow, simulators, FPGAs and LLM agents work in parallel to
-          generate, verify and debug hardware. The goal is computers that become faster without
-          becoming harder to trust.
+          Computing now advances through parallelism, specialisation and, increasingly, AI-assisted
+          design, but assurance has not kept pace: lockstep duplicates every core it protects, and
+          verification, already the largest share of chip-development effort, grows with every new block.
+          My group starts from a simple premise: <strong>checking should be cheaper than computing</strong>,
+          and should scale in the same way, through parallelism. In silicon, small engines run beside a
+          computation, behind it to check what it has committed or ahead of it to fetch what it will need.
+          In the design flow, verification runs in parallel, and AI agents are judged by evidence rather
+          than plausibility.
         </p>
 
         <p class="hero__context">
@@ -102,58 +103,49 @@
     <section class="section" id="research" aria-labelledby="research-title">
       <header class="section__head">
         <p class="eyebrow">Research</p>
-        <h2 class="section__title" id="research-title">Three connected themes</h2>
+        <h2 class="section__title" id="research-title">One premise, three themes</h2>
         <p class="section__intro">
-          The work spans the architecture of the machine and the automation of its design. A common
-          method links them: separate the work of checking, protecting or preparing a computation
-          from the computation itself, and run it in parallel.
+          The themes share building blocks, not just a slogan: small engines that check or prepare a
+          computation without slowing it, architectural state as the interface through which a machine is
+          checked, and executable evidence as the test of every automated step.
         </p>
       </header>
       <div class="theme-grid">
           <article class="theme-card theme-card--dep">
             <p class="theme-card__label">Dependable architecture</p>
-            <h3 class="theme-card__question">Can a processor check itself without duplicating itself?</h3>
-            <p class="theme-card__text">Heterogeneous checker cores and analysis engines check out-of-order and many-core real-time processors as they execute, and targeted safeguards protect NPUs, at a fraction of the cost of lockstep.</p>
-            <p class="theme-card__kw">Key work</p>
-            <ul class="theme-card__papers">
-              <li><a href="./publications.html#peek">PEEK</a> <span class="venue-tag">MICRO&nbsp;2026</span></li>
-              <li><a href="./publications.html#meek">MEEK</a> <span class="venue-tag">DAC&nbsp;2025</span></li>
-              <li><a href="./publications.html#fireguard">FireGuard</a> <span class="venue-tag">DAC&nbsp;2025</span></li>
-              <li><a href="./publications.html#flexstep">FlexStep</a> <span class="venue-tag">DAC&nbsp;2025</span></li>
-              <li><a href="./publications.html#strix">Strix</a> <span class="venue-tag">DAC&nbsp;2026</span></li>
-            </ul>
-            <a class="theme-card__more" href="./research.html#dependable">More on dependable architecture <span aria-hidden="true">&rarr;</span></a>
+            <h3 class="theme-card__title">Processors that check themselves</h3>
+            <p class="theme-card__text">Small checker cores replay logged segments of a wide out-of-order core's execution in parallel, instead of duplicating the core. The same commit stream feeds programmable security analyses, and NPUs are protected stage by stage.</p>
+            <p class="theme-card__kw">Evidence</p>
+            <p class="theme-card__proof">Privileged error detection under full-system Linux at about 2% slowdown, with a prototype taped out in 28&nbsp;nm.</p>
+            <p class="theme-card__links">
+              <a class="theme-card__more" href="./research.html#dependable">The theme in depth <span aria-hidden="true">&rarr;</span></a>
+              <a class="theme-card__papers-link" href="./publications.html#theme-dep">38 papers</a>
+            </p>
           </article>
           <article class="theme-card theme-card--eff">
             <p class="theme-card__label">Efficient architecture</p>
-            <h3 class="theme-card__question">Where does performance come from when memory and precision dominate?</h3>
-            <p class="theme-card__text">Runahead execution, memory-system design and number formats co-designed with hardware deliver performance for irregular and AI workloads on embedded cores, NPUs and CGRAs.</p>
-            <p class="theme-card__kw">Key work</p>
-            <ul class="theme-card__papers">
-              <li><a href="./publications.html#nvr">NVR</a> <span class="venue-tag">DAC&nbsp;2025</span></li>
-              <li><a href="./publications.html#mere">MERE</a> <span class="venue-tag">CODES+ISSS&nbsp;2025</span></li>
-              <li><a href="./publications.html#bbal">BBAL</a> <span class="venue-tag">DAC&nbsp;2025</span></li>
-              <li><a href="./publications.html#db-attn">DB-Attn</a> <span class="venue-tag">AAAI&nbsp;2025</span></li>
-              <li><a href="./publications.html#rethinking-cgra-memory">Memory-bound CGRAs</a> <span class="venue-tag">CODES+ISSS&nbsp;2025</span></li>
-            </ul>
-            <a class="theme-card__more" href="./research.html#efficient">More on efficient architecture <span aria-hidden="true">&rarr;</span></a>
+            <h3 class="theme-card__title">Performance where memory and precision dominate</h3>
+            <p class="theme-card__text">Runahead pre-execution gives scalar in-order cores, NPUs and CGRAs latency tolerance without out-of-order complexity. Block floating-point formats, co-designed with their datapaths, keep narrow LLM arithmetic accurate.</p>
+            <p class="theme-card__kw">Evidence</p>
+            <p class="theme-card__proof">A 4&times; average speedup on sparse NPU workloads over an NPU without prefetching, for under 5% hardware overhead.</p>
+            <p class="theme-card__links">
+              <a class="theme-card__more" href="./research.html#efficient">The theme in depth <span aria-hidden="true">&rarr;</span></a>
+              <a class="theme-card__papers-link" href="./publications.html#theme-eff">14 papers</a>
+            </p>
           </article>
           <article class="theme-card theme-card--eda">
             <p class="theme-card__label">Design automation</p>
-            <h3 class="theme-card__question">Can verification keep pace when design itself is automated?</h3>
-            <p class="theme-card__text">LLM-based methods generate, debug and verify RTL, while simulator-guided parallel co-simulation, coordinated fuzzing and lightweight state reconstruction make processor verification faster.</p>
-            <p class="theme-card__kw">Key work</p>
-            <ul class="theme-card__papers">
-              <li><a href="./publications.html#iss-guided-dut-parallelism">ISS-guided DUT parallelism</a> <span class="venue-tag">HPCA&nbsp;2027</span></li>
-              <li><a href="./publications.html#uvmarvel">UVMarvel</a> <span class="venue-tag">DAC&nbsp;2026</span></li>
-              <li><a href="./publications.html#prelude">Prelude</a> <span class="venue-tag">DAC&nbsp;2026</span></li>
-              <li><a href="./publications.html#meic">MEIC</a> <span class="venue-tag">ICCAD&nbsp;2024</span></li>
-              <li><a href="./publications.html#assertsolver">AssertSolver</a> <span class="venue-tag">DAC&nbsp;2025</span></li>
-            </ul>
-            <a class="theme-card__more" href="./research.html#design-automation">More on design automation <span aria-hidden="true">&rarr;</span></a>
+            <h3 class="theme-card__title">Verification at the speed of design</h3>
+            <p class="theme-card__text">LLM agents generate, debug and verify RTL inside loops of simulation, coverage and assertions. Simulator-guided parallelism and coordinated fuzzing accelerate CPU verification.</p>
+            <p class="theme-card__kw">Evidence</p>
+            <p class="theme-card__proof">Subsystem-level UVM testbenches generated automatically at 95.65% average code coverage, reducing days of manual effort to a 4.5-hour run.</p>
+            <p class="theme-card__links">
+              <a class="theme-card__more" href="./research.html#design-automation">The theme in depth <span aria-hidden="true">&rarr;</span></a>
+              <a class="theme-card__papers-link" href="./publications.html#theme-eda">32 papers</a>
+            </p>
           </article>
       </div>
-      <p class="section__more"><a href="./research.html">Read the full research statement <span aria-hidden="true">&rarr;</span></a></p>
+      <p class="section__more"><a href="./research.html">Read the research statement <span aria-hidden="true">&rarr;</span></a></p>
     </section>
 
     <section class="section" id="selected" aria-labelledby="selected-title">
@@ -162,23 +154,16 @@
           <p class="eyebrow">Publications</p>
           <h2 class="section__title" id="selected-title">Selected papers</h2>
         </div>
-        <a class="section__link" href="./publications.html">All 91 publications <span aria-hidden="true">&rarr;</span></a>
+        <a class="section__link" href="./publications.html">All 91 publications, by topic <span aria-hidden="true">&rarr;</span></a>
       </header>
       <ol class="sel-pubs">
         <li class="sel-pub sel-pub--dep">
           <div class="sel-pub__venue"><span class="chip">MICRO</span> <span class="sel-pub__year">2026</span></div>
           <div class="sel-pub__body">
             <a class="pub__title" href="https://arxiv.org/abs/2610.03045" rel="noopener">PEEK: Heterogeneous Parallelism for Privileged Error Detection in Safety-Critical Processors</a>
-            <p class="sel-pub__summary">Parallel error detection that protects privileged execution; evaluated on full-system Linux and taped out in 28&nbsp;nm.</p>
+            <p class="sel-pub__summary">Parallel error detection that protects privileged execution under full-system Linux at about 2% slowdown; a prototype is taped out in 28&nbsp;nm.</p>
             <p class="pub__authors"><span class="au">Tinglue&nbsp;Wang</span>, <span class="au">Zhenghui&nbsp;Guo</span>, <span class="au">Bing&nbsp;Guo</span>, <span class="au">Jiapeng&nbsp;Guan</span>, <span class="au">Renshuang&nbsp;Jiang</span>, <span class="au">Jie&nbsp;Zhang</span>, <span class="au">Jing&nbsp;Li</span>, <span class="au">Xin&nbsp;Si</span>, <span class="au">Sam&nbsp;Ainsworth</span>, and <span class="au me">Zhe&nbsp;Jiang</span></p>
-          </div>
-        </li>
-        <li class="sel-pub sel-pub--eda">
-          <div class="sel-pub__venue"><span class="chip">HPCA</span> <span class="sel-pub__year">2027</span></div>
-          <div class="sel-pub__body">
-            <span class="pub__title">ISS-Guided DUT Parallelism for CPU Verification</span>
-            <p class="sel-pub__summary">An instruction-set simulator guides multiple instances of the CPU under test in parallel, accelerating CPU verification.</p>
-            <p class="pub__authors"><span class="au">Jialin&nbsp;Sun</span>, <span class="au">Yuchen&nbsp;Hu</span>, <span class="au">Dean&nbsp;You</span>, <span class="au">Yushu&nbsp;Du</span>, <span class="au">Hui&nbsp;Wang</span>, <span class="au">Xinwei&nbsp;Fang</span>, and <span class="au me">Zhe&nbsp;Jiang</span></p>
+            <p class="sel-pub__theme"><a class="theme-chip theme-chip--dep" href="./research.html#dependable">Dependable architecture</a></p>
           </div>
         </li>
         <li class="sel-pub sel-pub--dep">
@@ -187,51 +172,86 @@
             <a class="pub__title" href="https://doi.org/10.1109/DAC63849.2025.11132986" rel="noopener">MEEK: Re-thinking Heterogeneous Parallel Error-Detection Architecture for Real-World Out-of-Order Superscalar Processors</a>
             <p class="sel-pub__summary">The first full-RTL design of heterogeneous parallel error detection for a real out-of-order superscalar core.</p>
             <p class="pub__authors"><span class="au me">Zhe&nbsp;Jiang</span>, <span class="au">Minli&nbsp;Liao</span>, <span class="au">Sam&nbsp;Ainsworth</span>, <span class="au">Dean&nbsp;You</span>, and <span class="au">Timothy&nbsp;Jones</span></p>
-          </div>
-        </li>
-        <li class="sel-pub sel-pub--dep">
-          <div class="sel-pub__venue"><span class="chip">DAC</span> <span class="sel-pub__year">2025</span></div>
-          <div class="sel-pub__body">
-            <a class="pub__title" href="https://doi.org/10.1109/DAC63849.2025.11133122" rel="noopener">FireGuard: A Generalised Microarchitecture for Fine-Grained Security Analysis on Out-of-Order Superscalar Cores</a>
-            <p class="sel-pub__summary">Fine-grained security analysis on a real out-of-order core, estimated at under 1% of the silicon area of commercial SoCs.</p>
-            <p class="pub__authors"><span class="au me">Zhe&nbsp;Jiang</span>, <span class="au">Sam&nbsp;Ainsworth</span>, and <span class="au">Timothy&nbsp;Jones</span></p>
+            <p class="sel-pub__theme"><a class="theme-chip theme-chip--dep" href="./research.html#dependable">Dependable architecture</a></p>
           </div>
         </li>
         <li class="sel-pub sel-pub--eff">
           <div class="sel-pub__venue"><span class="chip">DAC</span> <span class="sel-pub__year">2025</span></div>
           <div class="sel-pub__body">
             <a class="pub__title" href="https://doi.org/10.1109/DAC63849.2025.11132724" rel="noopener">NVR: Vector Runahead on NPUs for Sparse Memory Access</a>
-            <p class="sel-pub__summary">Runahead prefetching for NPUs: an average 4&times; speedup on sparse workloads for under 5% hardware overhead.</p>
+            <p class="sel-pub__summary">Runahead prefetching for NPUs: a 4&times; average speedup on sparse workloads over an NPU without prefetching, for under 5% hardware overhead.</p>
             <p class="pub__authors"><span class="au">Hui&nbsp;Wang</span>, <span class="au">Zhengpeng&nbsp;Zhao</span>, <span class="au">Jing&nbsp;Wang</span>, <span class="au">Yushu&nbsp;Du</span>, <span class="au">Yuan&nbsp;Cheng</span>, <span class="au">Bing&nbsp;Guo</span>, <span class="au">He&nbsp;Xiao</span>, <span class="au">Chenhao&nbsp;Ma</span>, <span class="au">Xiaomeng&nbsp;Han</span>, <span class="au">Dean&nbsp;You</span>, <span class="au">Jiapeng&nbsp;Guan</span>, <span class="au">Ran&nbsp;Wei</span>, <span class="au">Dawei&nbsp;Yang</span>, and <span class="au me">Zhe&nbsp;Jiang</span></p>
+            <p class="sel-pub__theme"><a class="theme-chip theme-chip--eff" href="./research.html#efficient">Efficient architecture</a></p>
+          </div>
+        </li>
+        <li class="sel-pub sel-pub--eff">
+          <div class="sel-pub__venue"><span class="chip">DAC</span> <span class="sel-pub__year">2025</span></div>
+          <div class="sel-pub__body">
+            <a class="pub__title" href="https://doi.org/10.1109/DAC63849.2025.11132978" rel="noopener">BBAL: A Bidirectional Block Floating-Point-Based Quantisation Accelerator for Large Language Models</a>
+            <p class="sel-pub__summary">Bidirectional block floating-point for LLM inference: 22% higher accuracy than an outlier-aware accelerator at similar efficiency.</p>
+            <p class="pub__authors"><span class="au">Xiaomeng&nbsp;Han</span>, <span class="au">Yuan&nbsp;Cheng</span>, <span class="au">Jing&nbsp;Wang</span>, <span class="au">Junyang&nbsp;Lu</span>, <span class="au">Hui&nbsp;Wang</span>, <span class="au">Xuanxi&nbsp;Zhang</span>, <span class="au">Ning&nbsp;Xu</span>, <span class="au">Dawei&nbsp;Yang</span>, and <span class="au me">Zhe&nbsp;Jiang</span></p>
+            <p class="sel-pub__theme"><a class="theme-chip theme-chip--eff" href="./research.html#efficient">Efficient architecture</a></p>
+          </div>
+        </li>
+        <li class="sel-pub sel-pub--eda">
+          <div class="sel-pub__venue"><span class="chip">HPCA</span> <span class="sel-pub__year">2027</span></div>
+          <div class="sel-pub__body">
+            <span class="pub__title">ISS-Guided DUT Parallelism for CPU Verification</span>
+            <p class="sel-pub__summary">Uses an instruction-set simulator to guide parallel execution of the CPU under test, accelerating CPU verification.</p>
+            <p class="pub__authors"><span class="au">Jialin&nbsp;Sun</span>, <span class="au">Yuchen&nbsp;Hu</span>, <span class="au">Dean&nbsp;You</span>, <span class="au">Yushu&nbsp;Du</span>, <span class="au">Hui&nbsp;Wang</span>, <span class="au">Xinwei&nbsp;Fang</span>, and <span class="au me">Zhe&nbsp;Jiang</span></p>
+            <p class="sel-pub__theme"><a class="theme-chip theme-chip--eda" href="./research.html#design-automation">Design automation</a></p>
           </div>
         </li>
         <li class="sel-pub sel-pub--eda">
           <div class="sel-pub__venue"><span class="chip">DAC</span> <span class="sel-pub__year">2026</span></div>
           <div class="sel-pub__body">
             <a class="pub__title" href="https://doi.org/10.1145/3770743.3811404" rel="noopener">UVMarvel: An Automated LLM-aided UVM Machine for Subsystem-level RTL Verification</a>
-            <p class="sel-pub__summary">Subsystem-level UVM testbenches built automatically, at 95.65% average code coverage.</p>
+            <p class="sel-pub__summary">Subsystem-level UVM testbenches generated automatically, at 95.65% average code coverage.</p>
             <p class="pub__authors"><span class="au">Junhao&nbsp;Ye</span>, <span class="au">Dingrong&nbsp;Pan</span>, <span class="au">Hanyuan&nbsp;Liu</span>, <span class="au">Yuchen&nbsp;Hu</span>, <span class="au">Jie&nbsp;Zhou</span>, <span class="au">Ke&nbsp;Xu</span>, <span class="au">Xinwei&nbsp;Fang</span>, <span class="au">Xi&nbsp;Wang</span>, <span class="au">Nan&nbsp;Guan</span>, and <span class="au me">Zhe&nbsp;Jiang</span></p>
+            <p class="sel-pub__theme"><a class="theme-chip theme-chip--eda" href="./research.html#design-automation">Design automation</a></p>
           </div>
         </li>
       </ol>
     </section>
 
-    <section class="section" id="highlights" aria-labelledby="highlights-title">
+    <section class="section" id="impact" aria-labelledby="impact-title">
       <header class="section__head section__head--row">
         <div>
-          <p class="eyebrow">Recognition</p>
-          <h2 class="section__title" id="highlights-title">Recent highlights</h2>
+          <p class="eyebrow">Impact</p>
+          <h2 class="section__title" id="impact-title">Impact and recognition</h2>
         </div>
         <a class="section__link" href="./awards.html">Awards <span aria-hidden="true">&rarr;</span></a>
       </header>
-      <ul class="highlights">
-        <li><span class="highlights__year">2027</span><span>Paper at <strong>HPCA 2027</strong> on <a href="./publications.html#iss-guided-dut-parallelism">ISS-guided DUT parallelism for CPU verification</a>; programme committee member for <a href="./service.html">HPCA 2027</a>.</span></li>
-        <li><span class="highlights__year">2026</span><span><a href="./publications.html#peek">PEEK</a>, privileged parallel error detection taped out in 28&nbsp;nm, at <strong>MICRO 2026</strong>.</span></li>
-        <li><span class="highlights__year">2026</span><span><strong>Outstanding Paper Award</strong> at RTSS 2026 for <a href="./publications.html#prosabuddy">ProsaBuddy</a>; Best Paper Candidates at DAC 2026 (<a href="./publications.html#chipmodeler">ChipModeler</a>) and CASES 2026 (<a href="./publications.html#symnlo">SymNLO</a>).</span></li>
-        <li><span class="highlights__year">2026</span><span>11 papers at <strong>DAC 2026</strong>, following 11 at DAC 2025; 2nd place at Hack@DAC 2026.</span></li>
-        <li><span class="highlights__year">2026</span><span>Programme committee member for <a href="./service.html"><strong>ISCA 2026</strong></a>.</span></li>
-        <li><span class="highlights__year">2025</span><span><strong>Best Paper Award</strong> at CODES+ISSS 2025 for <a href="./publications.html#rethinking-cgra-memory">Re-thinking Memory-Bound Limitations in CGRAs</a>.</span></li>
-      </ul>
+      <dl class="impact">
+        <div class="impact__row">
+          <dt>Silicon</dt>
+          <dd>A prototype of privileged parallel error detection (<a href="./publications.html#peek">PEEK</a>) taped out in 28&nbsp;nm.</dd>
+        </div>
+        <div class="impact__row">
+          <dt>Industry</dt>
+          <dd>Member of the teams that delivered Arm Neoverse many-core server SoCs (<em>Genesis</em>, 5&nbsp;nm; <em>Bravo</em>, 3&nbsp;nm) and
+          Renesas RH850/U2A16, the world's first 28&nbsp;nm cross-domain automotive MCU featuring virtualisation (<a href="#bio">career</a>).</dd>
+        </div>
+        <div class="impact__row">
+          <dt>Open source</dt>
+          <dd>Code or models released with <a href="./publications.html#peek">PEEK</a>, <a href="./publications.html#flexstep">FlexStep</a> and <a href="./publications.html#assertsolver">AssertSolver</a>.</dd>
+        </div>
+        <div class="impact__row">
+          <dt>Awards</dt>
+          <dd><strong>Outstanding Paper</strong>, RTSS&nbsp;2026 (<a href="./publications.html#prosabuddy">ProsaBuddy</a>); <strong>Best Paper</strong>, CODES+ISSS&nbsp;2025
+          (<a href="./publications.html#rethinking-cgra-memory">memory-bound CGRAs</a>); Best Paper candidates, DAC&nbsp;2026 (<a href="./publications.html#chipmodeler">ChipModeler</a>)
+          and CASES&nbsp;2026 (<a href="./publications.html#symnlo">SymNLO</a>); second place, Hack@DAC&nbsp;2026.</dd>
+        </div>
+        <div class="impact__row">
+          <dt>Venues</dt>
+          <dd>Papers at <a href="./publications.html#iss-guided-dut-parallelism">HPCA&nbsp;2027</a> and <a href="./publications.html#peek">MICRO&nbsp;2026</a>;
+          11 papers at DAC&nbsp;2025 and 11 at DAC&nbsp;2026.</dd>
+        </div>
+        <div class="impact__row">
+          <dt>Service</dt>
+          <dd>Programme committees of ISCA&nbsp;2026 and HPCA&nbsp;2027, among <a href="./service.html">others</a>.</dd>
+        </div>
+      </dl>
     </section>
 
     <section class="section" id="join" aria-labelledby="join-title">
@@ -245,9 +265,12 @@
           in the following areas:
         </p>
         <ul class="callout__list">
-          <li><a href="./research.html#dependable">Dependable architectures</a> for out-of-order CPUs, NPUs and SoCs</li>
-          <li><a href="./research.html#efficient">Parallel and heterogeneous microarchitectures</a> for performance and assurance</li>
-          <li><a href="./research.html#design-automation">LLM-aided RTL design and verification</a></li>
+          <li><a href="./research.html#dependable">Dependable architectures</a> for out-of-order CPUs, NPUs and SoCs,
+          for example checker-core microarchitecture on RISC-V and fault tolerance for NPUs;</li>
+          <li><a href="./research.html#efficient">Parallel and heterogeneous microarchitectures</a> for performance and assurance,
+          for example runahead and prefetching, and number formats for LLM inference;</li>
+          <li><a href="./research.html#design-automation">LLM-aided RTL design and verification</a>,
+          for example agentic RTL generation and debugging, UVM automation and accelerated CPU verification.</li>
         </ul>
         <p class="callout__contact">
           Prospective applicants are welcome to <a href="mailto:zhejiang.arch@gmail.com">email me</a> with a CV and a brief
@@ -353,7 +376,6 @@
         </li>
       </ol>
     </section>
-
   </main>
 
   <footer class="site-footer">
@@ -368,7 +390,7 @@
       </nav>
     </div>
     <div class="site-footer__meta">
-      <p>Please visit my friend Prof.&nbsp;<a href="https://wrwei.github.io/" rel="noopener">Ran&nbsp;Wei</a> &mdash; we collaborate, and apparently, so do our homepages.</p>
+      <p>Please visit my friend Prof&nbsp;<a href="https://wrwei.github.io/" rel="noopener">Ran&nbsp;Wei</a> &mdash; we collaborate, and apparently, so do our homepages.</p>
       <p>&copy; Zhe Jiang &middot; Design inspired by <a href="https://jonbarron.info/" rel="noopener">Jon Barron's template</a>.</p>
     </div>
   </footer>

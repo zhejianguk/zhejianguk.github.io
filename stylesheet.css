@@ -109,9 +109,16 @@
   --font-sans:   "Inter", -apple-system, "Segoe UI", "Helvetica Neue", Arial, "Noto Sans SC", sans-serif;
   --font-mono:   "JetBrains Mono", "SF Mono", Menlo, Consolas, monospace;
 
+  /* Boundary of interactive controls (buttons, filters, link pills): at least
+     3:1 against the page in both schemes (WCAG 1.4.11). Hairlines stay on --rule. */
+  --ctl-br:      #8c929b;
+
   --wide:        1120px;
+  --read:        940px;     /* research and publications column */
   --narrow:      800px;
   --measure:     72ch;
+  --label-w:     112px;     /* label column of the home lists (venue, impact) */
+  --label-gap:   22px;
   --gutter:      28px;      /* one side margin for masthead, page and footer */
   --mast-h:      61px;      /* sticky masthead height (incl. border); used for offsets */
   --radius:      8px;
@@ -134,6 +141,7 @@
     --ink-3:     #959ba5;
     --rule:      #2a2e36;
     --rule-2:    #3a3f49;
+    --ctl-br:    #646b77;
 
     --accent:    #9cc0f0;
     --accent-h:  #c3daf8;
@@ -150,9 +158,10 @@
     --shadow:   0 1px 2px rgba(0, 0, 0, 0.3);
     --shadow-h: 0 4px 14px rgba(0, 0, 0, 0.35);
 
-    /* A tonal primary button: calmer than a pastel fill on a dark page. */
-    --btn-primary-bg: #2f5b93;
-    --btn-primary-h:  #3a6aa6;
+    /* A tonal primary button: calmer than a pastel fill on a dark page, yet
+       3.3:1 against it, with white text at 5.5:1. */
+    --btn-primary-bg: #3a6aa6;
+    --btn-primary-h:  #4675b0;
     --btn-primary-fg: #ffffff;
   }
 }
@@ -200,18 +209,20 @@ a:not([class]):focus-visible { border-radius: 3px; }
 
 /* Links inside running text carry a quiet underline, so they are not
    distinguished by colour alone (WCAG 1.4.1); it darkens on hover. */
-:where(.hero__lead, .hero__context, .page-head__lead, .section__intro, .prose,
-       .callout, .timeline__detail, .highlights, .member__bio, .mentor-card__text,
-       .outlook__cta, .alumni__detail, .award-list__what, .concept figcaption, .site-footer__meta) a {
+:where(.hero__lead, .hero__context, .page-head__lead, .section__intro, .callout,
+       .timeline__detail, .member__bio, .mentor-card__text, .outlook__cta, .alumni__detail,
+       .award-list__what, .concept figcaption, .site-footer__meta, .impact dd, .pi__item,
+       .mech__text, .open-q__text, .theme-section__foundations) a {
   text-decoration-line: underline;
   text-decoration-thickness: 1px;
   text-underline-offset: 0.2em;
   text-decoration-color: color-mix(in srgb, currentColor 32%, transparent);
   transition: text-decoration-color .15s, color .15s;
 }
-:where(.hero__lead, .hero__context, .page-head__lead, .section__intro, .prose,
-       .callout, .timeline__detail, .highlights, .member__bio, .mentor-card__text,
-       .outlook__cta, .alumni__detail, .award-list__what, .concept figcaption, .site-footer__meta) a:hover {
+:where(.hero__lead, .hero__context, .page-head__lead, .section__intro, .callout,
+       .timeline__detail, .member__bio, .mentor-card__text, .outlook__cta, .alumni__detail,
+       .award-list__what, .concept figcaption, .site-footer__meta, .impact dd, .pi__item,
+       .mech__text, .open-q__text, .theme-section__foundations) a:hover {
   text-decoration-color: currentColor;
 }
 
@@ -234,6 +245,19 @@ ul, ol { margin: 0; padding: 0; }
   border-radius: var(--radius-sm);
 }
 .skip-link:focus { top: 12px; color: var(--bg); text-decoration: none; }
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
 
 .eyebrow {
   font-family: var(--font-sans);
@@ -355,8 +379,11 @@ ul, ol { margin: 0; padding: 0; }
   margin: 0 auto;
   padding: 56px var(--gutter) 40px;
 }
-.page--narrow { max-width: calc(var(--narrow) + 2 * var(--gutter)); }
-.page--pubs, .page--research { max-width: calc(940px + 2 * var(--gutter)); }
+/* Every page shares the masthead's left edge: narrower reading columns are
+   capped on the right instead of being re-centred, so titles, lists and the
+   footer line up with the brand from page to page. */
+:where(.page--pubs, .page--research) > * { max-width: var(--read); }
+:where(.page--narrow) > * { max-width: var(--narrow); }
 
 .page-head { margin-bottom: 40px; max-width: var(--measure); }
 .page-head__title {
@@ -367,6 +394,9 @@ ul, ol { margin: 0; padding: 0; }
   margin-bottom: 18px;
 }
 .page-head__lead { font-size: 1.12rem; line-height: 1.65; color: var(--ink-2); margin: 0; }
+.page-head__lead p:last-child { margin-bottom: 0; }
+.page-head--wide { max-width: none; }
+.page-head--wide .page-head__lead { max-width: var(--measure); }
 
 .section { margin-top: 64px; }
 .section__head { margin-bottom: 26px; max-width: var(--measure); }
@@ -402,7 +432,7 @@ ul, ol { margin: 0; padding: 0; }
   line-height: 1;
   padding: 10px 14px;
   border-radius: 7px;
-  border: 1px solid var(--rule-2);
+  border: 1px solid var(--ctl-br);
   color: var(--ink);
   background: var(--bg-raised);
   transition: border-color .15s, background-color .15s, box-shadow .15s;
@@ -432,6 +462,17 @@ ul, ol { margin: 0; padding: 0; }
 .hero__role { font-family: var(--font-sans); font-size: 0.98rem; color: var(--ink-2); margin-bottom: 26px; }
 .hero__role a { color: var(--ink-2); text-decoration: underline; text-decoration-color: var(--rule-2); }
 .hero__role a:hover { color: var(--accent-h); }
+/* The thesis in one line, between the name and the argument. */
+.hero__tagline {
+  font-family: var(--font-sans);
+  font-size: clamp(1.3rem, 2.3vw, 1.6rem);
+  font-weight: 650;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+  color: var(--ink);
+  margin: 0 0 12px;
+  text-wrap: balance;
+}
 .hero__lead { font-size: 1.2rem; line-height: 1.66; color: var(--ink); max-width: 70ch; margin-bottom: 18px; }
 .hero__lead strong { font-weight: 600; }
 .hero__context { font-size: 0.99rem; color: var(--ink-2); max-width: 80ch; margin-bottom: 26px; }
@@ -475,13 +516,13 @@ ul, ol { margin: 0; padding: 0; }
   background: var(--c);
 }
 /* Wide screens: share row tracks across the three cards (CSS subgrid), so
-   labels, questions, "Key work" lists and links line up from card to card. */
+   labels, titles, the evidence rows and the links line up from card to card. */
 @media (min-width: 981px) {
   @supports (grid-template-rows: subgrid) {
     .theme-grid { grid-template-rows: repeat(6, auto); row-gap: 0; }
     .theme-card { display: grid; grid-row: span 6; grid-template-rows: subgrid; }
-    .theme-card__papers { align-self: start; }
-    .theme-card__more { align-self: end; }
+    .theme-card__kw { align-self: end; }
+    .theme-card__links { align-self: end; }
   }
 }
 .theme-card--dep { --c: var(--dep); --c-bg: var(--dep-bg); }
@@ -496,13 +537,12 @@ ul, ol { margin: 0; padding: 0; }
   color: var(--c);
   margin-bottom: 10px;
 }
-.theme-card__question {
-  font-family: var(--font-serif);
-  font-size: 1.22rem;
-  font-weight: 400;
-  font-style: italic;
-  line-height: 1.38;
-  margin-bottom: 12px;
+.theme-card__title {
+  font-size: 1.16rem;
+  font-weight: 650;
+  letter-spacing: -0.012em;
+  line-height: 1.32;
+  margin-bottom: 10px;
 }
 .theme-card__text { font-size: 0.97rem; color: var(--ink-2); line-height: 1.6; }
 .theme-card__kw {
@@ -512,28 +552,34 @@ ul, ol { margin: 0; padding: 0; }
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--ink-3);
-  margin: 4px 0 8px;
+  margin: 2px 0 6px;
+  padding-top: 12px;
+  border-top: 1px dashed var(--rule-2);
 }
-.theme-card__papers { list-style: none; font-family: var(--font-sans); font-size: 0.88rem; margin-bottom: 18px; }
-.theme-card__papers li { padding: 5px 0; border-top: 1px dashed var(--rule); display: flex; justify-content: space-between; gap: 10px; align-items: baseline; }
-.theme-card__papers li:last-child { border-bottom: 1px dashed var(--rule); }
-.theme-card__papers a { color: var(--ink); font-weight: 550; }
-.theme-card__papers a:hover { color: var(--c); }
-.theme-card__more {
-  margin-top: auto;
+.theme-card__proof { font-size: 0.95rem; line-height: 1.55; color: var(--ink); margin-bottom: 18px; }
+.theme-card__links {
+  margin: auto 0 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 6px 16px;
   font-family: var(--font-sans);
   font-size: 0.86rem;
   font-weight: 600;
-  color: var(--c);
 }
-.theme-card__more:hover { color: var(--c); }
+.theme-card__more, .theme-card__more:hover { color: var(--c); }
+.theme-card__papers-link { color: var(--ink-3); font-weight: 550; }
+.theme-card__papers-link:hover { color: var(--ink); }
 
 /* ---------- Selected publications (home) ------------------------------ */
 .sel-pubs { list-style: none; border-top: 1px solid var(--rule); }
+/* Selected papers and the impact list share one label column, so paper titles
+   and impact statements start on the same vertical line. */
 .sel-pub {
   display: grid;
-  grid-template-columns: 92px minmax(0, 1fr);
-  gap: 22px;
+  grid-template-columns: var(--label-w) minmax(0, 1fr);
+  gap: var(--label-gap);
   padding: 20px 0;
   border-bottom: 1px solid var(--rule);
 }
@@ -543,6 +589,28 @@ ul, ol { margin: 0; padding: 0; }
 .sel-pub--eff .chip { color: var(--eff); background: var(--eff-bg); border-color: var(--eff-br); }
 .sel-pub--eda .chip { color: var(--eda); background: var(--eda-bg); border-color: var(--eda-br); }
 .sel-pub__summary { margin: 6px 0 6px; color: var(--ink-2); font-size: 1rem; }
+.sel-pub__theme { margin: 8px 0 0; }
+
+/* ---------- Impact (home) ---------------------------------------------- */
+.impact { margin: 0; border-top: 1px solid var(--rule); }
+.impact__row {
+  display: grid;
+  grid-template-columns: var(--label-w) minmax(0, 1fr);
+  gap: var(--label-gap);
+  padding: 14px 0;
+  border-bottom: 1px solid var(--rule);
+}
+.impact dt {
+  font-family: var(--font-sans);
+  font-size: 0.74rem;
+  font-weight: 650;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+  padding-top: 4px;
+}
+.impact dd { margin: 0; font-size: 1rem; color: var(--ink-2); max-width: var(--measure); }
+.impact dd strong { color: var(--ink); }
 
 /* ---------- Publication entries --------------------------------------- */
 .pub__title {
@@ -583,8 +651,8 @@ a.pub__title:hover { color: var(--accent-h); }
   border: 1px solid var(--award-br);
   white-space: nowrap;
 }
-.badge::before { content: "\2605"; font-size: 0.8em; }
-.badge--candidate::before { content: "\2606"; }
+.badge::before { content: "\2605"; content: "\2605" / ""; font-size: 0.8em; }
+.badge--candidate::before { content: "\2606"; content: "\2606" / ""; }
 .badge-note { font-family: var(--font-serif); font-style: italic; font-size: 0.88rem; color: var(--ink-3); }
 
 .theme-chip {
@@ -607,20 +675,6 @@ a.theme-chip:hover { text-decoration: none; filter: brightness(0.97); }
 a.theme-chip--dep:hover { color: var(--dep); }
 a.theme-chip--eff:hover { color: var(--eff); }
 a.theme-chip--eda:hover { color: var(--eda); }
-
-/* ---------- Highlights ------------------------------------------------- */
-.highlights { list-style: none; border-top: 1px solid var(--rule); }
-.highlights li {
-  display: grid;
-  grid-template-columns: 92px minmax(0, 1fr);
-  gap: 22px;
-  padding: 13px 0;
-  border-bottom: 1px solid var(--rule);
-  font-size: 1rem;
-  color: var(--ink-2);
-}
-.highlights__year { font-family: var(--font-mono); font-size: 0.8rem; color: var(--ink-3); padding-top: 3px; }
-.highlights strong { color: var(--ink); }
 
 /* ---------- Callout (recruiting) -------------------------------------- */
 .callout {
@@ -647,7 +701,8 @@ a.theme-chip--eda:hover { color: var(--eda); }
 .callout__title { font-size: 1.4rem; font-weight: 650; letter-spacing: -0.015em; margin-bottom: 10px; }
 .callout p { color: var(--ink-2); max-width: 80ch; }
 .callout strong { color: var(--ink); }
-.callout__list { margin: 0 0 14px 1.1em; color: var(--ink-2); }
+/* The list keeps the paragraphs' right edge (its indent comes out of the measure). */
+.callout__list { margin: 0 0 14px 1.1em; max-width: calc(80ch - 1.1em); color: var(--ink-2); }
 .callout__list li { margin: 4px 0; }
 .callout__list li::marker { color: var(--news); }
 .callout__contact { margin-bottom: 0; }
@@ -684,6 +739,39 @@ a.theme-chip--eda:hover { color: var(--eda); }
 .timeline__detail { font-size: 1rem; color: var(--ink-2); margin: 0; max-width: var(--measure); }
 
 /* ---------- Research page --------------------------------------------- */
+.principles-wrap { margin: 0 0 40px; }
+.principles { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; }
+.principle { padding-top: 14px; border-top: 2px solid var(--ink); }
+.principle__num { font-family: var(--font-mono); font-size: 0.78rem; color: var(--ink-3); margin: 0 0 4px; }
+.principle__title { font-size: 1.1rem; font-weight: 650; letter-spacing: -0.01em; line-height: 1.3; margin-bottom: 8px; }
+.principle__text { font-size: 0.97rem; line-height: 1.6; color: var(--ink-2); margin: 0; }
+
+/* The arc of the work: three stages on one rail; the current stage is filled
+   and its rail runs on, dashed. */
+.arc-wrap { margin: 8px 0 34px; }
+.arc { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 28px; }
+.arc__step { position: relative; padding-top: 24px; }
+.arc__step::before {
+  content: "";
+  position: absolute;
+  left: 0; right: -28px; top: 6px;
+  border-top: 1px solid var(--rule-2);
+}
+.arc__step:last-child::before { right: 0; border-top-style: dashed; }
+.arc__step::after {
+  content: "";
+  position: absolute;
+  left: 0; top: 1px;
+  width: 11px; height: 11px;
+  border-radius: 50%;
+  background: var(--bg);
+  border: 2px solid var(--accent);
+}
+.arc__step:last-child::after { background: var(--accent); }
+.arc__when { font-family: var(--font-mono); font-size: 0.76rem; color: var(--ink-3); margin: 0 0 2px; }
+.arc__where { font-family: var(--font-sans); font-size: 0.95rem; font-weight: 650; color: var(--ink); margin: 0 0 4px; }
+.arc__what { font-size: 0.96rem; line-height: 1.5; color: var(--ink-2); margin: 0; }
+
 .concept { margin: 0 0 32px; }
 .concept__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
 .concept__panel {
@@ -775,7 +863,7 @@ a.theme-chip--eda:hover { color: var(--eda); }
   color: var(--ink-2);
   padding: 8px 12px;
   border-radius: 999px;
-  border: 1px solid var(--rule);
+  border: 1px solid var(--ctl-br);
   background: var(--bg-raised);
 }
 .theme-index__item span { font-family: var(--font-mono); font-size: 0.75rem; color: var(--ink-3); margin-right: 4px; }
@@ -802,8 +890,60 @@ a.theme-chip--eda:hover { color: var(--eda); }
 .theme-section__title { font-size: 1.7rem; font-weight: 650; letter-spacing: -0.02em; line-height: 1.2; color: var(--ink); }
 .theme-section__question { font-family: var(--font-serif); font-style: italic; font-size: 1.22rem; color: var(--c); margin: 6px 0 0; }
 .theme-section__body { padding-left: 80px; }
-.prose p { max-width: var(--measure); font-size: 1.04rem; color: var(--ink); }
-.theme-section__foundations { color: var(--ink-2); font-size: 0.98rem !important; }
+.theme-section__body .subhead { margin-left: 0; }
+
+/* Problem and insight, side by side: the problem on a neutral rule, the
+   insight on the theme colour. */
+.pi { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 28px; margin: 0 0 6px; }
+.pi__item { padding-left: 16px; border-left: 2px solid var(--rule-2); }
+.pi__item + .pi__item { border-left-color: var(--c); }
+.pi__label {
+  font-family: var(--font-sans);
+  font-size: 0.74rem;
+  font-weight: 650;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+  margin-bottom: 6px;
+}
+.pi__item + .pi__item .pi__label { color: var(--c); }
+/* What is new relative to prior work: a full-width row under the pair. */
+.pi__item--new { grid-column: 1 / -1; }
+.pi__item--new p { max-width: var(--measure); }
+.pi__item p { margin: 0; font-size: 1rem; line-height: 1.62; color: var(--ink); }
+
+/* Mechanisms: what we build, the headline number, and the papers behind it. */
+.mechs { list-style: none; border-top: 1px solid var(--rule); }
+.mech { padding: 16px 0 17px; border-bottom: 1px solid var(--rule); }
+.mech__title { font-size: 1.02rem; font-weight: 650; letter-spacing: -0.005em; line-height: 1.35; margin-bottom: 6px; }
+.mech__text { margin: 0 0 10px; font-size: 0.98rem; line-height: 1.6; color: var(--ink-2); max-width: var(--measure); }
+.mech__evidence {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  line-height: 1.35;
+}
+.mech__figure { font-weight: 600; color: var(--c); background: var(--c-bg); border-radius: 4px; padding: 4px 8px; margin-right: 4px; }
+.cite {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+  padding: 3px 8px;
+  border: 1px solid var(--ctl-br);
+  border-radius: 4px;
+  font-weight: 600;
+  color: var(--ink);
+  background: var(--bg-raised);
+  transition: border-color .15s, color .15s;
+}
+.cite span { font-family: var(--font-mono); font-size: 0.68rem; font-weight: 500; color: var(--ink-3); }
+.cite:hover { text-decoration: none; border-color: var(--c); color: var(--c); }
+
+.theme-section__foundations { margin: 20px 0 0; max-width: var(--measure); color: var(--ink-2); font-size: 0.98rem; }
 .theme-section__foundations span { font-family: var(--font-sans); font-weight: 650; font-size: 0.82rem; letter-spacing: 0.04em; text-transform: uppercase; color: var(--ink-3); margin-right: 4px; }
 
 .subhead {
@@ -815,45 +955,44 @@ a.theme-chip--eda:hover { color: var(--eda); }
   color: var(--ink-3);
   margin: 26px 0 12px 80px;
 }
-.results {
-  list-style: none;
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px;
-  margin-left: 80px;
-}
-.result {
-  padding: 15px 18px 14px;
-  border: 1px solid var(--rule);
-  border-left: 3px solid var(--c);
-  border-radius: 5px;
-  background: var(--bg-raised);
-}
-.result__head { margin: 0 0 5px; display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
-.result__name { font-family: var(--font-sans); font-weight: 650; font-size: 0.98rem; color: var(--ink); }
-.result__name:hover { color: var(--c); }
-.result__text { margin: 0; font-size: 0.93rem; line-height: 1.58; color: var(--ink-2); }
 
-.theme-section__foot { margin-left: 80px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 14px; }
-.theme-section__foot .subhead { margin-left: 0; }
-.theme-section__foot .section__link { color: var(--c); }
-.people__list { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; }
-.avatar {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  padding: 3px 10px 3px 3px;
-  border-radius: 999px;
-  border: 1px solid var(--rule);
-  background: var(--bg-raised);
+.subhead.subhead--flush { margin-left: 0; }
+
+.connect { margin: 0 0 34px; }
+.connect p { max-width: var(--measure); margin: 0; font-size: 1.04rem; line-height: 1.65; color: var(--ink); }
+
+.open-q { margin: 22px 0 0; padding: 14px 18px 15px; border-radius: 6px; border-left: 3px solid var(--c); background: var(--c-bg); }
+.open-q__label {
   font-family: var(--font-sans);
-  font-size: 0.8rem;
-  font-weight: 550;
-  color: var(--ink-2);
+  font-size: 0.72rem;
+  font-weight: 650;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--c);
+  margin: 0 0 4px;
 }
-.avatar img { width: 26px; height: 26px; border-radius: 50%; object-fit: cover; background: var(--bg-soft); }
-.avatar { transition: border-color .15s, color .15s; }
-.avatar:hover { text-decoration: none; border-color: var(--c, var(--ink-3)); color: var(--ink); }
+.open-q__text { margin: 0; max-width: var(--measure); font-size: 1.02rem; font-style: italic; color: var(--ink); }
+
+/* Section foot: papers by topic, then the link to the whole theme. The chips
+   take the full width, so they wrap into even rows instead of a narrow column. */
+.theme-section__foot .subhead { margin: 26px 0 10px; }
+.theme-section__foot .section__link { display: inline-block; margin-top: 14px; color: var(--c); }
+.topic-links { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; font-family: var(--font-sans); font-size: 0.84rem; }
+/* Inline-block with a fixed radius: a single line is a full pill, and a label
+   too long for a phone wraps as a rounded box with its count after the last word. */
+.topic-links a {
+  display: inline-block;
+  text-wrap: balance;
+  padding: 5px 11px;
+  border-radius: 18px;
+  border: 1px solid var(--ctl-br);
+  background: var(--bg-raised);
+  color: var(--ink-2);
+  font-weight: 550;
+  transition: border-color .15s, color .15s;
+}
+.topic-links a span { margin-left: 3px; font-family: var(--font-mono); font-size: 0.72rem; font-weight: 500; color: var(--ink-3); white-space: nowrap; }
+.topic-links a:hover { text-decoration: none; border-color: var(--c); color: var(--ink); }
 
 .outlook {
   margin-top: 64px;
@@ -875,13 +1014,14 @@ a.theme-chip--eda:hover { color: var(--eda); }
   margin-bottom: 6px;
 }
 .outlook__list p { font-size: 0.97rem; color: var(--ink-2); margin: 0; }
-.outlook__cta { margin: 24px 0 0; padding-top: 18px; border-top: 1px solid var(--rule); font-size: 0.98rem; color: var(--ink-2); }
+/* The rule spans the panel; the text keeps the reading measure. */
+.outlook__cta { margin: 24px 0 0; padding: 18px max(0px, calc(100% - var(--measure))) 0 0; border-top: 1px solid var(--rule); font-size: 0.98rem; color: var(--ink-2); }
 
 /* ---------- Publications page ----------------------------------------- */
-/* Height of the sticky filter bar (two rows); the sticky year labels and
-   in-page anchors sit below it. At 820px and below the bar scrolls with the page. */
-.page--pubs { --filter-h: 92px; }
-html:has(.page--pubs) { scroll-padding-top: calc(var(--mast-h) + 92px + 16px); }
+/* Height of the sticky filter bar; the sticky year labels and in-page anchors
+   sit below it. The page script keeps it equal to the bar's measured height.
+   At 820px and below the bar scrolls with the page. */
+html:has(.page--pubs) { --filter-h: 92px; scroll-padding-top: calc(var(--mast-h) + var(--filter-h) + 16px); }
 
 .pub-filter {
   position: sticky;
@@ -910,7 +1050,7 @@ html:has(.page--pubs) { scroll-padding-top: calc(var(--mast-h) + 92px + 16px); }
   cursor: pointer;
   padding: 6px 11px;
   border-radius: 999px;
-  border: 1px solid var(--rule-2);
+  border: 1px solid var(--ctl-br);
   background: var(--bg-raised);
   color: var(--ink-2);
   transition: border-color .15s, background-color .15s, color .15s;
@@ -931,8 +1071,16 @@ html:has(.page--pubs) { scroll-padding-top: calc(var(--mast-h) + 92px + 16px); }
 .pf-btn[aria-pressed="true"] { background: var(--c); border-color: var(--c); color: var(--bg); }
 .pf-btn[aria-pressed="true"]::before { background: var(--bg); }
 .pf-btn[aria-pressed="true"] span { color: var(--bg); opacity: 0.85; }
+/* Arrangement: a two-part segmented control, set apart from the filters. */
+.pub-filter__view { gap: 0; padding-right: 18px; border-right: 1px solid var(--rule); }
+.pf-btn--view { border-radius: 0; }
+.pf-btn--view:first-child { border-radius: 999px 0 0 999px; }
+.pf-btn--view:last-child { border-radius: 0 999px 999px 0; margin-left: -1px; }
+.pf-btn--view[aria-pressed="true"] { position: relative; z-index: 1; }
+.pub-filter__checks { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 18px; }
 .pf-toggle { display: inline-flex; align-items: center; gap: 7px; font-size: 0.84rem; color: var(--ink-2); cursor: pointer; }
 .pf-toggle input { width: 15px; height: 15px; margin: 0; accent-color: var(--accent); }
+.pf-toggle__n { font-family: var(--font-mono); font-size: 0.72rem; color: var(--ink-3); }
 /* Status follows the author toggle when there is room, otherwise takes its own row. */
 .pub-filter__status { flex: 1 1 14rem; margin: 0; font-size: 0.78rem; color: var(--ink-3); }
 
@@ -948,7 +1096,52 @@ html:has(.page--pubs) { scroll-padding-top: calc(var(--mast-h) + 92px + 16px); }
 .year-nav__label { font-family: var(--font-sans); font-size: 0.72rem; font-weight: 650; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-3); margin-right: 8px; }
 .year-nav a { color: var(--ink-2); padding: 3px 7px; border-radius: 4px; }
 .year-nav a:hover { background: var(--bg-soft); color: var(--ink); text-decoration: none; }
-.year-nav a[hidden] { display: none; }
+.year-nav a[hidden], .year-nav[hidden] { display: none; }
+
+/* Topic index: one row per theme, its name on the left and its topics beside it. */
+/* Rows sit further apart than a row's own wrapped lines, so each theme reads as a group. */
+.topic-nav { display: grid; gap: 12px; margin: 16px 0 6px; font-family: var(--font-sans); font-size: 0.82rem; line-height: 1.5; }
+.topic-nav[hidden], .topic-nav__row[hidden], .topic-nav a[hidden] { display: none; }
+.topic-nav__row { --c: var(--oth); display: grid; grid-template-columns: 11.5rem minmax(0, 1fr); gap: 2px 10px; align-items: baseline; margin: 0; }
+.topic-nav__row--dep { --c: var(--dep); }
+.topic-nav__row--eff { --c: var(--eff); }
+.topic-nav__row--eda { --c: var(--eda); }
+.topic-nav__theme, .topic-nav__theme:hover { font-weight: 650; color: var(--c); padding: 3px 0; }
+.topic-nav__topics { display: flex; flex-wrap: wrap; gap: 2px 4px; }
+.topic-nav__topics a { color: var(--ink-2); padding: 3px 8px; border-radius: 4px; }
+.topic-nav__topics a:hover { background: var(--bg-soft); color: var(--ink); text-decoration: none; }
+
+/* Topic view: a heading per theme, then its topics, each with its papers. */
+.topic-theme { --c: var(--oth); margin-top: 40px; }
+.topic-theme--dep { --c: var(--dep); }
+.topic-theme--eff { --c: var(--eff); }
+.topic-theme--eda { --c: var(--eda); }
+.topic-theme[hidden], .topic-block[hidden] { display: none; }
+.topic-theme__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 16px;
+  padding-bottom: 10px;
+  border-bottom: 2px solid var(--c);
+}
+.topic-theme__title { font-size: 1.35rem; font-weight: 650; letter-spacing: -0.018em; line-height: 1.3; }
+.topic-theme__more, .topic-theme__more:hover { font-family: var(--font-sans); font-size: 0.84rem; font-weight: 600; color: var(--c); white-space: nowrap; }
+.topic-block { margin-top: 28px; }
+/* Block, not flex: when a long topic wraps, its count follows the last word
+   instead of floating at the far right. One step above the paper titles
+   (1.02rem) it introduces, one below the theme heading (1.35rem). */
+.topic-block__title {
+  font-size: 1.125rem;
+  font-weight: 650;
+  line-height: 1.4;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--rule-2);
+}
+.topic-block__count { margin-left: 2px; font-family: var(--font-mono); font-size: 0.76rem; font-weight: 500; color: var(--ink-3); white-space: nowrap; }
+/* Within a theme's own section, each paper's theme chip would only repeat the heading. */
+#topic-view .pub__meta .theme-chip { display: none; }
 
 /* Each year opens with one rule across both columns; entries are divided by
    hairlines, and the last entry closes on the next year's rule. */
@@ -979,7 +1172,7 @@ html:has(.page--pubs) { scroll-padding-top: calc(var(--mast-h) + 92px + 16px); }
 
 /* ---------- Group page ------------------------------------------------- */
 .group-jump { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; font-family: var(--font-sans); font-size: 0.86rem; }
-.group-jump a { display: inline-block; padding: 6px 11px; border-radius: 999px; border: 1px solid var(--rule); color: var(--ink-2); font-weight: 550; transition: border-color .15s, color .15s; }
+.group-jump a { display: inline-block; padding: 6px 11px; border-radius: 999px; border: 1px solid var(--ctl-br); color: var(--ink-2); font-weight: 550; transition: border-color .15s, color .15s; }
 .group-jump a:hover { text-decoration: none; border-color: var(--ink-3); color: var(--ink); }
 .role-title { display: flex; align-items: baseline; gap: 10px; margin-bottom: 18px; }
 .role-title__count { font-family: var(--font-mono); font-size: 0.85rem; font-weight: 500; color: var(--ink-3); }
@@ -1003,7 +1196,6 @@ html:has(.page--pubs) { scroll-padding-top: calc(var(--mast-h) + 92px + 16px); }
 .member__papers { font-size: 0.86rem; color: var(--ink-2); margin-bottom: 8px; font-family: var(--font-sans); line-height: 1.7; }
 .member__papers > span:first-child { font-weight: 650; color: var(--ink-3); margin-right: 2px; }
 .member__papers a { font-weight: 550; }
-.member__themes { display: flex; flex-wrap: wrap; gap: 5px; margin: 0; }
 
 .alumni { list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 28px; border-top: 1px solid var(--rule); margin-top: 8px; }
 .alumni li { padding: 14px 0; border-bottom: 1px solid var(--rule); }
@@ -1108,25 +1300,33 @@ html:has(.page--pubs) { scroll-padding-top: calc(var(--mast-h) + 92px + 16px); }
 @media (max-width: 980px) {
   .theme-grid { grid-template-columns: 1fr; gap: 16px; }
   .outlook__list { grid-template-columns: 1fr; gap: 18px; }
+  .principles { grid-template-columns: 1fr; gap: 18px; }
   .group-list { grid-template-columns: 1fr; }
 }
 
-/* Tablet: each theme card reads in two columns, the question and summary on
-   the left and the key work on the right, instead of one very wide column. */
+/* Tablet: each theme card reads in two columns, the outcome and mechanism on
+   the left and the evidence on the right, instead of one very wide column. */
 @media (min-width: 601px) and (max-width: 980px) {
   .theme-card {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
     grid-template-rows: auto auto 1fr auto;
     column-gap: 36px;
     padding: 24px 24px 20px;
   }
-  .theme-card__label    { grid-column: 1; grid-row: 1; }
-  .theme-card__question { grid-column: 1; grid-row: 2; }
-  .theme-card__text     { grid-column: 1; grid-row: 3; }
-  .theme-card__more     { grid-column: 1; grid-row: 4; }
-  .theme-card__kw       { grid-column: 2; grid-row: 1; margin: 0 0 10px; align-self: end; }
-  .theme-card__papers   { grid-column: 2; grid-row: 2 / span 3; margin: 0; align-self: start; }
+  .theme-card__label { grid-column: 1; grid-row: 1; }
+  .theme-card__title { grid-column: 1; grid-row: 2; }
+  .theme-card__text  { grid-column: 1; grid-row: 3; }
+  .theme-card__links { grid-column: 1 / -1; grid-row: 4; margin-top: 8px; justify-content: flex-start; gap: 6px 24px; }
+  .theme-card__kw    { grid-column: 2; grid-row: 1; align-self: end; margin: 0 0 10px; padding-top: 0; border-top: 0; }
+  .theme-card__proof { grid-column: 2; grid-row: 2 / span 2; align-self: start; margin: 0; padding-left: 16px; border-left: 2px solid var(--c); }
+
+  /* Principles: the number and name on the left, the text beside the name,
+     instead of three full-width paragraphs of 100+ characters a line. */
+  .principle { display: grid; grid-template-columns: minmax(0, 12.5rem) minmax(0, 1fr); column-gap: 28px; align-items: baseline; }
+  .principle__num   { grid-column: 1; grid-row: 1; }
+  .principle__title { grid-column: 1; grid-row: 2; margin-bottom: 0; }
+  .principle__text  { grid-column: 2; grid-row: 2 / span 2; }
 }
 
 /* Stacked masthead: the brand above a full-width, horizontally scrolling
@@ -1159,7 +1359,7 @@ html:has(.page--pubs) { scroll-padding-top: calc(var(--mast-h) + 92px + 16px); }
   .concept__grid { grid-template-columns: 1fr; }
   .theme-section__head { grid-template-columns: 1fr; }
   .theme-section__num { font-size: 1.1rem; }
-  .theme-section__body, .subhead, .results, .theme-section__foot { padding-left: 0; margin-left: 0; }
+  .theme-section__body, .subhead { padding-left: 0; margin-left: 0; }
   .outlook { padding: 26px 22px 22px; }
   .alumni { grid-template-columns: 1fr; }
   .site-footer__nav { justify-content: flex-start; }
@@ -1190,8 +1390,8 @@ html:has(.page--pubs) { scroll-padding-top: calc(var(--mast-h) + 92px + 16px); }
    away with the page instead of covering the list; year labels stay sticky. */
 @media (max-width: 820px) {
   .pub-filter { position: static; }
-  .page--pubs { --filter-h: 0px; }
-  html:has(.page--pubs) { scroll-padding-top: calc(var(--mast-h) + 16px); }
+  html:has(.page--pubs) { --filter-h: 0px; }
+  .pub-filter__view { padding-right: 0; border-right: 0; }
 }
 
 @media (max-width: 600px) {
@@ -1207,9 +1407,26 @@ html:has(.page--pubs) { scroll-padding-top: calc(var(--mast-h) + 92px + 16px); }
   .hero__links .btn--quiet { justify-content: flex-start; padding-left: 0; }
 
   .theme-card { padding: 24px 20px 18px; }
-  .sel-pub, .highlights li { grid-template-columns: 1fr; gap: 6px; }
+  .sel-pub, .impact__row { grid-template-columns: 1fr; gap: 6px; }
+  .impact__row { gap: 2px; }
   .sel-pub__venue { flex-direction: row; align-items: center; }
-  .results { grid-template-columns: 1fr; }
+
+  .pi { grid-template-columns: 1fr; }
+
+  /* The arc turns vertical, like the career timeline. */
+  .arc { grid-template-columns: 1fr; margin-left: 6px; }
+  .arc__step { padding: 0 0 18px 26px; }
+  .arc__step:last-child { padding-bottom: 0; }
+  .arc__step::before { left: 0; right: auto; top: 12px; bottom: -12px; border-top: 0; border-left: 1px solid var(--rule-2); }
+  .arc__step:last-child::before { display: none; }
+  .arc__step::after { left: -5px; top: 5px; }
+
+  .topic-nav { gap: 14px; }
+  .topic-nav__row { grid-template-columns: 1fr; }
+  .topic-nav__topics { margin-left: -8px; }
+  .topic-theme { margin-top: 32px; }
+  .topic-theme__title { font-size: 1.2rem; }
+  .connect { margin-bottom: 28px; }
 
   .year-block { grid-template-columns: 1fr; gap: 0; margin-top: 28px; }
   .year-block__title { position: static; padding: 14px 0 0; }
@@ -1220,7 +1437,7 @@ html:has(.page--pubs) { scroll-padding-top: calc(var(--mast-h) + 92px + 16px); }
   .member__body { display: contents; }
   .member__photo { width: 56px; height: 56px; border-radius: 8px; }
   .member__head { margin: 0; }
-  .member__bio, .member__papers, .member__themes { grid-column: 1 / -1; }
+  .member__bio, .member__papers { grid-column: 1 / -1; }
   .member__bio { margin-top: 12px; }
 
   .mentor-card { grid-template-columns: 1fr; gap: 14px; }
@@ -1233,18 +1450,23 @@ html:has(.page--pubs) { scroll-padding-top: calc(var(--mast-h) + 92px + 16px); }
 
 /* Narrow phones: let the service table's year lists wrap so the conference
    names keep a readable column. */
+@media (max-width: 400px) {
+  .hero .eyebrow { letter-spacing: 0.05em; }
+}
+
 @media (max-width: 520px) {
   .service-table td:first-child { width: 62px; }
   .service-table td.service-table__years { white-space: normal; width: 7em; }
 }
 
 /* ---------- Print ------------------------------------------------------ */
+@page { margin: 16mm 15mm; }
 @media print {
   /* Always print the light palette, even from a dark-mode system. */
   :root {
     --bg: #ffffff; --bg-soft: #f6f7f8; --bg-raised: #ffffff;
     --ink: #000000; --ink-2: #2b2f36; --ink-3: #555b64;
-    --rule: #d9dce0; --rule-2: #b9bec5;
+    --rule: #d9dce0; --rule-2: #b9bec5; --ctl-br: #8c929b;
     --accent: #123c6e; --accent-h: #123c6e; --accent-bg: #eef3fa;
     --dep: #0c6b57; --dep-bg: #e8f4f0; --dep-br: #b5dbcf;
     --eff: #2d4f9e; --eff-bg: #edf1fa; --eff-br: #c3cfec;
@@ -1254,15 +1476,18 @@ html:has(.page--pubs) { scroll-padding-top: calc(var(--mast-h) + 92px + 16px); }
     --news: #a5261d; --news-bg: #fdf4f3; --news-br: #f1cdc9;
     --mast-h: 0px; --filter-h: 0px;
   }
-  .masthead, .skip-link, .pub-filter, .year-nav, .hero__links, .site-footer__nav,
+  .masthead, .skip-link, .pub-filter, .year-nav, .topic-nav, .hero__links, .site-footer__nav,
   .theme-index, .group-jump { display: none !important; }
   body { font-size: 10.5pt; color: #000; background: #fff; }
   a { color: inherit; }
   .page { padding: 0; max-width: none; }
   .section { margin-top: 26pt; }
-  .theme-card, .result, .member, .callout, .outlook, .sel-pub, .pub, .timeline__item,
-  .mentor-card, .award-list li, .highlights li, .concept { box-shadow: none; break-inside: avoid; }
+  .theme-card, .member, .callout, .outlook, .sel-pub, .pub, .timeline__item, .mech, .principle,
+  .mentor-card, .award-list li, .impact__row, .concept, .open-q { box-shadow: none; break-inside: avoid; }
   h1, h2, h3, .section__head, .role-title, .year-block__title { break-after: avoid; }
+  /* Keep a section's number with its title, and a heading with its intro. */
+  .section__head, .theme-section__head, .callout__title, .theme-section__foot { break-inside: avoid; }
+  .theme-section__head, .theme-section__num, .subhead, .pi__label, .open-q__label { break-after: avoid; }
   .year-block__title { position: static; }
   .hero__photo img { box-shadow: none; }
   .callout .callout__badge { color: #fff; }
