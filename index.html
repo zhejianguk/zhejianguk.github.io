@@ -4,12 +4,12 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="author" content="Zhe Jiang">
-  <meta name="description" content="Zhe Jiang (Southeast University) works on computer architecture and design automation for the age of AI: efficient AI hardware, trustworthy systems, and AI-driven hardware design and verification.">
+  <meta name="description" content="Zhe Jiang (Southeast University) works on processor architecture and design automation: different kinds of parallelism that make CPUs faster, more dependable and quicker to verify.">
   <meta name="theme-color" content="#0b1f3a">
   <link rel="canonical" href="https://zhejianguk.github.io/">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Zhe Jiang &middot; Computer Architecture &amp; Design Automation">
-  <meta property="og:description" content="Zhe Jiang (Southeast University) works on computer architecture and design automation for the age of AI: efficient AI hardware, trustworthy systems, and AI-driven hardware design and verification.">
+  <meta property="og:description" content="Zhe Jiang (Southeast University) works on processor architecture and design automation: different kinds of parallelism that make CPUs faster, more dependable and quicker to verify.">
   <meta property="og:url" content="https://zhejianguk.github.io/">
   <meta property="og:image" content="https://zhejianguk.github.io/images/zhejiang.jpeg">
 
@@ -32,7 +32,7 @@
     "jobTitle": "Academic Faculty",
     "worksFor": { "@type": "CollegeOrUniversity", "name": "Southeast University", "department": "School of Integrated Circuits" },
     "alumniOf": [ { "@type": "CollegeOrUniversity", "name": "University of York" }, { "@type": "CollegeOrUniversity", "name": "University of Cambridge" } ],
-    "knowsAbout": ["Computer architecture", "Design automation", "AI accelerators", "Dependable computing", "Hardware verification"],
+    "knowsAbout": ["Computer architecture", "Processor microarchitecture", "Dependable computing", "Hardware verification", "Design automation"],
     "sameAs": ["https://scholar.google.com/citations?user=V5e-7hcAAAAJ"]
   }
   </script>
@@ -76,20 +76,21 @@
         </p>
 
         <p class="hero__lede">
-          I work on <strong>computer architecture and design automation</strong>: efficient, trustworthy
-          hardware for AI, designed and verified with AI.
+          I work on <strong>processor architecture</strong> and its design automation. My group makes
+          CPUs faster, more dependable and quicker to verify, each through a different kind of
+          parallelism.
         </p>
         <p class="hero__sub">
-          My group builds its ideas as RTL on open-source RISC-V systems, evaluates them on FPGA-based
-          full-system platforms, and has taped out a 28&nbsp;nm prototype. The work draws on a decade
-          across York, Renesas, Arm and Cambridge, including contributions to production automotive and
-          data-centre silicon.
+          We build our ideas as RTL on open-source RISC-V cores, evaluate them on FPGA-based full-system
+          platforms, and have taped out a 28&nbsp;nm prototype. The work draws on a decade across York,
+          Renesas, Arm and Cambridge, including contributions to production automotive and data-centre
+          silicon.
         </p>
 
         <div class="hero__links">
           <a class="is-primary" href="mailto:zhejiang.arch@gmail.com">Email</a>
           <a href="https://scholar.google.com/citations?hl=en&amp;user=V5e-7hcAAAAJ&amp;view_op=list_works&amp;sortby=pubdate" rel="noopener">Google&nbsp;Scholar</a>
-          <a href="#vision">Research vision</a>
+          <a href="#research">Research</a>
           <a href="#join">Open positions</a>
         </div>
       </div>
@@ -99,122 +100,157 @@
       </div>
     </section>
 
-    <!-- ============== Research vision ================================== -->
-    <section class="section" id="vision" aria-labelledby="vision-title">
+    <!-- ============== Research ========================================= -->
+    <section class="section" id="research" aria-labelledby="research-title">
       <div class="section__head">
-        <h2 class="section__title" id="vision-title">Research vision</h2>
+        <h2 class="section__title" id="research-title">Research</h2>
         <a class="section__more" href="./research.html">The research in detail &rarr;</a>
       </div>
 
       <p class="vision">
-        AI has become both the workload that shapes computer hardware and a new way of designing it. Our
-        aim is to join the two: a design flow in which language-model agents design processors and
-        accelerators down to RTL, executable references verify every step, and on-chip checkers keep the
-        resulting silicon trustworthy in the field. Each thrust below builds part of that flow, and the
-        arrows mark where our papers already connect them.
+        Our work starts from three problems with the processor core: it stalls on memory, protecting it
+        in safety-critical systems usually means duplicating it in lockstep, and it is slow to verify. We
+        answer each with a different kind of parallelism, widening in scope from within a core, to across
+        cores, to across copies of the design. On the CPU, each is built and evaluated in RTL on real
+        RISC-V cores; beyond it, the same aims extend to accelerators and the design flow.
       </p>
 
-      <figure class="loop">
-        <figcaption class="visually-hidden">Three research thrusts, each leading to the next, with the papers that connect them.</figcaption>
+      <figure class="cpu">
+        <figcaption class="visually-hidden">The CPU core at the centre; three kinds of parallelism built on it, each with its papers on the CPU and beyond; and how neighbouring kinds connect.</figcaption>
 
-        <div class="loop__node" data-theme="perf">
-          <div class="loop__main">
-            <h3><span class="loop__num" aria-hidden="true">1</span><a href="./research.html#efficient">Efficient AI hardware</a></h3>
-            <p>Keep accelerators busy despite irregular memory access, and compute at low precision without losing accuracy.</p>
-          </div>
-          <ul class="loop__papers" aria-label="Key papers">
-            <li><a href="./publications.html#rethinking-cgra-memory">Memory-bound CGRAs</a><span>CODES+ISSS 2025 &middot; Best Paper</span></li>
-            <li><a href="./publications.html#nvr">NVR</a>, <a href="./publications.html#bbal">BBAL</a><span>DAC 2025</span></li>
-            <li><a href="./publications.html#db-attn">DB-Attn</a><span>AAAI 2025</span></li>
-          </ul>
+        <div class="cpu__hub">
+          <svg class="cpu__chip" viewBox="0 0 40 40" width="40" height="40" aria-hidden="true" focusable="false">
+            <rect x="9" y="9" width="22" height="22" rx="3"/>
+            <rect class="cpu__die" x="15" y="15" width="10" height="10" rx="1.5"/>
+            <path d="M15 9V3M20 9V3M25 9V3M15 31v6M20 31v6M25 31v6M9 15H3M9 20H3M9 25H3M31 15h6M31 20h6M31 25h6"/>
+          </svg>
+          <p><strong>The CPU core</strong> is the centre of the group&rsquo;s research. Processors have
+          been the thread through my career: lockstep automotive microcontrollers at Renesas, Neoverse
+          server SoCs at Arm and out-of-order cores at Cambridge.</p>
         </div>
 
-        <div class="loop__link" data-from="perf" data-to="hw">
-          <p><strong>Efficiency changes how hardware fails.</strong> The block-floating-point formats
-          that make our accelerators efficient also change how faults affect their results, so we protect
-          NPUs around their failure modes rather than by replication:
-          <a href="./publications.html#bfp-npu">Reliable BFP NPU</a> and
-          <a href="./publications.html#strix">Strix</a>, DAC&nbsp;2026.</p>
+        <svg class="cpu__tree" viewBox="0 0 600 30" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+          <path class="cpu__trunk" d="M300 0V15M100 15H500"/>
+          <path class="cpu__twig" data-theme="perf" d="M100 15V30"/>
+          <path class="cpu__twig" data-theme="hw" d="M300 15V30"/>
+          <path class="cpu__twig" data-theme="eda" d="M500 15V30"/>
+        </svg>
+
+        <article class="cpu__card" data-theme="perf" aria-labelledby="card-mlp">
+          <p class="cpu__scope"><span class="tnum" aria-hidden="true">1</span>Within the core</p>
+          <h3 id="card-mlp"><a href="./research.html#performance">Memory-level parallelism</a></h3>
+          <svg class="cpu__pic" viewBox="0 0 240 64" aria-hidden="true" focusable="false">
+            <text x="8" y="10">execute</text>
+            <text x="92" y="10" text-anchor="middle">miss</text>
+            <text x="161" y="10" text-anchor="middle">run ahead</text>
+            <path class="pic-solid" d="M9 20H84"/>
+            <circle class="pic-miss" cx="92" cy="20" r="5"/>
+            <path class="pic-dash" d="M101 20H221"/>
+            <path class="pic-fill" d="M221 15.5l9 4.5-9 4.5z"/>
+            <path class="pic-line" d="M92 26V41M130 24V41M162 24V41M194 24V41"/>
+            <path class="pic-fill" d="M88.5 40l3.5 6 3.5-6zM126.5 40l3.5 6 3.5-6zM158.5 40l3.5 6 3.5-6zM190.5 40l3.5 6 3.5-6z"/>
+            <rect class="pic-mem" x="8" y="48" width="224" height="13" rx="2"/>
+            <text x="14" y="58">memory</text>
+          </svg>
+          <p class="cpu__desc">When the core stalls on a cache miss, it runs ahead only to prefetch, so the misses that
+          follow overlap with the first.</p>
+          <p class="cpu__goal"><a class="tag" data-theme="perf" href="./publications.html?theme=perf" title="All papers in this thrust">Performance &amp; efficiency</a></p>
+          <dl class="cpu__papers">
+            <dt>On the CPU</dt>
+            <dd><a href="./publications.html#mere">MERE</a>, in-order embedded cores<span>CODES+ISSS 2025</span></dd>
+            <dt>Beyond the CPU</dt>
+            <dd><a href="./publications.html#nvr">NVR</a>, NPUs<span>DAC 2025</span></dd>
+            <dd><a href="./publications.html#rethinking-cgra-memory">Memory-bound CGRAs</a><span>CODES+ISSS 2025 &middot; Best Paper</span></dd>
+          </dl>
+        </article>
+
+        <div class="cpu__link" data-from="perf" data-to="hw">
+          <p><strong>Ahead of the core, and behind it.</strong> Runahead and parallel checking both rest
+          on a checkpoint of the core&rsquo;s registers: <a href="./publications.html#mere">MERE</a>&rsquo;s
+          lets the core run ahead of a miss and then resume; <a href="./publications.html#meek">MEEK</a>&rsquo;s
+          lets small cores re-execute each segment of a large core&rsquo;s work, behind it.</p>
         </div>
 
-        <div class="loop__node" data-theme="hw">
-          <div class="loop__main">
-            <h3><span class="loop__num" aria-hidden="true">2</span><a href="./research.html#trustworthy">Trustworthy systems</a></h3>
-            <p>Let processors and accelerators detect their own errors and attacks at run time, without duplicating the hardware.</p>
-          </div>
-          <ul class="loop__papers" aria-label="Key papers">
-            <li><a href="./publications.html#peek">PEEK</a><span>MICRO 2026</span></li>
-            <li><a href="./publications.html#meek">MEEK</a>, <a href="./publications.html#fireguard">FireGuard</a>, <a href="./publications.html#flexstep">FlexStep</a><span>DAC 2025</span></li>
-          </ul>
+        <article class="cpu__card" data-theme="hw" aria-labelledby="card-hp">
+          <p class="cpu__scope"><span class="tnum" aria-hidden="true">2</span>Across cores</p>
+          <h3 id="card-hp"><a href="./research.html#dependability">Heterogeneous parallelism</a></h3>
+          <svg class="cpu__pic" viewBox="0 0 240 64" aria-hidden="true" focusable="false">
+            <rect class="pic-box" x="8" y="10" width="92" height="44" rx="4"/>
+            <text x="54" y="29.5" text-anchor="middle">out-of-order</text>
+            <text x="54" y="41.5" text-anchor="middle">core</text>
+            <path class="pic-line" d="M100 32H124M124 12V52M124 12H136M124 32H136M124 52H136"/>
+            <path class="pic-fill" d="M135 8l7 4-7 4zM135 28l7 4-7 4zM135 48l7 4-7 4z"/>
+            <rect class="pic-box" x="143" y="4" width="89" height="16" rx="3"/>
+            <rect class="pic-box" x="143" y="24" width="89" height="16" rx="3"/>
+            <rect class="pic-box" x="143" y="44" width="89" height="16" rx="3"/>
+            <text x="187.5" y="15.5" text-anchor="middle">checker</text>
+            <text x="187.5" y="35.5" text-anchor="middle">checker</text>
+            <text x="187.5" y="55.5" text-anchor="middle">checker</text>
+          </svg>
+          <p class="cpu__desc">Instead of a lockstep copy, small in-order cores re-execute a large core&rsquo;s work
+          in parallel to detect errors; the same commit-stage data feeds security analyses.</p>
+          <p class="cpu__goal"><a class="tag" data-theme="hw" href="./publications.html?theme=hw" title="All papers in this thrust">Dependability &amp; security</a></p>
+          <dl class="cpu__papers">
+            <dt>On the CPU</dt>
+            <dd><a href="./publications.html#meek">MEEK</a>, <a href="./publications.html#fireguard">FireGuard</a>, <a href="./publications.html#flexstep">FlexStep</a><span>DAC 2025</span></dd>
+            <dd><a href="./publications.html#peek">PEEK</a>, with a 28&nbsp;nm prototype<span>MICRO 2026</span></dd>
+            <dt>Beyond the CPU</dt>
+            <dd><a href="./publications.html#strix">Strix</a>, <a href="./publications.html#bfp-npu">Reliable BFP NPU</a><span>DAC 2026</span></dd>
+          </dl>
+        </article>
+
+        <div class="cpu__link" data-from="hw" data-to="eda">
+          <p><strong>Checked in the field, verified before tape-out.</strong> Running Linux on
+          MEEK&rsquo;s RTL exposed an OS-level deadlock that earlier work, without OS-level evaluation, had
+          missed. Finding such problems before tape-out means verifying whole processors quickly
+          (<a href="./publications.html#prelude">Prelude</a>,
+          <a href="./publications.html#iss-guided-dut-parallelism">HPCA&nbsp;2027</a>).</p>
         </div>
 
-        <div class="loop__link" data-from="hw" data-to="eda">
-          <p><strong>Checked in the field, verified before tape-out.</strong> Building checkers into a
-          real out-of-order core exposed bottlenecks and a deadlock that idealised simulation had hidden
-          (<a href="./publications.html#meek">MEEK</a>). Verifying and debugging whole processors quickly
-          is the next problem: <a href="./publications.html#prelude">Prelude</a>, DAC&nbsp;2026, and
-          <a href="./publications.html#iss-guided-dut-parallelism">ISS-guided CPU verification</a>,
-          HPCA&nbsp;2027.</p>
-        </div>
+        <article class="cpu__card" data-theme="eda" aria-labelledby="card-dut">
+          <p class="cpu__scope"><span class="tnum" aria-hidden="true">3</span>Across copies of the design</p>
+          <h3 id="card-dut"><a href="./research.html#verification">DUT parallelism</a></h3>
+          <svg class="cpu__pic" viewBox="0 0 240 64" aria-hidden="true" focusable="false">
+            <rect class="pic-box" x="8" y="18" width="64" height="28" rx="4"/>
+            <text x="40" y="35.5" text-anchor="middle">ISS</text>
+            <path class="pic-line" d="M72 32H96M96 8V56M96 8H108M96 24H108M96 40H108M96 56H108"/>
+            <path class="pic-fill" d="M107 4.5l7 3.5-7 3.5zM107 20.5l7 3.5-7 3.5zM107 36.5l7 3.5-7 3.5zM107 52.5l7 3.5-7 3.5z"/>
+            <rect class="pic-box" x="115" y="1.5" width="117" height="13" rx="3"/>
+            <rect class="pic-box" x="115" y="17.5" width="117" height="13" rx="3"/>
+            <rect class="pic-box" x="115" y="33.5" width="117" height="13" rx="3"/>
+            <rect class="pic-box" x="115" y="49.5" width="117" height="13" rx="3"/>
+            <text x="173.5" y="11.5" text-anchor="middle">DUT 1</text>
+            <text x="173.5" y="27.5" text-anchor="middle">DUT 2</text>
+            <text x="173.5" y="43.5" text-anchor="middle">DUT 3</text>
+            <text x="173.5" y="59.5" text-anchor="middle">DUT n</text>
+          </svg>
+          <p class="cpu__desc">Many copies of the CPU under test run in parallel, guided by an instruction-set simulator,
+          so that whole processors can be verified and debugged before tape-out.</p>
+          <p class="cpu__goal"><a class="tag" data-theme="eda" href="./publications.html?theme=eda" title="All papers in this thrust">Verification &amp; design automation</a></p>
+          <dl class="cpu__papers">
+            <dt>On the CPU</dt>
+            <dd><a href="./publications.html#iss-guided-dut-parallelism">ISS-guided DUT parallelism</a><span>HPCA 2027</span></dd>
+            <dd><a href="./publications.html#prelude">Prelude</a>, <a href="./publications.html#beyond-fuzzer-islands">Beyond Fuzzer Islands</a><span>DAC 2026</span></dd>
+            <dt>Beyond the CPU</dt>
+            <dd><a href="./publications.html#uvm-machine">UVM&sup2;</a>, <a href="./publications.html#uvmarvel">UVMarvel</a>, subsystems<span>ICCAD 2025 &middot; DAC 2026</span></dd>
+          </dl>
+        </article>
 
-        <div class="loop__node" data-theme="eda">
-          <div class="loop__main">
-            <h3><span class="loop__num" aria-hidden="true">3</span><a href="./research.html#design-automation">AI-driven design &amp; verification</a></h3>
-            <p>Let language-model agents debug, verify and generate hardware, with every step checked against an executable reference.</p>
-          </div>
-          <ul class="loop__papers" aria-label="Key papers">
-            <li><a href="./publications.html#meic">MEIC</a><span>ICCAD 2024</span></li>
-            <li><a href="./publications.html#uvllm">UVLLM</a><span>DAC 2025</span></li>
-            <li><a href="./publications.html#uvmarvel">UVMarvel</a><span>DAC 2026</span></li>
-          </ul>
-        </div>
-
-        <div class="loop__link loop__link--return" data-from="eda" data-to="perf">
-          <p><strong>Back to 1: automation starts to design the hardware itself.</strong> First steps,
-          with collaborators: LLM reasoning explores high-level-synthesis design spaces
-          (<a href="./publications.html#paretopilot">ParetoPilot</a>, DAC&nbsp;2026), and hardware for
-          general nonlinear operators is synthesised automatically
-          (<a href="./publications.html#symnlo">SymNLO</a>, CASES&nbsp;2026).</p>
-        </div>
+        <svg class="cpu__bus" viewBox="0 0 600 34" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+          <defs>
+            <linearGradient id="cpu-bus" gradientUnits="userSpaceOnUse" x1="100" y1="0" x2="500" y2="0">
+              <stop offset="0" class="stop-perf"/>
+              <stop offset="0.5" class="stop-hw"/>
+              <stop offset="1" class="stop-eda"/>
+            </linearGradient>
+          </defs>
+          <path stroke="url(#cpu-bus)" d="M100 0V14M300 0V14M500 0V14M100 14H500M200 14V34M400 14V34"/>
+        </svg>
       </figure>
-    </section>
 
-    <!-- ============== Highlights ======================================= -->
-    <section class="section" id="news" aria-labelledby="news-title">
-      <div class="section__head">
-        <h2 class="section__title" id="news-title">Highlights</h2>
-        <a class="section__more" href="./awards.html">Awards &rarr;</a>
-      </div>
-      <ul class="news">
-        <li>
-          <span class="news__when">2026</span>
-          <span><a href="./publications.html#prosabuddy">ProsaBuddy</a>, LLM agents for machine-checked real-time schedulability analysis, receives the <strong>Best Paper Award at RTSS 2026</strong>.</span>
-        </li>
-        <li>
-          <span class="news__when">2026</span>
-          <span><a href="./publications.html#iss-guided-dut-parallelism">ISS-Guided DUT Parallelism for CPU Verification</a> is accepted at <strong>HPCA 2027</strong>, and <a href="./publications.html#stone">STONE</a> at DATE 2027.</span>
-        </li>
-        <li>
-          <span class="news__when">2026</span>
-          <span><a href="./publications.html#peek">PEEK</a> at <strong>MICRO 2026</strong> extends heterogeneous parallel error detection to privileged execution; a reduced configuration has been taped out in 28&nbsp;nm.</span>
-        </li>
-        <li>
-          <span class="news__when">2026</span>
-          <span>Eleven papers at <strong>DAC 2026</strong>, with <a href="./publications.html#chipmodeler">ChipModeler</a> a Best Paper Candidate; second place at <a href="./awards.html#award-hackdac-2026">Hack@DAC 2026</a>.</span>
-        </li>
-        <li>
-          <span class="news__when">2026</span>
-          <span>Programme committee member for <a href="./service.html">ISCA 2026 and HPCA 2027</a>.</span>
-        </li>
-        <li>
-          <span class="news__when">2025</span>
-          <span><a href="./publications.html#rethinking-cgra-memory">Re-thinking Memory-Bound Limitations in CGRAs</a> receives the <strong>Best Paper Award at CODES+ISSS 2025</strong>.</span>
-        </li>
-        <li>
-          <span class="news__when">2025</span>
-          <span>Eleven papers at <strong>DAC 2025</strong>, including <a href="./publications.html#meek">MEEK</a>, <a href="./publications.html#fireguard">FireGuard</a> and <a href="./publications.html#flexstep">FlexStep</a> on heterogeneous parallel checking.</span>
-        </li>
-      </ul>
+      <p class="vision__next"><strong>Looking ahead.</strong> Our aim is to bring the three together on
+      one chip: a many-core processor whose cores can compute, run ahead or check as the workload demands,
+      verified at the scale of real software before it is built.</p>
     </section>
 
     <!-- ============== Recruiting ======================================= -->
@@ -229,9 +265,9 @@
           hardware/software engineers to start now, in:
         </p>
         <ul>
-          <li><a href="./research.html#efficient">Efficient AI hardware</a>: accelerators and processors for AI and irregular workloads</li>
-          <li><a href="./research.html#trustworthy">Trustworthy systems</a>: reliable and secure CPUs, NPUs and SoCs</li>
-          <li><a href="./research.html#design-automation">AI-driven design &amp; verification</a>: language-model agents for RTL design and verification</li>
+          <li><a href="./research.html#performance">Performance &amp; efficiency</a>: runahead and memory-level parallelism for CPUs, NPUs and CGRAs</li>
+          <li><a href="./research.html#dependability">Dependability &amp; security</a>: parallel error detection and security checking for processors and SoCs</li>
+          <li><a href="./research.html#verification">Verification &amp; design automation</a>: fast CPU verification and debugging, and automated testbenches</li>
         </ul>
         <p class="callout__contact">
           Prospective applicants should <a href="mailto:zhejiang.arch@gmail.com"><strong>email me</strong></a>
@@ -260,9 +296,10 @@
           <span class="bio__period">2024&ndash;present</span>
           <span class="bio__where">School of Integrated Circuits, Southeast University, Nanjing, China.</span>
           <span class="bio__detail">
-            Leading research on <a href="./research.html#efficient">efficient AI hardware</a>,
-            <a href="./research.html#trustworthy">trustworthy systems</a>, and
-            <a href="./research.html#design-automation">AI-driven design and verification</a>.
+            Leading research on processor <a href="./research.html#performance">performance</a>,
+            <a href="./research.html#dependability">dependability and security</a>, and
+            <a href="./research.html#verification">verification</a>, each through a different kind of
+            parallelism.
           </span>
         </li>
 
@@ -278,7 +315,7 @@
             Worked with <a href="./mentors.html#timothy-jones">Timothy M. Jones</a> and
             <a href="https://samainsworth.github.io" rel="noopener">Sam Ainsworth</a> on microarchitectural
             support for the security and reliability of out-of-order superscalar processors, the origin of
-            the group's <a href="./research.html#trustworthy">heterogeneous parallel checking</a>.
+            the group&rsquo;s <a href="./research.html#dependability">heterogeneous parallel checking</a>.
           </span>
         </li>
 
@@ -323,7 +360,7 @@
             Supervised by <a href="./mentors.html#neil-audsley">Neil Audsley</a> on real-time
             networks-on-chip and input/output subsystems
             [<a href="https://etheses.whiterose.ac.uk/22608/1/Thesis_Final_V4.pdf" rel="noopener">thesis: Real-Time I/O System for Many-core Embedded Systems</a>],
-            the start of the group's work on <a href="./research.html#trustworthy">time-predictable systems</a>.
+            the start of the group's work on <a href="./research.html#dependability">time-predictable systems</a>.
           </span>
         </li>
       </ul>
