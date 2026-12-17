@@ -251,7 +251,7 @@
           <p class="pub__authors"><span class="au">Shuai&nbsp;Zhao</span>, <span class="au">Yiyang&nbsp;Gao</span>, <span class="au">Zhiyang&nbsp;Lin</span>, <span class="au">Boyang&nbsp;Li</span>, <span class="au">Xinwei&nbsp;Fang</span>, <span class="au me">Zhe&nbsp;Jiang</span>, and <span class="au">Nan&nbsp;Guan</span></p>
           <p class="pub__meta"><span class="pub__venue"><em>Real-Time Systems Symposium</em></span> <span class="chip">RTSS</span> <span class="pub__year">2025</span> <a class="theme-chip theme-chip--dep" href="./research.html#dependable">Dependable architecture</a></p>
         </li>
-        <li class="pub" id="cgra-memory-bound" data-theme="eff" data-lead="0">
+        <li class="pub" id="rethinking-cgra-memory" data-theme="eff" data-lead="0">
           <a class="pub__title" href="https://dl.acm.org/doi/abs/10.1145/3760386" rel="noopener">Re-thinking Memory-Bound Limitations in CGRAs</a>
           <p class="pub__authors"><span class="au">Xiangfeng&nbsp;Liu</span>, <span class="au me">Zhe&nbsp;Jiang</span>, <span class="au">Anzhen&nbsp;Zhu</span>, <a class="au au--group" href="./group.html#xiaomeng-han">Xiaomeng&nbsp;Han</a>, <span class="au">Mingsong&nbsp;Lyu</span>, <span class="au">Qingxu&nbsp;Deng</span>, and <span class="au">Nan&nbsp;Guan</span></p>
           <p class="pub__meta"><span class="pub__venue"><em>International Conference on Hardware/Software Codesign and System Synthesis</em></span> <span class="chip">CODES+ISSS</span> <span class="pub__year">2025</span> <span class="badge badge--award">Best Paper Award</span><span class="badge-note">Well done, Xiangfeng!</span> <a class="theme-chip theme-chip--eff" href="./research.html#efficient">Efficient architecture</a></p>
@@ -638,9 +638,10 @@
     var years = document.querySelectorAll('.year-block');
     var names = {all: 'all themes', dep: 'Dependable architecture', eff: 'Efficient architecture',
                  eda: 'Design automation', oth: 'Other collaborations'};
+    var has = function (k) { return Object.prototype.hasOwnProperty.call(names, k); };
     var theme = 'all';
     var params = new URLSearchParams(window.location.search);
-    if (names[params.get('theme')]) theme = params.get('theme');
+    if (has(params.get('theme'))) theme = params.get('theme');
     if (params.get('lead') === '1') lead.checked = true;
 
     function apply(push) {
@@ -649,13 +650,15 @@
       pubs.forEach(function (p) {
         var ok = (theme === 'all' || p.dataset.theme === theme) && (!lead.checked || p.dataset.lead === '1');
         p.hidden = !ok;
+        p.classList.remove('is-last');
         if (ok) shown++;
       });
       years.forEach(function (y) {
-        var any = y.querySelector('.pub:not([hidden])');
-        y.hidden = !any;
+        var visible = y.querySelectorAll('.pub:not([hidden])');
+        y.hidden = visible.length === 0;
+        if (visible.length) visible[visible.length - 1].classList.add('is-last');
         var link = document.querySelector('.year-nav a[href="#' + y.id + '"]');
-        if (link) link.classList.toggle('is-empty', !any);
+        if (link) link.hidden = visible.length === 0;
       });
       status.textContent = 'Showing ' + shown + ' of ' + pubs.length + ' papers' +
         (theme === 'all' ? '' : ' in ' + names[theme]) + (lead.checked ? ', first or last author only' : '') + '.';
@@ -664,7 +667,10 @@
         if (theme !== 'all') q.set('theme', theme);
         if (lead.checked) q.set('lead', '1');
         var s = q.toString();
-        history.replaceState(null, '', window.location.pathname + (s ? '?' + s : '') + window.location.hash);
+        var hash = window.location.hash;
+        var target = hash ? document.getElementById(hash.slice(1)) : null;
+        if (target && target.closest('[hidden]')) hash = '';
+        history.replaceState(null, '', window.location.pathname + (s ? '?' + s : '') + hash);
       }
     }
     btns.forEach(function (b) {
@@ -672,10 +678,12 @@
     });
     lead.addEventListener('change', function () { apply(true); });
     apply(false);
-    // A deep link to a specific paper should always reveal it.
+    // A deep link to a specific paper always reveals it.
     if (window.location.hash) {
       var target = document.getElementById(window.location.hash.slice(1));
-      if (target && target.hidden) { theme = 'all'; lead.checked = false; apply(true); target.scrollIntoView(); }
+      if (target && target.closest('[hidden]')) {
+        theme = 'all'; lead.checked = false; apply(true); target.scrollIntoView();
+      }
     }
   })();
   </script>

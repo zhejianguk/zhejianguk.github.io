@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="author" content="Zhe Jiang">
-  <meta name="description" content="Zhe Jiang (江哲) leads a research group at Southeast University on computer architecture and design automation: dependable and efficient processors and NPUs, and AI-assisted, accelerated hardware verification.">
+  <meta name="description" content="Zhe Jiang (江哲), Southeast University: computer architecture and design automation for dependable, efficient processors and AI-assisted hardware verification.">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#121418" media="(prefers-color-scheme: dark)">
@@ -15,7 +15,7 @@
   <meta property="og:type" content="profile">
   <meta property="og:site_name" content="Zhe Jiang">
   <meta property="og:title" content="Zhe Jiang &middot; Computer Architecture &amp; Design Automation">
-  <meta property="og:description" content="Zhe Jiang (江哲) leads a research group at Southeast University on computer architecture and design automation: dependable and efficient processors and NPUs, and AI-assisted, accelerated hardware verification.">
+  <meta property="og:description" content="Zhe Jiang (江哲), Southeast University: computer architecture and design automation for dependable, efficient processors and AI-assisted hardware verification.">
   <meta property="og:url" content="https://zhejianguk.github.io/">
   <meta property="og:image" content="https://zhejianguk.github.io/images/zhejiang.jpeg">
   <meta name="twitter:card" content="summary">
@@ -26,7 +26,7 @@
   <link rel="preload" as="font" type="font/woff2" href="fonts/SourceSerifPro-400.woff2" crossorigin>
   <link rel="stylesheet" type="text/css" href="stylesheet.css">
   <script type="application/ld+json">
-  {"@context": "https://schema.org", "@type": "Person", "name": "Zhe Jiang", "alternateName": "江哲", "url": "https://zhejianguk.github.io/", "image": "https://zhejianguk.github.io/images/zhejiang.jpeg", "jobTitle": "Academic Faculty", "worksFor": {"@type": "CollegeOrUniversity", "name": "Southeast University", "department": "School of Integrated Circuits"}, "alumniOf": [{"@type": "CollegeOrUniversity", "name": "University of York"}], "knowsAbout": ["Computer architecture", "Design automation", "Dependable processors", "Neural processing units", "Hardware verification", "LLM-aided hardware design"], "sameAs": ["https://scholar.google.com/citations?hl=en&user=V5e-7hcAAAAJ&view_op=list_works&sortby=pubdate"]}
+  {"@context": "https://schema.org", "@type": "Person", "name": "Zhe Jiang", "alternateName": "江哲", "url": "https://zhejianguk.github.io/", "image": "https://zhejianguk.github.io/images/zhejiang.jpeg", "jobTitle": "Academic Faculty", "worksFor": {"@type": "CollegeOrUniversity", "name": "Southeast University", "department": {"@type": "Organization", "name": "School of Integrated Circuits"}}, "alumniOf": [{"@type": "CollegeOrUniversity", "name": "University of York"}], "knowsAbout": ["Computer architecture", "Design automation", "Dependable processors", "Neural processing units", "Hardware verification", "LLM-aided hardware design"], "sameAs": ["https://scholar.google.com/citations?hl=en&user=V5e-7hcAAAAJ&view_op=list_works&sortby=pubdate"]}
   </script>
 </head>
 <body>
@@ -67,11 +67,11 @@
         </p>
 
         <p class="hero__lead">
-          Processors and AI accelerators are becoming wider, more heterogeneous and increasingly
+          Processors and AI accelerators are growing wider and more heterogeneous, and are increasingly
           designed with the help of AI. Each advance adds state that can fail and behaviour that must
           be verified. My research asks how <strong>assurance can scale with performance</strong>, and
           answers with <em>decoupled parallelism</em>. In silicon, lightweight companion engines run
-          alongside high-performance cores and NPUs to detect errors, analyse security and fetch data
+          alongside high-performance cores and NPUs to detect errors, monitor security and fetch data
           ahead of need. In the design flow, simulators, FPGAs and LLM agents work in parallel to
           generate, verify and debug hardware. The goal is computers that become faster without
           becoming harder to trust.
@@ -113,7 +113,7 @@
           <article class="theme-card theme-card--dep">
             <p class="theme-card__label">Dependable architecture</p>
             <h3 class="theme-card__question">Can a processor check itself without duplicating itself?</h3>
-            <p class="theme-card__text">Heterogeneous checker cores and analysis engines verify out-of-order cores, NPUs and many-core real-time systems as they execute, at a fraction of the cost of lockstep.</p>
+            <p class="theme-card__text">Heterogeneous checker cores and analysis engines check out-of-order and many-core real-time processors as they execute, and targeted safeguards protect NPUs, at a fraction of the cost of lockstep.</p>
             <p class="theme-card__kw">Key work</p>
             <ul class="theme-card__papers">
               <li><a href="./publications.html#peek">PEEK</a> <span class="venue-tag">MICRO&nbsp;2026</span></li>
@@ -134,14 +134,14 @@
               <li><a href="./publications.html#mere">MERE</a> <span class="venue-tag">CODES+ISSS&nbsp;2025</span></li>
               <li><a href="./publications.html#bbal">BBAL</a> <span class="venue-tag">DAC&nbsp;2025</span></li>
               <li><a href="./publications.html#db-attn">DB-Attn</a> <span class="venue-tag">AAAI&nbsp;2025</span></li>
-              <li><a href="./publications.html#cgra-memory-bound">Memory-bound CGRAs</a> <span class="venue-tag">CODES+ISSS&nbsp;2025</span></li>
+              <li><a href="./publications.html#rethinking-cgra-memory">Memory-bound CGRAs</a> <span class="venue-tag">CODES+ISSS&nbsp;2025</span></li>
             </ul>
             <a class="theme-card__more" href="./research.html#efficient">More on efficient architecture <span aria-hidden="true">&rarr;</span></a>
           </article>
           <article class="theme-card theme-card--eda">
             <p class="theme-card__label">Design automation</p>
             <h3 class="theme-card__question">Can verification keep pace when design itself is automated?</h3>
-            <p class="theme-card__text">LLM agents generate, debug and verify RTL, while FPGA-accelerated co-simulation, coordinated fuzzing and replay-based debugging make processor verification faster.</p>
+            <p class="theme-card__text">LLM-based methods generate, debug and verify RTL, while simulator-guided parallel co-simulation, coordinated fuzzing and lightweight state reconstruction make processor verification faster.</p>
             <p class="theme-card__kw">Key work</p>
             <ul class="theme-card__papers">
               <li><a href="./publications.html#iss-guided-dut-parallelism">ISS-guided DUT parallelism</a> <span class="venue-tag">HPCA&nbsp;2027</span></li>
@@ -166,7 +166,7 @@
       </header>
       <ol class="sel-pubs">
         <li class="sel-pub sel-pub--dep">
-          <div class="sel-pub__venue"><span class="chip">MICRO</span><span class="sel-pub__year">2026</span></div>
+          <div class="sel-pub__venue"><span class="chip">MICRO</span> <span class="sel-pub__year">2026</span></div>
           <div class="sel-pub__body">
             <a class="pub__title" href="https://arxiv.org/abs/2610.03045" rel="noopener">PEEK: Heterogeneous Parallelism for Privileged Error Detection in Safety-Critical Processors</a>
             <p class="sel-pub__summary">Parallel error detection that protects privileged execution; evaluated on full-system Linux and taped out in 28&nbsp;nm.</p>
@@ -174,39 +174,39 @@
           </div>
         </li>
         <li class="sel-pub sel-pub--eda">
-          <div class="sel-pub__venue"><span class="chip">HPCA</span><span class="sel-pub__year">2027</span></div>
+          <div class="sel-pub__venue"><span class="chip">HPCA</span> <span class="sel-pub__year">2027</span></div>
           <div class="sel-pub__body">
             <span class="pub__title">ISS-Guided DUT Parallelism for CPU Verification</span>
-            <p class="sel-pub__summary">The instruction-set simulator guides many designs under test in parallel, accelerating CPU verification.</p>
+            <p class="sel-pub__summary">An instruction-set simulator guides multiple instances of the CPU under test in parallel, accelerating CPU verification.</p>
             <p class="pub__authors"><span class="au">Jialin&nbsp;Sun</span>, <span class="au">Yuchen&nbsp;Hu</span>, <span class="au">Dean&nbsp;You</span>, <span class="au">Yushu&nbsp;Du</span>, <span class="au">Hui&nbsp;Wang</span>, <span class="au">Xinwei&nbsp;Fang</span>, and <span class="au me">Zhe&nbsp;Jiang</span></p>
           </div>
         </li>
         <li class="sel-pub sel-pub--dep">
-          <div class="sel-pub__venue"><span class="chip">DAC</span><span class="sel-pub__year">2025</span></div>
+          <div class="sel-pub__venue"><span class="chip">DAC</span> <span class="sel-pub__year">2025</span></div>
           <div class="sel-pub__body">
             <a class="pub__title" href="https://doi.org/10.1109/DAC63849.2025.11132986" rel="noopener">MEEK: Re-thinking Heterogeneous Parallel Error-Detection Architecture for Real-World Out-of-Order Superscalar Processors</a>
-            <p class="sel-pub__summary">The first full-RTL heterogeneous parallel error detection for a real out-of-order superscalar core.</p>
+            <p class="sel-pub__summary">The first full-RTL design of heterogeneous parallel error detection for a real out-of-order superscalar core.</p>
             <p class="pub__authors"><span class="au me">Zhe&nbsp;Jiang</span>, <span class="au">Minli&nbsp;Liao</span>, <span class="au">Sam&nbsp;Ainsworth</span>, <span class="au">Dean&nbsp;You</span>, and <span class="au">Timothy&nbsp;Jones</span></p>
           </div>
         </li>
         <li class="sel-pub sel-pub--dep">
-          <div class="sel-pub__venue"><span class="chip">DAC</span><span class="sel-pub__year">2025</span></div>
+          <div class="sel-pub__venue"><span class="chip">DAC</span> <span class="sel-pub__year">2025</span></div>
           <div class="sel-pub__body">
             <a class="pub__title" href="https://doi.org/10.1109/DAC63849.2025.11133122" rel="noopener">FireGuard: A Generalised Microarchitecture for Fine-Grained Security Analysis on Out-of-Order Superscalar Cores</a>
-            <p class="sel-pub__summary">Fine-grained security analysis on a real out-of-order core, at under 1% of the area of commercial SoCs.</p>
+            <p class="sel-pub__summary">Fine-grained security analysis on a real out-of-order core, estimated at under 1% of the silicon area of commercial SoCs.</p>
             <p class="pub__authors"><span class="au me">Zhe&nbsp;Jiang</span>, <span class="au">Sam&nbsp;Ainsworth</span>, and <span class="au">Timothy&nbsp;Jones</span></p>
           </div>
         </li>
         <li class="sel-pub sel-pub--eff">
-          <div class="sel-pub__venue"><span class="chip">DAC</span><span class="sel-pub__year">2025</span></div>
+          <div class="sel-pub__venue"><span class="chip">DAC</span> <span class="sel-pub__year">2025</span></div>
           <div class="sel-pub__body">
             <a class="pub__title" href="https://doi.org/10.1109/DAC63849.2025.11132724" rel="noopener">NVR: Vector Runahead on NPUs for Sparse Memory Access</a>
-            <p class="sel-pub__summary">Runahead prefetching for NPUs: about 4&times; speedup on sparse workloads for under 5% hardware.</p>
+            <p class="sel-pub__summary">Runahead prefetching for NPUs: an average 4&times; speedup on sparse workloads for under 5% hardware overhead.</p>
             <p class="pub__authors"><span class="au">Hui&nbsp;Wang</span>, <span class="au">Zhengpeng&nbsp;Zhao</span>, <span class="au">Jing&nbsp;Wang</span>, <span class="au">Yushu&nbsp;Du</span>, <span class="au">Yuan&nbsp;Cheng</span>, <span class="au">Bing&nbsp;Guo</span>, <span class="au">He&nbsp;Xiao</span>, <span class="au">Chenhao&nbsp;Ma</span>, <span class="au">Xiaomeng&nbsp;Han</span>, <span class="au">Dean&nbsp;You</span>, <span class="au">Jiapeng&nbsp;Guan</span>, <span class="au">Ran&nbsp;Wei</span>, <span class="au">Dawei&nbsp;Yang</span>, and <span class="au me">Zhe&nbsp;Jiang</span></p>
           </div>
         </li>
         <li class="sel-pub sel-pub--eda">
-          <div class="sel-pub__venue"><span class="chip">DAC</span><span class="sel-pub__year">2026</span></div>
+          <div class="sel-pub__venue"><span class="chip">DAC</span> <span class="sel-pub__year">2026</span></div>
           <div class="sel-pub__body">
             <a class="pub__title" href="https://doi.org/10.1145/3770743.3811404" rel="noopener">UVMarvel: An Automated LLM-aided UVM Machine for Subsystem-level RTL Verification</a>
             <p class="sel-pub__summary">Subsystem-level UVM testbenches built automatically, at 95.65% average code coverage.</p>
@@ -230,7 +230,7 @@
         <li><span class="highlights__year">2026</span><span><strong>Outstanding Paper Award</strong> at RTSS 2026 for <a href="./publications.html#prosabuddy">ProsaBuddy</a>; Best Paper Candidates at DAC 2026 (<a href="./publications.html#chipmodeler">ChipModeler</a>) and CASES 2026 (<a href="./publications.html#symnlo">SymNLO</a>).</span></li>
         <li><span class="highlights__year">2026</span><span>11 papers at <strong>DAC 2026</strong>, following 11 at DAC 2025; 2nd place at Hack@DAC 2026.</span></li>
         <li><span class="highlights__year">2026</span><span>Programme committee member for <a href="./service.html"><strong>ISCA 2026</strong></a>.</span></li>
-        <li><span class="highlights__year">2025</span><span><strong>Best Paper Award</strong> at CODES+ISSS 2025 for <a href="./publications.html#cgra-memory-bound">Re-thinking Memory-Bound Limitations in CGRAs</a>.</span></li>
+        <li><span class="highlights__year">2025</span><span><strong>Best Paper Award</strong> at CODES+ISSS 2025 for <a href="./publications.html#rethinking-cgra-memory">Re-thinking Memory-Bound Limitations in CGRAs</a>.</span></li>
       </ul>
     </section>
 
