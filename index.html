@@ -4,12 +4,12 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="author" content="Zhe Jiang">
-  <meta name="description" content="Zhe Jiang (Southeast University) works on computer architecture and design automation, centred on the CPU: processor performance, dependability and security, and verification.">
+  <meta name="description" content="Zhe Jiang (Southeast University) works on computer architecture and design automation, centred on the CPU: accelerating the processor life cycle with large language models, and making processors fast and dependable.">
   <meta name="theme-color" content="#0b1f3a">
   <link rel="canonical" href="https://zhejianguk.github.io/">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Zhe Jiang &middot; Computer Architecture &amp; Design Automation">
-  <meta property="og:description" content="Zhe Jiang (Southeast University) works on computer architecture and design automation, centred on the CPU: processor performance, dependability and security, and verification.">
+  <meta property="og:description" content="Zhe Jiang (Southeast University) works on computer architecture and design automation, centred on the CPU: accelerating the processor life cycle with large language models, and making processors fast and dependable.">
   <meta property="og:url" content="https://zhejianguk.github.io/">
   <meta property="og:image" content="https://zhejianguk.github.io/images/zhejiang.jpeg">
 
@@ -32,7 +32,7 @@
     "jobTitle": "Academic Faculty",
     "worksFor": { "@type": "CollegeOrUniversity", "name": "Southeast University", "department": "School of Integrated Circuits" },
     "alumniOf": [ { "@type": "CollegeOrUniversity", "name": "University of York" }, { "@type": "CollegeOrUniversity", "name": "University of Cambridge" } ],
-    "knowsAbout": ["Computer architecture", "Processor microarchitecture", "Dependable computing", "Hardware verification", "Design automation"],
+    "knowsAbout": ["Computer architecture", "Processor microarchitecture", "Electronic design automation", "Large language models for hardware design", "Hardware verification", "Dependable computing", "Hardware security"],
     "sameAs": ["https://scholar.google.com/citations?user=V5e-7hcAAAAJ"]
   }
   </script>
@@ -77,8 +77,8 @@
 
         <p class="hero__lede">
           I work on <strong>computer architecture and design automation</strong>, centred on the CPU:
-          making processors fast, dependable and verified, together, from embedded cores to accelerators
-          and systems-on-chip.
+          using large language models to accelerate the life cycle of a processor, and making processors
+          fast and dependable, from embedded cores to NPUs and systems-on-chip.
         </p>
         <p class="hero__sub">
           We build our ideas as RTL on open-source RISC-V cores, evaluate them on FPGA-based full-system
@@ -107,16 +107,19 @@
         <a class="section__more" href="./research.html">The research in detail &rarr;</a>
       </div>
 
+      <p class="goal">Accelerating the processor life cycle, from specification to fast, dependable silicon</p>
+
       <p class="vision">
-        A modern CPU must be fast, dependable and verified at once, and the three pull against each
-        other: the hardware that makes a core fast also makes it costly to protect and hard to verify.
-        Our group contributes to all three fields, and connects them through one idea, parallelism beyond
-        the pipeline. Each line of work centres on the CPU, is built in RTL on open-source RISC-V cores,
-        and extends to accelerators and systems-on-chip.
+        A new processor takes years to reach silicon, and much of that time is spent not on writing the
+        design but on showing that it is correct. Our goal is to shorten this life cycle with large
+        language models, and to make the resulting processors fast and dependable. Today our
+        language-model agents write, debug and test RTL, and we make CPU verification parallel so that
+        checking keeps pace with generation; next, we aim upstream, at specifications and design-space
+        exploration.
       </p>
 
       <figure class="cpu">
-        <figcaption class="visually-hidden">The CPU core at the centre; the three fields the group contributes to, each with its contribution, its kind of parallelism and its key papers; and how neighbouring fields connect.</figcaption>
+        <figcaption class="visually-hidden">The CPU at the centre; the three fields the group contributes to, each with its contribution, its approach and its key papers; and how neighbouring fields connect.</figcaption>
 
         <div class="cpu__hub">
           <svg class="cpu__chip" viewBox="0 0 40 40" width="40" height="40" aria-hidden="true" focusable="false">
@@ -124,58 +127,68 @@
             <rect class="cpu__die" x="15" y="15" width="10" height="10" rx="1.5"/>
             <path d="M15 9V3M20 9V3M25 9V3M15 31v6M20 31v6M25 31v6M9 15H3M9 20H3M9 25H3M31 15h6M31 20h6M31 25h6"/>
           </svg>
-          <p><strong>The CPU core</strong> is the centre of the group&rsquo;s research. Processors have
-          been the thread through my career: lockstep automotive microcontrollers at Renesas, Neoverse
-          server SoCs at Arm and out-of-order cores at Cambridge.</p>
+          <p><strong>The CPU</strong>, our home ground, anchors all three fields through its architectural
+          state, which the instruction set defines exactly: verification compares it with a reference
+          model, parallel error detection recomputes it, and runahead saves it, runs ahead and restores
+          it.</p>
         </div>
 
         <svg class="cpu__tree" viewBox="0 0 600 30" preserveAspectRatio="none" aria-hidden="true" focusable="false">
           <path class="cpu__trunk" d="M300 0V15M100 15H500"/>
-          <path class="cpu__twig" data-theme="perf" d="M100 15V30"/>
+          <path class="cpu__twig" data-theme="eda" d="M100 15V30"/>
           <path class="cpu__twig" data-theme="hw" d="M300 15V30"/>
-          <path class="cpu__twig" data-theme="eda" d="M500 15V30"/>
+          <path class="cpu__twig" data-theme="perf" d="M500 15V30"/>
         </svg>
 
-        <article class="cpu__card" data-theme="perf" aria-labelledby="card-mlp">
-          <p class="cpu__scope">Performance &amp; efficiency</p>
-          <h3 id="card-mlp"><a href="./research.html#performance">Latency tolerance without out-of-order cost</a></h3>
+        <article class="cpu__card" data-theme="eda" aria-labelledby="card-llm">
+          <p class="cpu__scope"><span class="tnum" aria-hidden="true">1</span>LLM-driven design automation</p>
+          <h3 id="card-llm"><a href="./research.html#design-automation">Language models that verify hardware, not only write it</a></h3>
           <div class="cpu__how">
           <svg class="cpu__pic" viewBox="0 0 240 64" aria-hidden="true" focusable="false">
-            <text x="8" y="10">execute</text>
-            <text x="92" y="10" text-anchor="middle">miss</text>
-            <text x="161" y="10" text-anchor="middle">run ahead</text>
-            <path class="pic-solid" d="M9 20H84"/>
-            <circle class="pic-miss" cx="92" cy="20" r="5"/>
-            <path class="pic-dash" d="M101 20H221"/>
-            <path class="pic-fill" d="M221 15.5l9 4.5-9 4.5z"/>
-            <path class="pic-line" d="M92 26V41M130 24V41M162 24V41M194 24V41"/>
-            <path class="pic-fill" d="M88.5 40l3.5 6 3.5-6zM126.5 40l3.5 6 3.5-6zM158.5 40l3.5 6 3.5-6zM190.5 40l3.5 6 3.5-6z"/>
-            <rect class="pic-mem" x="8" y="48" width="224" height="13" rx="2"/>
-            <text x="14" y="58">memory</text>
+            <rect class="pic-next" x="2" y="3" width="40" height="20" rx="3"/>
+            <rect class="pic-next" x="51" y="3" width="40" height="20" rx="3"/>
+            <rect class="pic-box" x="100" y="3" width="40" height="20" rx="3"/>
+            <rect class="pic-box" x="149" y="3" width="40" height="20" rx="3"/>
+            <rect class="pic-box" x="198" y="3" width="40" height="20" rx="3"/>
+            <text x="22" y="16.5" text-anchor="middle">spec</text>
+            <text x="71" y="16.5" text-anchor="middle">arch</text>
+            <text class="pic-strong" x="120" y="16.5" text-anchor="middle">RTL</text>
+            <text class="pic-strong" x="169" y="16.5" text-anchor="middle">verify</text>
+            <text class="pic-strong" x="218" y="16.5" text-anchor="middle">debug</text>
+            <path class="pic-line" d="M42 13H48M91 13H97M140 13H146M189 13H195"/>
+            <path class="pic-fill" d="M47 10.5l4 2.5-4 2.5zM96 10.5l4 2.5-4 2.5zM145 10.5l4 2.5-4 2.5zM194 10.5l4 2.5-4 2.5z"/>
+            <path class="pic-dash" d="M22 44V30M71 44V30"/>
+            <path class="pic-line" d="M120 44V30M169 44V30M218 44V30"/>
+            <path class="pic-fill" d="M18.5 30l3.5-5 3.5 5zM67.5 30l3.5-5 3.5 5zM116.5 30l3.5-5 3.5 5zM165.5 30l3.5-5 3.5 5zM214.5 30l3.5-5 3.5 5z"/>
+            <rect class="pic-mem" x="2" y="44" width="236" height="16" rx="2"/>
+            <text x="8" y="55.5">LLM agents</text>
+            <text class="pic-note" x="46.5" y="39.5" text-anchor="middle">next</text>
+            <text class="pic-note" x="144.5" y="39.5" text-anchor="middle">now</text>
           </svg>
-          <p class="cpu__approach">Approach: memory-level parallelism</p>
+          <p class="cpu__approach">Approach: agents checked by execution</p>
           </div>
-          <p class="cpu__desc">Out-of-order cores hide memory latency with hardware that embedded cores and
-          accelerators cannot afford. We make runahead execution practical for them, and co-design
-          low-precision datapaths that stay accurate.</p>
+          <p class="cpu__desc">Language models write plausible RTL, but plausible is not correct. We let agents
+          write, debug and test designs under feedback from simulation, coverage and assertions, and run
+          many copies of a CPU in parallel so that checking keeps pace.</p>
           <dl class="cpu__papers">
             <dt>On the CPU</dt>
-            <dd><a href="./publications.html#mere">MERE</a>, in-order embedded cores<span>CODES+ISSS 2025</span></dd>
-            <dt>Beyond the CPU</dt>
-            <dd><a href="./publications.html#nvr">NVR</a>, NPUs<span>DAC 2025</span></dd>
-            <dd><a href="./publications.html#rethinking-cgra-memory">Memory-bound CGRAs</a><span>CODES+ISSS 2025 &middot; Best Paper</span></dd>
-            <dd class="cpu__all"><a href="./publications.html?theme=perf">All 18 papers in this field &rarr;</a></dd>
+            <dd><a href="./publications.html#iss-guided-dut-parallelism">ISS-guided DUT parallelism</a><span>HPCA 2027</span></dd>
+            <dd><a href="./publications.html#prelude">Prelude</a>, <a href="./publications.html#beyond-fuzzer-islands">Beyond Fuzzer Islands</a><span>DAC 2026</span></dd>
+            <dt>Modules to subsystems</dt>
+            <dd><a href="./publications.html#uvm-machine">UVM&sup2;</a>, <a href="./publications.html#uvmarvel">UVMarvel</a>, testbenches<span>ICCAD 2025 &middot; DAC 2026</span></dd>
+            <dd><a href="./publications.html#work-smarter">Work Smarter</a>, <a href="./publications.html#stay-on-the-right-track">Stay on the Right Track</a>, RTL agents<span>ICCAD 2026</span></dd>
+            <dd class="cpu__all"><a href="./publications.html?theme=eda">All 29 papers in this field &rarr;</a></dd>
           </dl>
         </article>
 
-        <div class="cpu__link" data-from="perf" data-to="hw">
-          <p><strong>Spare parallelism, used twice.</strong> Running ahead and checking both start from a
-          checkpoint of the core&rsquo;s registers: one fetches the core&rsquo;s data before it is needed,
-          the other re-executes its work behind it.</p>
+        <div class="cpu__link" data-from="eda" data-to="hw">
+          <p><strong>One check, before and after tape-out.</strong> A second executor re-runs a core&rsquo;s
+          instructions and compares the state they leave: an instruction-set simulator before tape-out,
+          catching design bugs, and small checker cores after it, catching hardware errors.</p>
         </div>
 
         <article class="cpu__card" data-theme="hw" aria-labelledby="card-hp">
-          <p class="cpu__scope">Dependability &amp; security</p>
+          <p class="cpu__scope"><span class="tnum" aria-hidden="true">2</span>Dependability &amp; security</p>
           <h3 id="card-hp"><a href="./research.html#dependability">Error detection without duplicating the core</a></h3>
           <div class="cpu__how">
           <svg class="cpu__pic" viewBox="0 0 240 64" aria-hidden="true" focusable="false">
@@ -193,9 +206,9 @@
           </svg>
           <p class="cpu__approach">Approach: heterogeneous parallelism</p>
           </div>
-          <p class="cpu__desc">Lockstep doubles a core to catch its errors. We have taken parallel checking by
-          small cores from simulation to full-system RTL and silicon, and extended it to security,
-          real-time many-cores and privileged code.</p>
+          <p class="cpu__desc">Dual-core lockstep duplicates a core to catch its errors. We have taken parallel
+          checking by small cores from simulation to full-system RTL and a 28&nbsp;nm tape-out, and extended
+          it to security, real-time many-core systems and privileged execution.</p>
           <dl class="cpu__papers">
             <dt>On the CPU</dt>
             <dd><a href="./publications.html#meek">MEEK</a>, <a href="./publications.html#fireguard">FireGuard</a>, <a href="./publications.html#flexstep">FlexStep</a><span>DAC 2025</span></dd>
@@ -206,60 +219,61 @@
           </dl>
         </article>
 
-        <div class="cpu__link" data-from="hw" data-to="eda">
-          <p><strong>Correctness, before and after tape-out.</strong> Checking catches errors while a
-          processor runs; verification catches design bugs before it is built. Both compare the processor
-          with an independent execution of the same program.</p>
+        <div class="cpu__link" data-from="hw" data-to="perf">
+          <p><strong>One checkpoint, two uses.</strong> A checkpoint of a core&rsquo;s registers lets small
+          cores re-execute its work behind it, or lets a stalled core run ahead of a cache miss and then
+          resume.</p>
         </div>
 
-        <article class="cpu__card" data-theme="eda" aria-labelledby="card-dut">
-          <p class="cpu__scope">Verification &amp; design automation</p>
-          <h3 id="card-dut"><a href="./research.html#verification">Verification at the scale of whole processors</a></h3>
+        <article class="cpu__card" data-theme="perf" aria-labelledby="card-mlp">
+          <p class="cpu__scope"><span class="tnum" aria-hidden="true">3</span>Performance &amp; efficiency</p>
+          <h3 id="card-mlp"><a href="./research.html#performance">Latency tolerance without out-of-order cost</a></h3>
           <div class="cpu__how">
           <svg class="cpu__pic" viewBox="0 0 240 64" aria-hidden="true" focusable="false">
-            <rect class="pic-box" x="8" y="18" width="64" height="28" rx="4"/>
-            <text x="40" y="35.5" text-anchor="middle">ISS</text>
-            <path class="pic-line" d="M72 32H96M96 8V56M96 8H108M96 24H108M96 40H108M96 56H108"/>
-            <path class="pic-fill" d="M107 4.5l7 3.5-7 3.5zM107 20.5l7 3.5-7 3.5zM107 36.5l7 3.5-7 3.5zM107 52.5l7 3.5-7 3.5z"/>
-            <rect class="pic-box" x="115" y="1.5" width="117" height="13" rx="3"/>
-            <rect class="pic-box" x="115" y="17.5" width="117" height="13" rx="3"/>
-            <rect class="pic-box" x="115" y="33.5" width="117" height="13" rx="3"/>
-            <rect class="pic-box" x="115" y="49.5" width="117" height="13" rx="3"/>
-            <text x="173.5" y="11.5" text-anchor="middle">DUT 1</text>
-            <text x="173.5" y="27.5" text-anchor="middle">DUT 2</text>
-            <text x="173.5" y="43.5" text-anchor="middle">DUT 3</text>
-            <text x="173.5" y="59.5" text-anchor="middle">DUT n</text>
+            <text x="8" y="10">execute</text>
+            <text x="92" y="10" text-anchor="middle">miss</text>
+            <text x="161" y="10" text-anchor="middle">run ahead</text>
+            <path class="pic-solid" d="M9 20H84"/>
+            <circle class="pic-miss" cx="92" cy="20" r="5"/>
+            <path class="pic-dash" d="M101 20H221"/>
+            <path class="pic-fill" d="M221 15.5l9 4.5-9 4.5z"/>
+            <path class="pic-line" d="M92 26V41M130 24V41M162 24V41M194 24V41"/>
+            <path class="pic-fill" d="M88.5 40l3.5 6 3.5-6zM126.5 40l3.5 6 3.5-6zM158.5 40l3.5 6 3.5-6zM190.5 40l3.5 6 3.5-6z"/>
+            <rect class="pic-mem" x="8" y="48" width="224" height="13" rx="2"/>
+            <text x="14" y="58">memory</text>
           </svg>
-          <p class="cpu__approach">Approach: DUT parallelism</p>
+          <p class="cpu__approach">Approach: memory-level parallelism</p>
           </div>
-          <p class="cpu__desc">RTL simulation of a whole CPU is slow. We make processor verification parallel,
-          coordinate CPU fuzzers and speed up FPGA debugging, and automate UVM verification from modules to
-          subsystems.</p>
+          <p class="cpu__desc">Out-of-order cores hide memory latency with hardware that embedded cores, NPUs
+          and CGRAs cannot afford. We co-design runahead for in-order cores and NPUs, each for under 5% extra
+          hardware, and keep low-precision datapaths accurate.</p>
           <dl class="cpu__papers">
             <dt>On the CPU</dt>
-            <dd><a href="./publications.html#iss-guided-dut-parallelism">ISS-guided DUT parallelism</a><span>HPCA 2027</span></dd>
-            <dd><a href="./publications.html#prelude">Prelude</a>, <a href="./publications.html#beyond-fuzzer-islands">Beyond Fuzzer Islands</a><span>DAC 2026</span></dd>
+            <dd><a href="./publications.html#mere">MERE</a>, in-order embedded cores<span>CODES+ISSS 2025</span></dd>
             <dt>Beyond the CPU</dt>
-            <dd><a href="./publications.html#uvm-machine">UVM&sup2;</a>, <a href="./publications.html#uvmarvel">UVMarvel</a>, subsystems<span>ICCAD 2025 &middot; DAC 2026</span></dd>
-            <dd class="cpu__all"><a href="./publications.html?theme=eda">All 29 papers in this field &rarr;</a></dd>
+            <dd><a href="./publications.html#nvr">NVR</a>, NPUs<span>DAC 2025</span></dd>
+            <dd><a href="./publications.html#rethinking-cgra-memory">Memory-bound CGRAs</a>, with collaborators<span>CODES+ISSS 2025 &middot; Best Paper</span></dd>
+            <dd class="cpu__all"><a href="./publications.html?theme=perf">All 18 papers in this field &rarr;</a></dd>
           </dl>
         </article>
 
         <svg class="cpu__bus" viewBox="0 0 600 34" preserveAspectRatio="none" aria-hidden="true" focusable="false">
           <defs>
             <linearGradient id="cpu-bus" gradientUnits="userSpaceOnUse" x1="100" y1="0" x2="500" y2="0">
-              <stop offset="0" class="stop-perf"/>
+              <stop offset="0" class="stop-eda"/>
               <stop offset="0.5" class="stop-hw"/>
-              <stop offset="1" class="stop-eda"/>
+              <stop offset="1" class="stop-perf"/>
             </linearGradient>
           </defs>
           <path stroke="url(#cpu-bus)" d="M100 0V14M300 0V14M500 0V14M100 14H500M200 14V34M400 14V34"/>
         </svg>
       </figure>
 
-      <p class="vision__next"><strong>Looking ahead.</strong> Our aim is to bring the three together on
-      one chip: a many-core processor whose cores can compute, run ahead or check as the workload demands,
-      verified at the scale of real software before it is built.</p>
+      <p class="vision__next"><strong>Looking ahead.</strong> We aim to let language-model agents take an
+      out-of-order RISC-V core from its specification to RTL that boots Linux and agrees with the
+      instruction-set simulator, with verification fast enough to keep pace with generation. We also aim
+      to give NPUs the executable reference that the CPU already has, and to build many-core processors
+      whose cores compute, run ahead or check one another as the workload demands.</p>
     </section>
 
     <!-- ============== Recruiting ======================================= -->
@@ -274,9 +288,9 @@
           hardware/software engineers to start now, in:
         </p>
         <ul>
-          <li><a href="./research.html#performance">Performance &amp; efficiency</a>: runahead and memory-level parallelism for CPUs, NPUs and CGRAs</li>
+          <li><a href="./research.html#design-automation">LLM-driven design automation</a>: language-model agents that write, verify and debug RTL, and fast CPU verification</li>
           <li><a href="./research.html#dependability">Dependability &amp; security</a>: parallel error detection and security checking for processors and SoCs</li>
-          <li><a href="./research.html#verification">Verification &amp; design automation</a>: fast CPU verification and debugging, and automated testbenches</li>
+          <li><a href="./research.html#performance">Performance &amp; efficiency</a>: runahead, prefetching and branch prediction for CPUs, NPUs and CGRAs</li>
         </ul>
         <p class="callout__contact">
           Prospective applicants should <a href="mailto:zhejiang.arch@gmail.com"><strong>email me</strong></a>
@@ -305,10 +319,9 @@
           <span class="bio__period">2024&ndash;present</span>
           <span class="bio__where">School of Integrated Circuits, Southeast University, Nanjing, China.</span>
           <span class="bio__detail">
-            Leading research on processor <a href="./research.html#performance">performance</a>,
-            <a href="./research.html#dependability">dependability and security</a>, and
-            <a href="./research.html#verification">verification</a>, each through a different kind of
-            parallelism.
+            Leading a group that works on <a href="./research.html#design-automation">LLM-driven design
+            automation</a>, <a href="./research.html#dependability">dependability and security</a> and
+            <a href="./research.html#performance">performance and efficiency</a>, centred on the CPU.
           </span>
         </li>
 
@@ -338,7 +351,7 @@
             several many-core (128- and 256-core) SoCs based on
             <a href="https://www.arm.com/products/silicon-ip-cpu/neoverse/neoverse-n2" rel="noopener">Neoverse</a>
             processors (<a href="https://www.arm.com/architecture/learn-the-architecture/a-profile" rel="noopener">Armv9</a>),
-            including <em>Genesis</em> (5&nbsp;nm) and <em>Bravo</em> (3&nbsp;nm) for Microsoft's and ByteDance's data centres.
+            including <em>Genesis</em> (5&nbsp;nm) and <em>Bravo</em> (3&nbsp;nm) for Microsoft&rsquo;s and ByteDance&rsquo;s data centres.
           </span>
         </li>
 
@@ -351,9 +364,9 @@
             Worked on the architecture and functional safety of automotive microcontrollers. The team
             delivered several
             <a href="https://en.wikipedia.org/wiki/Automotive_Safety_Integrity_Level" rel="noopener">ASIL</a>-D
-            microcontrollers for Bosch's and Denso's ECUs, including
+            microcontrollers for Bosch&rsquo;s and Denso&rsquo;s ECUs, including
             <a href="https://www.renesas.com/in/en/products/microcontrollers-microprocessors/rh850-automotive-mcus/rh850u2a16-automotive-microcontrollers-features-four-400mhz-cpu-cores-dual-core-lock-step-structure-coming-soon" rel="noopener">RH850/U2A16 (28&nbsp;nm)</a>,
-            which Renesas <a href="https://www.renesas.com/us/en/about/press-room/renesas-electronics-accelerates-automotive-ecu-integration-worlds-first-28nm-cross-domain-flash-mcu" rel="noopener">announced as the world's first 28&nbsp;nm cross-domain flash MCU</a>, with virtualisation support.
+            which Renesas <a href="https://www.renesas.com/us/en/about/press-room/renesas-electronics-accelerates-automotive-ecu-integration-worlds-first-28nm-cross-domain-flash-mcu" rel="noopener">announced as the world&rsquo;s first 28&nbsp;nm cross-domain flash MCU</a>, with virtualisation support.
           </span>
         </li>
 
@@ -369,7 +382,7 @@
             Supervised by <a href="./mentors.html#neil-audsley">Neil Audsley</a> on real-time
             networks-on-chip and input/output subsystems
             [<a href="https://etheses.whiterose.ac.uk/22608/1/Thesis_Final_V4.pdf" rel="noopener">thesis: Real-Time I/O System for Many-core Embedded Systems</a>],
-            the start of the group's work on <a href="./research.html#dependability">time-predictable systems</a>.
+            the start of the group&rsquo;s work on <a href="./research.html#dependability">time-predictable systems</a>.
           </span>
         </li>
       </ul>

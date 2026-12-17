@@ -105,8 +105,8 @@
 /* ---------- Tokens ------------------------------------------------------ */
 /*
   A restrained, paper-like palette. Typography, white space and rule weight
-  carry the hierarchy; colour is reserved for links and for the five
-  three research thrusts, which are colour-coded consistently on every page.
+  carry the hierarchy; colour is reserved for links and for the
+  three research fields, which are colour-coded consistently on every page.
 */
 :root {
   --c-bg:        #ffffff;
@@ -134,10 +134,10 @@
   --c-news-bg:   #fdf3f3;
   --c-news-br:   #f3c9c9;
 
-  /* Research thrusts */
-  --t-perf: #0e7064;  /* 1 Performance and efficiency        */
-  --t-hw:   #1f4fa3;  /* 2 Dependability and security       */
-  --t-eda:  #6a3fb5;  /* 3 Verification and design automation */
+  /* Research fields */
+  --t-eda:  #6a3fb5;  /* 1 LLM-driven design automation */
+  --t-hw:   #1f4fa3;  /* 2 Dependability and security   */
+  --t-perf: #0e7064;  /* 3 Performance and efficiency   */
 
   --font-serif:  "Source Serif Pro", "Charter", "Cambria", Georgia, "Noto Serif SC", serif;
   --font-sans:   "Inter", -apple-system, "Helvetica Neue", Arial, "Noto Sans SC", sans-serif;
@@ -383,6 +383,13 @@ em     { font-style: italic; }
   max-width: 66ch;
 }
 .page-header p + p { margin-top: 10px; }
+.page-header p.page-header__note {
+  margin-top: 14px;
+  font-family: var(--font-sans);
+  font-size: 0.86rem;
+  line-height: 1.55;
+  color: var(--c-soft);
+}
 
 /* ---------- Hero (home) ------------------------------------------------- */
 .hero {
@@ -456,15 +463,28 @@ em     { font-style: italic; }
 .hero__links a.is-primary { background: var(--c-accent); border-color: var(--c-accent); color: var(--c-bg); }
 .hero__links a.is-primary:hover { background: var(--c-link); border-color: var(--c-link); color: var(--c-bg); }
 
-/* ---------- Research overview: the CPU and the three fields ------------- */
+/* ---------- Research overview: the goal, the CPU and the three fields --- */
 /*
-  Desktop: the CPU hub sits above three cards (one per field),
-  joined by a tree; a bus under the cards drops into the two notes that
-  connect neighbouring cards. Six equal columns: each card spans two, each
-  note spans the two columns between the centres of the cards it joins.
-  The cards share their rows (subgrid), so their parts line up.
+  The goal leads; the vision paragraph follows. Then, on desktop, the CPU
+  hub sits above three cards (one per field, in life-cycle order: design
+  automation, dependability, performance), joined by a tree; a bus under
+  the cards drops into the two notes that connect neighbouring cards. Six
+  equal columns: each card spans two, each note spans the two columns
+  between the centres of the cards it joins. The cards share their rows
+  (subgrid), so their parts line up.
   Narrow screens: one column, joined by short connectors.
 */
+.goal {
+  max-width: 44ch;
+  margin: 4px 0 14px 0;
+  font-family: var(--font-serif);
+  font-size: clamp(1.45rem, 1.1rem + 1.2vw, 1.75rem);
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  color: var(--c-accent);
+  text-wrap: balance;
+}
 .vision { max-width: 70ch; font-size: 1.04rem; }
 .vision__next { max-width: 70ch; margin: 22px 0 0 0; color: var(--c-muted); }
 .vision__next strong { font-family: var(--font-sans); font-size: 0.92rem; color: var(--c-accent); margin-right: 2px; }
@@ -516,7 +536,7 @@ em     { font-style: italic; }
 .cpu__tree { grid-row: 2; grid-column: 1 / -1; height: 30px; }
 .cpu__bus  { grid-row: 8; grid-column: 1 / -1; height: 34px; }
 .cpu__tree path, .cpu__bus path { stroke-width: 2; vector-effect: non-scaling-stroke; }
-.cpu__trunk { stroke: var(--c-rule); }
+.cpu__trunk { stroke: var(--c-soft); }
 .cpu__twig  { stroke: var(--t); }
 .cpu__bus .stop-perf { stop-color: var(--t-perf); }
 .cpu__bus .stop-hw   { stop-color: var(--t-hw); }
@@ -535,9 +555,9 @@ em     { font-style: italic; }
   border-radius: var(--radius);
   box-shadow: var(--shadow-sm);
 }
-.cpu__card[data-theme="perf"] { grid-column: 1 / 3; }
+.cpu__card[data-theme="eda"]  { grid-column: 1 / 3; }
 .cpu__card[data-theme="hw"]   { grid-column: 3 / 5; }
-.cpu__card[data-theme="eda"]  { grid-column: 5 / 7; }
+.cpu__card[data-theme="perf"] { grid-column: 5 / 7; }
 .cpu__scope {
   display: flex;
   align-items: center;
@@ -550,6 +570,7 @@ em     { font-style: italic; }
   text-transform: uppercase;
   color: var(--t);
 }
+.cpu__scope .tnum { width: 18px; height: 18px; font-size: 0.64rem; }
 .cpu__card h3 {
   margin: 0 0 10px 0;
   font-family: var(--font-sans);
@@ -570,7 +591,7 @@ em     { font-style: italic; }
   color: var(--t);
 }
 
-/* Pictograms of each kind of parallelism. */
+/* Pictograms of each field's approach. */
 .cpu__pic { display: block; width: 100%; max-width: 240px; height: auto; margin: 2px 0 0 0; color: var(--t); overflow: visible; }
 .cpu__pic text { font-family: var(--font-mono); font-size: 9.5px; fill: var(--c-soft); }
 .cpu__pic .pic-solid { fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; }
@@ -580,8 +601,13 @@ em     { font-style: italic; }
 .cpu__pic .pic-miss  { fill: var(--c-bg); stroke: currentColor; stroke-width: 2; }
 .cpu__pic .pic-box   { fill: color-mix(in srgb, currentColor 9%, var(--c-bg)); stroke: currentColor; stroke-width: 1.3; }
 .cpu__pic .pic-mem   { fill: var(--c-surface-2); stroke: var(--c-rule); }
+.cpu__pic .pic-next  { fill: none; stroke: currentColor; stroke-width: 1.2; stroke-dasharray: 3 3; }
+.cpu__pic .pic-strong { fill: var(--c-muted); font-weight: 600; }
+.cpu__pic .pic-note  { font-size: 8.5px; fill: var(--c-soft); }
 
 .cpu__papers {
+  display: flex;
+  flex-direction: column;
   margin: 0;
   padding: 10px 0 0 0;
   border-top: 1px solid var(--c-border);
@@ -603,10 +629,10 @@ em     { font-style: italic; }
 .cpu__papers dd + dd { margin-top: 5px; }
 .cpu__papers dd a { font-weight: 600; }
 .cpu__papers dd span { display: block; color: var(--c-soft); font-size: 0.72rem; }
-.cpu__papers dd.cpu__all { margin-top: 10px; }
+.cpu__papers dd.cpu__all { margin-top: auto; padding-top: 10px; }
 .cpu__papers dd.cpu__all a { font-weight: 500; }
 
-/* Notes that connect neighbouring kinds of parallelism. */
+/* Notes that connect neighbouring fields. */
 .cpu__link {
   grid-row: 9;
   position: relative;
@@ -629,15 +655,17 @@ em     { font-style: italic; }
   border-radius: var(--radius) var(--radius) 0 0;
   background: linear-gradient(90deg, var(--from), var(--to));
 }
-.cpu__link[data-from="perf"] { grid-column: 2 / 4; --from: var(--t-perf); }
+.cpu__link[data-from="eda"]  { grid-column: 2 / 4; --from: var(--t-eda); }
 .cpu__link[data-from="hw"]   { grid-column: 4 / 6; --from: var(--t-hw); }
 .cpu__link[data-to="hw"]     { --to: var(--t-hw); }
-.cpu__link[data-to="eda"]    { --to: var(--t-eda); }
+.cpu__link[data-to="perf"]   { --to: var(--t-perf); }
 .cpu__link p { margin: 0; }
 .cpu__link strong { font-family: var(--font-sans); font-size: 0.87rem; font-weight: 650; color: var(--c-accent); }
 
-@media (max-width: 860px) {
+@media (max-width: 919px) {
   .cpu { display: flex; flex-direction: column; gap: 22px; }
+  .cpu__hub { align-items: flex-start; }
+  .cpu__chip { width: 30px; height: 30px; margin-top: 2px; }
   .cpu__tree, .cpu__bus { display: none; }
   .cpu__hub, .cpu__card, .cpu__link { position: relative; margin: 0; }
   .cpu__card { display: flex; flex-direction: column; }
@@ -650,9 +678,14 @@ em     { font-style: italic; }
     height: 20px;
     background: var(--c-rule);
   }
+  .cpu__hub::after { background: var(--c-soft); }
   .cpu__card::after { top: calc(100% + 1px); background: var(--t); }
   .cpu__link::after { background: var(--to); }
-  .cpu__card[data-theme="eda"]::after { content: none; }
+  .cpu__card[data-theme="perf"]::after { content: none; }
+}
+@media (min-width: 680px) and (max-width: 919px) {   /* tablets: pictogram beside the text */
+  .cpu__card { display: grid; grid-template-columns: 240px minmax(0, 1fr); column-gap: 28px; }
+  .cpu__card > :not(.cpu__how, .cpu__desc) { grid-column: 1 / -1; }
 }
 
 /* ---------- Chips, tags, badges ---------------------------------------- */
@@ -854,7 +887,7 @@ a.bio__org:hover { text-decoration: none; color: var(--c-hover); border-color: v
   color: var(--c-accent);
   margin: 26px 0 12px 0;
 }
-.thrust__also { margin: 20px 0 0 0; font-size: 0.92rem; line-height: 1.6; color: var(--c-muted); }
+.thrust > p:not(.people), .contrib__what { max-width: 70ch; }
 
 /* Contributions to a field: one per item, joined by a line. */
 .contrib { list-style: none; margin: 0; padding: 0; }
@@ -907,9 +940,10 @@ a.bio__org:hover { text-decoration: none; color: var(--c-hover); border-color: v
 .contrib__papers a:not(.badge) { font-weight: 600; }
 .contrib__papers .chip { font-size: 0.62rem; margin-right: 6px; }
 
-/* How one thrust leads to the next. */
+/* How one field leads to the next. */
 .handoff {
-  margin: 24px 0 0 0;
+  max-width: 46rem;
+  margin: 28px 0 0 0;
   padding: 14px 18px 14px 20px;
   background: var(--c-surface);
   border: 1px solid var(--c-border);
@@ -941,6 +975,13 @@ a.bio__org:hover { text-decoration: none; color: var(--c-hover); border-color: v
   color: var(--c-soft);
 }
 .people a { font-weight: 500; }
+
+/* Looking ahead: the open questions, each tagged with the fields it joins. */
+.ahead { max-width: 74ch; margin: 0; padding: 0; list-style: none; }
+.ahead li { margin: 0 0 14px 0; line-height: 1.6; }
+.ahead__fields { display: inline-flex; gap: 3px; margin-right: 8px; vertical-align: 1px; }
+.ahead__fields .tnum { width: 18px; height: 18px; font-size: 0.64rem; }
+.ahead strong { font-family: var(--font-sans); font-size: 0.95rem; font-weight: 650; color: var(--c-accent); }
 
 /* ---------- Publications ----------------------------------------------- */
 .pub-tools {
