@@ -81,16 +81,21 @@
       </div>
       <div class="pub-filter__checks">
         <label class="pf-toggle"><input type="checkbox" id="pf-lead"> First or last author</label>
-        <label class="pf-toggle"><input type="checkbox" id="pf-award"> Paper awards <span class="pf-toggle__n">4</span></label>
+        <label class="pf-toggle"><input type="checkbox" id="pf-award"> Awards and nominations <span class="pf-toggle__n">4</span></label>
       </div>
       <p class="pub-filter__status" id="pf-status" aria-live="polite"></p>
     </div>
 
     <nav class="topic-nav" id="topic-nav" aria-label="Jump to topic" hidden>
-      <p class="topic-nav__row topic-nav__row--dep"><a class="topic-nav__theme" href="#theme-dep">Dependable architecture</a> <span class="topic-nav__topics"><a href="#topic-error-detection">Parallel error detection</a> <a href="#topic-security-analysis">Run-time security analysis</a> <a href="#topic-reliable-npu">Reliable AI accelerators</a> <a href="#topic-predictable-hw">Time-predictable hardware and virtualisation</a> <a href="#topic-rt-analysis">Real-time scheduling and analysis</a></span></p>
-      <p class="topic-nav__row topic-nav__row--eff"><a class="topic-nav__theme" href="#theme-eff">Efficient architecture</a> <span class="topic-nav__topics"><a href="#topic-memory">Runahead, prefetching and memory systems</a> <a href="#topic-numerics">Number formats and efficient LLM inference</a> <a href="#topic-accelerators">Accelerator and reconfigurable architecture</a></span></p>
-      <p class="topic-nav__row topic-nav__row--eda"><a class="topic-nav__theme" href="#theme-eda">Design automation</a> <span class="topic-nav__topics"><a href="#topic-llm-verification">LLM-aided verification</a> <a href="#topic-llm-debug">LLM-aided debugging and repair</a> <a href="#topic-llm-generation">LLM-aided generation and synthesis</a> <a href="#topic-verification-acceleration">Accelerated simulation, fuzzing and FPGA debugging</a> <a href="#topic-safe-software">Safe systems software</a> <a href="#topic-assurance-automation">Safety assurance and analysis automation</a></span></p>
-      <p class="topic-nav__row topic-nav__row--oth"><a class="topic-nav__theme" href="#theme-oth">Other collaborations</a> <span class="topic-nav__topics"><a href="#topic-other">Applications and interdisciplinary work</a></span></p>
+      <details class="topic-nav__fold">
+        <summary class="topic-nav__summary">Jump to a topic</summary>
+        <div class="topic-nav__rows">
+          <p class="topic-nav__row topic-nav__row--dep"><a class="topic-nav__theme" href="#theme-dep">Dependable architecture</a> <span class="topic-nav__topics"><a href="#topic-error-detection">Parallel error detection and security analysis</a> <a href="#topic-reliable-npu">Reliable AI accelerators</a> <a href="#topic-predictable-hw">Time-predictable hardware and virtualisation</a> <a href="#topic-rt-analysis">Real-time scheduling and analysis</a></span></p>
+          <p class="topic-nav__row topic-nav__row--eff"><a class="topic-nav__theme" href="#theme-eff">Efficient architecture</a> <span class="topic-nav__topics"><a href="#topic-memory">Runahead, prefetching and memory systems</a> <a href="#topic-numerics">Number formats and efficient LLM inference</a> <a href="#topic-accelerators">Accelerator and reconfigurable architecture</a></span></p>
+          <p class="topic-nav__row topic-nav__row--eda"><a class="topic-nav__theme" href="#theme-eda">Design automation</a> <span class="topic-nav__topics"><a href="#topic-llm-verification">LLM-aided verification</a> <a href="#topic-llm-debug">LLM-aided debugging and repair</a> <a href="#topic-llm-generation">LLM-aided generation and synthesis</a> <a href="#topic-verification-acceleration">Accelerated simulation, fuzzing and FPGA debugging</a> <a href="#topic-safe-software">Safe systems software</a> <a href="#topic-assurance-automation">Safety assurance and analysis automation</a></span></p>
+          <p class="topic-nav__row topic-nav__row--oth"><a class="topic-nav__theme" href="#theme-oth">Other collaborations</a> <span class="topic-nav__topics"><a href="#topic-other">Applications and interdisciplinary work</a></span></p>
+        </div>
+      </details>
     </nav>
 
     <nav class="year-nav" id="year-nav" aria-label="Jump to year">
@@ -126,7 +131,7 @@
         <li class="pub" id="prosabuddy" data-theme="eda" data-topic="assurance-automation" data-lead="0" data-award="1">
           <a class="pub__title" href="https://arxiv.org/abs/2610.03796" rel="noopener">ProsaBuddy: Assisting Mechanized Real-Time Schedulability Analysis with LLM-based Agents</a>
           <p class="pub__authors"><span class="au">Junyi&nbsp;Liu</span>, <span class="au">Tianchi&nbsp;Ren</span>, <span class="au">Fei&nbsp;Guan</span>, <span class="au">Xu&nbsp;Jiang</span>, <span class="au me">Zhe&nbsp;Jiang</span>, <span class="au">Wang&nbsp;Yi</span>, and <span class="au">Nan&nbsp;Guan</span></p>
-          <p class="pub__meta"><span class="pub__venue"><em>47th IEEE Real-Time Systems Symposium</em></span> <span class="chip">RTSS</span> <span class="pub__year">2026</span> <span class="badge badge--award">Outstanding Paper</span> <a class="theme-chip theme-chip--eda" href="./research.html#design-automation">Design automation</a></p>
+          <p class="pub__meta"><span class="pub__venue"><em>47th IEEE Real-Time Systems Symposium</em></span> <span class="chip">RTSS</span> <span class="pub__year">2026</span> <a class="pub__src" href="https://arxiv.org/abs/2610.03796" rel="noopener" tabindex="-1" aria-hidden="true">arXiv</a> <span class="badge badge--award">Outstanding Paper</span> <a class="theme-chip theme-chip--eda" href="./research.html#design-automation">Design automation</a></p>
         </li>
         <li class="pub" id="vq-edge-llm" data-theme="eff" data-topic="numerics" data-lead="1" data-award="0">
           <span class="pub__title">Re-thinking Vector Quantisation for Edge LLM Inference from the Architecture Perspective</span>
@@ -141,7 +146,7 @@
         <li class="pub" id="arsp" data-theme="eda" data-topic="llm-debug" data-lead="0" data-award="0">
           <a class="pub__title" href="https://arxiv.org/abs/2508.16517" rel="noopener">ARSP: Automated Repair of Verilog Designs via Semantic Partitioning</a>
           <p class="pub__authors"><span class="au">Bingkun&nbsp;Yao</span>, <span class="au">Ning&nbsp;Wang</span>, <a class="au au--group" href="./group.html#yuchen-hu">Yuchen&nbsp;Hu</a>, <span class="au">Xiangfeng&nbsp;Liu</span>, <span class="au">Yuxin&nbsp;Du</span>, <span class="au">Hong&nbsp;Gao</span>, <span class="au me">Zhe&nbsp;Jiang</span>, and <span class="au">Nan&nbsp;Guan</span></p>
-          <p class="pub__meta"><span class="pub__venue"><em>IEEE/ACM International Conference on Codesign of Embedded Systems</em></span> <span class="chip">CODES</span> <span class="pub__year">2026</span> <a class="theme-chip theme-chip--eda" href="./research.html#design-automation">Design automation</a></p>
+          <p class="pub__meta"><span class="pub__venue"><em>IEEE/ACM International Conference on Codesign of Embedded Systems</em></span> <span class="chip">CODES</span> <span class="pub__year">2026</span> <a class="pub__src" href="https://arxiv.org/abs/2508.16517" rel="noopener" tabindex="-1" aria-hidden="true">arXiv</a> <a class="theme-chip theme-chip--eda" href="./research.html#design-automation">Design automation</a></p>
         </li>
         <li class="pub" id="rtl-debug-dual-agent" data-theme="eda" data-topic="llm-debug" data-lead="1" data-award="0">
           <span class="pub__title">Stay on the Right Track: A Reasoning-Aware Dual-Agent Framework for Automated RTL Debugging</span>
@@ -156,107 +161,107 @@
         <li class="pub" id="peek" data-theme="dep" data-topic="error-detection" data-lead="1" data-award="0">
           <a class="pub__title" href="https://arxiv.org/abs/2610.03045" rel="noopener">PEEK: Heterogeneous Parallelism for Privileged Error Detection in Safety-Critical Processors</a>
           <p class="pub__authors"><a class="au au--group" href="./group.html#tinglue-wang">Tinglue&nbsp;Wang</a>, <a class="au au--group" href="./group.html#zhenghui-guo">Zhenghui&nbsp;Guo</a>, <a class="au au--group" href="./group.html#bing-guo">Bing&nbsp;Guo</a>, <a class="au au--group" href="./group.html#jiapeng-guan">Jiapeng&nbsp;Guan</a>, <a class="au au--group" href="./group.html#renshuang-jiang">Renshuang&nbsp;Jiang</a>, <a class="au au--group" href="./group.html#jie-zhang">Jie&nbsp;Zhang</a>, <span class="au">Jing&nbsp;Li</span>, <span class="au">Xin&nbsp;Si</span>, <span class="au">Sam&nbsp;Ainsworth</span>, and <span class="au me">Zhe&nbsp;Jiang</span></p>
-          <p class="pub__meta"><span class="pub__venue"><em>IEEE/ACM International Symposium on Microarchitecture</em></span> <span class="chip">MICRO</span> <span class="pub__year">2026</span> <a class="theme-chip theme-chip--dep" href="./research.html#dependable">Dependable architecture</a></p>
+          <p class="pub__meta"><span class="pub__venue"><em>IEEE/ACM International Symposium on Microarchitecture</em></span> <span class="chip">MICRO</span> <span class="pub__year">2026</span> <a class="pub__src" href="https://arxiv.org/abs/2610.03045" rel="noopener" tabindex="-1" aria-hidden="true">arXiv</a> <a class="theme-chip theme-chip--dep" href="./research.html#dependable">Dependable architecture</a></p>
         </li>
         <li class="pub" id="cpu-fuzzing-coordination" data-theme="eda" data-topic="verification-acceleration" data-lead="1" data-award="0">
           <a class="pub__title" href="https://doi.org/10.1145/3770743.3804351" rel="noopener">Beyond Fuzzer Islands: CPU Fuzzing via Smart Coordination</a>
           <p class="pub__authors"><a class="au au--group" href="./group.html#yuchen-hu">Yuchen&nbsp;Hu</a>, <a class="au au--group" href="./group.html#jialin-sun">Jialin&nbsp;Sun</a>, <a class="au au--group" href="./group.html#yushu-du">Yushu&nbsp;Du</a>, <a class="au au--group" href="./group.html#renshuang-jiang">Renshuang&nbsp;Jiang</a>, <span class="au">Ning&nbsp;Wang</span>, <span class="au">Weiwei&nbsp;Shan</span>, <span class="au">Xinwei&nbsp;Fang</span>, <span class="au">Xi&nbsp;Wang</span>, <span class="au">Nan&nbsp;Guan</span>, and <span class="au me">Zhe&nbsp;Jiang</span></p>
-          <p class="pub__meta"><span class="pub__venue"><em>Design Automation Conference</em></span> <span class="chip">DAC</span> <span class="pub__year">2026</span> <a class="theme-chip theme-chip--eda" href="./research.html#design-automation">Design automation</a></p>
+          <p class="pub__meta"><span class="pub__venue"><em>Design Automation Conference</em></span> <span class="chip">DAC</span> <span class="pub__year">2026</span> <a class="pub__src" href="https://doi.org/10.1145/3770743.3804351" rel="noopener" tabindex="-1" aria-hidden="true">DOI</a> <a class="theme-chip theme-chip--eda" href="./research.html#design-automation">Design automation</a></p>
         </li>
         <li class="pub" id="prelude" data-theme="eda" data-topic="verification-acceleration" data-lead="1" data-award="0">
           <a class="pub__title" href="https://eprints.whiterose.ac.uk/id/eprint/244135/1/2085_Camera_Ready_Paper.pdf" rel="noopener">Prelude: Priming-Guided State Reconstruction for Efficient FPGA Processor Debugging</a>
           <p class="pub__authors"><a class="au au--group" href="./group.html#jialin-sun">Jialin&nbsp;Sun</a>, <a class="au au--group" href="./group.html#yuchen-hu">Yuchen&nbsp;Hu</a>, <a class="au au--group" href="./group.html#dean-you">Dean&nbsp;You</a>, <a class="au au--group" href="./group.html#hui-wang">Hui&nbsp;Wang</a>, <a class="au au--group" href="./group.html#yushu-du">Yushu&nbsp;Du</a>, <span class="au">Xinwei&nbsp;Fang</span>, and <span class="au me">Zhe&nbsp;Jiang</span></p>
-          <p class="pub__meta"><span class="pub__venue"><em>Design Automation Conference</em></span> <span class="chip">DAC</span> <span class="pub__year">2026</span> <a class="theme-chip theme-chip--eda" href="./research.html#design-automation">Design automation</a></p>
+          <p class="pub__meta"><span class="pub__venue"><em>Design Automation Conference</em></span> <span class="chip">DAC</span> <span class="pub__year">2026</span> <a class="pub__src" href="https://eprints.whiterose.ac.uk/id/eprint/244135/1/2085_Camera_Ready_Paper.pdf" rel="noopener" tabindex="-1" aria-hidden="true">PDF</a> <a class="theme-chip theme-chip--eda" href="./research.html#design-automation">Design automation</a></p>
         </li>
         <li class="pub" id="strix" data-theme="dep" data-topic="reliable-npu" data-lead="1" data-award="0">
           <a class="pub__title" href="https://doi.org/10.1145/3770743.3803896" rel="noopener">Strix: Re-thinking NPU Reliability from a System Perspective</a>
           <p class="pub__authors"><a class="au au--group" href="./group.html#jiapeng-guan">Jiapeng&nbsp;Guan</a>, <a class="au au--group" href="./group.html#jie-zhang">Jie&nbsp;Zhang</a>, <span class="au">Hao&nbsp;Zhou</span>, <span class="au">Ran&nbsp;Wei</span>, <a class="au au--group" href="./group.html#dean-you">Dean&nbsp;You</a>, <a class="au au--group" href="./group.html#hui-wang">Hui&nbsp;Wang</a>, <span class="au">Yingquan&nbsp;Wang</span>, <a class="au au--group" href="./group.html#tinglue-wang">Tinglue&nbsp;Wang</a>, <span class="au">Xudong&nbsp;Zhao</span>, <span class="au">Jing&nbsp;Li</span>, and <span class="au me">Zhe&nbsp;Jiang</span></p>
-          <p class="pub__meta"><span class="pub__venue"><em>Design Automation Conference</em></span> <span class="chip">DAC</span> <span class="pub__year">2026</span> <a class="theme-chip theme-chip--dep" href="./research.html#dependable">Dependable architecture</a></p>
+          <p class="pub__meta"><span class="pub__venue"><em>Design Automation Conference</em></span> <span class="chip">DAC</span> <span class="pub__year">2026</span> <a class="pub__src" href="https://doi.org/10.1145/3770743.3803896" rel="noopener" tabindex="-1" aria-hidden="true">DOI</a> <a class="theme-chip theme-chip--dep" href="./research.html#dependable">Dependable architecture</a></p>
         </li>
         <li class="pub" id="reliable-bfp-npu" data-theme="dep" data-topic="reliable-npu" data-lead="1" data-award="0">
           <a class="pub__title" href="https://doi.org/10.1145/3770743.3804101" rel="noopener">From Characterisation to Microarchitecture: Designing an Elegant and Reliable BFP-Based NPU</a>
           <p class="pub__authors"><a class="au au--group" href="./group.html#jie-zhang">Jie&nbsp;Zhang</a>, <a class="au au--group" href="./group.html#jiapeng-guan">Jiapeng&nbsp;Guan</a>, <span class="au">Hao&nbsp;Zhou</span>, <a class="au au--group" href="./group.html#xiaomeng-han">Xiaomeng&nbsp;Han</a>, <a class="au au--group" href="./group.html#tinglue-wang">Tinglue&nbsp;Wang</a>, <span class="au">Ran&nbsp;Wei</span>, and <span class="au me">Zhe&nbsp;Jiang</span></p>
-          <p class="pub__meta"><span class="pub__venue"><em>Design Automation Conference</em></span> <span class="chip">DAC</span> <span class="pub__year">2026</span> <a class="theme-chip theme-chip--dep" href="./research.html#dependable">Dependable architecture</a></p>
+          <p class="pub__meta"><span class="pub__venue"><em>Design Automation Conference</em></span> <span class="chip">DAC</span> <span class="pub__year">2026</span> <a class="pub__src" href="https://doi.org/10.1145/3770743.3804101" rel="noopener" tabindex="-1" aria-hidden="true">DOI</a> <a class="theme-chip theme-chip--dep" href="./research.html#dependable">Dependable architecture</a></p>
         </li>
         <li class="pub" id="uvmarvel" data-theme="eda" data-topic="llm-verification" data-lead="1" data-award="0">
           <a class="pub__title" href="https://doi.org/10.1145/3770743.3811404" rel="noopener">UVMarvel: An Automated LLM-aided UVM Machine for Subsystem-level RTL Verification</a>
           <p class="pub__authors"><a class="au au--group" href="./group.html#junhao-ye">Junhao&nbsp;Ye</a>, <a class="au au--group" href="./group.html#dingrong-pan">Dingrong&nbsp;Pan</a>, <a class="au au--group" href="./group.html#hanyuan-liu">Hanyuan&nbsp;Liu</a>, <a class="au au--group" href="./group.html#yuchen-hu">Yuchen&nbsp;Hu</a>, <a class="au au--group" href="./group.html#jie-zhou">Jie&nbsp;Zhou</a>, <a class="au au--group" href="./group.html#ke-xu">Ke&nbsp;Xu</a>, <span class="au">Xinwei&nbsp;Fang</span>, <span class="au">Xi&nbsp;Wang</span>, <span class="au">Nan&nbsp;Guan</span>, and <span class="au me">Zhe&nbsp;Jiang</span></p>
-          <p class="pub__meta"><span class="pub__venue"><em>Design Automation Conference</em></span> <span class="chip">DAC</span> <span class="pub__year">2026</span> <a class="theme-chip theme-chip--eda" href="./research.html#design-automation">Design automation</a></p>
+          <p class="pub__meta"><span class="pub__venue"><em>Design Automation Conference</em></span> <span class="chip">DAC</span> <span class="pub__year">2026</span> <a class="pub__src" href="https://doi.org/10.1145/3770743.3811404" rel="noopener" tabindex="-1" aria-hidden="true">DOI</a> <a class="theme-chip theme-chip--eda" href="./research.html#design-automation">Design automation</a></p>
         </li>
         <li class="pub" id="akirarust" data-theme="eda" data-topic="safe-software" data-lead="1" data-award="0">
           <a class="pub__title" href="https://arxiv.org/abs/2602.21681" rel="noopener">AkiraRust: Re-thinking LLM-aided Rust Repair Using a Feedback-guided Thinking Switch</a>
           <p class="pub__authors"><a class="au au--group" href="./group.html#renshuang-jiang">Renshuang&nbsp;Jiang</a>, <span class="au">Yichong&nbsp;Wang</span>, <span class="au">Pan&nbsp;Dong</span>, <span class="au">Xiaoxiang&nbsp;Fang</span>, <span class="au">Zhenling&nbsp;Duan</span>, <a class="au au--group" href="./group.html#tinglue-wang">Tinglue&nbsp;Wang</a>, <a class="au au--group" href="./group.html#yuchen-hu">Yuchen&nbsp;Hu</a>, <span class="au">Jie&nbsp;Yu</span>, and <span class="au me">Zhe&nbsp;Jiang</span></p>
-          <p class="pub__meta"><span class="pub__venue"><em>Design Automation Conference</em></span> <span class="chip">DAC</span> <span class="pub__year">2026</span> <a class="theme-chip theme-chip--eda" href="./research.html#design-automation">Design automation</a></p>
+          <p class="pub__meta"><span class="pub__venue"><em>Design Automation Conference</em></span> <span class="chip">DAC</span> <span class="pub__year">2026</span> <a class="pub__src" href="https://arxiv.org/abs/2602.21681" rel="noopener" tabindex="-1" aria-hidden="true">arXiv</a> <a class="theme-chip theme-chip--eda" href="./research.html#design-automation">Design automation</a></p>
         </li>
         <li class="pub" id="circuitdiff" data-theme="eda" data-topic="llm-generation" data-lead="0" data-award="0">
           <a class="pub__title" href="https://63dac.conference-program.com/presentation/?id=RESEARCH2793&amp;sess=sess167" rel="noopener">CircuitDiff: Bridging Netlist Knowledge with RTL Based on Graph Denoising Diffusion</a>
           <p class="pub__authors"><span class="au">Ning&nbsp;Wang</span>, <span class="au">Zichong&nbsp;Deng</span>, <span class="au">Bingkun&nbsp;Yao</span>, <a class="au au--group" href="./group.html#jie-zhou">Jie&nbsp;Zhou</a>, <a class="au au--group" href="./group.html#yuchen-hu">Yuchen&nbsp;Hu</a>, <span class="au">Xi&nbsp;Wang</span>, <span class="au me">Zhe&nbsp;Jiang</span>, and <span class="au">Nan&nbsp;Guan</span></p>
-          <p class="pub__meta"><span class="pub__venue"><em>Design Automation Conference</em></span> <span class="chip">DAC</span> <span class="pub__year">2026</span> <a class="theme-chip theme-chip--eda" href="./research.html#design-automation">Design automation</a></p>
+          <p class="pub__meta"><span class="pub__venue"><em>Design Automation Conference</em></span> <span class="chip">DAC</span> <span class="pub__year">2026</span> <a class="pub__src" href="https://63dac.conference-program.com/presentation/?id=RESEARCH2793&amp;sess=sess167" rel="noopener" tabindex="-1" aria-hidden="true">DAC programme</a> <a class="theme-chip theme-chip--eda" href="./research.html#design-automation">Design automation</a></p>
         </li>
         <li class="pub" id="verilog-rl-testbench-feedback" data-theme="eda" data-topic="llm-generation" data-lead="0" data-award="0">
           <a class="pub__title" href="https://arxiv.org/abs/2504.15804" rel="noopener">Insights from Verification: Training a Verilog Generation LLM Using Reinforcement Learning with Testbench Feedback</a>
           <p class="pub__authors"><span class="au">Ning&nbsp;Wang</span>, <span class="au">Bingkun&nbsp;Yao</span>, <a class="au au--group" href="./group.html#jie-zhou">Jie&nbsp;Zhou</a>, <a class="au au--group" href="./group.html#yuchen-hu">Yuchen&nbsp;Hu</a>, <span class="au">Xi&nbsp;Wang</span>, <span class="au me">Zhe&nbsp;Jiang</span>, and <span class="au">Nan&nbsp;Guan</span></p>
-          <p class="pub__meta"><span class="pub__venue"><em>Design Automation Conference</em></span> <span class="chip">DAC</span> <span class="pub__year">2026</span> <a class="theme-chip theme-chip--eda" href="./research.html#design-automation">Design automation</a></p>
+          <p class="pub__meta"><span class="pub__venue"><em>Design Automation Conference</em></span> <span class="chip">DAC</span> <span class="pub__year">2026</span> <a class="pub__src" href="https://arxiv.org/abs/2504.15804" rel="noopener" tabindex="-1" aria-hidden="true">arXiv</a> <a class="theme-chip theme-chip--eda" href="./research.html#design-automation">Design automation</a></p>
         </li>
         <li class="pub" id="paretopilot" data-theme="eda" data-topic="llm-generation" data-lead="0" data-award="0">
           <a class="pub__title" href="https://63dac.conference-program.com/presentation/?id=RESEARCH865&amp;sess=sess168" rel="noopener">ParetoPilot: Global Optimisation Reasoning on HLS Design-Space Exploration with LLMs</a>
           <p class="pub__authors"><span class="au">Jia&nbsp;Xiong</span>, <span class="au">Runkai&nbsp;Li</span>, <span class="au">Haowen&nbsp;Fang</span>, <span class="au">Cheng&nbsp;Ni</span>, <span class="au">Ziran&nbsp;Zhu</span>, <span class="au">Nan&nbsp;Guan</span>, <span class="au me">Zhe&nbsp;Jiang</span>, and <span class="au">Xi&nbsp;Wang</span></p>
-          <p class="pub__meta"><span class="pub__venue"><em>Design Automation Conference</em></span> <span class="chip">DAC</span> <span class="pub__year">2026</span> <a class="theme-chip theme-chip--eda" href="./research.html#design-automation">Design automation</a></p>
+          <p class="pub__meta"><span class="pub__venue"><em>Design Automation Conference</em></span> <span class="chip">DAC</span> <span class="pub__year">2026</span> <a class="pub__src" href="https://63dac.conference-program.com/presentation/?id=RESEARCH865&amp;sess=sess168" rel="noopener" tabindex="-1" aria-hidden="true">DAC programme</a> <a class="theme-chip theme-chip--eda" href="./research.html#design-automation">Design automation</a></p>
         </li>
         <li class="pub" id="chipmodeler" data-theme="eda" data-topic="llm-verification" data-lead="0" data-award="1">
           <a class="pub__title" href="https://doi.org/10.1145/3770743.3804315" rel="noopener">ChipModeler: LLM-Aided Reference Model Design for Agile Hardware Verification</a>
           <p class="pub__authors"><span class="au">Jianmin&nbsp;Ye</span>, <span class="au">Yifan&nbsp;Zhang</span>, <span class="au">Tianyang&nbsp;Liu</span>, <span class="au">Qi&nbsp;Tian</span>, <span class="au">Shengchu&nbsp;Su</span>, <span class="au">Lik&nbsp;Tung&nbsp;Fu</span>, <span class="au">Nan&nbsp;Guan</span>, <span class="au me">Zhe&nbsp;Jiang</span>, and <span class="au">Xi&nbsp;Wang</span></p>
-          <p class="pub__meta"><span class="pub__venue"><em>Design Automation Conference</em></span> <span class="chip">DAC</span> <span class="pub__year">2026</span> <span class="badge badge--candidate">Best Paper Candidate</span> <a class="theme-chip theme-chip--eda" href="./research.html#design-automation">Design automation</a></p>
+          <p class="pub__meta"><span class="pub__venue"><em>Design Automation Conference</em></span> <span class="chip">DAC</span> <span class="pub__year">2026</span> <a class="pub__src" href="https://doi.org/10.1145/3770743.3804315" rel="noopener" tabindex="-1" aria-hidden="true">DOI</a> <span class="badge badge--candidate">Best Paper Candidate</span> <a class="theme-chip theme-chip--eda" href="./research.html#design-automation">Design automation</a></p>
         </li>
         <li class="pub" id="llmva" data-theme="eda" data-topic="llm-generation" data-lead="0" data-award="0">
           <a class="pub__title" href="https://doi.org/10.1145/3770743.3803922" rel="noopener">LLMVA: LLMs-Empowered Verilog-A Iteration for MRAM Design&ndash;Technology Co-Optimisation</a>
           <p class="pub__authors"><span class="au">Jiongzhe&nbsp;Su</span>, <span class="au">Quanhai&nbsp;Zhu</span>, <a class="au au--group" href="./group.html#jie-zhou">Jie&nbsp;Zhou</a>, <span class="au">Xiangyi&nbsp;Meng</span>, <span class="au">Haoran&nbsp;Du</span>, <span class="au">Huanghui&nbsp;Wang</span>, <span class="au">Yusheng&nbsp;Yin</span>, <span class="au">Bo&nbsp;Liu</span>, <span class="au">Yan&nbsp;Cui</span>, <span class="au me">Zhe&nbsp;Jiang</span>, and <span class="au">Hao&nbsp;Cai</span></p>
-          <p class="pub__meta"><span class="pub__venue"><em>Design Automation Conference</em></span> <span class="chip">DAC</span> <span class="pub__year">2026</span> <a class="theme-chip theme-chip--eda" href="./research.html#design-automation">Design automation</a></p>
+          <p class="pub__meta"><span class="pub__venue"><em>Design Automation Conference</em></span> <span class="chip">DAC</span> <span class="pub__year">2026</span> <a class="pub__src" href="https://doi.org/10.1145/3770743.3803922" rel="noopener" tabindex="-1" aria-hidden="true">DOI</a> <a class="theme-chip theme-chip--eda" href="./research.html#design-automation">Design automation</a></p>
         </li>
         <li class="pub" id="twla" data-theme="eff" data-topic="numerics" data-lead="0" data-award="0">
           <a class="pub__title" href="https://proceedings.mlr.press/v306/zhao26bi.html" rel="noopener">TWLA: Achieving Ternary Weights and Low-Bit Activations for LLMs via Post-Training Quantization</a>
           <p class="pub__authors"><span class="au">Zhixiong&nbsp;Zhao</span>, <span class="au">Zukang&nbsp;Xu</span>, <span class="au">Zhixuan&nbsp;Chen</span>, <span class="au">Xing&nbsp;Hu</span>, <span class="au me">Zhe&nbsp;Jiang</span>, and <span class="au">Dawei&nbsp;Yang</span></p>
-          <p class="pub__meta"><span class="pub__venue"><em>International Conference on Machine Learning</em></span> <span class="chip">ICML</span> <span class="pub__year">2026</span> <a class="theme-chip theme-chip--eff" href="./research.html#efficient">Efficient architecture</a></p>
+          <p class="pub__meta"><span class="pub__venue"><em>International Conference on Machine Learning</em></span> <span class="chip">ICML</span> <span class="pub__year">2026</span> <a class="pub__src" href="https://proceedings.mlr.press/v306/zhao26bi.html" rel="noopener" tabindex="-1" aria-hidden="true">PMLR</a> <a class="theme-chip theme-chip--eff" href="./research.html#efficient">Efficient architecture</a></p>
         </li>
         <li class="pub" id="chipmind" data-theme="eda" data-topic="llm-generation" data-lead="0" data-award="0">
           <a class="pub__title" href="https://ojs.aaai.org/index.php/AAAI/article/view/37107" rel="noopener">ChipMind: Retrieval-Augmented Reasoning for Long-Context Circuit Design Specifications</a>
           <p class="pub__authors"><span class="au">Changwen&nbsp;Xing</span>, <span class="au">SamZaak&nbsp;Wong</span>, <span class="au">Xinlai&nbsp;Wan</span>, <span class="au">Yanfeng&nbsp;Lu</span>, <span class="au">Mengli&nbsp;Zhang</span>, <span class="au">Zebin&nbsp;Ma</span>, <span class="au">Lei&nbsp;Qi</span>, <span class="au">Zhengxiong&nbsp;Li</span>, <span class="au">Nan&nbsp;Guan</span>, <span class="au me">Zhe&nbsp;Jiang</span>, <span class="au">Xi&nbsp;Wang</span>, and <span class="au">Jun&nbsp;Yang</span></p>
-          <p class="pub__meta"><span class="pub__venue"><em>AAAI Conference on Artificial Intelligence</em></span> <span class="chip">AAAI</span> <span class="pub__year">2026</span> <a class="theme-chip theme-chip--eda" href="./research.html#design-automation">Design automation</a></p>
+          <p class="pub__meta"><span class="pub__venue"><em>AAAI Conference on Artificial Intelligence</em></span> <span class="chip">AAAI</span> <span class="pub__year">2026</span> <a class="pub__src" href="https://ojs.aaai.org/index.php/AAAI/article/view/37107" rel="noopener" tabindex="-1" aria-hidden="true">AAAI</a> <a class="theme-chip theme-chip--eda" href="./research.html#design-automation">Design automation</a></p>
         </li>
         <li class="pub" id="llm-verification-benchmark" data-theme="eda" data-topic="llm-verification" data-lead="0" data-award="0">
           <a class="pub__title" href="https://ojs.aaai.org/index.php/AAAI/article/view/37079" rel="noopener">Towards End-to-End Benchmarking of LLM-Aided Design Verification</a>
           <p class="pub__authors"><span class="au">Gwok-Waa&nbsp;Wan</span>, <span class="au">SamZaak&nbsp;Wong</span>, <span class="au">Shengchu&nbsp;Su</span>, <span class="au">Chenxu&nbsp;Niu</span>, <span class="au">Ning&nbsp;Wang</span>, <span class="au">Xinlai&nbsp;Wan</span>, <span class="au">Qixiang&nbsp;Chen</span>, <span class="au">Mengnv&nbsp;Xing</span>, <span class="au">Jingyi&nbsp;Zhang</span>, <span class="au">Jianmin&nbsp;Ye</span>, <span class="au">Yubo&nbsp;Wang</span>, <span class="au">Rongchang&nbsp;Song</span>, <span class="au">Tao&nbsp;Ni</span>, <span class="au">Qiang&nbsp;Xu</span>, <span class="au">Nan&nbsp;Guan</span>, <span class="au me">Zhe&nbsp;Jiang</span>, <span class="au">Xi&nbsp;Wang</span>, and <span class="au">Jun&nbsp;Yang</span></p>
-          <p class="pub__meta"><span class="pub__venue"><em>AAAI Conference on Artificial Intelligence</em></span> <span class="chip">AAAI</span> <span class="pub__year">2026</span> <a class="theme-chip theme-chip--eda" href="./research.html#design-automation">Design automation</a></p>
+          <p class="pub__meta"><span class="pub__venue"><em>AAAI Conference on Artificial Intelligence</em></span> <span class="chip">AAAI</span> <span class="pub__year">2026</span> <a class="pub__src" href="https://ojs.aaai.org/index.php/AAAI/article/view/37079" rel="noopener" tabindex="-1" aria-hidden="true">AAAI</a> <a class="theme-chip theme-chip--eda" href="./research.html#design-automation">Design automation</a></p>
         </li>
         <li class="pub" id="cim-tuner" data-theme="eff" data-topic="accelerators" data-lead="0" data-award="0">
           <a class="pub__title" href="https://arxiv.org/abs/2601.18070" rel="noopener">CIM-Tuner: Balancing the Compute and Storage Capacity of SRAM-CIM Accelerator via Hardware&ndash;Mapping Co-exploration</a>
           <p class="pub__authors"><span class="au">Jinwu&nbsp;Chen</span>, <span class="au">Yuhui&nbsp;Shi</span>, <span class="au">He&nbsp;Wang</span>, <span class="au me">Zhe&nbsp;Jiang</span>, <span class="au">Jun&nbsp;Yang</span>, <span class="au">Xin&nbsp;Si</span>, and <span class="au">Zhenhua&nbsp;Zhu</span></p>
-          <p class="pub__meta"><span class="pub__venue"><em>Design, Automation and Test in Europe</em></span> <span class="chip">DATE</span> <span class="pub__year">2026</span> <a class="theme-chip theme-chip--eff" href="./research.html#efficient">Efficient architecture</a></p>
+          <p class="pub__meta"><span class="pub__venue"><em>Design, Automation and Test in Europe</em></span> <span class="chip">DATE</span> <span class="pub__year">2026</span> <a class="pub__src" href="https://arxiv.org/abs/2601.18070" rel="noopener" tabindex="-1" aria-hidden="true">arXiv</a> <a class="theme-chip theme-chip--eff" href="./research.html#efficient">Efficient architecture</a></p>
         </li>
         <li class="pub" id="chattest" data-theme="eda" data-topic="llm-verification" data-lead="0" data-award="0">
           <a class="pub__title" href="https://doi.org/10.23919/DATE69613.2026.11539733" rel="noopener">ChatTest: Coverage-Enhanced Testbench Generation for Agile Hardware Verification with LLMs</a>
           <p class="pub__authors"><span class="au">Gwok-Waa&nbsp;Wan</span>, <span class="au">Mengnv&nbsp;Xing</span>, <span class="au">Shengchu&nbsp;Su</span>, <span class="au">Jingyi&nbsp;Zhang</span>, <span class="au">Sam-Zaak&nbsp;Wong</span>, <span class="au">Xi&nbsp;Wang</span>, <span class="au me">Zhe&nbsp;Jiang</span>, and <span class="au">Jun&nbsp;Yang</span></p>
-          <p class="pub__meta"><span class="pub__venue"><em>Design, Automation and Test in Europe</em></span> <span class="chip">DATE</span> <span class="pub__year">2026</span> <a class="theme-chip theme-chip--eda" href="./research.html#design-automation">Design automation</a></p>
+          <p class="pub__meta"><span class="pub__venue"><em>Design, Automation and Test in Europe</em></span> <span class="chip">DATE</span> <span class="pub__year">2026</span> <a class="pub__src" href="https://doi.org/10.23919/DATE69613.2026.11539733" rel="noopener" tabindex="-1" aria-hidden="true">DOI</a> <a class="theme-chip theme-chip--eda" href="./research.html#design-automation">Design automation</a></p>
         </li>
         <li class="pub" id="s2vd" data-theme="eff" data-topic="numerics" data-lead="0" data-award="0">
           <a class="pub__title" href="https://doi.org/10.1109/ICASSP55912.2026.11463557" rel="noopener">S<sup>2</sup>VD: A Subspace-Aware SVD Method for Efficient LLM Compression</a>
           <p class="pub__authors"><span class="au">Hao&nbsp;Zhou</span>, <a class="au au--group" href="./group.html#jiapeng-guan">Jiapeng&nbsp;Guan</a>, <a class="au au--group" href="./group.html#jie-zhang">Jie&nbsp;Zhang</a>, <span class="au">Ran&nbsp;Wei</span>, <span class="au">Xudong&nbsp;Zhao</span>, <span class="au me">Zhe&nbsp;Jiang</span>, and <span class="au">Xiangyang&nbsp;Ji</span></p>
-          <p class="pub__meta"><span class="pub__venue"><em>International Conference on Acoustics, Speech and Signal Processing</em></span> <span class="chip">ICASSP</span> <span class="pub__year">2026</span> <a class="theme-chip theme-chip--eff" href="./research.html#efficient">Efficient architecture</a></p>
+          <p class="pub__meta"><span class="pub__venue"><em>International Conference on Acoustics, Speech and Signal Processing</em></span> <span class="chip">ICASSP</span> <span class="pub__year">2026</span> <a class="pub__src" href="https://doi.org/10.1109/ICASSP55912.2026.11463557" rel="noopener" tabindex="-1" aria-hidden="true">DOI</a> <a class="theme-chip theme-chip--eff" href="./research.html#efficient">Efficient architecture</a></p>
         </li>
         <li class="pub" id="nli" data-theme="eff" data-topic="numerics" data-lead="0" data-award="0">
           <a class="pub__title" href="https://openreview.net/forum?id=SuJdcjOjgP" rel="noopener">NLI: Non-uniform Linear Interpolation Approximation of Nonlinear Operations for Efficient LLM Inference</a>
           <p class="pub__authors"><span class="au">Jiangyong&nbsp;Yu</span>, <a class="au au--group" href="./group.html#xiaomeng-han">Xiaomeng&nbsp;Han</a>, <span class="au">Xing&nbsp;Hu</span>, <span class="au">Chen&nbsp;Xu</span>, <span class="au me">Zhe&nbsp;Jiang</span>, and <span class="au">Dawei&nbsp;Yang</span></p>
-          <p class="pub__meta"><span class="pub__venue"><em>International Conference on Learning Representations</em></span> <span class="chip">ICLR</span> <span class="pub__year">2026</span> <a class="theme-chip theme-chip--eff" href="./research.html#efficient">Efficient architecture</a></p>
+          <p class="pub__meta"><span class="pub__venue"><em>International Conference on Learning Representations</em></span> <span class="chip">ICLR</span> <span class="pub__year">2026</span> <a class="pub__src" href="https://openreview.net/forum?id=SuJdcjOjgP" rel="noopener" tabindex="-1" aria-hidden="true">OpenReview</a> <a class="theme-chip theme-chip--eff" href="./research.html#efficient">Efficient architecture</a></p>
         </li>
         <li class="pub" id="video-segmentation" data-theme="oth" data-topic="other" data-lead="0" data-award="0">
           <a class="pub__title" href="https://www.sciencedirect.com/science/article/abs/pii/S1383762125002942" rel="noopener">Joint Learning Video Segmentation with Different Prior Guidance</a>
           <p class="pub__authors"><span class="au">Dawei&nbsp;Yang</span>, <span class="au">Chenhao&nbsp;Ma</span>, <span class="au">Xiuhui&nbsp;Deng</span>, <span class="au">Jianning&nbsp;Zhang</span>, <span class="au">Huang&nbsp;Wei</span>, <span class="au me">Zhe&nbsp;Jiang</span>, and <span class="au">Ying&nbsp;Huo</span></p>
-          <p class="pub__meta"><span class="pub__venue"><em>Journal of Systems Architecture</em></span> <span class="chip">JSA</span> <span class="pub__year">2026</span> <span class="theme-chip theme-chip--oth">Other collaborations</span></p>
+          <p class="pub__meta"><span class="pub__venue"><em>Journal of Systems Architecture</em></span> <span class="chip">JSA</span> <span class="pub__year">2026</span> <a class="pub__src" href="https://www.sciencedirect.com/science/article/abs/pii/S1383762125002942" rel="noopener" tabindex="-1" aria-hidden="true">ScienceDirect</a> <span class="theme-chip theme-chip--oth">Other collaborations</span></p>
         </li>
         <li class="pub" id="mcs3" data-theme="dep" data-topic="rt-analysis" data-lead="1" data-award="0">
           <a class="pub__title" href="https://ieeexplore.ieee.org/document/11345581" rel="noopener">MCS<sup>3</sup>: A Mixed-Criticality System with Suspension-Awareness and Semi-Clairvoyance for Edge Computing</a>
           <p class="pub__authors"><span class="au me">Zhe&nbsp;Jiang</span>, <a class="au au--group" href="./group.html#xiaoxuan-wang">Xiaoxuan&nbsp;Wang</a>, <a class="au au--group" href="./group.html#zhenghui-guo">Zhenghui&nbsp;Guo</a>, <a class="au au--group" href="./group.html#renshuang-jiang">Renshuang&nbsp;Jiang</a>, <span class="au">Pan&nbsp;Dong</span>, <span class="au">Shuai&nbsp;Zhao</span>, and <span class="au">Nan&nbsp;Guan</span></p>
-          <p class="pub__meta"><span class="pub__venue"><em>Transactions on Computer-Aided Design of Integrated Circuits and Systems</em></span> <span class="chip">TCAD</span> <span class="pub__year">2026</span> <a class="theme-chip theme-chip--dep" href="./research.html#dependable">Dependable architecture</a></p>
+          <p class="pub__meta"><span class="pub__venue"><em>Transactions on Computer-Aided Design of Integrated Circuits and Systems</em></span> <span class="chip">TCAD</span> <span class="pub__year">2026</span> <a class="pub__src" href="https://ieeexplore.ieee.org/document/11345581" rel="noopener" tabindex="-1" aria-hidden="true">IEEE Xplore</a> <a class="theme-chip theme-chip--dep" href="./research.html#dependable">Dependable architecture</a></p>
         </li>
       </ol>
     </section>
@@ -266,112 +271,112 @@
         <li class="pub" id="probabilistic-dag-rta" data-theme="dep" data-topic="rt-analysis" data-lead="0" data-award="0">
           <a class="pub__title" href="https://doi.org/10.1109/RTSS66672.2025.00012" rel="noopener">Response-Time Analysis for Probabilistic DAG Tasks in Multicore Real-Time Systems</a>
           <p class="pub__authors"><span class="au">Shuai&nbsp;Zhao</span>, <span class="au">Yiyang&nbsp;Gao</span>, <span class="au">Zhiyang&nbsp;Lin</span>, <span class="au">Boyang&nbsp;Li</span>, <span class="au">Xinwei&nbsp;Fang</span>, <span class="au me">Zhe&nbsp;Jiang</span>, and <span class="au">Nan&nbsp;Guan</span></p>
-          <p class="pub__meta"><span class="pub__venue"><em>Real-Time Systems Symposium</em></span> <span class="chip">RTSS</span> <span class="pub__year">2025</span> <a class="theme-chip theme-chip--dep" href="./research.html#dependable">Dependable architecture</a></p>
+          <p class="pub__meta"><span class="pub__venue"><em>Real-Time Systems Symposium</em></span> <span class="chip">RTSS</span> <span class="pub__year">2025</span> <a class="pub__src" href="https://doi.org/10.1109/RTSS66672.2025.00012" rel="noopener" tabindex="-1" aria-hidden="true">DOI</a> <a class="theme-chip theme-chip--dep" href="./research.html#dependable">Dependable architecture</a></p>
         </li>
         <li class="pub" id="rethinking-cgra-memory" data-theme="eff" data-topic="accelerators" data-lead="0" data-award="1">
           <a class="pub__title" href="https://dl.acm.org/doi/abs/10.1145/3760386" rel="noopener">Re-thinking Memory-Bound Limitations in CGRAs</a>
           <p class="pub__authors"><span class="au">Xiangfeng&nbsp;Liu</span>, <span class="au me">Zhe&nbsp;Jiang</span>, <span class="au">Anzhen&nbsp;Zhu</span>, <a class="au au--group" href="./group.html#xiaomeng-han">Xiaomeng&nbsp;Han</a>, <span class="au">Mingsong&nbsp;Lyu</span>, <span class="au">Qingxu&nbsp;Deng</span>, and <span class="au">Nan&nbsp;Guan</span></p>
-          <p class="pub__meta"><span class="pub__venue"><em>International Conference on Hardware/Software Codesign and System Synthesis</em></span> <span class="chip">CODES+ISSS</span> <span class="pub__year">2025</span> <span class="badge badge--award">Best Paper Award</span><span class="badge-note">Well done, Xiangfeng!</span> <a class="theme-chip theme-chip--eff" href="./research.html#efficient">Efficient architecture</a></p>
+          <p class="pub__meta"><span class="pub__venue"><em>International Conference on Hardware/Software Codesign and System Synthesis</em></span> <span class="chip">CODES+ISSS</span> <span class="pub__year">2025</span> <a class="pub__src" href="https://dl.acm.org/doi/abs/10.1145/3760386" rel="noopener" tabindex="-1" aria-hidden="true">ACM DL</a> <span class="badge badge--award">Best Paper Award</span><span class="badge-note">Well done, Xiangfeng!</span> <a class="theme-chip theme-chip--eff" href="./research.html#efficient">Efficient architecture</a></p>
         </li>
         <li class="pub" id="mere" data-theme="eff" data-topic="memory" data-lead="1" data-award="0">
           <a class="pub__title" href="https://arxiv.org/abs/2504.01582" rel="noopener">MERE: Hardware/Software Co-Design for Masking Cache-Miss Latency in Embedded Processors</a>
           <p class="pub__authors"><a class="au au--group" href="./group.html#dean-you">Dean&nbsp;You</a>, <span class="au">Jieyu&nbsp;Jiang</span>, <a class="au au--group" href="./group.html#xiaoxuan-wang">Xiaoxuan&nbsp;Wang</a>, <a class="au au--group" href="./group.html#yushu-du">Yushu&nbsp;Du</a>, <a class="au au--group" href="./group.html#zhihang-tan">Zhihang&nbsp;Tan</a>, <span class="au">Wenbo&nbsp;Xu</span>, <a class="au au--group" href="./group.html#hui-wang">Hui&nbsp;Wang</a>, <a class="au au--group" href="./group.html#jiapeng-guan">Jiapeng&nbsp;Guan</a>, <a class="au au--group" href="./group.html#zhenyuan-wang">Zhenyuan&nbsp;Wang</a>, <span class="au">Shuai&nbsp;Zhao</span>, <span class="au">Ran&nbsp;Wei</span>, and <span class="au me">Zhe&nbsp;Jiang</span></p>
-          <p class="pub__meta"><span class="pub__venue"><em>International Conference on Hardware/Software Codesign and System Synthesis</em></span> <span class="chip">CODES+ISSS</span> <span class="pub__year">2025</span> <a class="theme-chip theme-chip--eff" href="./research.html#efficient">Efficient architecture</a></p>
+          <p class="pub__meta"><span class="pub__venue"><em>International Conference on Hardware/Software Codesign and System Synthesis</em></span> <span class="chip">CODES+ISSS</span> <span class="pub__year">2025</span> <a class="pub__src" href="https://arxiv.org/abs/2504.01582" rel="noopener" tabindex="-1" aria-hidden="true">arXiv</a> <a class="theme-chip theme-chip--eff" href="./research.html#efficient">Efficient architecture</a></p>
         </li>
         <li class="pub" id="uvm2" data-theme="eda" data-topic="llm-verification" data-lead="1" data-award="0">
           <a class="pub__title" href="https://arxiv.org/pdf/2504.19959" rel="noopener">From Concept to Practice: An Automated LLM-aided UVM Machine for RTL Verification</a>
           <p class="pub__authors"><a class="au au--group" href="./group.html#junhao-ye">Junhao&nbsp;Ye</a>, <a class="au au--group" href="./group.html#yuchen-hu">Yuchen&nbsp;Hu</a>, <a class="au au--group" href="./group.html#ke-xu">Ke&nbsp;Xu</a>, <a class="au au--group" href="./group.html#dingrong-pan">Dingrong&nbsp;Pan</a>, <span class="au">Qichun&nbsp;Chen</span>, <a class="au au--group" href="./group.html#jie-zhou">Jie&nbsp;Zhou</a>, <span class="au">Shuai&nbsp;Zhao</span>, <span class="au">Xinwei&nbsp;Fang</span>, <span class="au">Xi&nbsp;Wang</span>, <span class="au">Nan&nbsp;Guan</span>, and <span class="au me">Zhe&nbsp;Jiang</span></p>
-          <p class="pub__meta"><span class="pub__venue"><em>International Conference on Computer-Aided Design</em></span> <span class="chip">ICCAD</span> <span class="pub__year">2025</span> <a class="theme-chip theme-chip--eda" href="./research.html#design-automation">Design automation</a></p>
+          <p class="pub__meta"><span class="pub__venue"><em>International Conference on Computer-Aided Design</em></span> <span class="chip">ICCAD</span> <span class="pub__year">2025</span> <a class="pub__src" href="https://arxiv.org/pdf/2504.19959" rel="noopener" tabindex="-1" aria-hidden="true">arXiv</a> <a class="theme-chip theme-chip--eda" href="./research.html#design-automation">Design automation</a></p>
         </li>
         <li class="pub" id="meek" data-theme="dep" data-topic="error-detection" data-lead="1" data-award="0">
           <a class="pub__title" href="https://doi.org/10.1109/DAC63849.2025.11132986" rel="noopener">MEEK: Re-thinking Heterogeneous Parallel Error-Detection Architecture for Real-World Out-of-Order Superscalar Processors</a>
           <p class="pub__authors"><span class="au me">Zhe&nbsp;Jiang</span>, <span class="au">Minli&nbsp;Liao</span>, <span class="au">Sam&nbsp;Ainsworth</span>, <a class="au au--group" href="./group.html#dean-you">Dean&nbsp;You</a>, and <span class="au">Timothy&nbsp;Jones</span></p>
-          <p class="pub__meta"><span class="pub__venue"><em>Design Automation Conference</em></span> <span class="chip">DAC</span> <span class="pub__year">2025</span> <a class="theme-chip theme-chip--dep" href="./research.html#dependable">Dependable architecture</a></p>
+          <p class="pub__meta"><span class="pub__venue"><em>Design Automation Conference</em></span> <span class="chip">DAC</span> <span class="pub__year">2025</span> <a class="pub__src" href="https://doi.org/10.1109/DAC63849.2025.11132986" rel="noopener" tabindex="-1" aria-hidden="true">DOI</a> <a class="theme-chip theme-chip--dep" href="./research.html#dependable">Dependable architecture</a></p>
         </li>
-        <li class="pub" id="fireguard" data-theme="dep" data-topic="security-analysis" data-lead="1" data-award="0">
+        <li class="pub" id="fireguard" data-theme="dep" data-topic="error-detection" data-lead="1" data-award="0">
           <a class="pub__title" href="https://doi.org/10.1109/DAC63849.2025.11133122" rel="noopener">FireGuard: A Generalised Microarchitecture for Fine-Grained Security Analysis on Out-of-Order Superscalar Cores</a>
           <p class="pub__authors"><span class="au me">Zhe&nbsp;Jiang</span>, <span class="au">Sam&nbsp;Ainsworth</span>, and <span class="au">Timothy&nbsp;Jones</span></p>
-          <p class="pub__meta"><span class="pub__venue"><em>Design Automation Conference</em></span> <span class="chip">DAC</span> <span class="pub__year">2025</span> <a class="theme-chip theme-chip--dep" href="./research.html#dependable">Dependable architecture</a></p>
+          <p class="pub__meta"><span class="pub__venue"><em>Design Automation Conference</em></span> <span class="chip">DAC</span> <span class="pub__year">2025</span> <a class="pub__src" href="https://doi.org/10.1109/DAC63849.2025.11133122" rel="noopener" tabindex="-1" aria-hidden="true">DOI</a> <a class="theme-chip theme-chip--dep" href="./research.html#dependable">Dependable architecture</a></p>
         </li>
         <li class="pub" id="flexstep" data-theme="dep" data-topic="error-detection" data-lead="1" data-award="0">
           <a class="pub__title" href="https://doi.org/10.1109/DAC63849.2025.11132561" rel="noopener">FlexStep: Enabling Flexible Error Detection in Multi/Many-core Real-time Systems</a>
           <p class="pub__authors"><a class="au au--group" href="./group.html#tinglue-wang">Tinglue&nbsp;Wang</a>, <span class="au">Yiming&nbsp;Li</span>, <span class="au">Wei&nbsp;Tang</span>, <a class="au au--group" href="./group.html#jiapeng-guan">Jiapeng&nbsp;Guan</a>, <a class="au au--group" href="./group.html#zhenghui-guo">Zhenghui&nbsp;Guo</a>, <a class="au au--group" href="./group.html#renshuang-jiang">Renshuang&nbsp;Jiang</a>, <span class="au">Ran&nbsp;Wei</span>, <span class="au">Jing&nbsp;Li</span>, and <span class="au me">Zhe&nbsp;Jiang</span></p>
-          <p class="pub__meta"><span class="pub__venue"><em>Design Automation Conference</em></span> <span class="chip">DAC</span> <span class="pub__year">2025</span> <a class="theme-chip theme-chip--dep" href="./research.html#dependable">Dependable architecture</a></p>
+          <p class="pub__meta"><span class="pub__venue"><em>Design Automation Conference</em></span> <span class="chip">DAC</span> <span class="pub__year">2025</span> <a class="pub__src" href="https://doi.org/10.1109/DAC63849.2025.11132561" rel="noopener" tabindex="-1" aria-hidden="true">DOI</a> <a class="theme-chip theme-chip--dep" href="./research.html#dependable">Dependable architecture</a></p>
         </li>
         <li class="pub" id="nvr" data-theme="eff" data-topic="memory" data-lead="1" data-award="0">
           <a class="pub__title" href="https://doi.org/10.1109/DAC63849.2025.11132724" rel="noopener">NVR: Vector Runahead on NPUs for Sparse Memory Access</a>
           <p class="pub__authors"><a class="au au--group" href="./group.html#hui-wang">Hui&nbsp;Wang</a>, <span class="au">Zhengpeng&nbsp;Zhao</span>, <span class="au">Jing&nbsp;Wang</span>, <a class="au au--group" href="./group.html#yushu-du">Yushu&nbsp;Du</a>, <span class="au">Yuan&nbsp;Cheng</span>, <a class="au au--group" href="./group.html#bing-guo">Bing&nbsp;Guo</a>, <span class="au">He&nbsp;Xiao</span>, <span class="au">Chenhao&nbsp;Ma</span>, <a class="au au--group" href="./group.html#xiaomeng-han">Xiaomeng&nbsp;Han</a>, <a class="au au--group" href="./group.html#dean-you">Dean&nbsp;You</a>, <a class="au au--group" href="./group.html#jiapeng-guan">Jiapeng&nbsp;Guan</a>, <span class="au">Ran&nbsp;Wei</span>, <span class="au">Dawei&nbsp;Yang</span>, and <span class="au me">Zhe&nbsp;Jiang</span></p>
-          <p class="pub__meta"><span class="pub__venue"><em>Design Automation Conference</em></span> <span class="chip">DAC</span> <span class="pub__year">2025</span> <a class="theme-chip theme-chip--eff" href="./research.html#efficient">Efficient architecture</a></p>
+          <p class="pub__meta"><span class="pub__venue"><em>Design Automation Conference</em></span> <span class="chip">DAC</span> <span class="pub__year">2025</span> <a class="pub__src" href="https://doi.org/10.1109/DAC63849.2025.11132724" rel="noopener" tabindex="-1" aria-hidden="true">DOI</a> <a class="theme-chip theme-chip--eff" href="./research.html#efficient">Efficient architecture</a></p>
         </li>
         <li class="pub" id="bbal" data-theme="eff" data-topic="numerics" data-lead="1" data-award="0">
           <a class="pub__title" href="https://doi.org/10.1109/DAC63849.2025.11132978" rel="noopener">BBAL: A Bidirectional Block Floating-Point-Based Quantisation Accelerator for Large Language Models</a>
           <p class="pub__authors"><a class="au au--group" href="./group.html#xiaomeng-han">Xiaomeng&nbsp;Han</a>, <span class="au">Yuan&nbsp;Cheng</span>, <span class="au">Jing&nbsp;Wang</span>, <a class="au au--group" href="./group.html#junyang-lu">Junyang&nbsp;Lu</a>, <a class="au au--group" href="./group.html#hui-wang">Hui&nbsp;Wang</a>, <span class="au">Xuanxi&nbsp;Zhang</span>, <span class="au">Ning&nbsp;Xu</span>, <span class="au">Dawei&nbsp;Yang</span>, and <span class="au me">Zhe&nbsp;Jiang</span></p>
-          <p class="pub__meta"><span class="pub__venue"><em>Design Automation Conference</em></span> <span class="chip">DAC</span> <span class="pub__year">2025</span> <a class="theme-chip theme-chip--eff" href="./research.html#efficient">Efficient architecture</a></p>
+          <p class="pub__meta"><span class="pub__venue"><em>Design Automation Conference</em></span> <span class="chip">DAC</span> <span class="pub__year">2025</span> <a class="pub__src" href="https://doi.org/10.1109/DAC63849.2025.11132978" rel="noopener" tabindex="-1" aria-hidden="true">DOI</a> <a class="theme-chip theme-chip--eff" href="./research.html#efficient">Efficient architecture</a></p>
         </li>
         <li class="pub" id="uvllm" data-theme="eda" data-topic="llm-verification" data-lead="1" data-award="0">
           <a class="pub__title" href="https://doi.org/10.1109/DAC63849.2025.11435108" rel="noopener">UVLLM: An Automated Universal RTL Verification Framework Using LLMs</a>
           <p class="pub__authors"><a class="au au--group" href="./group.html#yuchen-hu">Yuchen&nbsp;Hu</a>, <a class="au au--group" href="./group.html#junhao-ye">Junhao&nbsp;Ye</a>, <a class="au au--group" href="./group.html#ke-xu">Ke&nbsp;Xu</a>, <a class="au au--group" href="./group.html#jialin-sun">Jialin&nbsp;Sun</a>, <a class="au au--group" href="./group.html#shiyue-zhang">Shiyue&nbsp;Zhang</a>, <a class="au au--group" href="./group.html#xinyao-jiao">Xinyao&nbsp;Jiao</a>, <a class="au au--group" href="./group.html#dingrong-pan">Dingrong&nbsp;Pan</a>, <a class="au au--group" href="./group.html#jie-zhou">Jie&nbsp;Zhou</a>, <span class="au">Ning&nbsp;Wang</span>, <span class="au">Weiwei&nbsp;Shan</span>, <span class="au">Xinwei&nbsp;Fang</span>, <span class="au">Xi&nbsp;Wang</span>, <span class="au">Nan&nbsp;Guan</span>, and <span class="au me">Zhe&nbsp;Jiang</span></p>
-          <p class="pub__meta"><span class="pub__venue"><em>Design Automation Conference</em></span> <span class="chip">DAC</span> <span class="pub__year">2025</span> <a class="theme-chip theme-chip--eda" href="./research.html#design-automation">Design automation</a></p>
+          <p class="pub__meta"><span class="pub__venue"><em>Design Automation Conference</em></span> <span class="chip">DAC</span> <span class="pub__year">2025</span> <a class="pub__src" href="https://doi.org/10.1109/DAC63849.2025.11435108" rel="noopener" tabindex="-1" aria-hidden="true">DOI</a> <a class="theme-chip theme-chip--eda" href="./research.html#design-automation">Design automation</a></p>
         </li>
         <li class="pub" id="assertsolver" data-theme="eda" data-topic="llm-debug" data-lead="1" data-award="0">
           <a class="pub__title" href="https://doi.org/10.1109/DAC63849.2025.11133324" rel="noopener">Insights from Rights and Wrongs: A Large Language Model for Solving Assertion Failures in RTL Design</a>
           <p class="pub__authors"><a class="au au--group" href="./group.html#jie-zhou">Jie&nbsp;Zhou</a>, <a class="au au--group" href="./group.html#youshu-ji">Youshu&nbsp;Ji</a>, <span class="au">Ning&nbsp;Wang</span>, <a class="au au--group" href="./group.html#yuchen-hu">Yuchen&nbsp;Hu</a>, <a class="au au--group" href="./group.html#xinyao-jiao">Xinyao&nbsp;Jiao</a>, <span class="au">Bingkun&nbsp;Yao</span>, <span class="au">Xinwei&nbsp;Fang</span>, <span class="au">Nan&nbsp;Guan</span>, <span class="au">Shuai&nbsp;Zhao</span>, and <span class="au me">Zhe&nbsp;Jiang</span></p>
-          <p class="pub__meta"><span class="pub__venue"><em>Design Automation Conference</em></span> <span class="chip">DAC</span> <span class="pub__year">2025</span> <a class="theme-chip theme-chip--eda" href="./research.html#design-automation">Design automation</a></p>
+          <p class="pub__meta"><span class="pub__venue"><em>Design Automation Conference</em></span> <span class="chip">DAC</span> <span class="pub__year">2025</span> <a class="pub__src" href="https://doi.org/10.1109/DAC63849.2025.11133324" rel="noopener" tabindex="-1" aria-hidden="true">DOI</a> <a class="theme-chip theme-chip--eda" href="./research.html#design-automation">Design automation</a></p>
         </li>
         <li class="pub" id="rust-fast-slow-thinking" data-theme="eda" data-topic="safe-software" data-lead="1" data-award="0">
           <a class="pub__title" href="https://doi.org/10.1109/DAC63849.2025.11133064" rel="noopener">Unlocking a New Rust Programming Experience: Fast and Slow Thinking with LLMs to Conquer Undefined Behaviours</a>
           <p class="pub__authors"><a class="au au--group" href="./group.html#renshuang-jiang">Renshuang&nbsp;Jiang</a>, <span class="au">Pan&nbsp;Dong</span>, <span class="au">Zhenling&nbsp;Duan</span>, <span class="au">Yu&nbsp;Shi</span>, <span class="au">Xiaoxiang&nbsp;Fang</span>, <span class="au">Yan&nbsp;Ding</span>, <span class="au">Jun&nbsp;Ma</span>, <span class="au">Shuai&nbsp;Zhao</span>, and <span class="au me">Zhe&nbsp;Jiang</span></p>
-          <p class="pub__meta"><span class="pub__venue"><em>Design Automation Conference</em></span> <span class="chip">DAC</span> <span class="pub__year">2025</span> <a class="theme-chip theme-chip--eda" href="./research.html#design-automation">Design automation</a></p>
+          <p class="pub__meta"><span class="pub__venue"><em>Design Automation Conference</em></span> <span class="chip">DAC</span> <span class="pub__year">2025</span> <a class="pub__src" href="https://doi.org/10.1109/DAC63849.2025.11133064" rel="noopener" tabindex="-1" aria-hidden="true">DOI</a> <a class="theme-chip theme-chip--eda" href="./research.html#design-automation">Design automation</a></p>
         </li>
         <li class="pub" id="rechisel" data-theme="eda" data-topic="llm-generation" data-lead="0" data-award="0">
           <a class="pub__title" href="https://doi.org/10.1109/DAC63849.2025.11132940" rel="noopener">ReChisel: Effective Automatic Chisel Code Generation by LLM with Reflection</a>
           <p class="pub__authors"><span class="au">Juxin&nbsp;Niu</span>, <span class="au">Xiangfeng&nbsp;Liu</span>, <span class="au">Dan&nbsp;Niu</span>, <span class="au">Xi&nbsp;Wang</span>, <span class="au me">Zhe&nbsp;Jiang</span>, and <span class="au">Nan&nbsp;Guan</span></p>
-          <p class="pub__meta"><span class="pub__venue"><em>Design Automation Conference</em></span> <span class="chip">DAC</span> <span class="pub__year">2025</span> <a class="theme-chip theme-chip--eda" href="./research.html#design-automation">Design automation</a></p>
+          <p class="pub__meta"><span class="pub__venue"><em>Design Automation Conference</em></span> <span class="chip">DAC</span> <span class="pub__year">2025</span> <a class="pub__src" href="https://doi.org/10.1109/DAC63849.2025.11132940" rel="noopener" tabindex="-1" aria-hidden="true">DOI</a> <a class="theme-chip theme-chip--eda" href="./research.html#design-automation">Design automation</a></p>
         </li>
         <li class="pub" id="verilog-bug-localisation" data-theme="eda" data-topic="llm-debug" data-lead="0" data-award="0">
           <a class="pub__title" href="https://doi.org/10.1109/DAC63849.2025.11133280" rel="noopener">Location is Key: Leveraging LLMs for Functional Bug Localisation in Verilog Design</a>
           <p class="pub__authors"><span class="au">Bingkun&nbsp;Yao</span>, <span class="au">Ning&nbsp;Wang</span>, <a class="au au--group" href="./group.html#jie-zhou">Jie&nbsp;Zhou</a>, <span class="au">Xi&nbsp;Wang</span>, <span class="au">Hong&nbsp;Gao</span>, <span class="au me">Zhe&nbsp;Jiang</span>, and <span class="au">Nan&nbsp;Guan</span></p>
-          <p class="pub__meta"><span class="pub__venue"><em>Design Automation Conference</em></span> <span class="chip">DAC</span> <span class="pub__year">2025</span> <a class="theme-chip theme-chip--eda" href="./research.html#design-automation">Design automation</a></p>
+          <p class="pub__meta"><span class="pub__venue"><em>Design Automation Conference</em></span> <span class="chip">DAC</span> <span class="pub__year">2025</span> <a class="pub__src" href="https://doi.org/10.1109/DAC63849.2025.11133280" rel="noopener" tabindex="-1" aria-hidden="true">DOI</a> <a class="theme-chip theme-chip--eda" href="./research.html#design-automation">Design automation</a></p>
         </li>
         <li class="pub" id="aoi-energy-harvesting-iot" data-theme="oth" data-topic="other" data-lead="0" data-award="0">
           <a class="pub__title" href="https://doi.org/10.1109/DAC63849.2025.11132401" rel="noopener">Age-of-Information Minimisation for Data Aggregation in Energy-Harvesting IoTs</a>
           <p class="pub__authors"><span class="au">Bingkun&nbsp;Yao</span>, <span class="au">Mun&nbsp;Choon&nbsp;Chan</span>, <span class="au">Hong&nbsp;Gao</span>, <span class="au me">Zhe&nbsp;Jiang</span>, and <span class="au">Nan&nbsp;Guan</span></p>
-          <p class="pub__meta"><span class="pub__venue"><em>Design Automation Conference</em></span> <span class="chip">DAC</span> <span class="pub__year">2025</span> <span class="theme-chip theme-chip--oth">Other collaborations</span></p>
+          <p class="pub__meta"><span class="pub__venue"><em>Design Automation Conference</em></span> <span class="chip">DAC</span> <span class="pub__year">2025</span> <a class="pub__src" href="https://doi.org/10.1109/DAC63849.2025.11132401" rel="noopener" tabindex="-1" aria-hidden="true">DOI</a> <span class="theme-chip theme-chip--oth">Other collaborations</span></p>
         </li>
         <li class="pub" id="verilog-rl-code-structure" data-theme="eda" data-topic="llm-generation" data-lead="0" data-award="0">
           <a class="pub__title" href="https://arxiv.org/abs/2407.18271" rel="noopener">Large Language Model for Verilog Generation with Code-Structure-Guided Reinforcement Learning</a>
           <p class="pub__authors"><span class="au">Ning&nbsp;Wang</span>, <span class="au">Bingkun&nbsp;Yao</span>, <a class="au au--group" href="./group.html#jie-zhou">Jie&nbsp;Zhou</a>, <a class="au au--group" href="./group.html#yuchen-hu">Yuchen&nbsp;Hu</a>, <span class="au">Xi&nbsp;Wang</span>, <span class="au me">Zhe&nbsp;Jiang</span>, and <span class="au">Nan&nbsp;Guan</span></p>
-          <p class="pub__meta"><span class="pub__venue"><em>International Conference on LLM-Aided Design</em></span> <span class="chip">ICLAD</span> <span class="pub__year">2025</span> <a class="theme-chip theme-chip--eda" href="./research.html#design-automation">Design automation</a></p>
+          <p class="pub__meta"><span class="pub__venue"><em>International Conference on LLM-Aided Design</em></span> <span class="chip">ICLAD</span> <span class="pub__year">2025</span> <a class="pub__src" href="https://arxiv.org/abs/2407.18271" rel="noopener" tabindex="-1" aria-hidden="true">arXiv</a> <a class="theme-chip theme-chip--eda" href="./research.html#design-automation">Design automation</a></p>
         </li>
         <li class="pub" id="veridebug" data-theme="eda" data-topic="llm-debug" data-lead="0" data-award="0">
           <a class="pub__title" href="https://arxiv.org/abs/2504.19099" rel="noopener">VeriDebug: A Unified LLM for Verilog Debugging via Contrastive Embedding and Guided Correction</a>
           <p class="pub__authors"><span class="au">Ning&nbsp;Wang</span>, <span class="au">Bingkun&nbsp;Yao</span>, <a class="au au--group" href="./group.html#jie-zhou">Jie&nbsp;Zhou</a>, <a class="au au--group" href="./group.html#yuchen-hu">Yuchen&nbsp;Hu</a>, <span class="au">Xi&nbsp;Wang</span>, <span class="au me">Zhe&nbsp;Jiang</span>, and <span class="au">Nan&nbsp;Guan</span></p>
-          <p class="pub__meta"><span class="pub__venue"><em>International Conference on LLM-Aided Design</em></span> <span class="chip">ICLAD</span> <span class="pub__year">2025</span> <a class="theme-chip theme-chip--eda" href="./research.html#design-automation">Design automation</a></p>
+          <p class="pub__meta"><span class="pub__venue"><em>International Conference on LLM-Aided Design</em></span> <span class="chip">ICLAD</span> <span class="pub__year">2025</span> <a class="pub__src" href="https://arxiv.org/abs/2504.19099" rel="noopener" tabindex="-1" aria-hidden="true">arXiv</a> <a class="theme-chip theme-chip--eda" href="./research.html#design-automation">Design automation</a></p>
         </li>
         <li class="pub" id="ostquant" data-theme="eff" data-topic="numerics" data-lead="0" data-award="0">
           <a class="pub__title" href="https://arxiv.org/abs/2501.13987" rel="noopener">OstQuant: Refining Large Language Model Quantisation with Orthogonal and Scaling Transformations for Better Distribution Fitting</a>
           <p class="pub__authors"><span class="au">Xing&nbsp;Hu</span>, <span class="au">Yuan&nbsp;Cheng</span>, <span class="au">Dawei&nbsp;Yang</span>, <span class="au">Zukang&nbsp;Xu</span>, <span class="au">Zhihang&nbsp;Yuan</span>, <span class="au">Jiangyong&nbsp;Yu</span>, <span class="au">Chen&nbsp;Xu</span>, <span class="au me">Zhe&nbsp;Jiang</span>, and <span class="au">Sifan&nbsp;Zhou</span></p>
-          <p class="pub__meta"><span class="pub__venue"><em>International Conference on Learning Representations</em></span> <span class="chip">ICLR</span> <span class="pub__year">2025</span> <a class="theme-chip theme-chip--eff" href="./research.html#efficient">Efficient architecture</a></p>
+          <p class="pub__meta"><span class="pub__venue"><em>International Conference on Learning Representations</em></span> <span class="chip">ICLR</span> <span class="pub__year">2025</span> <a class="pub__src" href="https://arxiv.org/abs/2501.13987" rel="noopener" tabindex="-1" aria-hidden="true">arXiv</a> <a class="theme-chip theme-chip--eff" href="./research.html#efficient">Efficient architecture</a></p>
         </li>
         <li class="pub" id="db-attn" data-theme="eff" data-topic="numerics" data-lead="1" data-award="0">
           <a class="pub__title" href="https://ojs.aaai.org/index.php/AAAI/article/view/35407/37562" rel="noopener">Pushing the Limits of BFP on Narrow-Precision LLM Inference</a>
           <p class="pub__authors"><a class="au au--group" href="./group.html#hui-wang">Hui&nbsp;Wang</a>, <span class="au">Yuan&nbsp;Cheng</span>, <a class="au au--group" href="./group.html#xiaomeng-han">Xiaomeng&nbsp;Han</a>, <span class="au">Zhengpeng&nbsp;Zhao</span>, <span class="au">Dawei&nbsp;Yang</span>, and <span class="au me">Zhe&nbsp;Jiang</span></p>
-          <p class="pub__meta"><span class="pub__venue"><em>AAAI Conference on Artificial Intelligence</em></span> <span class="chip">AAAI</span> <span class="pub__year">2025</span> <a class="theme-chip theme-chip--eff" href="./research.html#efficient">Efficient architecture</a></p>
+          <p class="pub__meta"><span class="pub__venue"><em>AAAI Conference on Artificial Intelligence</em></span> <span class="chip">AAAI</span> <span class="pub__year">2025</span> <a class="pub__src" href="https://ojs.aaai.org/index.php/AAAI/article/view/35407/37562" rel="noopener" tabindex="-1" aria-hidden="true">AAAI</a> <a class="theme-chip theme-chip--eff" href="./research.html#efficient">Efficient architecture</a></p>
         </li>
         <li class="pub" id="brightness-control" data-theme="oth" data-topic="other" data-lead="1" data-award="0">
           <a class="pub__title" href="https://chemistry-europe.onlinelibrary.wiley.com/doi/abs/10.1002/slct.202500785" rel="noopener">Brightness Control of Mn<sup>4+</sup>-Doped Ca<sub>2</sub>LaTaO<sub>6</sub> Double-Perovskite Red Emitters in a Non-contact Circuit System</a>
           <p class="pub__authors"><span class="au">Jing&nbsp;Wang</span>, <span class="au">Xingke&nbsp;Zheng</span>, <span class="au">Jiaqi&nbsp;Gao</span>, <span class="au">Yue&nbsp;Luo</span>, and <span class="au me">Zhe&nbsp;Jiang</span></p>
-          <p class="pub__meta"><span class="pub__venue"><em>ChemistrySelect</em></span> <span class="chip">CS</span> <span class="pub__year">2025</span> <span class="theme-chip theme-chip--oth">Other collaborations</span></p>
+          <p class="pub__meta"><span class="pub__venue"><em>ChemistrySelect</em></span> <span class="chip">CS</span> <span class="pub__year">2025</span> <a class="pub__src" href="https://chemistry-europe.onlinelibrary.wiley.com/doi/abs/10.1002/slct.202500785" rel="noopener" tabindex="-1" aria-hidden="true">Wiley</a> <span class="theme-chip theme-chip--oth">Other collaborations</span></p>
         </li>
         <li class="pub" id="multi-path-bound" data-theme="dep" data-topic="rt-analysis" data-lead="0" data-award="0">
           <a class="pub__title" href="https://ieeexplore.ieee.org/abstract/document/11146889" rel="noopener">Multi-Path Bound for Parallel Tasks with Conditional Branches</a>
           <p class="pub__authors"><span class="au">Qingqiang&nbsp;He</span>, <span class="au">Nan&nbsp;Guan</span>, <span class="au me">Zhe&nbsp;Jiang</span>, and <span class="au">Mingsong&nbsp;Lv</span></p>
-          <p class="pub__meta"><span class="pub__venue"><em>IEEE Transactions on Computers</em></span> <span class="chip">TC</span> <span class="pub__year">2025</span> <a class="theme-chip theme-chip--dep" href="./research.html#dependable">Dependable architecture</a></p>
+          <p class="pub__meta"><span class="pub__venue"><em>IEEE Transactions on Computers</em></span> <span class="chip">TC</span> <span class="pub__year">2025</span> <a class="pub__src" href="https://ieeexplore.ieee.org/abstract/document/11146889" rel="noopener" tabindex="-1" aria-hidden="true">IEEE Xplore</a> <a class="theme-chip theme-chip--dep" href="./research.html#dependable">Dependable architecture</a></p>
         </li>
         <li class="pub" id="thetis-lathe" data-theme="eda" data-topic="safe-software" data-lead="1" data-award="0">
           <a class="pub__title" href="https://dl.acm.org/doi/abs/10.1145/3736729" rel="noopener">Thetis-Lathe: Guidance on Reducing Residual Safety Obstacles in System Software from Rust Source Codes</a>
           <p class="pub__authors"><a class="au au--group" href="./group.html#renshuang-jiang">Renshuang&nbsp;Jiang</a>, <span class="au">Pan&nbsp;Dong</span>, <span class="au">Yan&nbsp;Ding</span>, <span class="au">Ran&nbsp;Wei</span>, and <span class="au me">Zhe&nbsp;Jiang</span></p>
-          <p class="pub__meta"><span class="pub__venue"><em>ACM Transactions on Embedded Computing Systems</em></span> <span class="chip">TECS</span> <span class="pub__year">2025</span> <a class="theme-chip theme-chip--eda" href="./research.html#design-automation">Design automation</a></p>
+          <p class="pub__meta"><span class="pub__venue"><em>ACM Transactions on Embedded Computing Systems</em></span> <span class="chip">TECS</span> <span class="pub__year">2025</span> <a class="pub__src" href="https://dl.acm.org/doi/abs/10.1145/3736729" rel="noopener" tabindex="-1" aria-hidden="true">ACM DL</a> <a class="theme-chip theme-chip--eda" href="./research.html#design-automation">Design automation</a></p>
         </li>
       </ol>
     </section>
@@ -381,52 +386,52 @@
         <li class="pub" id="cache-algorithm-codesign" data-theme="dep" data-topic="predictable-hw" data-lead="1" data-award="0">
           <a class="pub__title" href="https://dl.acm.org/doi/abs/10.1145/3649329.3657372" rel="noopener">A Cache/Algorithm Co-design for Parallel Real-Time Systems with Data Dependency on Multi/Many-core System-on-Chips</a>
           <p class="pub__authors"><span class="au me">Zhe&nbsp;Jiang</span>, <span class="au">Shuai&nbsp;Zhao</span>, <span class="au">Ran&nbsp;Wei</span>, <span class="au">Yiyang&nbsp;Gao</span>, and <span class="au">Jing&nbsp;Li</span></p>
-          <p class="pub__meta"><span class="pub__venue"><em>Design Automation Conference</em></span> <span class="chip">DAC</span> <span class="pub__year">2024</span> <a class="theme-chip theme-chip--dep" href="./research.html#dependable">Dependable architecture</a></p>
+          <p class="pub__meta"><span class="pub__venue"><em>Design Automation Conference</em></span> <span class="chip">DAC</span> <span class="pub__year">2024</span> <a class="pub__src" href="https://dl.acm.org/doi/abs/10.1145/3649329.3657372" rel="noopener" tabindex="-1" aria-hidden="true">ACM DL</a> <a class="theme-chip theme-chip--dep" href="./research.html#dependable">Dependable architecture</a></p>
         </li>
         <li class="pub" id="rota-io" data-theme="dep" data-topic="predictable-hw" data-lead="1" data-award="0">
           <a class="pub__title" href="https://arxiv.org/abs/2409.14779" rel="noopener">ROTA-I/O: Hardware/Algorithm Co-design for Real-Time I/O Control with Improved Timing Accuracy and Robustness</a>
           <p class="pub__authors"><span class="au me">Zhe&nbsp;Jiang</span>, <span class="au">Shuai&nbsp;Zhao</span>, <span class="au">Ran&nbsp;Wei</span>, <span class="au">Gang&nbsp;Chen</span>, <span class="au">Xin&nbsp;Si</span>, and <span class="au">Nan&nbsp;Guan</span></p>
-          <p class="pub__meta"><span class="pub__venue"><em>Real-Time Systems Symposium</em></span> <span class="chip">RTSS</span> <span class="pub__year">2024</span> <a class="theme-chip theme-chip--dep" href="./research.html#dependable">Dependable architecture</a></p>
+          <p class="pub__meta"><span class="pub__venue"><em>Real-Time Systems Symposium</em></span> <span class="chip">RTSS</span> <span class="pub__year">2024</span> <a class="pub__src" href="https://arxiv.org/abs/2409.14779" rel="noopener" tabindex="-1" aria-hidden="true">arXiv</a> <a class="theme-chip theme-chip--dep" href="./research.html#dependable">Dependable architecture</a></p>
         </li>
         <li class="pub" id="mesc" data-theme="dep" data-topic="rt-analysis" data-lead="1" data-award="0">
           <a class="pub__title" href="https://arxiv.org/abs/2409.14837" rel="noopener">MESC: Re-thinking Algorithmic Priority/Criticality Inversion for Heterogeneous MCSs</a>
           <p class="pub__authors"><a class="au au--group" href="./group.html#jiapeng-guan">Jiapeng&nbsp;Guan</a>, <span class="au">Ran&nbsp;Wei</span>, <a class="au au--group" href="./group.html#dean-you">Dean&nbsp;You</a>, <span class="au">Yingquan&nbsp;Wang</span>, <span class="au">Ruizhe&nbsp;Yang</span>, <a class="au au--group" href="./group.html#hui-wang">Hui&nbsp;Wang</a>, and <span class="au me">Zhe&nbsp;Jiang</span></p>
-          <p class="pub__meta"><span class="pub__venue"><em>Real-Time Systems Symposium</em></span> <span class="chip">RTSS</span> <span class="pub__year">2024</span> <span class="badge-note">First paper by my first student &mdash; congratulations, Jiapeng!</span> <a class="theme-chip theme-chip--dep" href="./research.html#dependable">Dependable architecture</a></p>
+          <p class="pub__meta"><span class="pub__venue"><em>Real-Time Systems Symposium</em></span> <span class="chip">RTSS</span> <span class="pub__year">2024</span> <a class="pub__src" href="https://arxiv.org/abs/2409.14837" rel="noopener" tabindex="-1" aria-hidden="true">arXiv</a> <span class="badge-note">First paper by my first student &mdash; congratulations, Jiapeng!</span> <a class="theme-chip theme-chip--dep" href="./research.html#dependable">Dependable architecture</a></p>
         </li>
         <li class="pub" id="numa-dnn" data-theme="eff" data-topic="memory" data-lead="1" data-award="0">
           <a class="pub__title" href="https://link.springer.com/chapter/10.1007/978-981-97-5591-2_11" rel="noopener">Optimisation of NUMA-Aware DNN Computing Systems</a>
           <p class="pub__authors"><span class="au">XiaoXiang&nbsp;Fang</span>, <span class="au">Pan&nbsp;Dong</span>, <span class="au">Jun&nbsp;Luo</span>, <span class="au">LeiLei&nbsp;Li</span>, <span class="au">Yan&nbsp;Ding</span>, and <span class="au me">Zhe&nbsp;Jiang</span></p>
-          <p class="pub__meta"><span class="pub__venue"><em>International Conference on Intelligent Computing</em></span> <span class="chip">ICIC</span> <span class="pub__year">2024</span> <a class="theme-chip theme-chip--eff" href="./research.html#efficient">Efficient architecture</a></p>
+          <p class="pub__meta"><span class="pub__venue"><em>International Conference on Intelligent Computing</em></span> <span class="chip">ICIC</span> <span class="pub__year">2024</span> <a class="pub__src" href="https://link.springer.com/chapter/10.1007/978-981-97-5591-2_11" rel="noopener" tabindex="-1" aria-hidden="true">Springer</a> <a class="theme-chip theme-chip--eff" href="./research.html#efficient">Efficient architecture</a></p>
         </li>
         <li class="pub" id="meic" data-theme="eda" data-topic="llm-debug" data-lead="1" data-award="0">
           <a class="pub__title" href="https://arxiv.org/abs/2405.06840" rel="noopener">MEIC: Re-thinking RTL Debug Automation Using LLMs</a>
           <p class="pub__authors"><a class="au au--group" href="./group.html#ke-xu">Ke&nbsp;Xu</a>, <a class="au au--group" href="./group.html#jialin-sun">Jialin&nbsp;Sun</a>, <a class="au au--group" href="./group.html#yuchen-hu">Yuchen&nbsp;Hu</a>, <span class="au">Xinwei&nbsp;Fang</span>, <span class="au">Weiwei&nbsp;Shan</span>, <span class="au">Xi&nbsp;Wang</span>, and <span class="au me">Zhe&nbsp;Jiang</span></p>
-          <p class="pub__meta"><span class="pub__venue"><em>International Conference on Computer-Aided Design</em></span> <span class="chip">ICCAD</span> <span class="pub__year">2024</span> <span class="badge-note">First work supervised at Southeast University &mdash; great job, Ke, Jialin and Yuchen!</span> <a class="theme-chip theme-chip--eda" href="./research.html#design-automation">Design automation</a></p>
+          <p class="pub__meta"><span class="pub__venue"><em>International Conference on Computer-Aided Design</em></span> <span class="chip">ICCAD</span> <span class="pub__year">2024</span> <a class="pub__src" href="https://arxiv.org/abs/2405.06840" rel="noopener" tabindex="-1" aria-hidden="true">arXiv</a> <span class="badge-note">First work supervised at Southeast University &mdash; great job, Ke, Jialin and Yuchen!</span> <a class="theme-chip theme-chip--eda" href="./research.html#design-automation">Design automation</a></p>
         </li>
         <li class="pub" id="digital-twin" data-theme="oth" data-topic="other" data-lead="1" data-award="0">
           <a class="pub__title" href="https://doi.org/10.1016/j.jii.2024.100641" rel="noopener">Towards an Extensible Model-Based Digital-Twin Framework for Space Launch Vehicles</a>
           <p class="pub__authors"><span class="au">Ran&nbsp;Wei</span>, <span class="au">Ruizhe&nbsp;Yang</span>, <span class="au">Shijun&nbsp;Liu</span>, <span class="au">Chongsheng&nbsp;Fan</span>, <span class="au">Rong&nbsp;Zhou</span>, <span class="au">Zekun&nbsp;Wu</span>, <span class="au">Haochi&nbsp;Wang</span>, <span class="au">Yifan&nbsp;Cai</span>, and <span class="au me">Zhe&nbsp;Jiang</span></p>
-          <p class="pub__meta"><span class="pub__venue"><em>Journal of Industrial Information Integration</em></span> <span class="chip">JIII</span> <span class="pub__year">2024</span> <span class="theme-chip theme-chip--oth">Other collaborations</span></p>
+          <p class="pub__meta"><span class="pub__venue"><em>Journal of Industrial Information Integration</em></span> <span class="chip">JIII</span> <span class="pub__year">2024</span> <a class="pub__src" href="https://doi.org/10.1016/j.jii.2024.100641" rel="noopener" tabindex="-1" aria-hidden="true">DOI</a> <span class="theme-chip theme-chip--oth">Other collaborations</span></p>
         </li>
         <li class="pub" id="hopscotch" data-theme="eff" data-topic="memory" data-lead="1" data-award="0">
           <a class="pub__title" href="https://ieeexplore.ieee.org/abstract/document/10316674" rel="noopener">Hopscotch: A Hardware/Software Co-design for Efficient Cache Resizing on Multi-core SoCs</a>
           <p class="pub__authors"><span class="au me">Zhe&nbsp;Jiang</span>, <span class="au">Kecheng&nbsp;Yang</span>, <span class="au">Nathan&nbsp;Fisher</span>, <span class="au">Nan&nbsp;Guan</span>, <span class="au">Neil&nbsp;Audsley</span>, and <span class="au">Zheng&nbsp;Dong</span></p>
-          <p class="pub__meta"><span class="pub__venue"><em>IEEE Transactions on Parallel and Distributed Systems</em></span> <span class="chip">TPDS</span> <span class="pub__year">2024</span> <a class="theme-chip theme-chip--eff" href="./research.html#efficient">Efficient architecture</a></p>
+          <p class="pub__meta"><span class="pub__venue"><em>IEEE Transactions on Parallel and Distributed Systems</em></span> <span class="chip">TPDS</span> <span class="pub__year">2024</span> <a class="pub__src" href="https://ieeexplore.ieee.org/abstract/document/10316674" rel="noopener" tabindex="-1" aria-hidden="true">IEEE Xplore</a> <a class="theme-chip theme-chip--eff" href="./research.html#efficient">Efficient architecture</a></p>
         </li>
         <li class="pub" id="ptq-reparameterisation" data-theme="eff" data-topic="numerics" data-lead="1" data-award="0">
           <a class="pub__title" href="https://doi.org/10.1016/j.sysarc.2024.103065" rel="noopener">Post-training Quantisation for Re-parameterisation via Coarse &amp; Fine Weight Splitting</a>
           <p class="pub__authors"><span class="au">Dawei&nbsp;Yang</span>, <span class="au">Ning&nbsp;He</span>, <span class="au">Xing&nbsp;Hu</span>, <span class="au">Zhihang&nbsp;Yuan</span>, <span class="au">Jiangyong&nbsp;Yu</span>, <span class="au">Chen&nbsp;Xu</span>, and <span class="au me">Zhe&nbsp;Jiang</span></p>
-          <p class="pub__meta"><span class="pub__venue"><em>Journal of Systems Architecture</em></span> <span class="chip">JSA</span> <span class="pub__year">2024</span> <a class="theme-chip theme-chip--eff" href="./research.html#efficient">Efficient architecture</a></p>
+          <p class="pub__meta"><span class="pub__venue"><em>Journal of Systems Architecture</em></span> <span class="chip">JSA</span> <span class="pub__year">2024</span> <a class="pub__src" href="https://doi.org/10.1016/j.sysarc.2024.103065" rel="noopener" tabindex="-1" aria-hidden="true">DOI</a> <a class="theme-chip theme-chip--eff" href="./research.html#efficient">Efficient architecture</a></p>
         </li>
         <li class="pub" id="driver-attention-cnn" data-theme="oth" data-topic="other" data-lead="1" data-award="0">
           <a class="pub__title" href="https://doi.org/10.1016/j.sysarc.2024.103085" rel="noopener">An Efficient Multi-task Learning CNN for Driver Attention Monitoring</a>
           <p class="pub__authors"><span class="au">Dawei&nbsp;Yang</span>, <span class="au">Yan&nbsp;Wang</span>, <span class="au">Ran&nbsp;Wei</span>, <a class="au au--group" href="./group.html#jiapeng-guan">Jiapeng&nbsp;Guan</a>, <span class="au">Xiaohua&nbsp;Huang</span>, <span class="au">Wei&nbsp;Cai</span>, and <span class="au me">Zhe&nbsp;Jiang</span></p>
-          <p class="pub__meta"><span class="pub__venue"><em>Journal of Systems Architecture</em></span> <span class="chip">JSA</span> <span class="pub__year">2024</span> <span class="theme-chip theme-chip--oth">Other collaborations</span></p>
+          <p class="pub__meta"><span class="pub__venue"><em>Journal of Systems Architecture</em></span> <span class="chip">JSA</span> <span class="pub__year">2024</span> <a class="pub__src" href="https://doi.org/10.1016/j.sysarc.2024.103085" rel="noopener" tabindex="-1" aria-hidden="true">DOI</a> <span class="theme-chip theme-chip--oth">Other collaborations</span></p>
         </li>
         <li class="pub" id="degree-of-parallelism" data-theme="dep" data-topic="rt-analysis" data-lead="0" data-award="0">
           <a class="pub__title" href="https://doi.org/10.1016/j.sysarc.2024.103286" rel="noopener">On the Degree of Parallelism for Parallel Real-Time Tasks</a>
           <p class="pub__authors"><span class="au">Qingqiang&nbsp;He</span>, <span class="au">Nan&nbsp;Guan</span>, <span class="au me">Zhe&nbsp;Jiang</span>, and <span class="au">Mingsong&nbsp;Lv</span></p>
-          <p class="pub__meta"><span class="pub__venue"><em>Journal of Systems Architecture</em></span> <span class="chip">JSA</span> <span class="pub__year">2024</span> <a class="theme-chip theme-chip--dep" href="./research.html#dependable">Dependable architecture</a></p>
+          <p class="pub__meta"><span class="pub__venue"><em>Journal of Systems Architecture</em></span> <span class="chip">JSA</span> <span class="pub__year">2024</span> <a class="pub__src" href="https://doi.org/10.1016/j.sysarc.2024.103286" rel="noopener" tabindex="-1" aria-hidden="true">DOI</a> <a class="theme-chip theme-chip--dep" href="./research.html#dependable">Dependable architecture</a></p>
         </li>
       </ol>
     </section>
@@ -436,37 +441,37 @@
         <li class="pub" id="blueface" data-theme="dep" data-topic="predictable-hw" data-lead="1" data-award="0">
           <a class="pub__title" href="https://ieeexplore.ieee.org/abstract/document/10247830" rel="noopener">BlueFace: Integrating an Accelerator into the Core's Pipeline through Algorithm&ndash;Interface Co-Design for Real-Time SoCs</a>
           <p class="pub__authors"><span class="au me">Zhe&nbsp;Jiang</span>, <span class="au">Nathan&nbsp;Fisher</span>, <span class="au">Nan&nbsp;Guan</span>, and <span class="au">Zheng&nbsp;Dong</span></p>
-          <p class="pub__meta"><span class="pub__venue"><em>Design Automation Conference</em></span> <span class="chip">DAC</span> <span class="pub__year">2023</span> <a class="theme-chip theme-chip--dep" href="./research.html#dependable">Dependable architecture</a></p>
+          <p class="pub__meta"><span class="pub__venue"><em>Design Automation Conference</em></span> <span class="chip">DAC</span> <span class="pub__year">2023</span> <a class="pub__src" href="https://ieeexplore.ieee.org/abstract/document/10247830" rel="noopener" tabindex="-1" aria-hidden="true">IEEE Xplore</a> <a class="theme-chip theme-chip--dep" href="./research.html#dependable">Dependable architecture</a></p>
         </li>
         <li class="pub" id="high-resilience-imprecise-mcs" data-theme="dep" data-topic="predictable-hw" data-lead="1" data-award="0">
           <a class="pub__title" href="https://doi.ieeecomputersociety.org/10.1109/TC.2022.3202721" rel="noopener">A High-Resilience Imprecise Computing Architecture for Mixed-Criticality Systems</a>
           <p class="pub__authors"><span class="au me">Zhe&nbsp;Jiang</span>, <span class="au">Xiaotian&nbsp;Dai</span>, <span class="au">Alan&nbsp;Burns</span>, <span class="au">Neil&nbsp;Audsley</span>, <span class="au">Zonghua&nbsp;Gu</span>, and <span class="au">Ian&nbsp;Gray</span></p>
-          <p class="pub__meta"><span class="pub__venue"><em>IEEE Transactions on Computers</em></span> <span class="chip">TC</span> <span class="pub__year">2023</span> <a class="theme-chip theme-chip--dep" href="./research.html#dependable">Dependable architecture</a></p>
+          <p class="pub__meta"><span class="pub__venue"><em>IEEE Transactions on Computers</em></span> <span class="chip">TC</span> <span class="pub__year">2023</span> <a class="pub__src" href="https://doi.ieeecomputersociety.org/10.1109/TC.2022.3202721" rel="noopener" tabindex="-1" aria-hidden="true">DOI</a> <a class="theme-chip theme-chip--dep" href="./research.html#dependable">Dependable architecture</a></p>
         </li>
         <li class="pub" id="axi-icrt" data-theme="dep" data-topic="predictable-hw" data-lead="1" data-award="0">
           <a class="pub__title" href="https://doi.org/10.1109/TC.2022.3179227" rel="noopener">AXI-IC<sup>RT</sup>: Towards a Real-Time AXI Interconnect for Highly Integrated SoCs</a>
           <p class="pub__authors"><span class="au me">Zhe&nbsp;Jiang</span>, <span class="au">Kecheng&nbsp;Yang</span>, <span class="au">Neil&nbsp;Audsley</span>, <span class="au">Nathan&nbsp;Fisher</span>, <span class="au">Ian&nbsp;Gray</span>, and <span class="au">Zheng&nbsp;Dong</span></p>
-          <p class="pub__meta"><span class="pub__venue"><em>IEEE Transactions on Computers</em></span> <span class="chip">TC</span> <span class="pub__year">2023</span> <a class="theme-chip theme-chip--dep" href="./research.html#dependable">Dependable architecture</a></p>
+          <p class="pub__meta"><span class="pub__venue"><em>IEEE Transactions on Computers</em></span> <span class="chip">TC</span> <span class="pub__year">2023</span> <a class="pub__src" href="https://doi.org/10.1109/TC.2022.3179227" rel="noopener" tabindex="-1" aria-hidden="true">DOI</a> <a class="theme-chip theme-chip--dep" href="./research.html#dependable">Dependable architecture</a></p>
         </li>
         <li class="pub" id="nprc-io" data-theme="dep" data-topic="predictable-hw" data-lead="1" data-award="0">
           <a class="pub__title" href="https://ieeexplore.ieee.org/abstract/document/10168011" rel="noopener">NPRC-I/O: An NoC-Based Real-Time I/O System with Reduced Contention and Enhanced Predictability</a>
           <p class="pub__authors"><span class="au me">Zhe&nbsp;Jiang</span>, <span class="au">Xiaotian&nbsp;Dai</span>, <span class="au">Ran&nbsp;Wei</span>, <span class="au">Ian&nbsp;Gray</span>, <span class="au">Zonghua&nbsp;Gu</span>, <span class="au">Qingling&nbsp;Zhao</span>, and <span class="au">Shuai&nbsp;Zhao</span></p>
-          <p class="pub__meta"><span class="pub__venue"><em>Transactions on Computer-Aided Design of Integrated Circuits and Systems</em></span> <span class="chip">TCAD</span> <span class="pub__year">2023</span> <a class="theme-chip theme-chip--dep" href="./research.html#dependable">Dependable architecture</a></p>
+          <p class="pub__meta"><span class="pub__venue"><em>Transactions on Computer-Aided Design of Integrated Circuits and Systems</em></span> <span class="chip">TCAD</span> <span class="pub__year">2023</span> <a class="pub__src" href="https://ieeexplore.ieee.org/abstract/document/10168011" rel="noopener" tabindex="-1" aria-hidden="true">IEEE Xplore</a> <a class="theme-chip theme-chip--dep" href="./research.html#dependable">Dependable architecture</a></p>
         </li>
         <li class="pub" id="assurance-case-management" data-theme="eda" data-topic="assurance-automation" data-lead="0" data-award="0">
           <a class="pub__title" href="https://ieeexplore.ieee.org/abstract/document/10210649" rel="noopener">Automated Model-Based Assurance-Case Management Using Constrained Natural Language</a>
           <p class="pub__authors"><span class="au">Ran&nbsp;Wei</span>, <span class="au me">Zhe&nbsp;Jiang</span>, <span class="au">Haitao&nbsp;Mei</span>, <span class="au">Konstantinos&nbsp;Barmpis</span>, <span class="au">Simon&nbsp;Foster</span>, <span class="au">Tim&nbsp;Kelly</span>, and <span class="au">Yan&nbsp;Zhuang</span></p>
-          <p class="pub__meta"><span class="pub__venue"><em>Transactions on Computer-Aided Design of Integrated Circuits and Systems</em></span> <span class="chip">TCAD</span> <span class="pub__year">2023</span> <a class="theme-chip theme-chip--eda" href="./research.html#design-automation">Design automation</a></p>
+          <p class="pub__meta"><span class="pub__venue"><em>Transactions on Computer-Aided Design of Integrated Circuits and Systems</em></span> <span class="chip">TCAD</span> <span class="pub__year">2023</span> <a class="pub__src" href="https://ieeexplore.ieee.org/abstract/document/10210649" rel="noopener" tabindex="-1" aria-hidden="true">IEEE Xplore</a> <a class="theme-chip theme-chip--eda" href="./research.html#design-automation">Design automation</a></p>
         </li>
         <li class="pub" id="decisive-tcad" data-theme="eda" data-topic="assurance-automation" data-lead="0" data-award="0">
           <a class="pub__title" href="https://doi.org/10.1109/TCAD.2023.3340596" rel="noopener">DECISIVE: Designing Critical Systems with Iterative Automated Safety Analysis</a>
           <p class="pub__authors"><span class="au">Ran&nbsp;Wei</span>, <span class="au me">Zhe&nbsp;Jiang</span>, <span class="au">Xiaoran&nbsp;Guo</span>, <span class="au">Ruizhe&nbsp;Yang</span>, <span class="au">Haitao&nbsp;Mei</span>, <span class="au">Athanasios&nbsp;Zolotas</span>, and <span class="au">Tim&nbsp;Kelly</span></p>
-          <p class="pub__meta"><span class="pub__venue"><em>Transactions on Computer-Aided Design of Integrated Circuits and Systems</em></span> <span class="chip">TCAD</span> <span class="pub__year">2023</span> <a class="theme-chip theme-chip--eda" href="./research.html#design-automation">Design automation</a></p>
+          <p class="pub__meta"><span class="pub__venue"><em>Transactions on Computer-Aided Design of Integrated Circuits and Systems</em></span> <span class="chip">TCAD</span> <span class="pub__year">2023</span> <a class="pub__src" href="https://doi.org/10.1109/TCAD.2023.3340596" rel="noopener" tabindex="-1" aria-hidden="true">DOI</a> <a class="theme-chip theme-chip--eda" href="./research.html#design-automation">Design automation</a></p>
         </li>
         <li class="pub" id="thetis" data-theme="eda" data-topic="safe-software" data-lead="1" data-award="0">
           <a class="pub__title" href="https://www.mdpi.com/2076-3417/13/23/12738" rel="noopener">Thetis: A Booster for Building Safer Systems Using the Rust Programming Language</a>
           <p class="pub__authors"><a class="au au--group" href="./group.html#renshuang-jiang">Renshuang&nbsp;Jiang</a>, <span class="au">Pan&nbsp;Dong</span>, <span class="au">Yan&nbsp;Ding</span>, <span class="au">Ran&nbsp;Wei</span>, and <span class="au me">Zhe&nbsp;Jiang</span></p>
-          <p class="pub__meta"><span class="pub__venue"><em>Applied Sciences</em></span> <span class="chip">AS</span> <span class="pub__year">2023</span> <span class="badge-note">First work supervised by me &mdash; good job, Renshuang!</span> <a class="theme-chip theme-chip--eda" href="./research.html#design-automation">Design automation</a></p>
+          <p class="pub__meta"><span class="pub__venue"><em>Applied Sciences</em></span> <span class="chip">AS</span> <span class="pub__year">2023</span> <a class="pub__src" href="https://www.mdpi.com/2076-3417/13/23/12738" rel="noopener" tabindex="-1" aria-hidden="true">MDPI</a> <span class="badge-note">First work supervised by me &mdash; good job, Renshuang!</span> <a class="theme-chip theme-chip--eda" href="./research.html#design-automation">Design automation</a></p>
         </li>
       </ol>
     </section>
@@ -476,32 +481,32 @@
         <li class="pub" id="decisive-dac" data-theme="eda" data-topic="assurance-automation" data-lead="0" data-award="0">
           <a class="pub__title" href="https://dl.acm.org/doi/abs/10.1145/3489517.3530434" rel="noopener">Designing Critical Systems with Iterative Automated Safety Analysis</a>
           <p class="pub__authors"><span class="au">Ran&nbsp;Wei</span>, <span class="au me">Zhe&nbsp;Jiang</span>, <span class="au">Xiaoran&nbsp;Guo</span>, <span class="au">Haitao&nbsp;Mei</span>, <span class="au">Athanasios&nbsp;Zolotas</span>, and <span class="au">Tim&nbsp;Kelly</span></p>
-          <p class="pub__meta"><span class="pub__venue"><em>Design Automation Conference</em></span> <span class="chip">DAC</span> <span class="pub__year">2022</span> <a class="theme-chip theme-chip--eda" href="./research.html#design-automation">Design automation</a></p>
+          <p class="pub__meta"><span class="pub__venue"><em>Design Automation Conference</em></span> <span class="chip">DAC</span> <span class="pub__year">2022</span> <a class="pub__src" href="https://dl.acm.org/doi/abs/10.1145/3489517.3530434" rel="noopener" tabindex="-1" aria-hidden="true">ACM DL</a> <a class="theme-chip theme-chip--eda" href="./research.html#design-automation">Design automation</a></p>
         </li>
         <li class="pub" id="bluescale" data-theme="dep" data-topic="predictable-hw" data-lead="1" data-award="0">
           <a class="pub__title" href="https://dl.acm.org/doi/abs/10.1145/3489517.3530612" rel="noopener">BlueScale: Scalable Memory Architecture for Real-Time Computing on Highly Integrated SoCs</a>
           <p class="pub__authors"><span class="au me">Zhe&nbsp;Jiang</span>, <span class="au">Kecheng&nbsp;Yang</span>, <span class="au">Neil&nbsp;Audsley</span>, <span class="au">Nathan&nbsp;Fisher</span>, <span class="au">Weisong&nbsp;Shi</span>, and <span class="au">Zheng&nbsp;Dong</span></p>
-          <p class="pub__meta"><span class="pub__venue"><em>Design Automation Conference</em></span> <span class="chip">DAC</span> <span class="pub__year">2022</span> <a class="theme-chip theme-chip--dep" href="./research.html#dependable">Dependable architecture</a></p>
+          <p class="pub__meta"><span class="pub__venue"><em>Design Automation Conference</em></span> <span class="chip">DAC</span> <span class="pub__year">2022</span> <a class="pub__src" href="https://dl.acm.org/doi/abs/10.1145/3489517.3530612" rel="noopener" tabindex="-1" aria-hidden="true">ACM DL</a> <a class="theme-chip theme-chip--dep" href="./research.html#dependable">Dependable architecture</a></p>
         </li>
         <li class="pub" id="time-predictable-hypervisor" data-theme="dep" data-topic="predictable-hw" data-lead="1" data-award="0">
           <a class="pub__title" href="https://ieeexplore.ieee.org/document/9601212" rel="noopener">Towards Time-Predictable Hardware Hypervisor for Many-core Embedded Systems</a>
           <p class="pub__authors"><span class="au me">Zhe&nbsp;Jiang</span>, <span class="au">Ran&nbsp;Wei</span>, <span class="au">Pan&nbsp;Dong</span>, <span class="au">Yan&nbsp;Zhuang</span>, <span class="au">Neil&nbsp;Audsley</span>, and <span class="au">Ian&nbsp;Gray</span></p>
-          <p class="pub__meta"><span class="pub__venue"><em>IEEE Transactions on Computers</em></span> <span class="chip">TC</span> <span class="pub__year">2022</span> <a class="theme-chip theme-chip--dep" href="./research.html#dependable">Dependable architecture</a></p>
+          <p class="pub__meta"><span class="pub__venue"><em>IEEE Transactions on Computers</em></span> <span class="chip">TC</span> <span class="pub__year">2022</span> <a class="pub__src" href="https://ieeexplore.ieee.org/document/9601212" rel="noopener" tabindex="-1" aria-hidden="true">IEEE Xplore</a> <a class="theme-chip theme-chip--dep" href="./research.html#dependable">Dependable architecture</a></p>
         </li>
         <li class="pub" id="hard-real-time-virtualisation" data-theme="dep" data-topic="predictable-hw" data-lead="1" data-award="0">
           <a class="pub__title" href="https://doi.org/10.1109/TC.2022.3207115" rel="noopener">Towards Hard Real-Time and Energy-Efficient Virtualisation for Many-core Embedded Systems</a>
           <p class="pub__authors"><span class="au me">Zhe&nbsp;Jiang</span>, <span class="au">Kecheng&nbsp;Yang</span>, <span class="au">Yunfeng&nbsp;Ma</span>, <span class="au">Nathan&nbsp;Fisher</span>, and <span class="au">Zheng&nbsp;Dong</span></p>
-          <p class="pub__meta"><span class="pub__venue"><em>IEEE Transactions on Computers</em></span> <span class="chip">TC</span> <span class="pub__year">2022</span> <a class="theme-chip theme-chip--dep" href="./research.html#dependable">Dependable architecture</a></p>
+          <p class="pub__meta"><span class="pub__venue"><em>IEEE Transactions on Computers</em></span> <span class="chip">TC</span> <span class="pub__year">2022</span> <a class="pub__src" href="https://doi.org/10.1109/TC.2022.3207115" rel="noopener" tabindex="-1" aria-hidden="true">DOI</a> <a class="theme-chip theme-chip--dep" href="./research.html#dependable">Dependable architecture</a></p>
         </li>
         <li class="pub" id="quarter-clairvoyant-mcs" data-theme="dep" data-topic="rt-analysis" data-lead="1" data-award="0">
           <a class="pub__title" href="https://doi.org/10.1016/j.sysarc.2022.102683" rel="noopener">Towards an Energy-Efficient Quarter-Clairvoyant Mixed-Criticality System</a>
           <p class="pub__authors"><span class="au me">Zhe&nbsp;Jiang</span>, <span class="au">Kecheng&nbsp;Yang</span>, <span class="au">Neil&nbsp;Audsley</span>, <span class="au">Nathan&nbsp;Fisher</span>, and <span class="au">Zheng&nbsp;Dong</span></p>
-          <p class="pub__meta"><span class="pub__venue"><em>Journal of Systems Architecture</em></span> <span class="chip">JSA</span> <span class="pub__year">2022</span> <a class="theme-chip theme-chip--dep" href="./research.html#dependable">Dependable architecture</a></p>
+          <p class="pub__meta"><span class="pub__venue"><em>Journal of Systems Architecture</em></span> <span class="chip">JSA</span> <span class="pub__year">2022</span> <a class="pub__src" href="https://doi.org/10.1016/j.sysarc.2022.102683" rel="noopener" tabindex="-1" aria-hidden="true">DOI</a> <a class="theme-chip theme-chip--dep" href="./research.html#dependable">Dependable architecture</a></p>
         </li>
         <li class="pub" id="stack-size-minimisation" data-theme="dep" data-topic="rt-analysis" data-lead="0" data-award="0">
           <a class="pub__title" href="https://doi.org/10.1016/j.sysarc.2021.102383" rel="noopener">Schedulability Analysis and Stack-Size Minimisation for Adaptive Mixed-Criticality Scheduling with Clairvoyance</a>
           <p class="pub__authors"><span class="au">Qingling&nbsp;Zhao</span>, <span class="au">Mengfei&nbsp;Qu</span>, <span class="au">Bo&nbsp;Huang</span>, <span class="au me">Zhe&nbsp;Jiang</span>, and <span class="au">Haibo&nbsp;Zeng</span></p>
-          <p class="pub__meta"><span class="pub__venue"><em>Journal of Systems Architecture</em></span> <span class="chip">JSA</span> <span class="pub__year">2022</span> <a class="theme-chip theme-chip--dep" href="./research.html#dependable">Dependable architecture</a></p>
+          <p class="pub__meta"><span class="pub__venue"><em>Journal of Systems Architecture</em></span> <span class="chip">JSA</span> <span class="pub__year">2022</span> <a class="pub__src" href="https://doi.org/10.1016/j.sysarc.2021.102383" rel="noopener" tabindex="-1" aria-hidden="true">DOI</a> <a class="theme-chip theme-chip--dep" href="./research.html#dependable">Dependable architecture</a></p>
         </li>
       </ol>
     </section>
@@ -511,32 +516,32 @@
         <li class="pub" id="io-guard" data-theme="dep" data-topic="predictable-hw" data-lead="1" data-award="0">
           <a class="pub__title" href="https://doi.org/10.1109/DAC18074.2021.9586156" rel="noopener">I/O-GUARD: Hardware/Software Co-Design for Virtualisation with Guaranteed Real-time Performance</a>
           <p class="pub__authors"><span class="au me">Zhe&nbsp;Jiang</span>, <span class="au">Kecheng&nbsp;Yang</span>, <span class="au">Yunfeng&nbsp;Ma</span>, <span class="au">Nathan&nbsp;Fisher</span>, <span class="au">Neil&nbsp;Audsley</span>, and <span class="au">Zheng&nbsp;Dong</span></p>
-          <p class="pub__meta"><span class="pub__venue"><em>Design Automation Conference</em></span> <span class="chip">DAC</span> <span class="pub__year">2021</span> <a class="theme-chip theme-chip--dep" href="./research.html#dependable">Dependable architecture</a></p>
+          <p class="pub__meta"><span class="pub__venue"><em>Design Automation Conference</em></span> <span class="chip">DAC</span> <span class="pub__year">2021</span> <a class="pub__src" href="https://doi.org/10.1109/DAC18074.2021.9586156" rel="noopener" tabindex="-1" aria-hidden="true">DOI</a> <a class="theme-chip theme-chip--dep" href="./research.html#dependable">Dependable architecture</a></p>
         </li>
         <li class="pub" id="hiart-mcs" data-theme="dep" data-topic="predictable-hw" data-lead="1" data-award="0">
           <a class="pub__title" href="https://doi.org/10.1109/RTSS52674.2021.00035" rel="noopener">HIART-MCS: High-Resilience and Approximate-Computing Architecture for Imprecise MCS</a>
           <p class="pub__authors"><span class="au me">Zhe&nbsp;Jiang</span>, <span class="au">Xiaotian&nbsp;Dai</span>, and <span class="au">Neil&nbsp;Audsley</span></p>
-          <p class="pub__meta"><span class="pub__venue"><em>Real-Time Systems Symposium</em></span> <span class="chip">RTSS</span> <span class="pub__year">2021</span> <a class="theme-chip theme-chip--dep" href="./research.html#dependable">Dependable architecture</a></p>
+          <p class="pub__meta"><span class="pub__venue"><em>Real-Time Systems Symposium</em></span> <span class="chip">RTSS</span> <span class="pub__year">2021</span> <a class="pub__src" href="https://doi.org/10.1109/RTSS52674.2021.00035" rel="noopener" tabindex="-1" aria-hidden="true">DOI</a> <a class="theme-chip theme-chip--dep" href="./research.html#dependable">Dependable architecture</a></p>
         </li>
         <li class="pub" id="ensemble-distillation" data-theme="oth" data-topic="other" data-lead="0" data-award="0">
           <a class="pub__title" href="https://doi.org/10.1109/ICASSP39728.2021.9415015" rel="noopener">Adaptable Ensemble Distillation</a>
           <p class="pub__authors"><span class="au">Yankai&nbsp;Wang</span>, <span class="au">Dawei&nbsp;Yang</span>, <span class="au">Wei&nbsp;Zhang</span>, <span class="au me">Zhe&nbsp;Jiang</span>, and <span class="au">Wenqiang&nbsp;Zhang</span></p>
-          <p class="pub__meta"><span class="pub__venue"><em>International Conference on Acoustics, Speech and Signal Processing</em></span> <span class="chip">ICASSP</span> <span class="pub__year">2021</span> <span class="theme-chip theme-chip--oth">Other collaborations</span></p>
+          <p class="pub__meta"><span class="pub__venue"><em>International Conference on Acoustics, Speech and Signal Processing</em></span> <span class="chip">ICASSP</span> <span class="pub__year">2021</span> <a class="pub__src" href="https://doi.org/10.1109/ICASSP39728.2021.9415015" rel="noopener" tabindex="-1" aria-hidden="true">DOI</a> <span class="theme-chip theme-chip--oth">Other collaborations</span></p>
         </li>
         <li class="pub" id="mcs-pragmatic-gaps" data-theme="dep" data-topic="predictable-hw" data-lead="1" data-award="0">
           <a class="pub__title" href="https://doi.org/10.1109/TCAD.2021.3075422" rel="noopener">Bridging the Pragmatic Gaps for Mixed-Criticality Systems in the Automotive Industry</a>
           <p class="pub__authors"><span class="au me">Zhe&nbsp;Jiang</span>, <span class="au">Shuai&nbsp;Zhao</span>, <span class="au">Ran&nbsp;Wei</span>, <span class="au">Dawei&nbsp;Yang</span>, <span class="au">Richard&nbsp;Paterson</span>, <span class="au">Nan&nbsp;Guan</span>, and <span class="au">Yan&nbsp;Zhuang</span></p>
-          <p class="pub__meta"><span class="pub__venue"><em>Transactions on Computer-Aided Design of Integrated Circuits and Systems</em></span> <span class="chip">TCAD</span> <span class="pub__year">2021</span> <a class="theme-chip theme-chip--dep" href="./research.html#dependable">Dependable architecture</a></p>
+          <p class="pub__meta"><span class="pub__venue"><em>Transactions on Computer-Aided Design of Integrated Circuits and Systems</em></span> <span class="chip">TCAD</span> <span class="pub__year">2021</span> <a class="pub__src" href="https://doi.org/10.1109/TCAD.2021.3075422" rel="noopener" tabindex="-1" aria-hidden="true">DOI</a> <a class="theme-chip theme-chip--dep" href="./research.html#dependable">Dependable architecture</a></p>
         </li>
         <li class="pub" id="analysable-mcs-virtualisation" data-theme="dep" data-topic="predictable-hw" data-lead="1" data-award="0">
           <a class="pub__title" href="https://doi.org/10.1109/TCAD.2021.3059566" rel="noopener">Towards an Analysable, Scalable, Energy-Efficient Virtualisation for Mixed-Criticality Systems</a>
           <p class="pub__authors"><span class="au me">Zhe&nbsp;Jiang</span>, <span class="au">Xiaotian&nbsp;Dai</span>, <span class="au">Pan&nbsp;Dong</span>, <span class="au">Ran&nbsp;Wei</span>, <span class="au">Dawei&nbsp;Yang</span>, <span class="au">Neil&nbsp;Audsley</span>, and <span class="au">Nan&nbsp;Guan</span></p>
-          <p class="pub__meta"><span class="pub__venue"><em>Transactions on Computer-Aided Design of Integrated Circuits and Systems</em></span> <span class="chip">TCAD</span> <span class="pub__year">2021</span> <a class="theme-chip theme-chip--dep" href="./research.html#dependable">Dependable architecture</a></p>
+          <p class="pub__meta"><span class="pub__venue"><em>Transactions on Computer-Aided Design of Integrated Circuits and Systems</em></span> <span class="chip">TCAD</span> <span class="pub__year">2021</span> <a class="pub__src" href="https://doi.org/10.1109/TCAD.2021.3059566" rel="noopener" tabindex="-1" aria-hidden="true">DOI</a> <a class="theme-chip theme-chip--dep" href="./research.html#dependable">Dependable architecture</a></p>
         </li>
         <li class="pub" id="pspsys" data-theme="dep" data-topic="predictable-hw" data-lead="1" data-award="0">
           <a class="pub__title" href="https://doi.org/10.1016/j.sysarc.2021.102368" rel="noopener">PSpSys: Exploring Real-time Hybrid-Criticality Systems on Arm TrustZone Technology</a>
           <p class="pub__authors"><span class="au me">Zhe&nbsp;Jiang</span>, <span class="au">Ran&nbsp;Wei</span>, <span class="au">Pan&nbsp;Dong</span>, <span class="au">Qingling&nbsp;Zhao</span>, <span class="au">Dizhong&nbsp;Zhu</span>, <span class="au">Yankai&nbsp;Wang</span>, <span class="au">Neil&nbsp;Audsley</span>, and <span class="au">Yan&nbsp;Zhuang</span></p>
-          <p class="pub__meta"><span class="pub__venue"><em>Journal of Systems Architecture</em></span> <span class="chip">JSA</span> <span class="pub__year">2021</span> <a class="theme-chip theme-chip--dep" href="./research.html#dependable">Dependable architecture</a></p>
+          <p class="pub__meta"><span class="pub__venue"><em>Journal of Systems Architecture</em></span> <span class="chip">JSA</span> <span class="pub__year">2021</span> <a class="pub__src" href="https://doi.org/10.1016/j.sysarc.2021.102368" rel="noopener" tabindex="-1" aria-hidden="true">DOI</a> <a class="theme-chip theme-chip--dep" href="./research.html#dependable">Dependable architecture</a></p>
         </li>
       </ol>
     </section>
@@ -546,27 +551,27 @@
         <li class="pub" id="timing-accurate-gpio" data-theme="dep" data-topic="predictable-hw" data-lead="0" data-award="0">
           <a class="pub__title" href="https://doi.org/10.1109/DAC18072.2020.9218686" rel="noopener">Timing-Accurate General-Purpose I/O for Multi- and Many-core Systems: Scheduling and Hardware Support</a>
           <p class="pub__authors"><span class="au">Shuai&nbsp;Zhao</span>, <span class="au me">Zhe&nbsp;Jiang</span>, <span class="au">Xiaotian&nbsp;Dai</span>, <span class="au">Iain&nbsp;Bate</span>, <span class="au">Ibrahim&nbsp;Habli</span>, and <span class="au">Wanli&nbsp;Chang</span></p>
-          <p class="pub__meta"><span class="pub__venue"><em>Design Automation Conference</em></span> <span class="chip">DAC</span> <span class="pub__year">2020</span> <a class="theme-chip theme-chip--dep" href="./research.html#dependable">Dependable architecture</a></p>
+          <p class="pub__meta"><span class="pub__venue"><em>Design Automation Conference</em></span> <span class="chip">DAC</span> <span class="pub__year">2020</span> <a class="pub__src" href="https://doi.org/10.1109/DAC18072.2020.9218686" rel="noopener" tabindex="-1" aria-hidden="true">DOI</a> <a class="theme-chip theme-chip--dep" href="./research.html#dependable">Dependable architecture</a></p>
         </li>
         <li class="pub" id="pythia-mcs" data-theme="dep" data-topic="rt-analysis" data-lead="1" data-award="0">
           <a class="pub__title" href="https://doi.org/10.1109/RTSS49844.2020.00015" rel="noopener">Pythia-MCS: Enabling Quarter-Clairvoyance in Mixed-Criticality Systems</a>
           <p class="pub__authors"><span class="au me">Zhe&nbsp;Jiang</span>, <span class="au">Kecheng&nbsp;Yang</span>, <span class="au">Nathan&nbsp;Fisher</span>, <span class="au">Neil&nbsp;Audsley</span>, and <span class="au">Zheng&nbsp;Dong</span></p>
-          <p class="pub__meta"><span class="pub__venue"><em>Real-Time Systems Symposium</em></span> <span class="chip">RTSS</span> <span class="pub__year">2020</span> <a class="theme-chip theme-chip--dep" href="./research.html#dependable">Dependable architecture</a></p>
+          <p class="pub__meta"><span class="pub__venue"><em>Real-Time Systems Symposium</em></span> <span class="chip">RTSS</span> <span class="pub__year">2020</span> <a class="pub__src" href="https://doi.org/10.1109/RTSS49844.2020.00015" rel="noopener" tabindex="-1" aria-hidden="true">DOI</a> <a class="theme-chip theme-chip--dep" href="./research.html#dependable">Dependable architecture</a></p>
         </li>
         <li class="pub" id="mcs-architecture-automotive" data-theme="dep" data-topic="predictable-hw" data-lead="1" data-award="0">
           <a class="pub__title" href="https://doi.org/10.1109/ICCD50377.2020.00092" rel="noopener">Re-thinking Mixed-Criticality Architecture for the Automotive Industry</a>
           <p class="pub__authors"><span class="au me">Zhe&nbsp;Jiang</span>, <span class="au">Shuai&nbsp;Zhao</span>, <span class="au">Pan&nbsp;Dong</span>, <span class="au">Dawei&nbsp;Yang</span>, <span class="au">Ran&nbsp;Wei</span>, <span class="au">Nan&nbsp;Guan</span>, and <span class="au">Neil&nbsp;Audsley</span></p>
-          <p class="pub__meta"><span class="pub__venue"><em>International Conference on Computer Design</em></span> <span class="chip">ICCD</span> <span class="pub__year">2020</span> <a class="theme-chip theme-chip--dep" href="./research.html#dependable">Dependable architecture</a></p>
+          <p class="pub__meta"><span class="pub__venue"><em>International Conference on Computer Design</em></span> <span class="chip">ICCD</span> <span class="pub__year">2020</span> <a class="pub__src" href="https://doi.org/10.1109/ICCD50377.2020.00092" rel="noopener" tabindex="-1" aria-hidden="true">DOI</a> <a class="theme-chip theme-chip--dep" href="./research.html#dependable">Dependable architecture</a></p>
         </li>
         <li class="pub" id="driver-attention" data-theme="oth" data-topic="other" data-lead="1" data-award="0">
           <a class="pub__title" href="https://doi.org/10.1109/ICASSP40776.2020.9053659" rel="noopener">All-in-One Network for Driver Attention Monitoring</a>
           <p class="pub__authors"><span class="au">Dawei&nbsp;Yang</span>, <span class="au">Xinlei&nbsp;Li</span>, <span class="au">Xiaotian&nbsp;Dai</span>, <span class="au">Rui&nbsp;Zhang</span>, <span class="au">Lizhe&nbsp;Qi</span>, <span class="au">Wenqiang&nbsp;Zhang</span>, and <span class="au me">Zhe&nbsp;Jiang</span></p>
-          <p class="pub__meta"><span class="pub__venue"><em>International Conference on Acoustics, Speech and Signal Processing</em></span> <span class="chip">ICASSP</span> <span class="pub__year">2020</span> <span class="theme-chip theme-chip--oth">Other collaborations</span></p>
+          <p class="pub__meta"><span class="pub__venue"><em>International Conference on Acoustics, Speech and Signal Processing</em></span> <span class="chip">ICASSP</span> <span class="pub__year">2020</span> <a class="pub__src" href="https://doi.org/10.1109/ICASSP40776.2020.9053659" rel="noopener" tabindex="-1" aria-hidden="true">DOI</a> <span class="theme-chip theme-chip--oth">Other collaborations</span></p>
         </li>
         <li class="pub" id="dual-os-communication" data-theme="dep" data-topic="predictable-hw" data-lead="0" data-award="0">
           <a class="pub__title" href="https://doi.org/10.1016/j.sysarc.2020.101774" rel="noopener">Building Real-Time Communication for a Hybrid Dual-OS System</a>
           <p class="pub__authors"><span class="au">Pan&nbsp;Dong</span>, <span class="au me">Zhe&nbsp;Jiang</span>, <span class="au">Alan&nbsp;Burns</span>, <span class="au">Yan&nbsp;Ding</span>, and <span class="au">Jun&nbsp;Ma</span></p>
-          <p class="pub__meta"><span class="pub__venue"><em>Journal of Systems Architecture</em></span> <span class="chip">JSA</span> <span class="pub__year">2020</span> <a class="theme-chip theme-chip--dep" href="./research.html#dependable">Dependable architecture</a></p>
+          <p class="pub__meta"><span class="pub__venue"><em>Journal of Systems Architecture</em></span> <span class="chip">JSA</span> <span class="pub__year">2020</span> <a class="pub__src" href="https://doi.org/10.1016/j.sysarc.2020.101774" rel="noopener" tabindex="-1" aria-hidden="true">DOI</a> <a class="theme-chip theme-chip--dep" href="./research.html#dependable">Dependable architecture</a></p>
         </li>
       </ol>
     </section>
@@ -576,17 +581,17 @@
         <li class="pub" id="mcs-iov" data-theme="dep" data-topic="predictable-hw" data-lead="1" data-award="0">
           <a class="pub__title" href="https://doi.org/10.1109/RTSS46320.2019.00037" rel="noopener">MCS-IOV: Real-Time I/O Virtualisation for Mixed-Criticality Systems</a>
           <p class="pub__authors"><span class="au me">Zhe&nbsp;Jiang</span>, <span class="au">Neil&nbsp;Audsley</span>, <span class="au">Pan&nbsp;Dong</span>, <span class="au">Nan&nbsp;Guan</span>, <span class="au">Xiaotian&nbsp;Dai</span>, and <span class="au">Lifeng&nbsp;Wei</span></p>
-          <p class="pub__meta"><span class="pub__venue"><em>Real-Time Systems Symposium</em></span> <span class="chip">RTSS</span> <span class="pub__year">2019</span> <a class="theme-chip theme-chip--dep" href="./research.html#dependable">Dependable architecture</a></p>
+          <p class="pub__meta"><span class="pub__venue"><em>Real-Time Systems Symposium</em></span> <span class="chip">RTSS</span> <span class="pub__year">2019</span> <a class="pub__src" href="https://doi.org/10.1109/RTSS46320.2019.00037" rel="noopener" tabindex="-1" aria-hidden="true">DOI</a> <a class="theme-chip theme-chip--dep" href="./research.html#dependable">Dependable architecture</a></p>
         </li>
         <li class="pub" id="blueio" data-theme="dep" data-topic="predictable-hw" data-lead="1" data-award="0">
           <a class="pub__title" href="https://doi.org/10.1145/3309765" rel="noopener">BlueIO: A Scalable Real-Time Hardware I/O Virtualisation System for Many-core Embedded Systems</a>
           <p class="pub__authors"><span class="au me">Zhe&nbsp;Jiang</span>, <span class="au">Neil&nbsp;Audsley</span>, and <span class="au">Pan&nbsp;Dong</span></p>
-          <p class="pub__meta"><span class="pub__venue"><em>ACM Transactions on Embedded Computing Systems</em></span> <span class="chip">TECS</span> <span class="pub__year">2019</span> <a class="theme-chip theme-chip--dep" href="./research.html#dependable">Dependable architecture</a></p>
+          <p class="pub__meta"><span class="pub__venue"><em>ACM Transactions on Embedded Computing Systems</em></span> <span class="chip">TECS</span> <span class="pub__year">2019</span> <a class="pub__src" href="https://doi.org/10.1145/3309765" rel="noopener" tabindex="-1" aria-hidden="true">DOI</a> <a class="theme-chip theme-chip--dep" href="./research.html#dependable">Dependable architecture</a></p>
         </li>
         <li class="pub" id="mcs-in-industry" data-theme="dep" data-topic="predictable-hw" data-lead="1" data-award="0">
           <a class="pub__title" href="https://eprints.whiterose.ac.uk/id/eprint/159300/1/RTSS_2019_WMC_.pdf" rel="noopener">How to Build a Mixed-Criticality System in Industry &mdash; from the Perspective of System Architecture</a>
           <p class="pub__authors"><span class="au me">Zhe&nbsp;Jiang</span></p>
-          <p class="pub__meta"><span class="pub__venue"><em>Workshop on Mixed-Criticality Systems</em></span> <span class="chip">WMC</span> <span class="pub__year">2019</span> <a class="theme-chip theme-chip--dep" href="./research.html#dependable">Dependable architecture</a></p>
+          <p class="pub__meta"><span class="pub__venue"><em>Workshop on Mixed-Criticality Systems</em></span> <span class="chip">WMC</span> <span class="pub__year">2019</span> <a class="pub__src" href="https://eprints.whiterose.ac.uk/id/eprint/159300/1/RTSS_2019_WMC_.pdf" rel="noopener" tabindex="-1" aria-hidden="true">PDF</a> <a class="theme-chip theme-chip--dep" href="./research.html#dependable">Dependable architecture</a></p>
         </li>
       </ol>
     </section>
@@ -596,12 +601,12 @@
         <li class="pub" id="bluevisor" data-theme="dep" data-topic="predictable-hw" data-lead="1" data-award="0">
           <a class="pub__title" href="https://doi.org/10.1109/RTAS.2018.00013" rel="noopener">BlueVisor: A Scalable Real-Time Hardware Hypervisor for Many-core Embedded Systems</a>
           <p class="pub__authors"><span class="au me">Zhe&nbsp;Jiang</span>, <span class="au">Neil&nbsp;Audsley</span>, and <span class="au">Pan&nbsp;Dong</span></p>
-          <p class="pub__meta"><span class="pub__venue"><em>Real-Time and Embedded Technology and Applications Symposium</em></span> <span class="chip">RTAS</span> <span class="pub__year">2018</span> <a class="theme-chip theme-chip--dep" href="./research.html#dependable">Dependable architecture</a></p>
+          <p class="pub__meta"><span class="pub__venue"><em>Real-Time and Embedded Technology and Applications Symposium</em></span> <span class="chip">RTAS</span> <span class="pub__year">2018</span> <a class="pub__src" href="https://doi.org/10.1109/RTAS.2018.00013" rel="noopener" tabindex="-1" aria-hidden="true">DOI</a> <a class="theme-chip theme-chip--dep" href="./research.html#dependable">Dependable architecture</a></p>
         </li>
         <li class="pub" id="tzdks" data-theme="dep" data-topic="predictable-hw" data-lead="0" data-award="0">
           <a class="pub__title" href="https://ieeexplore.ieee.org/abstract/document/8607234" rel="noopener">TZDKS: A New TrustZone-Based Dual-Criticality System with Balanced Performance</a>
           <p class="pub__authors"><span class="au">Pan&nbsp;Dong</span>, <span class="au">Alan&nbsp;Burns</span>, <span class="au me">Zhe&nbsp;Jiang</span>, and <span class="au">Xiangke&nbsp;Liao</span></p>
-          <p class="pub__meta"><span class="pub__venue"><em>International Conference on Embedded and Real-Time Computing Systems and Applications</em></span> <span class="chip">RTCSA</span> <span class="pub__year">2018</span> <a class="theme-chip theme-chip--dep" href="./research.html#dependable">Dependable architecture</a></p>
+          <p class="pub__meta"><span class="pub__venue"><em>International Conference on Embedded and Real-Time Computing Systems and Applications</em></span> <span class="chip">RTCSA</span> <span class="pub__year">2018</span> <a class="pub__src" href="https://ieeexplore.ieee.org/abstract/document/8607234" rel="noopener" tabindex="-1" aria-hidden="true">IEEE Xplore</a> <a class="theme-chip theme-chip--dep" href="./research.html#dependable">Dependable architecture</a></p>
         </li>
       </ol>
     </section>
@@ -611,19 +616,23 @@
         <li class="pub" id="vcdc" data-theme="dep" data-topic="predictable-hw" data-lead="1" data-award="0">
           <a class="pub__title" href="https://doi.org/10.4230/LIPIcs.ECRTS.2017.5" rel="noopener">VCDC: The Virtualised Complicated Device Control</a>
           <p class="pub__authors"><span class="au me">Zhe&nbsp;Jiang</span> and <span class="au">Neil&nbsp;Audsley</span></p>
-          <p class="pub__meta"><span class="pub__venue"><em>Euromicro Conference on Real-Time Systems</em></span> <span class="chip">ECRTS</span> <span class="pub__year">2017</span> <a class="theme-chip theme-chip--dep" href="./research.html#dependable">Dependable architecture</a></p>
+          <p class="pub__meta"><span class="pub__venue"><em>Euromicro Conference on Real-Time Systems</em></span> <span class="chip">ECRTS</span> <span class="pub__year">2017</span> <a class="pub__src" href="https://doi.org/10.4230/LIPIcs.ECRTS.2017.5" rel="noopener" tabindex="-1" aria-hidden="true">DOI</a> <a class="theme-chip theme-chip--dep" href="./research.html#dependable">Dependable architecture</a></p>
         </li>
         <li class="pub" id="gpiocp" data-theme="dep" data-topic="predictable-hw" data-lead="1" data-award="0">
           <a class="pub__title" href="https://doi.org/10.23919/DATE.2017.7927099" rel="noopener">GPIOCP: Timing-Accurate General-Purpose I/O Controller for Many-core Real-Time Systems</a>
           <p class="pub__authors"><span class="au me">Zhe&nbsp;Jiang</span> and <span class="au">Neil&nbsp;Audsley</span></p>
-          <p class="pub__meta"><span class="pub__venue"><em>Design, Automation and Test in Europe</em></span> <span class="chip">DATE</span> <span class="pub__year">2017</span> <a class="theme-chip theme-chip--dep" href="./research.html#dependable">Dependable architecture</a></p>
+          <p class="pub__meta"><span class="pub__venue"><em>Design, Automation and Test in Europe</em></span> <span class="chip">DATE</span> <span class="pub__year">2017</span> <a class="pub__src" href="https://doi.org/10.23919/DATE.2017.7927099" rel="noopener" tabindex="-1" aria-hidden="true">DOI</a> <a class="theme-chip theme-chip--dep" href="./research.html#dependable">Dependable architecture</a></p>
         </li>
       </ol>
     </section>
     </div>
     <div id="topic-view" hidden></div>
+    <div class="pub-empty" id="pub-empty" hidden>
+      <p>No papers match these filters.</p>
+      <button type="button" class="btn" id="pf-clear">Clear filters</button>
+    </div>
 
-    <script type="application/json" id="topic-data">{"themes": [{"id": "dep", "name": "Dependable architecture", "anchor": "dependable"}, {"id": "eff", "name": "Efficient architecture", "anchor": "efficient"}, {"id": "eda", "name": "Design automation", "anchor": "design-automation"}, {"id": "oth", "name": "Other collaborations", "anchor": null}], "topics": [{"id": "error-detection", "theme": "dep", "title": "Parallel error detection"}, {"id": "security-analysis", "theme": "dep", "title": "Run-time security analysis"}, {"id": "reliable-npu", "theme": "dep", "title": "Reliable AI accelerators"}, {"id": "predictable-hw", "theme": "dep", "title": "Time-predictable hardware and virtualisation"}, {"id": "rt-analysis", "theme": "dep", "title": "Real-time scheduling and analysis"}, {"id": "memory", "theme": "eff", "title": "Runahead, prefetching and memory systems"}, {"id": "numerics", "theme": "eff", "title": "Number formats and efficient LLM inference"}, {"id": "accelerators", "theme": "eff", "title": "Accelerator and reconfigurable architecture"}, {"id": "llm-verification", "theme": "eda", "title": "LLM-aided verification"}, {"id": "llm-debug", "theme": "eda", "title": "LLM-aided debugging and repair"}, {"id": "llm-generation", "theme": "eda", "title": "LLM-aided generation and synthesis"}, {"id": "verification-acceleration", "theme": "eda", "title": "Accelerated simulation, fuzzing and FPGA debugging"}, {"id": "safe-software", "theme": "eda", "title": "Safe systems software"}, {"id": "assurance-automation", "theme": "eda", "title": "Safety assurance and analysis automation"}, {"id": "other", "theme": "oth", "title": "Applications and interdisciplinary work"}]}</script>
+    <script type="application/json" id="topic-data">{"themes": [{"id": "dep", "name": "Dependable architecture", "anchor": "dependable"}, {"id": "eff", "name": "Efficient architecture", "anchor": "efficient"}, {"id": "eda", "name": "Design automation", "anchor": "design-automation"}, {"id": "oth", "name": "Other collaborations", "anchor": null}], "topics": [{"id": "error-detection", "theme": "dep", "title": "Parallel error detection and security analysis"}, {"id": "reliable-npu", "theme": "dep", "title": "Reliable AI accelerators"}, {"id": "predictable-hw", "theme": "dep", "title": "Time-predictable hardware and virtualisation"}, {"id": "rt-analysis", "theme": "dep", "title": "Real-time scheduling and analysis"}, {"id": "memory", "theme": "eff", "title": "Runahead, prefetching and memory systems"}, {"id": "numerics", "theme": "eff", "title": "Number formats and efficient LLM inference"}, {"id": "accelerators", "theme": "eff", "title": "Accelerator and reconfigurable architecture"}, {"id": "llm-verification", "theme": "eda", "title": "LLM-aided verification"}, {"id": "llm-debug", "theme": "eda", "title": "LLM-aided debugging and repair"}, {"id": "llm-generation", "theme": "eda", "title": "LLM-aided generation and synthesis"}, {"id": "verification-acceleration", "theme": "eda", "title": "Accelerated simulation, fuzzing and FPGA debugging"}, {"id": "safe-software", "theme": "eda", "title": "Safe systems software"}, {"id": "assurance-automation", "theme": "eda", "title": "Safety assurance and analysis automation"}, {"id": "other", "theme": "oth", "title": "Applications and interdisciplinary work"}]}</script>
 
   </main>
 
@@ -658,15 +667,35 @@
     var topicView = document.getElementById('topic-view');
     var yearNav = document.getElementById('year-nav');
     var topicNav = document.getElementById('topic-nav');
+    var topicFold = topicNav.querySelector('details');
+    var empty = document.getElementById('pub-empty');
+    var clearBtn = document.getElementById('pf-clear');
     var years = Array.prototype.slice.call(yearView.querySelectorAll('.year-block'));
     var lead = document.getElementById('pf-lead');
     var award = document.getElementById('pf-award');
     var status = document.getElementById('pf-status');
-    var themeBtns = box.querySelectorAll('[data-filter-theme]');
-    var viewBtns = box.querySelectorAll('[data-view]');
+    var themeBtns = Array.prototype.slice.call(box.querySelectorAll('[data-filter-theme]'));
+    var viewBtns = Array.prototype.slice.call(box.querySelectorAll('[data-view]'));
+    var root = document.documentElement;
     var names = {all: 'all themes'};
     meta.themes.forEach(function (t) { names[t.id] = t.name; });
     var has = function (o, k) { return Object.prototype.hasOwnProperty.call(o, k); };
+
+    function hiddenText(text) {
+      var s = document.createElement('span');
+      s.className = 'visually-hidden';
+      s.textContent = text;
+      return s;
+    }
+    // Counts are announced as "Dependable, 33", not "Dependable 33".
+    function countOf(el) {
+      var before = el.previousSibling;
+      if (before && before.nodeType === 3) before.nodeValue = before.nodeValue.replace(/\s+$/, '');
+      el.parentNode.insertBefore(hiddenText(', '), el);
+      return el;
+    }
+    themeBtns.forEach(function (b) { b._n = countOf(b.querySelector('span')); });
+    var awardN = countOf(award.parentNode.querySelector('.pf-toggle__n'));
 
     // Remember each paper's place in the year view.
     pubs.forEach(function (p) { p._home = p.parentNode; });
@@ -699,14 +728,14 @@
         var h3 = document.createElement('h3');
         h3.className = 'topic-block__title';
         h3.textContent = tp.title;
-        // The count follows the title on the same line; screen readers hear "3 papers".
+        // The count follows the title on the same line; screen readers hear ", 3 papers".
         var n = document.createElement('span');
         n.className = 'topic-block__count';
         var num = document.createTextNode('');
-        var unit = document.createElement('span');
-        unit.className = 'visually-hidden';
+        var unit = hiddenText('');
         n.appendChild(num);
         n.appendChild(unit);
+        h3.appendChild(hiddenText(','));
         h3.appendChild(document.createTextNode('\u00a0'));
         h3.appendChild(n);
         var ol = document.createElement('ol');
@@ -742,18 +771,24 @@
 
     function arrange() {
       if (view === 'topic') {
-        pubs.forEach(function (p) {
-          var list = topicLists[p.dataset.topic] || topicLists.other;
-          list.appendChild(p);
-        });
+        pubs.forEach(function (p) { (topicLists[p.dataset.topic] || topicLists.other).appendChild(p); });
       } else {
         pubs.forEach(function (p) { p._home.appendChild(p); });
       }
       yearView.hidden = view !== 'year';
-      yearNav.hidden = view !== 'year';
       topicView.hidden = view !== 'topic';
-      topicNav.hidden = view !== 'topic';
       viewBtns.forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.view === view ? 'true' : 'false'); });
+    }
+
+    function matches(p, th, withAward) {
+      return (th === 'all' || p.dataset.theme === th) &&
+             (!lead.checked || p.dataset.lead === '1') &&
+             (!withAward || p.dataset.award === '1');
+    }
+    function count(th, withAward) {
+      var n = 0;
+      pubs.forEach(function (p) { if (matches(p, th, withAward)) n++; });
+      return n;
     }
 
     function markGroups(groups, countLabel) {
@@ -768,17 +803,38 @@
       });
     }
 
-    function apply(push) {
+    function stateURL() {
+      var q = new URLSearchParams();
+      if (view === 'year') q.set('view', 'year');
+      if (theme !== 'all') q.set('theme', theme);
+      if (lead.checked) q.set('lead', '1');
+      if (award.checked) q.set('award', '1');
+      var s = q.toString();
+      var hash = window.location.hash;
+      var target = hash ? document.getElementById(hash.slice(1)) : null;
+      if (!target || target.closest('[hidden]')) hash = '';
+      return window.location.pathname + (s ? '?' + s : '') + hash;
+    }
+
+    // mode: false leaves the URL alone, 'replace' rewrites it, and 'push' adds a
+    // history entry, so that Back undoes a change of view or theme.
+    function apply(mode) {
       var shown = 0;
-      themeBtns.forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.filterTheme === theme ? 'true' : 'false'); });
+      // Each count says how many papers that choice would show, given the other filters.
+      themeBtns.forEach(function (b) {
+        b.setAttribute('aria-pressed', b.dataset.filterTheme === theme ? 'true' : 'false');
+        b._n.textContent = count(b.dataset.filterTheme, award.checked);
+      });
+      awardN.textContent = count(theme, true);
       pubs.forEach(function (p) {
-        var ok = (theme === 'all' || p.dataset.theme === theme) &&
-                 (!lead.checked || p.dataset.lead === '1') &&
-                 (!award.checked || p.dataset.award === '1');
+        var ok = matches(p, theme, award.checked);
         p.hidden = !ok;
         p.classList.remove('is-last');
         if (ok) shown++;
       });
+      empty.hidden = shown !== 0;
+      yearNav.hidden = view !== 'year' || shown === 0;
+      topicNav.hidden = view !== 'topic' || shown === 0;
       if (view === 'year') {
         markGroups(years, false);
         years.forEach(function (y) {
@@ -798,45 +854,100 @@
       }
       var extra = [];
       if (lead.checked) extra.push('first or last author');
-      if (award.checked) extra.push('with paper awards');
+      if (award.checked) extra.push('with awards or nominations');
       status.textContent = 'Showing ' + shown + ' of ' + pubs.length + ' papers' +
         (theme === 'all' ? '' : ' in ' + names[theme]) + (extra.length ? ', ' + extra.join(', ') : '') +
         (view === 'topic' ? ', by topic.' : ', by year.');
-      if (push) {
-        var q = new URLSearchParams();
-        if (view === 'year') q.set('view', 'year');
-        if (theme !== 'all') q.set('theme', theme);
-        if (lead.checked) q.set('lead', '1');
-        if (award.checked) q.set('award', '1');
-        var s = q.toString();
-        var hash = window.location.hash;
-        var target = hash ? document.getElementById(hash.slice(1)) : null;
-        if (!target || target.closest('[hidden]')) hash = '';
-        history.replaceState(null, '', window.location.pathname + (s ? '?' + s : '') + hash);
+      if (mode) {
+        var url = stateURL();
+        if (url !== window.location.pathname + window.location.search + window.location.hash) {
+          history[mode === 'push' ? 'pushState' : 'replaceState'](null, '', url);
+        }
+      }
+    }
+
+    function jump(dy) {
+      if (Math.abs(dy) < 1) return;
+      var b = root.style.scrollBehavior;
+      root.style.scrollBehavior = 'auto';
+      window.scrollBy(0, dy);
+      root.style.scrollBehavior = b;
+    }
+    // The lower edge of what stays put at the top of the window: the masthead,
+    // and the filter bar where it is sticky.
+    function barBottom() {
+      if (window.getComputedStyle(box).position === 'sticky') return box.getBoundingClientRect().bottom;
+      var mast = document.querySelector('.masthead');
+      return mast && window.getComputedStyle(mast).position === 'sticky' ? mast.getBoundingClientRect().bottom : 0;
+    }
+    // The first paper at the top of the window, once the reader is inside the list.
+    function firstInView() {
+      var edge = barBottom();
+      var list = view === 'year' ? yearView : topicView;
+      if (list.getBoundingClientRect().top >= edge) return null;
+      var shownPubs = list.querySelectorAll('.pub:not([hidden])');
+      for (var i = 0; i < shownPubs.length; i++) {
+        var r = shownPubs[i].getBoundingClientRect();
+        if (r.bottom > edge) return {el: shownPubs[i], top: r.top};
+      }
+      return null;
+    }
+    // A change of filter or view keeps the reader's place: the paper at the top
+    // of the window stays where it was if it is still shown; otherwise the list
+    // starts again just below the filter bar.
+    function change(update) {
+      var mark = firstInView();
+      update();
+      if (!mark) return;
+      if (!mark.el.closest('[hidden]')) {
+        jump(mark.el.getBoundingClientRect().top - mark.top);
+      } else {
+        var start = !empty.hidden ? empty : (view === 'year' ? yearNav : topicNav);
+        jump(start.getBoundingClientRect().top - barBottom() - 16);
       }
     }
 
     themeBtns.forEach(function (b) {
-      b.addEventListener('click', function () { theme = b.dataset.filterTheme; apply(true); });
+      b.addEventListener('click', function () {
+        change(function () { theme = b.dataset.filterTheme; apply('push'); });
+      });
     });
     viewBtns.forEach(function (b) {
-      b.addEventListener('click', function () { view = b.dataset.view; arrange(); apply(true); });
+      b.addEventListener('click', function () {
+        change(function () { view = b.dataset.view; arrange(); apply('push'); });
+      });
     });
-    lead.addEventListener('change', function () { apply(true); });
-    award.addEventListener('change', function () { apply(true); });
+    lead.addEventListener('change', function () { change(function () { apply('replace'); }); });
+    award.addEventListener('change', function () { change(function () { apply('replace'); }); });
+    clearBtn.addEventListener('click', function () {
+      change(function () { theme = 'all'; lead.checked = false; award.checked = false; apply('replace'); });
+      // The button has gone; keep the focus in the filter bar.
+      themeBtns[0].focus({preventScroll: true});
+    });
+
+    // On wide screens the topic index is always open; on phones it starts folded.
+    if (topicFold && window.matchMedia) {
+      var wide = window.matchMedia('(min-width: 601px)');
+      var unfold = function () { if (wide.matches) topicFold.open = true; };
+      unfold();
+      if (wide.addEventListener) wide.addEventListener('change', unfold);
+    }
 
     // Sticky year labels and in-page anchors sit below the filter bar, whose
     // height depends on how its controls wrap; it scrolls away on small screens.
     function syncFilterHeight() {
       var sticky = window.getComputedStyle(box).position === 'sticky';
-      document.documentElement.style.setProperty('--filter-h', sticky ? box.offsetHeight + 'px' : '0px');
+      root.style.setProperty('--filter-h', sticky ? box.offsetHeight + 'px' : '0px');
     }
     window.addEventListener('resize', syncFilterHeight);
     if ('ResizeObserver' in window) new ResizeObserver(syncFilterHeight).observe(box);
 
     // A link to a paper, topic, theme or year always reveals and scrolls to
     // it: a year implies the year view, and filters that hide it are cleared.
-    // On arrival the jump is immediate; within the page it follows the smooth scrolling.
+    // On arrival the jump is immediate; within the page it follows the smooth
+    // scrolling. On reload or Back the browser restores the reader's place.
+    var arrival = '';
+    try { arrival = performance.getEntriesByType('navigation')[0].type; } catch (e) {}
     function reveal(onLoad) {
       var id = window.location.hash.slice(1);
       var target = id ? document.getElementById(id) : null;
@@ -846,12 +957,13 @@
       if (switched) { view = want; arrange(); apply(false); }
       var concealed = !!target.closest('[hidden]');
       if (concealed) { theme = 'all'; lead.checked = false; award.checked = false; }
-      if (switched || concealed) apply(true);
+      if (switched || concealed) apply('replace');
+      if (onLoad === true && (arrival === 'reload' || arrival === 'back_forward')) return;
       requestAnimationFrame(function () {
-        var root = document.documentElement;
+        var b = root.style.scrollBehavior;
         if (onLoad === true) root.style.scrollBehavior = 'auto';
         target.scrollIntoView();
-        root.style.scrollBehavior = '';
+        root.style.scrollBehavior = b;
       });
     }
     window.addEventListener('hashchange', reveal);
@@ -867,7 +979,7 @@
     apply(false);
     syncFilterHeight();
     reveal(true);
-    if (view !== requested) apply(true);
+    if (view !== requested) apply('replace');
   })();
   </script>
 

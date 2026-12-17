@@ -62,8 +62,8 @@
         <p>
           For four decades, computers became faster largely because transistors did. Today performance
           comes from parallelism and specialisation (wider out-of-order cores, many-core SoCs and AI
-          accelerators), increasingly designed with the help of AI. The cost of trusting these machines
-          grows with them. Hyperscalers report <a href="https://doi.org/10.1145/3458336.3465297" rel="noopener">a
+          accelerators), and these machines are increasingly designed with the help of AI. The cost of
+          trusting them grows with them. Hyperscalers report <a href="https://doi.org/10.1145/3458336.3465297" rel="noopener">a
           few cores in every several thousand machines</a> that silently corrupt data; the highest
           automotive safety levels are still met largely by dual-core lockstep; and in the
           <a href="https://blogs.sw.siemens.com/verificationhorizons/2026/09/08/the-2026-functional-verification-study/" rel="noopener">2026
@@ -74,8 +74,8 @@
           Today checking costs at least as much as computing: a second core at run time, and the largest
           share of effort before tape-out. My research aims to invert this. <strong>Checking should be
           cheaper than computing, and should scale in the same way, through parallelism.</strong> Much of
-          our architecture work is built as industry builds: in RTL, in open-source SoCs running
-          full-system software and, for privileged error detection, in 28&nbsp;nm silicon. Three
+          our architecture work is built the way industry builds hardware: in RTL, in open-source SoCs
+          running full-system software and, for privileged error detection, in 28&nbsp;nm silicon. Three
           principles guide it, at run time and before tape-out.
         </p>
       </div>
@@ -87,7 +87,7 @@
         <li class="principle">
           <p class="principle__num">01</p>
           <h3 class="principle__title">Decouple</h3>
-          <p class="principle__text">Checking and pre-execution run beside a computation, not inside it. Checkers trail the main pipeline, consuming what it has committed; runahead leads it, in the stall shadow or on a small decoupled sub-thread, fetching what it will need. Both keep the extra work off the critical path.</p>
+          <p class="principle__text">Checking and pre-execution run beside a computation, not inside it. Checker cores trail the main core, consuming what it has committed; runahead leads it, in the stall shadow or on a small decoupled sub-thread, fetching what it will need. Both keep the extra work off the critical path.</p>
         </li>
         <li class="principle">
           <p class="principle__num">02</p>
@@ -133,17 +133,16 @@
     <section class="connect" aria-labelledby="connect-title">
       <h2 class="subhead subhead--flush" id="connect-title">How the themes connect</h2>
       <p>
-        Small, simple engines recur: in-order checker cores, small programmable security-analysis engines,
-        and the scalar cores, NPUs and CGRAs that runahead makes fast without out-of-order complexity.
-        Architectural state is the common interface: a checkpoint plus logged memory values lets a wide core
-        be checked at run time and a failing FPGA prototype be replayed in simulation. The open questions
-        meet too: narrow number formats change how hardware errors must be detected, and a machine that
-        exposes its state cheaply is cheaper to verify.
+        Small engines work on both sides of a computation: checker cores and analysis engines trail it;
+        runahead leads it. The block floating-point datapaths that make LLM inference cheap also change how
+        hardware errors must be detected, so we design the two together. And a machine that exposes its
+        architectural state cheaply is cheaper both to check in the field and to verify before tape-out.
       </p>
     </section>
 
     <section class="arc-wrap" aria-labelledby="arc-title">
       <h2 class="subhead subhead--flush" id="arc-title">The arc of the work</h2>
+      <p class="arc__lead">The thread is assurance: of timing first, then of execution, and now of execution and design at scale.</p>
       <ol class="arc">
         <li class="arc__step">
           <p class="arc__when">2014&ndash;2020</p>
@@ -158,7 +157,7 @@
         <li class="arc__step">
           <p class="arc__when">2024&ndash;present</p>
           <p class="arc__where">Southeast University</p>
-          <p class="arc__what">Dependable and efficient AI accelerators; AI-assisted design and verification</p>
+          <p class="arc__what">Self-checking CPUs, dependable and efficient AI accelerators; AI-assisted design and verification</p>
         </li>
       </ol>
     </section>
@@ -180,9 +179,9 @@
         </header>
         <div class="theme-section__body">
           <div class="pi">
-            <div class="pi__item"><h3 class="pi__label">The problem</h3><p>The highest automotive safety levels are still met largely by dual-core lockstep, in which a second identical core executes every instruction in step. It doubles area and power, binds cores into fixed pairs, and is blind to software-level violations such as memory-safety attacks, which both copies execute identically.</p></div>
+            <div class="pi__item"><h3 class="pi__label">The problem</h3><p>Dual-core lockstep, still the standard route to the highest automotive safety levels, runs a second identical core in step with the first. It doubles area and power, binds cores into fixed pairs, and is blind to software-level violations such as memory-safety attacks, which both copies execute identically.</p></div>
             <div class="pi__item"><h3 class="pi__label">The insight</h3><p>Checking a computation is cheaper than producing it. Given a segment's starting registers and logged load values, a simple in-order core can replay it without speculation; several such cores, each on its own segment, keep pace with one wide core.</p></div>
-            <div class="pi__item pi__item--new"><h3 class="pi__label">What is new</h3><p>That a simple checker can verify a complex core has been known since the late 1990s. What has kept the idea out of products is everything around the core: logging at commit without slowing a wide pipeline, privileged code, traps and page faults, operating-system scheduling, and accelerators that are not processors. That is where our work sits.</p></div>
+            <div class="pi__item pi__item--new"><h3 class="pi__label">What is new</h3><p>That a simple core can check a complex one has been known since the late 1990s, and that several small cores, each replaying its own segment, can keep pace with a wide one was shown by Sam Ainsworth and Timothy Jones at Cambridge. What has kept both ideas out of products is everything around the core: logging at commit without slowing a wide pipeline, privileged code, traps and page faults, operating-system scheduling, and accelerators that are not processors. That is where our work sits.</p></div>
           </div>
           <h3 class="subhead">How we pursue it</h3>
           <ol class="mechs">
@@ -215,13 +214,12 @@
         <p class="theme-section__foundations"><span>Foundations.</span> This theme grows out of a decade of work on time-predictable many-core systems: hardware hypervisors and I/O virtualisation (<a href="./publications.html#bluevisor">BlueVisor</a>, <a href="./publications.html#blueio">BlueIO</a>), real-time interconnect and memory (<a href="./publications.html#axi-icrt">AXI-ICRT</a>, <a href="./publications.html#bluescale">BlueScale</a>) and resilient mixed-criticality architectures (<a href="./publications.html#hiart-mcs">HIART-MCS</a>), together with the scheduling theory that makes such systems analysable.</p>
           <div class="open-q">
             <p class="open-q__label">Open question</p>
-            <p class="open-q__text">How should checking capacity be provisioned across cores, accelerators and chiplets, so that a system can trade it against performance at run time, as it already trades power?</p>
+            <p class="open-q__text">What replaces segment replay on accelerators and chiplets, whose execution is not a single instruction stream that can be logged and re-executed?</p>
           </div>
           <div class="theme-section__foot">
             <h3 class="subhead">Papers by topic</h3>
             <ul class="topic-links">
-            <li><a href="./publications.html#topic-error-detection">Parallel error detection <span>3</span></a></li>
-            <li><a href="./publications.html#topic-security-analysis">Run-time security analysis <span>1</span></a></li>
+            <li><a href="./publications.html#topic-error-detection">Parallel error detection and security analysis <span>4</span></a></li>
             <li><a href="./publications.html#topic-reliable-npu">Reliable AI accelerators <span>2</span></a></li>
             <li><a href="./publications.html#topic-predictable-hw">Time-predictable hardware and virtualisation <span>24</span></a></li>
             <li><a href="./publications.html#topic-rt-analysis">Real-time scheduling and analysis <span>8</span></a></li>
@@ -241,8 +239,8 @@
         <div class="theme-section__body">
           <div class="pi">
             <div class="pi__item"><h3 class="pi__label">The problem</h3><p>Sparse, irregular and LLM workloads are bound by memory rather than arithmetic. Out-of-order cores hide some of the latency at a high cost in area and power, while the scalar in-order cores, NPUs and CGRAs common in embedded and edge systems simply stall. Narrow number formats save bandwidth and energy, but they lose accuracy and change how hardware errors must be detected.</p></div>
-            <div class="pi__item"><h3 class="pi__label">The insight</h3><p>Latency tolerance need not come from out-of-order complexity. A computation already encodes the addresses it will need next; pre-executing it, in the stall shadow or on a small decoupled sub-thread, turns a simple core, an NPU or a CGRA into its own prefetcher, and keeps the engine simple enough to check and verify. Precision, likewise, is cheapest when a number format and its datapath are designed together.</p></div>
-            <div class="pi__item pi__item--new"><h3 class="pi__label">What is new</h3><p>Runahead had been limited to superscalar cores, and block floating-point mainly to linear layers. We bring runahead to scalar in-order cores, NPUs and CGRAs, carry block floating-point into nonlinear operators, and design number formats together with the checks that keep them reliable.</p></div>
+            <div class="pi__item"><h3 class="pi__label">The insight</h3><p>Latency tolerance need not come from out-of-order complexity. A computation already encodes the addresses it will need next; pre-executing it, in the stall shadow or on a small decoupled sub-thread, turns a simple core, an NPU or a CGRA into its own prefetcher. Precision, likewise, is cheapest when a number format and its datapath are designed together.</p></div>
+            <div class="pi__item pi__item--new"><h3 class="pi__label">What is new</h3><p>Runahead has been developed mainly for out-of-order cores, and block floating-point largely for linear layers. We bring runahead to engines without out-of-order machinery (scalar in-order cores, NPUs and CGRAs), carry block floating-point into nonlinear operators, and design number formats together with the checks that keep them reliable.</p></div>
           </div>
           <h3 class="subhead">How we pursue it</h3>
           <ol class="mechs">
@@ -294,7 +292,7 @@
           <div class="pi">
             <div class="pi__item"><h3 class="pi__label">The problem</h3><p>Verification already takes the largest share of chip-development effort, and AI-generated RTL will add hardware to be checked faster than the capacity to check it.</p></div>
             <div class="pi__item"><h3 class="pi__label">The insight</h3><p>Generation is cheap; evidence is scarce. Agents should be organised around the tools that produce evidence (simulators, coverage, assertions and golden models), and those tools must themselves become faster and more parallel.</p></div>
-            <div class="pi__item pi__item--new"><h3 class="pi__label">What is new</h3><p>Most work on LLMs for hardware asks whether a model can write RTL. We ask whether it can produce the evidence that RTL is correct, namely testbenches, assertions, reference models and diagnoses, and we accelerate the simulators and fuzzers that judge it.</p></div>
+            <div class="pi__item pi__item--new"><h3 class="pi__label">What is new</h3><p>Most work on LLMs for hardware asks whether a model can write RTL. We also ask whether it can produce the evidence that RTL is correct (testbenches, assertions, reference models and diagnoses), we train generators on that evidence, and we make the simulators and fuzzers that produce it faster.</p></div>
           </div>
           <h3 class="subhead">How we pursue it</h3>
           <ol class="mechs">
@@ -340,7 +338,7 @@
 
     <section class="outlook" id="outlook" aria-labelledby="outlook-title">
       <p class="eyebrow">Looking ahead</p>
-      <h2 class="section__title" id="outlook-title">Where the work is going</h2>
+      <h2 class="section__title" id="outlook-title">Towards machines designed to be checked</h2>
       <ol class="outlook__list">
         <li>
           <h3>Self-checking systems at scale</h3>
@@ -351,12 +349,11 @@
         </li>
         <li>
           <h3>Evidence-driven agentic design</h3>
-          <p>In AI-assisted hardware design the scarce resource is evidence, not code. Flows that close the
-          loop from specification to RTL through simulation, coverage and formal feedback, at parallel scale,
-          will decide how far automation can safely go.</p>
+          <p>Flows that close the loop from specification to RTL through simulation, coverage and formal
+          feedback, at parallel scale, will decide how far automation can safely go.</p>
         </li>
         <li>
-          <h3>Machines designed to be checked</h3>
+          <h3>One interface for checking, verification and debugging</h3>
           <p>The checkpoints, commit traces and logs that let a machine be checked at run time are what
           pre-silicon verification and FPGA debugging need too. Designing them once, and feeding evidence
           from the field back into the next design, would make each generation of hardware easier to trust
