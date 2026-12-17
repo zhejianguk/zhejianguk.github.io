@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="author" content="Zhe Jiang">
+  <meta name="description" content="The research of Zhe Jiang's group: accelerating the processor life cycle with large language models, and making processors fast and dependable, with contributions to LLM-driven design automation, dependability and security, and performance and efficiency.">
+  <meta name="theme-color" content="#0b1f3a">
+  <link rel="canonical" href="https://zhejianguk.github.io/research.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Research &middot; Zhe Jiang">
+  <meta property="og:description" content="The research of Zhe Jiang's group: accelerating the processor life cycle with large language models, and making processors fast and dependable, with contributions to LLM-driven design automation, dependability and security, and performance and efficiency.">
+  <meta property="og:url" content="https://zhejianguk.github.io/research.html">
+  <meta property="og:image" content="https://zhejianguk.github.io/images/zhejiang.jpeg">
+
+  <title>Research &middot; Zhe Jiang</title>
+
+  <link rel="icon" type="image/png" href="images/dragonite.png">
+  <link rel="preconnect" href="https://gc.zgo.at" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="fonts/Inter.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="fonts/SourceSerifPro-400.woff2" crossorigin>
+  <link rel="stylesheet" type="text/css" href="stylesheet.css">
+</head>
+<body>
+
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <nav class="topnav" aria-label="Primary">
+    <div class="topnav__inner">
+      <div class="topnav__brand">
+        <img class="topnav__mascot" src="images/dragonite.png" alt="" decoding="async">
+        <a href="./index.html">Zhe&nbsp;Jiang</a>
+        <span class="topnav__alias"></span>
+      </div>
+      <div class="topnav__links">
+        <a href="./index.html">Home</a>
+        <a href="./research.html" aria-current="page">Research</a>
+        <a href="./publications.html">Publications</a>
+        <a href="./group.html">Group</a>
+        <a href="./awards.html">Awards</a>
+        <a href="./service.html">Service</a>
+        <a href="./mentors.html">Mentors</a>
+        <span class="topnav__divider" aria-hidden="true"></span>
+        <a class="topnav__ext" href="https://scholar.google.com/citations?hl=en&amp;user=V5e-7hcAAAAJ&amp;view_op=list_works&amp;sortby=pubdate" rel="noopener">Scholar</a>
+        <a class="topnav__ext" href="mailto:zhejiang.arch@gmail.com">Email</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="site" id="main">
+
+    <header class="page-header">
+      <span class="kicker">Research</span>
+      <h1>Accelerating the processor life cycle, from specification to fast, dependable silicon</h1>
+      <p>
+        A new processor takes years to go from specification to silicon, and much of that time is spent
+        not on writing the design but on showing that it is correct. Our goal is to shorten this life
+        cycle with large language models, and to make the resulting processors fast and dependable. The
+        group contributes to three fields on that path: LLM-driven design automation, dependability and
+        security, and performance and efficiency.
+      </p>
+      <p>
+        The CPU anchors all three through its architectural state, which its instruction set defines
+        exactly. Verification compares a design&rsquo;s state with that of an instruction-set simulator;
+        parallel error detection recomputes it on small checker cores; runahead checkpoints it, runs
+        ahead of a cache miss and restores it. Language models make hardware quick to write but not quick
+        to verify, so we check what our agents write by executing it, and work to make that execution
+        fast.
+      </p>
+      <p class="page-header__note">
+        Our ideas are built in RTL on open-source RISC-V cores, evaluated on FPGA-based full-system
+        platforms and extended to NPUs, CGRAs and systems-on-chip; a 28&nbsp;nm prototype has been taped
+        out. Processors have been the thread through my career, from lockstep automotive
+        microcontrollers at Renesas and Neoverse server SoCs at Arm to out-of-order cores at Cambridge.
+      </p>
+    </header>
+
+    <nav class="thrustnav" aria-label="Research fields">
+      <ol>
+        <li data-theme="eda"><a href="#design-automation"><span class="tnum" aria-hidden="true">1</span>LLM-driven design automation</a></li>
+        <li data-theme="hw"><a href="#dependability"><span class="tnum" aria-hidden="true">2</span>Dependability &amp; security</a></li>
+        <li data-theme="perf"><a href="#performance"><span class="tnum" aria-hidden="true">3</span>Performance &amp; efficiency</a></li>
+      </ol>
+    </nav>
+
+    <!-- ============== 1: LLM-driven design automation ================== -->
+    <section class="thrust" id="design-automation" data-theme="eda" aria-labelledby="design-automation-title">
+      <span class="thrust__label">1 &middot; Agents checked by execution</span>
+      <h2 id="design-automation-title">LLM-driven design automation</h2>
+      <p class="thrust__question">How can large language models accelerate the life cycle of a chip, when everything they write must still be shown to be correct?</p>
+      <p>
+        Language models now write plausible RTL, testbenches and fixes, but plausible is not correct, and
+        verification already takes much of the effort of building a chip. Our position is that a model is
+        only as useful as the check applied to what it writes. We couple language-model agents to
+        feedback from execution (simulation, coverage and assertions) where design effort is spent:
+        writing and debugging RTL, and building testbenches from modules to subsystems. We also make CPU
+        verification parallel, guided by an instruction-set simulator, so that checking can keep pace
+        with generation. Next, we aim to move upstream, to specifications, reference models and
+        design-space exploration, where work with collaborators has begun.
+      </p>
+
+      <h3>Contributions</h3>
+      <ul class="contrib">
+        <li>
+          <span class="contrib__where">Design and debugging</span>
+          <span class="contrib__head">Agents that write and repair RTL</span>
+          <span class="contrib__what">LLM-based debugging fixes 93% of syntax and 78% of functional errors in RTL, up to 48&times; faster than experienced engineers. A specialised language model solves assertion failures, and frameworks of LLM agents generate and debug RTL, including a reasoning-aware pair of agents for debugging.</span>
+          <span class="contrib__papers"><a href="./publications.html#meic">MEIC</a><span class="chip">ICCAD 2024</span> <a href="./publications.html#assertsolver">AssertSolver</a><span class="chip">DAC 2025</span> <a href="./publications.html#work-smarter">Work Smarter</a><span class="chip">ICCAD 2026</span> <a href="./publications.html#stay-on-the-right-track">Stay on the Right Track</a><span class="chip">ICCAD 2026</span></span>
+        </li>
+        <li>
+          <span class="contrib__where">Verification</span>
+          <span class="contrib__head">Testbenches from modules to subsystems</span>
+          <span class="contrib__what">Language models test and repair RTL within UVM, and generate UVM testbenches that they refine with coverage feedback, reducing set-up time by up to 38.8&times; compared with experienced engineers; the approach scales to subsystems with 95.65% average code coverage.</span>
+          <span class="contrib__papers"><a href="./publications.html#uvllm">UVLLM</a><span class="chip">DAC 2025</span> <a href="./publications.html#uvm-machine">UVM&sup2;</a><span class="chip">ICCAD 2025</span> <a href="./publications.html#uvmarvel">UVMarvel</a><span class="chip">DAC 2026</span></span>
+        </li>
+        <li>
+          <span class="contrib__where">On the CPU</span>
+          <span class="contrib__head">Faster CPU verification and debugging</span>
+          <span class="contrib__what">Many instances of the CPU under test run in parallel, guided by an instruction-set simulator; CPU fuzzers coordinate rather than work as isolated islands; and processor state is reconstructed for FPGA debugging 33&times; faster than DESSERT on an out-of-order core.</span>
+          <span class="contrib__papers"><a href="./publications.html#iss-guided-dut-parallelism">ISS-guided DUT parallelism</a><span class="chip">HPCA 2027</span> <a href="./publications.html#beyond-fuzzer-islands">Beyond Fuzzer Islands</a><span class="chip">DAC 2026</span> <a href="./publications.html#prelude">Prelude</a><span class="chip">DAC 2026</span></span>
+        </li>
+        <li>
+          <span class="contrib__where">Beyond hardware</span>
+          <span class="contrib__head">Safer system software</span>
+          <span class="contrib__what">Language models repair undefined behaviour in Rust, switching between fast and slow thinking under feedback.</span>
+          <span class="contrib__papers"><a href="./publications.html#rustbrain">RustBrain</a><span class="chip">DAC 2025</span> <a href="./publications.html#akirarust">AkiraRust</a><span class="chip">DAC 2026</span></span>
+        </li>
+        <li>
+          <span class="contrib__where">With collaborators</span>
+          <span class="contrib__head">Upstream: specifications, models and exploration</span>
+          <span class="contrib__what">Reasoning over long circuit specifications, LLM-aided reference models for verification, LLM reasoning for design-space exploration in high-level synthesis, a study of whether language models can perform software-to-RTL synthesis, and LLM agents that help write machine-checked schedulability proofs.</span>
+          <span class="contrib__papers"><a href="./publications.html#chipmind">ChipMind</a><span class="chip">AAAI 2026</span> <a href="./publications.html#chipmodeler">ChipModeler</a><span class="chip">DAC 2026</span><a class="badge badge--candidate" href="./awards.html#award-dac-2026">Best Paper Candidate</a> <a href="./publications.html#paretopilot">ParetoPilot</a><span class="chip">DAC 2026</span> <a href="./publications.html#stone">STONE</a><span class="chip">DATE 2027</span> <a href="./publications.html#prosabuddy">ProsaBuddy</a><span class="chip">RTSS 2026</span><a class="badge" href="./awards.html#award-rtss-2026">Best Paper</a></span>
+        </li>
+      </ul>
+
+      <p class="people">
+        People: <a href="./group.html#jie-zhou">Jie Zhou</a>, <a href="./group.html#ke-xu">Ke Xu</a>,
+        <a href="./group.html#yuchen-hu">Yuchen Hu</a>, <a href="./group.html#junhao-ye">Junhao Ye</a>,
+        <a href="./group.html#jialin-sun">Jialin Sun</a>, <a href="./group.html#shiyue-zhang">Shiyue Zhang</a>,
+        <a href="./group.html#junyang-lu">Junyang Lu</a>, <a href="./group.html#xinyao-jiao">Xinyao Jiao</a>,
+        <a href="./group.html#yongyuan-dai">Yongyuan Dai</a>, <a href="./group.html#shiwen-gao">Shiwen Gao</a>,
+        <a href="./group.html#hanyuan-liu">Hanyuan Liu</a>, <a href="./group.html#dingrong-pan">Dingrong Pan</a>,
+        <a href="./group.html#youshu-ji">Youshu Ji</a>, <a href="./group.html#yushu-du">Yushu Du</a>,
+        <a href="./group.html#chuanwang-xiong">Chuanwang Xiong</a> &middot;
+        <a href="./publications.html?theme=eda">All 29 papers in this field &rarr;</a>
+      </p>
+
+      <aside class="handoff" data-to="hw" aria-label="How design automation connects to dependability">
+        <span class="handoff__label">Connects to 2 &middot; <a href="#dependability">Dependability &amp; security</a></span>
+        <p>
+          <strong>One check, before and after tape-out.</strong> Co-simulation and parallel error detection
+          perform the same operation: a second executor re-runs a core&rsquo;s instructions from the same
+          architectural state and compares the results. Before tape-out it is an instruction-set
+          simulator, catching design bugs; after it, small checker cores, catching hardware errors.
+          Building <a href="./publications.html#meek">MEEK</a>&rsquo;s checkers into an RTL core running
+          Linux exposed an OS-level deadlock that earlier work, without OS-level evaluation, had missed:
+          whole processors must be verified running real software. We aim to close the loop, replaying
+          what the checkers catch in operation as tests at design time.
+        </p>
+      </aside>
+    </section>
+
+    <!-- ============== 2: Dependability and security ===================== -->
+    <section class="thrust" id="dependability" data-theme="hw" aria-labelledby="dependability-title">
+      <span class="thrust__label">2 &middot; Heterogeneous parallelism, across cores</span>
+      <h2 id="dependability-title">Dependability &amp; security</h2>
+      <p class="thrust__question">How can a fast processor detect its own errors and attacks without duplicating itself?</p>
+      <p>
+        Safety-critical processors are commonly protected by dual-core lockstep, which duplicates the core.
+        Heterogeneous parallel error detection, proposed by Ainsworth and Jones at Cambridge, in which
+        several small cores re-execute a large core&rsquo;s work in parallel, promised strong error
+        coverage at a fraction of that cost, but had largely been evaluated in simulation. Our
+        contribution has been to build it in full-system RTL that runs an operating system, to tape out a
+        reduced configuration in 28&nbsp;nm, and to widen it to security, real-time many-core systems and
+        privileged execution. The field also covers our work on dependable NPUs and on time-predictable
+        many-core SoCs. Next, we aim to make the checkers useful beyond faults: as a safety net for design
+        bugs that escape verification, in the spirit of DIVA, and as a source of tests for the next
+        design.
+      </p>
+
+      <h3>Contributions</h3>
+      <ul class="contrib">
+        <li>
+          <span class="contrib__where">On the CPU</span>
+          <span class="contrib__head">Parallel error detection, from full-system RTL to a 28&nbsp;nm tape-out</span>
+          <span class="contrib__what">A four-wide out-of-order BOOM core checked by four in-order Rocket cores, in RTL, running Linux on FPGA: errors are detected in under a microsecond on average at a 1.4% geometric-mean slowdown on SPEC CPU2006. Extended to privileged execution, parallel checking keeps the slowdown negligible on a full Linux system, and a reduced configuration has been taped out in 28&nbsp;nm.</span>
+          <span class="contrib__papers"><a href="./publications.html#meek">MEEK</a><span class="chip">DAC 2025</span> <a href="./publications.html#peek">PEEK</a><span class="chip">MICRO 2026</span></span>
+        </li>
+        <li>
+          <span class="contrib__where">On the CPU</span>
+          <span class="contrib__head">Security and real time from the same idea</span>
+          <span class="contrib__what">Commit-stage data feeds fine-grained security analyses for under 1% of SoC area, and cores can be configured at run time as main cores or checkers, with asynchronous, pre-emptive checking for many-core real-time systems.</span>
+          <span class="contrib__papers"><a href="./publications.html#fireguard">FireGuard</a><span class="chip">DAC 2025</span> <a href="./publications.html#flexstep">FlexStep</a><span class="chip">DAC 2025</span></span>
+        </li>
+        <li>
+          <span class="contrib__where">Beyond the CPU</span>
+          <span class="contrib__head">Dependable NPUs</span>
+          <span class="contrib__what">Protection is matched to how NPU datapaths fail: each stage of the inference pipeline is protected against its dominant failure mode at a 1.04&times; slowdown, and in block-floating-point NPUs the mantissa and exponent paths are protected differently, giving near-DMR reliability at a 3.55% geometric-mean performance overhead for under 2% extra hardware.</span>
+          <span class="contrib__papers"><a href="./publications.html#strix">Strix</a><span class="chip">DAC 2026</span> <a href="./publications.html#bfp-npu">Reliable BFP NPU</a><span class="chip">DAC 2026</span></span>
+        </li>
+        <li>
+          <span class="contrib__where">Systems-on-chip</span>
+          <span class="contrib__head">Time-predictable many-core SoCs</span>
+          <span class="contrib__what">Hardware hypervisors, real-time I/O, memory and interconnects, and a pre-emptible NPU, which give mixed-criticality systems timing guarantees.</span>
+          <span class="contrib__papers"><span><a href="./publications.html#hardware-hypervisor">Time-predictable hypervisor</a>, <a href="./publications.html#nprc-io">NPRC-I/O</a>, <a href="./publications.html#rota-io">ROTA-I/O</a>, <a href="./publications.html#bluescale">BlueScale</a>, <a href="./publications.html#axi-icrt">AXI-ICRT</a>, <a href="./publications.html#hopscotch">Hopscotch</a>, <a href="./publications.html#mesc">MESC</a></span><span class="chip">2022&ndash;2024</span></span>
+        </li>
+      </ul>
+
+      <p class="people">
+        People: <a href="./group.html#renshuang-jiang">Renshuang Jiang</a>, <a href="./group.html#tinglue-wang">Tinglue Wang</a>,
+        <a href="./group.html#zhenghui-guo">Zhenghui Guo</a>, <a href="./group.html#dean-you">Dean You</a>,
+        <a href="./group.html#jiaming-suo">Jiaming Suo</a> &middot;
+        <a href="./publications.html?theme=hw">All 50 papers in this field &rarr;</a>
+      </p>
+
+      <aside class="handoff" data-to="perf" aria-label="How dependability connects to performance">
+        <span class="handoff__label">Connects to 3 &middot; <a href="#performance">Performance &amp; efficiency</a></span>
+        <p>
+          <strong>One checkpoint, two uses.</strong> Checking and running ahead both start from a checkpoint
+          of the core&rsquo;s registers. MEEK checkpoints an out-of-order core so that small cores can
+          re-execute each segment of its work, behind it; <a href="./publications.html#mere">MERE</a>
+          checkpoints an in-order core so that it can run ahead of a cache miss and then resume. Both are
+          built on the open-source Rocket Chip SoC, and FlexStep already lets cores switch between
+          computing and checking at run time. The two fields also share a number format: block floating
+          point is made accurate in <a href="./publications.html#bbal">BBAL</a> and protected, path by
+          path, in the <a href="./publications.html#bfp-npu">Reliable BFP NPU</a>.
+        </p>
+      </aside>
+    </section>
+
+    <!-- ============== 3: Performance and efficiency ===================== -->
+    <section class="thrust" id="performance" data-theme="perf" aria-labelledby="performance-title">
+      <span class="thrust__label">3 &middot; Memory-level parallelism, within the core</span>
+      <h2 id="performance-title">Performance &amp; efficiency</h2>
+      <p class="thrust__question">How can embedded cores, NPUs and CGRAs tolerate memory latency without the cost of out-of-order execution?</p>
+      <p>
+        Out-of-order cores hide memory latency by keeping many instructions in flight, with hardware that
+        embedded processors, NPUs and CGRAs cannot afford in area or power. Runahead execution, first
+        proposed for in-order pipelines, is a cheaper path: when the core stalls on a cache miss, it
+        checkpoints its registers and keeps executing only to prefetch what it will need next. Our
+        contribution has been to make it practical where out-of-order execution is not: co-designed
+        across the hardware/software stack of embedded cores, as a lightweight sub-thread beside NPUs
+        and, with collaborators, in CGRAs. Next, we aim at the irregular accesses and branches of CPU
+        workloads, through prefetching and branch prediction.
+      </p>
+
+      <h3>Contributions</h3>
+      <ul class="contrib">
+        <li>
+          <span class="contrib__where">On the CPU</span>
+          <span class="contrib__head">Runahead for in-order embedded cores</span>
+          <span class="contrib__what">Co-designed across the SoC, instruction set, operating system and programming model, runahead lets an in-order RISC-V core reach 93.5% of the performance of a two-wide out-of-order core for under 5% extra area and power.</span>
+          <span class="contrib__papers"><a href="./publications.html#mere">MERE</a><span class="chip">CODES+ISSS 2025</span></span>
+        </li>
+        <li>
+          <span class="contrib__where">Beyond the CPU</span>
+          <span class="contrib__head">Runahead for NPUs and CGRAs</span>
+          <span class="contrib__what">A lightweight speculative sub-thread lets NPUs prefetch sparse accesses, giving a 4&times; average speed-up over an NPU without prefetching for under 5% extra hardware. With collaborators, a cache with CGRA-specific runahead lets CGRAs perform comparably to a scratchpad-only design with 1.27% of its storage.</span>
+          <span class="contrib__papers"><a href="./publications.html#nvr">NVR</a><span class="chip">DAC 2025</span> <a href="./publications.html#rethinking-cgra-memory">Memory-bound CGRAs</a><span class="chip">CODES+ISSS 2025</span><a class="badge" href="./awards.html#award-codes-2025">Best Paper</a></span>
+        </li>
+        <li>
+          <span class="contrib__where">Beyond the CPU</span>
+          <span class="contrib__head">Accurate low-precision datapaths</span>
+          <span class="contrib__what">Number formats co-designed with their hardware keep low-precision LLM inference accurate. A bidirectional block floating point, which less often lets a block&rsquo;s largest value set its shared exponent, gives 22% higher accuracy than an outlier-aware accelerator.</span>
+          <span class="contrib__papers"><a href="./publications.html#bbal">BBAL</a><span class="chip">DAC 2025</span> <a href="./publications.html#db-attn">DB-Attn</a><span class="chip">AAAI 2025</span> <a href="./publications.html#vq-edge-llm">Vector quantisation</a><span class="chip">ICCD 2026</span></span>
+        </li>
+      </ul>
+
+      <p class="people">
+        People: <a href="./group.html#xiaomeng-han">Xiaomeng Han</a>, <a href="./group.html#hui-wang">Hui Wang</a>,
+        <a href="./group.html#jiapeng-guan">Jiapeng Guan</a>, <a href="./group.html#zhihang-tan">Zhihang Tan</a>,
+        <a href="./group.html#xiaoxuan-wang">Xiaoxuan Wang</a>, <a href="./group.html#jie-zhang">Jie Zhang</a>,
+        <a href="./group.html#bing-guo">Bing Guo</a>, <a href="./group.html#zhenyuan-wang">Zhenyuan Wang</a>,
+        <a href="./group.html#sen-wang">Sen Wang</a> &middot;
+        <a href="./publications.html?theme=perf">All 18 papers in this field &rarr;</a>
+      </p>
+
+      <aside class="handoff" data-to="eda" aria-label="How performance connects back to design automation">
+        <span class="handoff__label">Connects to 1 &middot; <a href="#design-automation">LLM-driven design automation</a></span>
+        <p>
+          <strong>Agents propose, simulators judge.</strong> Architecture needs checks too: a mechanism is
+          worth building only if simulation shows that it pays. We aim to let language models propose
+          mechanisms such as prefetchers and runahead variants, screened by LLM-based performance models
+          (work has begun for NPUs) and ranked by cycle-level simulation, closing the loop with design
+          automation. Collaborators&rsquo; <a href="./publications.html#paretopilot">ParetoPilot</a>
+          already applies LLM reasoning to design-space exploration in high-level synthesis.
+        </p>
+      </aside>
+    </section>
+
+    <!-- ============== Looking ahead ===================================== -->
+    <section class="section" id="ahead" aria-labelledby="ahead-title">
+      <div class="section__head">
+        <h2 class="section__title" id="ahead-title">Looking ahead</h2>
+      </div>
+      <ul class="ahead">
+        <li><span class="ahead__fields"><span class="tnum" data-theme="eda" aria-hidden="true">1</span><span class="visually-hidden">Field 1: </span></span><strong>From specification to RTL.</strong> Can language-model agents take an out-of-order RISC-V core from its instruction-set specification to RTL that boots Linux and agrees with the instruction-set simulator over billions of instructions, with verification fast enough to keep pace with generation?</li>
+        <li><span class="ahead__fields"><span class="tnum" data-theme="eda" aria-hidden="true">1</span><span class="tnum" data-theme="hw" aria-hidden="true">2</span><span class="visually-hidden">Fields 1 and 2: </span></span><strong>References beyond the CPU.</strong> NPUs lack the exact executable specification that an instruction set gives a CPU. Can cross-checked, agent-written reference models give them one, to check their RTL before tape-out and their operation after it?</li>
+        <li><span class="ahead__fields"><span class="tnum" data-theme="hw" aria-hidden="true">2</span><span class="tnum" data-theme="perf" aria-hidden="true">3</span><span class="visually-hidden">Fields 2 and 3: </span></span><strong>One many-core, many roles.</strong> Can a many-core processor let any core compute, run ahead or check another as the workload and its safety requirements demand, and catch design bugs that escaped verification as well as faults?</li>
+      </ul>
+    </section>
+
+    <footer class="footer">
+      <div>
+        <p>&copy; 2026 Zhe Jiang &middot; School of Integrated Circuits, Southeast University, Nanjing</p>
+      </div>
+      <nav aria-label="Site">
+        <a href="./index.html">Home</a>
+        <a href="./research.html">Research</a>
+        <a href="./publications.html">Publications</a>
+        <a href="./group.html">Group</a>
+        <a href="./awards.html">Awards</a>
+        <a href="./service.html">Service</a>
+        <a href="./mentors.html">Mentors</a>
+        <a href="https://scholar.google.com/citations?hl=en&amp;user=V5e-7hcAAAAJ&amp;view_op=list_works&amp;sortby=pubdate" rel="noopener">Google&nbsp;Scholar</a>
+        <a href="mailto:zhejiang.arch@gmail.com">Email</a>
+      </nav>
+    </footer>
+
+  </main>
+
+  <script>
+  /* On narrow screens, scroll the navigation so the current page is visible. */
+  (function () {
+    var nav = document.querySelector('.topnav__links');
+    var cur = nav && nav.querySelector('[aria-current="page"]');
+    if (cur && nav.scrollWidth > nav.clientWidth) {
+      nav.scrollLeft = cur.offsetLeft - nav.offsetLeft - (nav.clientWidth - cur.offsetWidth) / 2;
+    }
+  })();
+  </script>
+  <script data-goatcounter="https://zhejiang7777.goatcounter.com/count"
+          async src="https://gc.zgo.at/count.js"></script>
+
+</body>
+</html>
