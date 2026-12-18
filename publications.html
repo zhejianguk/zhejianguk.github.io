@@ -58,7 +58,7 @@
     <header class="page-head">
       <h1 class="page-head__title">Publications</h1>
       <p class="page-head__lead">
-        This page lists 91 publications since 2017, 57 of them with me as first or last author, organised by
+        This page lists 91 publications since 2017 (57 with me as first or last author), organised by
         <a href="./research.html">research direction</a> and topic; the year view provides a chronological list.
         Names of group members link to their <a href="./group.html">profiles</a>. I gratefully acknowledge my
         many collaborators. <a href="https://scholar.google.com/citations?hl=en&amp;user=V5e-7hcAAAAJ&amp;view_op=list_works&amp;sortby=pubdate" rel="noopener">Google&nbsp;Scholar</a> provides the most
@@ -652,6 +652,15 @@
     </div>
   </footer>
 
+  <script>
+  /* Narrow screens: keep a keyboard-focused link of the scrolling navigation
+     clear of the faded edges (28px left, 36px right). */
+  (n => n && n.addEventListener('focusin', e => {
+    const a = e.target.getBoundingClientRect(), r = n.getBoundingClientRect();
+    if (a.left < r.left + 28) n.scrollLeft -= r.left + 28 - a.left;
+    else if (a.right > r.right - 36) n.scrollLeft += a.right - r.right + 36;
+  }))(document.querySelector('.nav'));
+  </script>
   <script data-goatcounter="https://zhejiang7777.goatcounter.com/count"
           async src="https://gc.zgo.at/count.js"></script>
 

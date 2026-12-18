@@ -134,6 +134,15 @@
     </div>
   </footer>
 
+  <script>
+  /* Narrow screens: keep a keyboard-focused link of the scrolling navigation
+     clear of the faded edges (28px left, 36px right). */
+  (n => n && n.addEventListener('focusin', e => {
+    const a = e.target.getBoundingClientRect(), r = n.getBoundingClientRect();
+    if (a.left < r.left + 28) n.scrollLeft -= r.left + 28 - a.left;
+    else if (a.right > r.right - 36) n.scrollLeft += a.right - r.right + 36;
+  }))(document.querySelector('.nav'));
+  </script>
   <script data-goatcounter="https://zhejiang7777.goatcounter.com/count"
           async src="https://gc.zgo.at/count.js"></script>
 

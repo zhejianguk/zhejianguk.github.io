@@ -256,7 +256,7 @@
           <div class="sel-pub__venue"><span class="chip">DAC</span> <span class="sel-pub__year">2026</span></div>
           <div class="sel-pub__body">
             <a class="pub__title" href="https://doi.org/10.1145/3770743.3811404" rel="noopener">UVMarvel: An Automated LLM-aided UVM Machine for Subsystem-level RTL Verification</a>
-            <p class="sel-pub__summary">Generates protocol-compliant, subsystem-level Universal Verification Methodology (UVM) testbenches from heterogeneous specifications across standard bus protocols.</p>
+            <p class="sel-pub__summary">Generates subsystem-level Universal Verification Methodology (UVM) testbenches, compliant with standard bus protocols, from heterogeneous specifications.</p>
             <p class="pub__authors"><span class="au">Junhao&nbsp;Ye</span>, <span class="au">Dingrong&nbsp;Pan</span>, <span class="au">Hanyuan&nbsp;Liu</span>, <span class="au">Yuchen&nbsp;Hu</span>, <span class="au">Jie&nbsp;Zhou</span>, <span class="au">Ke&nbsp;Xu</span>, <span class="au">Xinwei&nbsp;Fang</span>, <span class="au">Xi&nbsp;Wang</span>, <span class="au">Nan&nbsp;Guan</span>, and <span class="au me">Zhe&nbsp;Jiang</span></p>
           </div>
         </li>
@@ -285,7 +285,7 @@
           <dt>Awards</dt>
           <dd>Early Career Award (Overseas), National Natural Science Foundation of China, 2022; ACM SIGBED China
           Rising Star Award, 2023; second place, Hack@DAC&nbsp;2026. Co-authored papers received an Outstanding
-          Paper award at RTSS&nbsp;2026 and the Best Paper Award at CODES+ISSS&nbsp;2025, and were Best Paper
+          Paper Award at RTSS&nbsp;2026 and the Best Paper Award at CODES+ISSS&nbsp;2025, and were Best Paper
           candidates at DAC&nbsp;2026 and CASES&nbsp;2026.</dd>
         </div>
         <div class="impact__row">
@@ -433,6 +433,15 @@
     </div>
   </footer>
 
+  <script>
+  /* Narrow screens: keep a keyboard-focused link of the scrolling navigation
+     clear of the faded edges (28px left, 36px right). */
+  (n => n && n.addEventListener('focusin', e => {
+    const a = e.target.getBoundingClientRect(), r = n.getBoundingClientRect();
+    if (a.left < r.left + 28) n.scrollLeft -= r.left + 28 - a.left;
+    else if (a.right > r.right - 36) n.scrollLeft += a.right - r.right + 36;
+  }))(document.querySelector('.nav'));
+  </script>
   <script data-goatcounter="https://zhejiang7777.goatcounter.com/count"
           async src="https://gc.zgo.at/count.js"></script>
 

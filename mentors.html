@@ -138,7 +138,7 @@
           </p>
           <p class="mentor-card__text">
             He supervised my doctoral research in real-time embedded systems; his guidance shaped my research
-            vision and methods and introduced me to an academic career.
+            vision and methods and brought me into academia.
           </p>
           <p class="mentor-card__joint"><span>Selected joint work:</span> <a href="./publications.html#axi-icrt">AXI-ICRT</a> <span class="venue-tag">TC&nbsp;2023</span>, <a href="./publications.html#bluescale">BlueScale</a> <span class="venue-tag">DAC&nbsp;2022</span>, <a href="./publications.html#blueio">BlueIO</a> <span class="venue-tag">TECS&nbsp;2019</span>, <a href="./publications.html#bluevisor">BlueVisor</a> <span class="venue-tag">RTAS&nbsp;2018</span>, <a href="./publications.html#gpiocp">GPIOCP</a> <span class="venue-tag">DATE&nbsp;2017</span></p>
           <p class="mentor-card__joint"><span>Profile:</span> <a href="https://scholar.google.com/citations?user=VRCt1_0AAAAJ&amp;hl=en" rel="noopener">Google Scholar</a></p>
@@ -168,6 +168,15 @@
     </div>
   </footer>
 
+  <script>
+  /* Narrow screens: keep a keyboard-focused link of the scrolling navigation
+     clear of the faded edges (28px left, 36px right). */
+  (n => n && n.addEventListener('focusin', e => {
+    const a = e.target.getBoundingClientRect(), r = n.getBoundingClientRect();
+    if (a.left < r.left + 28) n.scrollLeft -= r.left + 28 - a.left;
+    else if (a.right > r.right - 36) n.scrollLeft += a.right - r.right + 36;
+  }))(document.querySelector('.nav'));
+  </script>
   <script data-goatcounter="https://zhejiang7777.goatcounter.com/count"
           async src="https://gc.zgo.at/count.js"></script>
 

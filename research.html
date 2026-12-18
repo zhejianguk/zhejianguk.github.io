@@ -105,7 +105,7 @@
           <ol class="mechs">
           <li class="mech" id="area-error-detection">
             <h4 class="mech__title">Parallel error detection and security analysis</h4>
-            <p class="mech__text">Checker cores re-execute segments of a main core's committed execution in parallel, detecting errors without lockstep duplication, including in privileged code and in multi-core real-time systems; a prototype has been taped out in 28&nbsp;nm. Programmable engines perform security analyses, such as shadow stacks, in parallel with execution.</p>
+            <p class="mech__text">Checker cores re-execute segments of a main core's committed execution in parallel to detect errors, including in privileged code and in multi-core real-time systems; a prototype has been taped out in 28&nbsp;nm. Programmable engines perform security analyses, such as shadow stacks, in parallel with execution.</p>
             <p class="mech__evidence"><a class="cite" href="./publications.html#peek">PEEK<span>MICRO&nbsp;2026</span></a> <a class="cite" href="./publications.html#flexstep">FlexStep<span>DAC&nbsp;2025</span></a> <a class="cite" href="./publications.html#meek">MEEK<span>DAC&nbsp;2025</span></a> <a class="cite" href="./publications.html#fireguard">FireGuard<span>DAC&nbsp;2025</span></a></p>
           </li>
           <li class="mech" id="area-reliable-npu">
@@ -226,7 +226,7 @@
           <ol class="mechs">
           <li class="mech" id="area-llm-verification">
             <h4 class="mech__title">LLM-aided verification</h4>
-            <p class="mech__text">We use LLM agents to test and repair RTL and to build verification environments: Universal Verification Methodology (UVM) testbenches generated from specifications and refined by coverage feedback; with collaborating groups, we also build reference models and benchmarks.</p>
+            <p class="mech__text">We use LLM agents to test and repair RTL and to generate Universal Verification Methodology (UVM) testbenches from specifications, refined by coverage feedback; with collaborating groups, we also build reference models and benchmarks.</p>
             <p class="mech__evidence"><a class="cite" href="./publications.html#uvmarvel">UVMarvel<span>DAC&nbsp;2026</span></a> <a class="cite" href="./publications.html#chipmodeler">ChipModeler<span>DAC&nbsp;2026</span></a> <a class="cite" href="./publications.html#uvllm">UVLLM<span>DAC&nbsp;2025</span></a> <a class="cite" href="./publications.html#uvm2">UVM²<span>ICCAD&nbsp;2025</span></a> <a class="mech__all" href="./publications.html#topic-llm-verification">All 6 publications <span aria-hidden="true">&rarr;</span></a></p>
           </li>
           <li class="mech" id="area-llm-debug">
@@ -236,12 +236,12 @@
           </li>
           <li class="mech" id="area-llm-generation">
             <h4 class="mech__title">LLM-aided generation and synthesis</h4>
-            <p class="mech__text">With collaborating groups, we generate hardware from specifications with LLMs and other generative models, in Verilog, Chisel and Verilog-A, and automate design-space exploration for high-level synthesis and the synthesis of nonlinear operators.</p>
+            <p class="mech__text">With collaborating groups, we generate hardware from specifications with LLMs and other generative models, in Verilog, Chisel and <span class="nowrap">Verilog-A</span>, and automate design-space exploration for high-level synthesis and the synthesis of nonlinear operators.</p>
             <p class="mech__evidence"><a class="cite" href="./publications.html#agentic-rtl-generation">Agentic RTL generation and debugging<span>ICCAD&nbsp;2026</span></a> <a class="cite" href="./publications.html#verilog-rl-testbench-feedback">Verilog LLM with testbench feedback<span>DAC&nbsp;2026</span></a> <a class="cite" href="./publications.html#circuitdiff">CircuitDiff<span>DAC&nbsp;2026</span></a> <a class="cite" href="./publications.html#symnlo">SymNLO<span>CASES&nbsp;2026</span></a> <a class="mech__all" href="./publications.html#topic-llm-generation">All 9 publications <span aria-hidden="true">&rarr;</span></a></p>
           </li>
           <li class="mech" id="area-verification-acceleration">
             <h4 class="mech__title">Accelerated simulation, fuzzing and FPGA debugging</h4>
-            <p class="mech__text">We accelerate processor verification through parallel execution of the design under test (DUT) guided by an instruction-set simulator (ISS), coordinated fuzzing and the debugging of field-programmable gate array (FPGA) prototypes by reconstructing processor state in simulation.</p>
+            <p class="mech__text">We accelerate processor verification through parallel execution of the design under test (DUT) guided by an instruction-set simulator (ISS), coordinated fuzzing and faster debugging of field-programmable gate array (FPGA) prototypes by reconstructing processor state in simulation.</p>
             <p class="mech__evidence"><a class="cite" href="./publications.html#iss-guided-dut-parallelism">ISS-guided DUT parallelism<span>HPCA&nbsp;2027</span></a> <a class="cite" href="./publications.html#cpu-fuzzing-coordination">Coordinated CPU fuzzing<span>DAC&nbsp;2026</span></a> <a class="cite" href="./publications.html#prelude">Prelude<span>DAC&nbsp;2026</span></a></p>
           </li>
           <li class="mech" id="area-safe-software">
@@ -251,7 +251,7 @@
           </li>
           <li class="mech" id="area-assurance-automation">
             <h4 class="mech__title">Safety assurance and analysis automation</h4>
-            <p class="mech__text">Work led by collaborators in safety engineering and real-time systems automates safety analysis and assurance-case management and uses LLM agents to assist machine-checked schedulability proofs.</p>
+            <p class="mech__text">Work led by collaborators in safety engineering and real-time systems automates safety analysis and assurance-case management, and uses LLM agents to help construct machine-checked schedulability proofs.</p>
             <p class="mech__evidence"><a class="cite" href="./publications.html#prosabuddy">ProsaBuddy<span>RTSS&nbsp;2026</span></a> <a class="cite" href="./publications.html#decisive-tcad">DECISIVE<span>TCAD&nbsp;2023</span></a> <a class="cite" href="./publications.html#assurance-case-management">Assurance-case management<span>TCAD&nbsp;2023</span></a> <a class="mech__all" href="./publications.html#topic-assurance-automation">All 4 publications <span aria-hidden="true">&rarr;</span></a></p>
           </li>
           </ol>
@@ -290,6 +290,15 @@
     </div>
   </footer>
 
+  <script>
+  /* Narrow screens: keep a keyboard-focused link of the scrolling navigation
+     clear of the faded edges (28px left, 36px right). */
+  (n => n && n.addEventListener('focusin', e => {
+    const a = e.target.getBoundingClientRect(), r = n.getBoundingClientRect();
+    if (a.left < r.left + 28) n.scrollLeft -= r.left + 28 - a.left;
+    else if (a.right > r.right - 36) n.scrollLeft += a.right - r.right + 36;
+  }))(document.querySelector('.nav'));
+  </script>
   <script data-goatcounter="https://zhejiang7777.goatcounter.com/count"
           async src="https://gc.zgo.at/count.js"></script>
 
