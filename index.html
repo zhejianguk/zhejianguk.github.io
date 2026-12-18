@@ -101,28 +101,48 @@
       <div class="theme-grid">
           <article class="theme-card theme-card--dep">
             <h3 class="theme-card__title">Dependable architecture</h3>
-            <div class="theme-card__diagram"><svg class="dg dg--dep" viewBox="0 0 360 106" role="img" aria-labelledby="dg-h-dep">
-      <title id="dg-h-dep">Dependable architecture: checking, fault tolerance and real-time guarantees, applied now to CPUs, NPUs and systems-on-chip, and next to chiplet-based systems.</title>
-      <rect class="dg__box" x="2.0" y="4" width="78.5" height="30" rx="5"/>
-      <text class="dg__label" x="41.2" y="23.5" text-anchor="middle">CPU</text>
-      <path class="dg__arrow" d="M41.2 73V42.0"/>
-      <path class="dg__head" d="M41.2 36.0l-4 7h8z"/>
-      <rect class="dg__box" x="94.5" y="4" width="78.5" height="30" rx="5"/>
-      <text class="dg__label" x="133.8" y="23.5" text-anchor="middle">NPU</text>
-      <path class="dg__arrow" d="M133.8 73V42.0"/>
-      <path class="dg__head" d="M133.8 36.0l-4 7h8z"/>
-      <rect class="dg__box" x="187.0" y="4" width="78.5" height="30" rx="5"/>
-      <text class="dg__label" x="226.2" y="23.5" text-anchor="middle">SoC</text>
-      <path class="dg__arrow" d="M226.2 73V42.0"/>
-      <path class="dg__head" d="M226.2 36.0l-4 7h8z"/>
-      <rect class="dg__box dg__box--next" x="279.5" y="4" width="78.5" height="30" rx="5" stroke-dasharray="3.97 2.98"/>
-      <text class="dg__label dg__label--next" x="318.8" y="23.5" text-anchor="middle">chiplet</text>
-      <path class="dg__arrow dg__arrow--next" d="M318.8 73V42.0"/>
-      <path class="dg__head" d="M318.8 36.0l-4 7h8z"/>
-      <rect class="dg__bar" x="2" y="74" width="356" height="28" rx="5"/>
-      <text class="dg__bar-label" x="13" y="92.5">checking &#183; fault tolerance &#183; real-time</text>
-      <text class="dg__tag" x="87.5" y="59.0" text-anchor="middle">now</text>
-      <text class="dg__tag" x="325.8" y="59.0">next</text>
+            <div class="theme-card__diagram"><svg class="mf mf--dep" viewBox="0 0 360 130" role="img" aria-labelledby="mf-h-dep">
+      <title id="mf-h-dep">Parallel error detection: the main core logs its committed state and loaded values; small checker cores each replay one segment of its execution, in parallel, and compare the result with the main core's.</title>
+      <rect class="mf__box" x="1" y="12" width="100" height="92" rx="8"/>
+      <text class="mf__name" x="51" y="45" text-anchor="middle">main core</text>
+      <rect class="mf__stage" x="19.5" y="59" width="12" height="22" rx="2"/>
+      <rect class="mf__stage" x="36.5" y="59" width="12" height="22" rx="2"/>
+      <rect class="mf__stage" x="53.5" y="59" width="12" height="22" rx="2"/>
+      <rect class="mf__stage" x="70.5" y="59" width="12" height="22" rx="2"/>
+      <path class="mf__line" d="M101 58L116.6 58"/><path class="mf__head" d="M122 58L116 61.2L116 54.8Z"/>
+      <text class="mf__note" x="147" y="17" text-anchor="middle">state + loads</text>
+      <rect class="mf__plain" x="124" y="26" width="46" height="64" rx="6"/>
+      <path class="mf__entry" d="M132 34H162"/>
+      <path class="mf__entry" d="M132 50H162"/>
+      <path class="mf__entry" d="M132 66H162"/>
+      <path class="mf__entry" d="M132 82H162"/>
+      <path class="mf__line" d="M170 34L199 22.5"/><path class="mf__head" d="M204 20.5L199.6 25.7L197.2 19.7Z"/>
+      <rect class="mf__box" x="206" y="12" width="74" height="17" rx="4"/>
+      <text class="mf__sub mf__sub--ink" x="243" y="24.3" text-anchor="middle">checker</text>
+      <path class="mf__line mf__line--ink" d="M280 20.5L314.6 20.5"/><path class="mf__head mf__head--ink" d="M319.5 20.5L314 23.5L314 17.5Z"/>
+      <circle class="mf__cmp" cx="330" cy="20.5" r="9"/>
+      <text class="mf__cmp-label" x="330" y="24.5" text-anchor="middle">=</text>
+      <path class="mf__line" d="M170 50L198.6 46.2"/><path class="mf__head" d="M204 45.5L198.5 49.5L197.6 43.1Z"/>
+      <rect class="mf__box" x="206" y="37" width="74" height="17" rx="4"/>
+      <text class="mf__sub mf__sub--ink" x="243" y="49.3" text-anchor="middle">checker</text>
+      <path class="mf__line mf__line--ink" d="M280 45.5L314.6 45.5"/><path class="mf__head mf__head--ink" d="M319.5 45.5L314 48.5L314 42.5Z"/>
+      <circle class="mf__cmp" cx="330" cy="45.5" r="9"/>
+      <text class="mf__cmp-label" x="330" y="49.5" text-anchor="middle">=</text>
+      <path class="mf__line" d="M170 66L198.6 69.8"/><path class="mf__head" d="M204 70.5L197.6 72.9L198.5 66.5Z"/>
+      <rect class="mf__box" x="206" y="62" width="74" height="17" rx="4"/>
+      <text class="mf__sub mf__sub--ink" x="243" y="74.3" text-anchor="middle">checker</text>
+      <path class="mf__line mf__line--ink" d="M280 70.5L314.6 70.5"/><path class="mf__head mf__head--ink" d="M319.5 70.5L314 73.5L314 67.5Z"/>
+      <circle class="mf__cmp" cx="330" cy="70.5" r="9"/>
+      <text class="mf__cmp-label" x="330" y="74.5" text-anchor="middle">=</text>
+      <path class="mf__line" d="M170 82L199 93.5"/><path class="mf__head" d="M204 95.5L197.2 96.3L199.6 90.3Z"/>
+      <rect class="mf__box" x="206" y="87" width="74" height="17" rx="4"/>
+      <text class="mf__sub mf__sub--ink" x="243" y="99.3" text-anchor="middle">checker</text>
+      <path class="mf__line mf__line--ink" d="M280 95.5L314.6 95.5"/><path class="mf__head mf__head--ink" d="M319.5 95.5L314 98.5L314 92.5Z"/>
+      <circle class="mf__cmp" cx="330" cy="95.5" r="9"/>
+      <text class="mf__cmp-label" x="330" y="99.5" text-anchor="middle">=</text>
+      <text class="mf__note" x="51" y="124" text-anchor="middle">out-of-order</text>
+      <text class="mf__note" x="243" y="124" text-anchor="middle">parallel replay</text>
+      <text class="mf__note" x="330" y="124" text-anchor="middle">compare</text>
     </svg></div>
             <p class="theme-card__text">We detect errors and attacks in processors by lightweight parallel checking rather than lockstep duplication, make AI accelerators fault-tolerant and guarantee timing through time-predictable hardware and scheduling analysis.</p>
             <p class="theme-card__links">
@@ -131,28 +151,30 @@
           </article>
           <article class="theme-card theme-card--eff">
             <h3 class="theme-card__title">Efficient architecture</h3>
-            <div class="theme-card__diagram"><svg class="dg dg--eff" viewBox="0 0 360 106" role="img" aria-labelledby="dg-h-eff">
-      <title id="dg-h-eff">Efficient architecture: runahead execution, prefetching and co-designed number formats, applied now to in-order cores, NPUs and CGRAs, and next to heterogeneous systems-on-chip in which CPUs and NPUs share a memory hierarchy.</title>
-      <rect class="dg__box" x="2.0" y="4" width="78.5" height="30" rx="5"/>
-      <text class="dg__label" x="41.2" y="23.5" text-anchor="middle">in-order</text>
-      <path class="dg__arrow" d="M41.2 73V42.0"/>
-      <path class="dg__head" d="M41.2 36.0l-4 7h8z"/>
-      <rect class="dg__box" x="94.5" y="4" width="78.5" height="30" rx="5"/>
-      <text class="dg__label" x="133.8" y="23.5" text-anchor="middle">NPU</text>
-      <path class="dg__arrow" d="M133.8 73V42.0"/>
-      <path class="dg__head" d="M133.8 36.0l-4 7h8z"/>
-      <rect class="dg__box" x="187.0" y="4" width="78.5" height="30" rx="5"/>
-      <text class="dg__label" x="226.2" y="23.5" text-anchor="middle">CGRA</text>
-      <path class="dg__arrow" d="M226.2 73V42.0"/>
-      <path class="dg__head" d="M226.2 36.0l-4 7h8z"/>
-      <rect class="dg__box dg__box--next" x="279.5" y="4" width="78.5" height="30" rx="5" stroke-dasharray="3.97 2.98"/>
-      <text class="dg__label dg__label--next" x="318.8" y="23.5" text-anchor="middle">CPU+NPU</text>
-      <path class="dg__arrow dg__arrow--next" d="M318.8 73V42.0"/>
-      <path class="dg__head" d="M318.8 36.0l-4 7h8z"/>
-      <rect class="dg__bar" x="2" y="74" width="356" height="28" rx="5"/>
-      <text class="dg__bar-label" x="13" y="92.5">runahead &#183; prefetching &#183; number formats</text>
-      <text class="dg__tag" x="87.5" y="59.0" text-anchor="middle">now</text>
-      <text class="dg__tag" x="325.8" y="59.0">next</text>
+            <div class="theme-card__diagram"><svg class="mf mf--eff" viewBox="0 0 360 130" role="img" aria-labelledby="mf-h-eff">
+      <title id="mf-h-eff">Runahead execution: instead of stalling on a cache miss, the core runs ahead to issue later misses early, so that they hit in the cache and the program finishes sooner.</title>
+      <defs><pattern id="mf-hatch-h" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path class="mf__hatch" d="M0 0V6"/></pattern></defs>
+      <text class="mf__note" x="1" y="12">in-order core</text>
+      <text class="mf__note" x="1" y="66">with runahead</text>
+      <rect class="mf__box" x="1" y="18" width="55" height="22" rx="3"/>
+      <rect class="mf__stall" x="56" y="18" width="94" height="22" rx="3" fill="url(#mf-hatch-h)"/>
+      <text class="mf__sub mf__sub--halo" x="103" y="33" text-anchor="middle">miss A</text>
+      <rect class="mf__box" x="150" y="18" width="46" height="22" rx="3"/>
+      <rect class="mf__stall" x="196" y="18" width="94" height="22" rx="3" fill="url(#mf-hatch-h)"/>
+      <text class="mf__sub mf__sub--halo" x="243" y="33" text-anchor="middle">miss B</text>
+      <rect class="mf__box" x="290" y="18" width="46" height="22" rx="3"/>
+      <rect class="mf__box" x="1" y="72" width="55" height="22" rx="3"/>
+      <rect class="mf__ahead" x="56" y="72" width="94" height="22" rx="3"/>
+      <text class="mf__sub mf__sub--c" x="103" y="87" text-anchor="middle">run ahead</text>
+      <rect class="mf__box" x="150" y="72" width="46" height="22" rx="3"/>
+      <rect class="mf__box" x="196" y="72" width="46" height="22" rx="3"/>
+      <text class="mf__sub" x="219" y="87" text-anchor="middle">B hit</text>
+      <path class="mf__line mf__line--dash" d="M102 97C112 110 190 110 201 99.7"/>
+      <path class="mf__head" d="M205 96L202.8 102.4L198.4 97.8Z"/>
+      <text class="mf__note" x="153" y="124" text-anchor="middle">B fetched early</text>
+      <path class="mf__guide" d="M336 42V89.0"/>
+      <path class="mf__bracket" d="M242.7 83.0H336M336 78.0V88.0"/>
+      <text class="mf__note" x="289" y="77" text-anchor="middle">time saved</text>
     </svg></div>
             <p class="theme-card__text">We enable in-order cores and accelerators to tolerate memory latency, and co-design number formats and hardware for the inference of large language models (LLMs).</p>
             <p class="theme-card__links">
@@ -161,40 +183,25 @@
           </article>
           <article class="theme-card theme-card--eda">
             <h3 class="theme-card__title">Design automation</h3>
-            <div class="theme-card__diagram"><svg class="dg dg--eda" viewBox="0 0 360 106" role="img" aria-labelledby="dg-h-eda">
-      <title id="dg-h-eda">Design automation: LLM agents and accelerated simulation, applied now to RTL generation, verification and debugging, and next to specification and architecture.</title>
-      <rect class="dg__box dg__box--next" x="2.0" y="4" width="58.4" height="30" rx="5" stroke-dasharray="4.01 3.00"/>
-      <text class="dg__label dg__label--next" x="31.2" y="23.5" text-anchor="middle">spec</text>
-      <path class="dg__arrow dg__arrow--next" d="M31.2 73V42.0"/>
-      <path class="dg__head" d="M31.2 36.0l-4 7h8z"/>
-      <rect class="dg__box dg__box--next" x="76.4" y="4" width="58.4" height="30" rx="5" stroke-dasharray="4.01 3.00"/>
-      <text class="dg__label dg__label--next" x="105.6" y="23.5" text-anchor="middle">arch</text>
-      <path class="dg__arrow dg__arrow--next" d="M105.6 73V42.0"/>
-      <path class="dg__head" d="M105.6 36.0l-4 7h8z"/>
-      <rect class="dg__box" x="150.8" y="4" width="58.4" height="30" rx="5"/>
-      <text class="dg__label" x="180.0" y="23.5" text-anchor="middle">RTL</text>
-      <path class="dg__arrow" d="M180.0 73V42.0"/>
-      <path class="dg__head" d="M180.0 36.0l-4 7h8z"/>
-      <rect class="dg__box" x="225.2" y="4" width="58.4" height="30" rx="5"/>
-      <text class="dg__label" x="254.4" y="23.5" text-anchor="middle">verify</text>
-      <path class="dg__arrow" d="M254.4 73V42.0"/>
-      <path class="dg__head" d="M254.4 36.0l-4 7h8z"/>
-      <rect class="dg__box" x="299.6" y="4" width="58.4" height="30" rx="5"/>
-      <text class="dg__label" x="328.8" y="23.5" text-anchor="middle">debug</text>
-      <path class="dg__arrow" d="M328.8 73V42.0"/>
-      <path class="dg__head" d="M328.8 36.0l-4 7h8z"/>
-      <path class="dg__arrow" d="M61.9 19.0H69.9"/>
-      <path class="dg__head" d="M74.9 19.0l-6 -3.5v7z"/>
-      <path class="dg__arrow" d="M136.3 19.0H144.3"/>
-      <path class="dg__head" d="M149.3 19.0l-6 -3.5v7z"/>
-      <path class="dg__arrow" d="M210.7 19.0H218.7"/>
-      <path class="dg__head" d="M223.7 19.0l-6 -3.5v7z"/>
-      <path class="dg__arrow" d="M285.1 19.0H293.1"/>
-      <path class="dg__head" d="M298.1 19.0l-6 -3.5v7z"/>
-      <rect class="dg__bar" x="2" y="74" width="356" height="28" rx="5"/>
-      <text class="dg__bar-label" x="13" y="92.5">LLM agents &#183; accelerated simulation</text>
-      <text class="dg__tag" x="68.4" y="59.0" text-anchor="middle">next</text>
-      <text class="dg__tag" x="217.2" y="59.0" text-anchor="middle">now</text>
+            <div class="theme-card__diagram"><svg class="mf mf--eda" viewBox="0 0 360 122" role="img" aria-labelledby="mf-h-eda">
+      <title id="mf-h-eda">Design automation: LLM agents generate RTL and tests from a specification, and refine them with coverage and assertion feedback from simulation that runs many instances of the design in parallel.</title>
+      <rect class="mf__plain" x="1" y="46" width="46" height="28" rx="6"/>
+      <text class="mf__sub mf__sub--ink" x="24" y="64.5" text-anchor="middle">spec</text>
+      <path class="mf__line mf__line--ink" d="M47 60L64.6 60"/><path class="mf__head mf__head--ink" d="M70 60L64 63.2L64 56.8Z"/>
+      <rect class="mf__box" x="72" y="18" width="104" height="84" rx="8"/>
+      <text class="mf__name" x="124" y="50" text-anchor="middle">LLM agents</text>
+      <text class="mf__sub" x="124" y="68" text-anchor="middle">generate</text>
+      <text class="mf__sub" x="124" y="82" text-anchor="middle">test · debug</text>
+      <rect class="mf__box mf__box--stack" x="258" y="18" width="100" height="76" rx="8"/>
+      <rect class="mf__box mf__box--stack" x="254" y="22" width="100" height="76" rx="8"/>
+      <rect class="mf__box" x="250" y="26" width="100" height="76" rx="8"/>
+      <text class="mf__name" x="300" y="58" text-anchor="middle">simulation</text>
+      <text class="mf__sub" x="300" y="76" text-anchor="middle">parallel DUTs</text>
+      <path class="mf__line" d="M176 44L242.6 44"/><path class="mf__head" d="M248 44L242 47.2L242 40.8Z"/>
+      <text class="mf__note" x="212" y="36" text-anchor="middle">RTL, tests</text>
+      <path class="mf__line" d="M250 84L183.4 84"/><path class="mf__head" d="M178 84L184 80.8L184 87.2Z"/>
+      <text class="mf__note" x="214" y="100" text-anchor="middle">coverage,</text>
+      <text class="mf__note" x="214" y="113" text-anchor="middle">assertions</text>
     </svg></div>
             <p class="theme-card__text">We automate the design, verification and assurance of hardware and systems software with LLMs and LLM agents grounded in simulation, coverage and assertions, and we accelerate simulation and fuzzing.</p>
             <p class="theme-card__links">
