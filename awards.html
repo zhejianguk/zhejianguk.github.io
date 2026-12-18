@@ -2,13 +2,25 @@
 <html lang="en-GB">
 <head>
   <meta charset="UTF-8">
-  <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="author" content="Zhe Jiang">
-  <meta name="description" content="Selected honours, best paper awards and nominations, and competition results of Zhe Jiang and his research group.">
+  <meta name="description" content="Honours, paper awards and competition results of Zhe Jiang and his research group.">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#121418" media="(prefers-color-scheme: dark)">
 
-  <title>Awards &middot; Zhe Jiang &middot; Architecture &amp; Design Automation</title>
+  <title>Awards &middot; Zhe Jiang &middot; Computer Architecture &amp; Design Automation</title>
 
+  <link rel="canonical" href="https://zhejianguk.github.io/awards.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Zhe Jiang">
+  <meta property="og:title" content="Awards &middot; Zhe Jiang &middot; Computer Architecture &amp; Design Automation">
+  <meta property="og:description" content="Honours, paper awards and competition results of Zhe Jiang and his research group.">
+  <meta property="og:url" content="https://zhejianguk.github.io/awards.html">
+  <meta property="og:image" content="https://zhejianguk.github.io/images/zhejiang.jpeg">
+  <meta name="twitter:card" content="summary">
+
+  <link rel="icon" type="image/png" href="images/dragonite.png">
   <link rel="preconnect" href="https://gc.zgo.at" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="fonts/Inter.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="fonts/SourceSerifPro-400.woff2" crossorigin>
@@ -16,53 +28,97 @@
 </head>
 <body>
 
-  <nav class="topnav" aria-label="Primary">
-    <div class="topnav__inner">
-      <div class="topnav__brand">
-        <img class="topnav__mascot" src="images/dragonite.png" alt="" decoding="async">
-        <a href="./index.html">Zhe&nbsp;Jiang</a>
-        <span class="topnav__alias"></span>
-      </div>
-      <div class="topnav__links">
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="masthead">
+    <div class="masthead__inner">
+      <a class="brand" href="./index.html">
+        <img class="brand__mascot" src="images/dragonite.png" alt="" width="26" height="26" decoding="async">
+        <span class="brand__name">Zhe&nbsp;Jiang</span>
+        <span class="brand__alias" aria-hidden="true"></span>
+      </a>
+      <nav class="nav" aria-label="Primary">
         <a href="./index.html">About</a>
-        <a href="./group.html">Group</a>
+        <a href="./research.html">Research</a>
         <a href="./publications.html">Publications</a>
-        <a href="./awards.html" class="is-active" aria-current="page">Awards</a>
-        <a href="./mentors.html">Mentors</a>
+        <a href="./group.html">Group</a>
+        <a href="./awards.html" aria-current="page">Awards</a>
         <a href="./service.html">Service</a>
-        <a href="https://scholar.google.com/citations?hl=en&amp;user=V5e-7hcAAAAJ&amp;view_op=list_works&amp;sortby=pubdate" rel="noopener">Scholar</a>
-        <a href="mailto:zhejiang.arch@gmail.com">Email</a>
-      </div>
+        <a href="./mentors.html">Mentors</a>
+        <span class="nav__ext">
+          <a href="https://scholar.google.com/citations?hl=en&amp;user=V5e-7hcAAAAJ&amp;view_op=list_works&amp;sortby=pubdate" rel="noopener">Scholar</a>
+          <a href="mailto:zhejiang.arch@gmail.com">Email</a>
+        </span>
+      </nav>
     </div>
-  </nav>
+  </header>
 
-  <main class="site">
+  <main id="main" class="page page--narrow">
 
-    <header class="page-header">
-      <h1>Awards</h1>
-      <p>Selected awards and honours.</p>
+    <header class="page-head">
+      <h1 class="page-head__title">Awards</h1>
+      <p class="page-head__lead">Selected honours, paper awards and competition results. Paper titles link to the
+      <a href="./publications.html">publication list</a>.</p>
     </header>
 
-    <ul class="award-list">
-      <li><strong>2026</strong> &mdash; Outstanding Paper, RTSS (<a href="https://arxiv.org/abs/2610.03796" rel="noopener">ProsaBuddy</a>).</li>
-      <li><strong>2026</strong> &mdash; Best Paper Candidate, CASES (SymNLO).</li>
-      <li><strong>2026</strong> &mdash; Best Paper Candidate, DAC (ChipModeler).</li>
-      <li><strong>2026</strong> &mdash; 2nd Place, Hack@DAC, the world's largest hardware hacking competition.</li>
-      <li><strong>2025</strong> &mdash; Best Paper Award, CODES+ISSS (<a href="https://dl.acm.org/doi/abs/10.1145/3760386" rel="noopener">Re-thinking Memory-Bound Limitations in CGRAs</a>).</li>
-      <li><strong>2024</strong> &mdash; Huawei Zijin Scholar.</li>
-      <li><strong>2024</strong> &mdash; Xiaomi Young Scholar.</li>
-      <li><strong>2023</strong> &mdash; ACM SIGBED China Rising Star Award.</li>
-      <li><strong>2022</strong> &mdash; Early Career Award (Overseas), NSFC.</li>
-      <li><strong>2022</strong> &mdash; Outstanding Researcher, Churchill College, University of Cambridge.</li>
-    </ul>
+    <section class="section" aria-labelledby="paper-awards">
+      <h2 class="section__title" id="paper-awards">Paper awards</h2>
+      <ul class="award-list">
+        <li><span class="award-list__year">2026</span><span class="award-list__what"><span class="badge badge--award">Outstanding Paper</span> IEEE Real-Time Systems Symposium (RTSS), for <a href="./publications.html#prosabuddy">ProsaBuddy: Assisting Mechanized Real-Time Schedulability Analysis with LLM-based Agents</a>.</span></li>
+        <li><span class="award-list__year">2026</span><span class="award-list__what"><span class="badge badge--candidate">Best Paper Candidate</span> Design Automation Conference (DAC), for <a href="./publications.html#chipmodeler">ChipModeler: LLM-Aided Reference Model Design for Agile Hardware Verification</a>.</span></li>
+        <li><span class="award-list__year">2026</span><span class="award-list__what"><span class="badge badge--candidate">Best Paper Candidate</span> International Conference on Compilers, Architectures, and Synthesis for Embedded Systems (CASES), for <a href="./publications.html#symnlo">SymNLO: Automated and High-Accuracy Hardware Synthesis for General Nonlinear Operators</a>.</span></li>
+        <li><span class="award-list__year">2025</span><span class="award-list__what"><span class="badge badge--award">Best Paper Award</span> International Conference on Hardware/Software Codesign and System Synthesis (CODES+ISSS), for <a href="./publications.html#rethinking-cgra-memory">Re-thinking Memory-Bound Limitations in CGRAs</a>.</span></li>
+      </ul>
+    </section>
 
-    <footer class="footer">
-      <div>&copy; Zhe Jiang &middot; School of Integrated Circuits, Southeast University.</div>
-      <div><a href="./index.html">&larr; Home</a></div>
-    </footer>
+    <section class="section" aria-labelledby="competitions">
+      <h2 class="section__title" id="competitions">Competitions</h2>
+      <ul class="award-list">
+        <li><span class="award-list__year">2026</span><span class="award-list__what">Second place, Hack@DAC, the hardware security competition held at the Design Automation Conference.</span></li>
+      </ul>
+    </section>
+
+    <section class="section" aria-labelledby="honours">
+      <h2 class="section__title" id="honours">Personal honours</h2>
+      <ul class="award-list">
+        <li><span class="award-list__year">2024</span><span class="award-list__what">Huawei Zijin Scholar.</span></li>
+        <li><span class="award-list__year">2024</span><span class="award-list__what">Xiaomi Young Scholar.</span></li>
+        <li><span class="award-list__year">2023</span><span class="award-list__what">ACM SIGBED China Rising Star Award.</span></li>
+        <li><span class="award-list__year">2022</span><span class="award-list__what">Early Career Award (Overseas), National Natural Science Foundation of China.</span></li>
+        <li><span class="award-list__year">2022</span><span class="award-list__what">Outstanding Researcher, Churchill College, University of Cambridge.</span></li>
+      </ul>
+    </section>
+
+    <p class="page-foot-links">See also: <a href="./service.html">Service</a> &middot; <a href="./research.html">Research</a> &middot; <a href="./group.html">Group</a></p>
 
   </main>
 
+  <footer class="site-footer">
+    <div class="site-footer__inner">
+      <div class="site-footer__id">
+        <p class="site-footer__name">Zhe Jiang <span lang="zh-CN">江哲</span></p>
+        <p>School of Integrated Circuits, Southeast University, Nanjing, China</p>
+        <p><a href="mailto:zhejiang.arch@gmail.com">zhejiang.arch@gmail.com</a> &middot; <a href="https://scholar.google.com/citations?hl=en&amp;user=V5e-7hcAAAAJ&amp;view_op=list_works&amp;sortby=pubdate" rel="noopener">Google&nbsp;Scholar</a></p>
+      </div>
+      <nav class="site-footer__nav" aria-label="Site">
+        <a href="./index.html">About</a> <a href="./research.html">Research</a> <a href="./publications.html">Publications</a> <a href="./group.html">Group</a> <a href="./awards.html">Awards</a> <a href="./service.html">Service</a> <a href="./mentors.html">Mentors</a>
+      </nav>
+    </div>
+    <div class="site-footer__meta">
+      <p>See also the homepage of my collaborator, Prof&nbsp;<a href="https://wrwei.github.io/" rel="noopener">Ran&nbsp;Wei</a>.</p>
+      <p>&copy; Zhe Jiang &middot; Design inspired by <a href="https://jonbarron.info/" rel="noopener">Jon Barron's template</a>.</p>
+    </div>
+  </footer>
+
+  <script>
+  /* Narrow screens: keep a keyboard-focused link of the scrolling navigation
+     clear of the faded edges (28px left, 36px right). */
+  (n => n && n.addEventListener('focusin', e => {
+    const a = e.target.getBoundingClientRect(), r = n.getBoundingClientRect();
+    if (a.left < r.left + 28) n.scrollLeft -= r.left + 28 - a.left;
+    else if (a.right > r.right - 36) n.scrollLeft += a.right - r.right + 36;
+  }))(document.querySelector('.nav'));
+  </script>
   <script data-goatcounter="https://zhejiang7777.goatcounter.com/count"
           async src="https://gc.zgo.at/count.js"></script>
 

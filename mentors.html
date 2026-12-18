@@ -2,13 +2,25 @@
 <html lang="en-GB">
 <head>
   <meta charset="UTF-8">
-  <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="author" content="Zhe Jiang">
-  <meta name="description" content="Mentors of Zhe Jiang.">
+  <meta name="description" content="The academic and industrial mentors of Zhe Jiang: Timothy M. Jones, Dayu Shi, Rabih ah and Neil Audsley.">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#121418" media="(prefers-color-scheme: dark)">
 
-  <title>Mentors &middot; Zhe Jiang &middot; Architecture &amp; Design Automation</title>
+  <title>Mentors &middot; Zhe Jiang &middot; Computer Architecture &amp; Design Automation</title>
 
+  <link rel="canonical" href="https://zhejianguk.github.io/mentors.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Zhe Jiang">
+  <meta property="og:title" content="Mentors &middot; Zhe Jiang &middot; Computer Architecture &amp; Design Automation">
+  <meta property="og:description" content="The academic and industrial mentors of Zhe Jiang: Timothy M. Jones, Dayu Shi, Rabih ah and Neil Audsley.">
+  <meta property="og:url" content="https://zhejianguk.github.io/mentors.html">
+  <meta property="og:image" content="https://zhejianguk.github.io/images/zhejiang.jpeg">
+  <meta name="twitter:card" content="summary">
+
+  <link rel="icon" type="image/png" href="images/dragonite.png">
   <link rel="preconnect" href="https://gc.zgo.at" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="fonts/Inter.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="fonts/SourceSerifPro-400.woff2" crossorigin>
@@ -16,142 +28,155 @@
 </head>
 <body>
 
-  <nav class="topnav" aria-label="Primary">
-    <div class="topnav__inner">
-      <div class="topnav__brand">
-        <img class="topnav__mascot" src="images/dragonite.png" alt="" decoding="async">
-        <a href="./index.html">Zhe&nbsp;Jiang</a>
-        <span class="topnav__alias"></span>
-      </div>
-      <div class="topnav__links">
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="masthead">
+    <div class="masthead__inner">
+      <a class="brand" href="./index.html">
+        <img class="brand__mascot" src="images/dragonite.png" alt="" width="26" height="26" decoding="async">
+        <span class="brand__name">Zhe&nbsp;Jiang</span>
+        <span class="brand__alias" aria-hidden="true"></span>
+      </a>
+      <nav class="nav" aria-label="Primary">
         <a href="./index.html">About</a>
-        <a href="./group.html">Group</a>
+        <a href="./research.html">Research</a>
         <a href="./publications.html">Publications</a>
+        <a href="./group.html">Group</a>
         <a href="./awards.html">Awards</a>
-        <a href="./mentors.html" class="is-active">Mentors</a>
         <a href="./service.html">Service</a>
-        <a href="https://scholar.google.com/citations?hl=en&amp;user=V5e-7hcAAAAJ&amp;view_op=list_works&amp;sortby=pubdate" rel="noopener">Scholar</a>
-        <a href="mailto:zhejiang.arch@gmail.com">Email</a>
-      </div>
+        <a href="./mentors.html" aria-current="page">Mentors</a>
+        <span class="nav__ext">
+          <a href="https://scholar.google.com/citations?hl=en&amp;user=V5e-7hcAAAAJ&amp;view_op=list_works&amp;sortby=pubdate" rel="noopener">Scholar</a>
+          <a href="mailto:zhejiang.arch@gmail.com">Email</a>
+        </span>
+      </nav>
     </div>
-  </nav>
+  </header>
 
-  <main class="site">
+  <main id="main" class="page page--narrow">
 
-    <header class="page-header">
-      <h1>Mentors</h1>
-      <p>I am grateful for the academic and professional mentorship that has shaped my research. The colleagues below have made particularly important contributions to my development as a researcher and mentor.</p>
+    <header class="page-head">
+      <h1 class="page-head__title">Mentors</h1>
+      <p class="page-head__lead">I am grateful for the academic and professional mentorship that has shaped my research. The
+      colleagues below have made particularly important contributions to my development as a researcher and mentor.</p>
     </header>
 
     <ul class="mentor-list">
 
-      <li class="mentor-card">
-        <img class="mentor-card__photo" loading="lazy" decoding="async" src="./images/tim.png" alt="Timothy M. Jones">
+      <li class="mentor-card" id="timothy-jones">
+        <img class="mentor-card__photo" loading="lazy" decoding="async" src="./images/tim.png" alt="Timothy M. Jones" width="120" height="120">
         <div class="mentor-card__body">
-          <h2 class="mentor-card__name">
-            <a href="https://www.cl.cam.ac.uk/~tmj32/" rel="noopener">Prof. Timothy M. Jones</a>
-          </h2>
+          <h2 class="mentor-card__name"><a href="https://www.cl.cam.ac.uk/~tmj32/" rel="noopener">Prof Timothy M. Jones</a></h2>
           <p class="mentor-card__title">Professor &middot; University of Cambridge</p>
           <p class="mentor-card__role">Postdoctoral mentor &middot; 2021&ndash;2024</p>
           <p class="mentor-card__text">
-            Prof. Timothy M. Jones is a Professor at the University of Cambridge Computer Laboratory,
-            as well as a Fellow and 1956 College Lecturer at Gonville and Caius College, where he is
-            joint Director of Studies (DoS) for Computer Science. Tim's research focuses on
-            extracting the many forms of parallelism present in applications (e.g., thread-level,
-            data-level, memory-level) to increase performance and to address energy-efficiency and
-            reliability challenges within compilers, binary translators and microarchitectures.
+            Timothy M. Jones is a Professor in the Department of Computer Science and Technology at the University of Cambridge, as well as a
+            Fellow and 1956 College Lecturer at Gonville and Caius College, where he is joint Director of Studies for
+            Computer Science. His research focuses on extracting the many forms of parallelism present in applications
+            (for example thread-level, data-level and memory-level parallelism) to increase performance and to address
+            energy-efficiency and reliability challenges in compilers, binary translators and microarchitectures.
           </p>
           <p class="mentor-card__text">
-            Tim was my mentor throughout my postdoctoral research in processor architecture and
-            security, offering valuable insights and guidance as I investigated fundamental concepts
-            and stayed abreast of emerging trends in these areas.
+            He mentored me throughout my postdoctoral research on the reliability and security of
+            out-of-order processors.
           </p>
+          <p class="mentor-card__joint"><span>Selected joint work:</span> <a href="./publications.html#meek">MEEK</a> <span class="venue-tag">DAC&nbsp;2025</span>, <a href="./publications.html#fireguard">FireGuard</a> <span class="venue-tag">DAC&nbsp;2025</span></p>
         </div>
       </li>
 
-      <li class="mentor-card">
-        <img class="mentor-card__photo" loading="lazy" decoding="async" src="./images/dayu.jpeg" alt="Dayu Shi">
+      <li class="mentor-card" id="dayu-shi">
+        <img class="mentor-card__photo" loading="lazy" decoding="async" src="./images/dayu.jpeg" alt="Dayu Shi" width="120" height="120">
         <div class="mentor-card__body">
-          <h2 class="mentor-card__name">
-            <a href="https://www.linkedin.com/in/dayu-shi-986991142/" rel="noopener">Dr. Dayu Shi</a>
-          </h2>
-          <p class="mentor-card__title">Principal Architect &middot; Arm Ltd.</p>
+          <h2 class="mentor-card__name"><a href="https://www.linkedin.com/in/dayu-shi-986991142/" rel="noopener">Dr Dayu Shi</a></h2>
+          <p class="mentor-card__title">Principal Architect &middot; Arm Ltd</p>
           <p class="mentor-card__role">Industry mentor &middot; 2020&ndash;2022</p>
           <p class="mentor-card__text">
-            Dr. Dayu Shi is a Principal Architect at Arm Ltd. and has over 15 years of experience
-            in electronic-system and IC design. During his tenure at Arm, he has held various
-            leadership roles &mdash; including product lead, technical lead, design lead and
-            security lead &mdash; for IC design projects in IoT, mobile and server computing.
-            His expertise encompasses
-            electronic-system and computer architecture, IC front-end microarchitecture design,
-            IC hardware security, and IC product management.
+            Dayu Shi is a Principal Architect at Arm Ltd with more than 15 years of experience in electronic-system and
+            integrated-circuit (IC) design. At Arm he has held leadership roles, including product lead, technical lead, design lead and
+            security lead, for IC design projects in the Internet of Things, mobile and server computing. His expertise encompasses
+            electronic-system and computer architecture, IC front-end microarchitecture design, IC hardware security
+            and IC product management.
           </p>
           <p class="mentor-card__text">
-            Dayu was my mentor while I worked at Arm, providing valuable guidance in SoC
-            (micro-)architecture and design automation, helping me to gain a deeper understanding
-            of real-world industry challenges and best practices.
+            He mentored me in system-on-chip architecture and microarchitecture, design automation and
+            industrial engineering practice.
           </p>
         </div>
       </li>
 
-      <li class="mentor-card">
-        <img class="mentor-card__photo" loading="lazy" decoding="async" src="./images/rabih.jpg" alt="Rabih ah">
+      <li class="mentor-card" id="rabih-ah">
+        <img class="mentor-card__photo" loading="lazy" decoding="async" src="./images/rabih.jpg" alt="Rabih ah" width="120" height="120">
         <div class="mentor-card__body">
-          <h2 class="mentor-card__name">
-            <a href="https://www.linkedin.com/in/rabih-ah-25b20a228/" rel="noopener">Mr. Rabih ah</a>
-          </h2>
+          <h2 class="mentor-card__name"><a href="https://www.linkedin.com/in/rabih-ah-25b20a228/" rel="noopener">Mr Rabih ah</a></h2>
           <p class="mentor-card__title">Senior Manager &middot; Renesas Electronics</p>
           <p class="mentor-card__role">Industry mentor &middot; 2018&ndash;2020</p>
           <p class="mentor-card__text">
-            Mr. Rabih ah is a Senior Manager at Renesas Electronics with more than 30 years of
-            experience in architecture, design and verification. He has led the development of
-            innovative automotive products that are now widely used by industry leaders such as
-            Bosch and BMW. His deep expertise in IC architecture and verification ensures that
-            these products meet stringent safety and performance standards.
+            Rabih ah is a Senior Manager at Renesas Electronics with more than 30 years of experience in
+            architecture, design and verification. He has led the development of automotive products used by
+            companies including Bosch and BMW, and his expertise lies in IC architecture and verification for
+            safety-critical products.
           </p>
           <p class="mentor-card__text">
-            Rabih was my mentor while I worked at Renesas, sharing essential strategies for
-            anticipating and addressing potential safety challenges in hardware design and
-            enhancing my ability to deliver high-quality, safety-focused designs.
+            He mentored me in anticipating and addressing safety challenges in hardware design.
           </p>
         </div>
       </li>
 
-      <li class="mentor-card">
-        <img class="mentor-card__photo" loading="lazy" decoding="async" src="./images/neil.jpg" alt="Neil Audsley">
+      <li class="mentor-card" id="neil-audsley">
+        <img class="mentor-card__photo" loading="lazy" decoding="async" src="./images/neil.jpg" alt="Neil Audsley" width="120" height="120">
         <div class="mentor-card__body">
-          <h2 class="mentor-card__name">
-            <a href="https://www.city.ac.uk/about/people/academics/neil-audsley" rel="noopener">Prof. Neil Audsley</a>
-          </h2>
-          <p class="mentor-card__title">Deputy Dean &middot; City, University of London</p>
+          <h2 class="mentor-card__name"><a href="https://www.city.ac.uk/about/people/academics/neil-audsley" rel="noopener">Prof Neil Audsley</a></h2>
+          <p class="mentor-card__title">Deputy Dean &middot; City St George's, University of London</p>
           <p class="mentor-card__role">PhD supervisor &middot; 2014&ndash;2018</p>
           <p class="mentor-card__text">
-            Prof. Neil Audsley is a Professor at City, University of London, as well as the Deputy
-            Dean of the School of Science and Technology and Director of the STEM Digital Academy.
-            Neil has had a distinguished research career in real-time embedded systems and has
-            developed many novel approaches and implementation techniques, including predictable
-            hardware, improved system software and system timing analysis. Specific areas of
-            research include high-performance real-time systems and their acceleration on FPGAs;
-            real-time memory architectures; scheduling, timing analysis and worst-case
-            execution-time analysis.
+            Neil Audsley is a Professor at City St George's, University of London, where he is Deputy Dean of the
+            School of Science and Technology and Director of the STEM Digital Academy. He has developed approaches and implementation
+            techniques for predictable hardware, system software and system timing analysis in real-time embedded
+            systems, and his research spans
+            high-performance real-time systems and their acceleration on field-programmable gate arrays, real-time memory architectures,
+            scheduling, timing analysis and worst-case execution-time analysis.
           </p>
           <p class="mentor-card__text">
-            Neil was my mentor throughout my doctoral research in real-time embedded systems,
-            giving me indispensable guidance that helped me to develop my research vision,
-            thinking and methodologies, and bringing me into the world of academia.
+            He supervised my doctoral research in real-time embedded systems; his guidance shaped my research
+            vision and methods and brought me into academia.
           </p>
+          <p class="mentor-card__joint"><span>Selected joint work:</span> <a href="./publications.html#axi-icrt">AXI-ICRT</a> <span class="venue-tag">TC&nbsp;2023</span>, <a href="./publications.html#bluescale">BlueScale</a> <span class="venue-tag">DAC&nbsp;2022</span>, <a href="./publications.html#blueio">BlueIO</a> <span class="venue-tag">TECS&nbsp;2019</span>, <a href="./publications.html#bluevisor">BlueVisor</a> <span class="venue-tag">RTAS&nbsp;2018</span>, <a href="./publications.html#gpiocp">GPIOCP</a> <span class="venue-tag">DATE&nbsp;2017</span></p>
+          <p class="mentor-card__joint"><span>Profile:</span> <a href="https://scholar.google.com/citations?user=VRCt1_0AAAAJ&amp;hl=en" rel="noopener">Google Scholar</a></p>
         </div>
       </li>
 
     </ul>
 
-    <footer class="footer">
-      <div>&copy; Zhe Jiang &middot; School of Integrated Circuits, Southeast University.</div>
-      <div><a href="./index.html">&larr; Home</a></div>
-    </footer>
+    <p class="page-foot-links">See also: <a href="./index.html#bio">Career</a> &middot; <a href="./group.html">Group</a></p>
 
   </main>
 
+  <footer class="site-footer">
+    <div class="site-footer__inner">
+      <div class="site-footer__id">
+        <p class="site-footer__name">Zhe Jiang <span lang="zh-CN">江哲</span></p>
+        <p>School of Integrated Circuits, Southeast University, Nanjing, China</p>
+        <p><a href="mailto:zhejiang.arch@gmail.com">zhejiang.arch@gmail.com</a> &middot; <a href="https://scholar.google.com/citations?hl=en&amp;user=V5e-7hcAAAAJ&amp;view_op=list_works&amp;sortby=pubdate" rel="noopener">Google&nbsp;Scholar</a></p>
+      </div>
+      <nav class="site-footer__nav" aria-label="Site">
+        <a href="./index.html">About</a> <a href="./research.html">Research</a> <a href="./publications.html">Publications</a> <a href="./group.html">Group</a> <a href="./awards.html">Awards</a> <a href="./service.html">Service</a> <a href="./mentors.html">Mentors</a>
+      </nav>
+    </div>
+    <div class="site-footer__meta">
+      <p>See also the homepage of my collaborator, Prof&nbsp;<a href="https://wrwei.github.io/" rel="noopener">Ran&nbsp;Wei</a>.</p>
+      <p>&copy; Zhe Jiang &middot; Design inspired by <a href="https://jonbarron.info/" rel="noopener">Jon Barron's template</a>.</p>
+    </div>
+  </footer>
+
+  <script>
+  /* Narrow screens: keep a keyboard-focused link of the scrolling navigation
+     clear of the faded edges (28px left, 36px right). */
+  (n => n && n.addEventListener('focusin', e => {
+    const a = e.target.getBoundingClientRect(), r = n.getBoundingClientRect();
+    if (a.left < r.left + 28) n.scrollLeft -= r.left + 28 - a.left;
+    else if (a.right > r.right - 36) n.scrollLeft += a.right - r.right + 36;
+  }))(document.querySelector('.nav'));
+  </script>
   <script data-goatcounter="https://zhejiang7777.goatcounter.com/count"
           async src="https://gc.zgo.at/count.js"></script>
 

@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="author" content="Zhe Jiang">
+  <meta name="description" content="Research statement of Zhe Jiang: dependable architecture, efficient architecture and design automation, towards computing systems that are dependable, efficient and verifiable at scale.">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#121418" media="(prefers-color-scheme: dark)">
+
+  <title>Research &middot; Zhe Jiang &middot; Computer Architecture &amp; Design Automation</title>
+
+  <link rel="canonical" href="https://zhejianguk.github.io/research.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Zhe Jiang">
+  <meta property="og:title" content="Research &middot; Zhe Jiang &middot; Computer Architecture &amp; Design Automation">
+  <meta property="og:description" content="Research statement of Zhe Jiang: dependable architecture, efficient architecture and design automation, towards computing systems that are dependable, efficient and verifiable at scale.">
+  <meta property="og:url" content="https://zhejianguk.github.io/research.html">
+  <meta property="og:image" content="https://zhejianguk.github.io/images/zhejiang.jpeg">
+  <meta name="twitter:card" content="summary">
+
+  <link rel="icon" type="image/png" href="images/dragonite.png">
+  <link rel="preconnect" href="https://gc.zgo.at" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="fonts/Inter.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="fonts/SourceSerifPro-400.woff2" crossorigin>
+  <link rel="stylesheet" type="text/css" href="stylesheet.css">
+</head>
+<body>
+
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="masthead">
+    <div class="masthead__inner">
+      <a class="brand" href="./index.html">
+        <img class="brand__mascot" src="images/dragonite.png" alt="" width="26" height="26" decoding="async">
+        <span class="brand__name">Zhe&nbsp;Jiang</span>
+        <span class="brand__alias" aria-hidden="true"></span>
+      </a>
+      <nav class="nav" aria-label="Primary">
+        <a href="./index.html">About</a>
+        <a href="./research.html" aria-current="page">Research</a>
+        <a href="./publications.html">Publications</a>
+        <a href="./group.html">Group</a>
+        <a href="./awards.html">Awards</a>
+        <a href="./service.html">Service</a>
+        <a href="./mentors.html">Mentors</a>
+        <span class="nav__ext">
+          <a href="https://scholar.google.com/citations?hl=en&amp;user=V5e-7hcAAAAJ&amp;view_op=list_works&amp;sortby=pubdate" rel="noopener">Scholar</a>
+          <a href="mailto:zhejiang.arch@gmail.com">Email</a>
+        </span>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="page page--research">
+
+    <header class="page-head page-head--wide">
+      <p class="eyebrow">Research statement</p>
+      <h1 class="page-head__title">Dependable, efficient and verifiable computing systems</h1>
+      <div class="page-head__lead">
+        <p>
+          Computing performance now derives from parallelism, heterogeneity and domain-specific
+          acceleration, and the resulting systems are harder to trust, to supply with data and to verify.
+          We address these challenges in three directions: <a href="#dependable">dependable
+          architecture</a>, <a href="#efficient">efficient architecture</a> and
+          <a href="#design-automation">design automation</a>. We evaluate our hardware designs in
+          register-transfer-level (RTL) implementations, on open-source systems-on-chip and, where
+          appropriate, in silicon.
+        </p>
+      </div>
+    </header>
+
+
+      <section class="theme-section theme-section--dep" id="dependable" aria-labelledby="dependable-title">
+        <header class="theme-section__head">
+          <h2 class="theme-section__title" id="dependable-title">Dependable architecture</h2>
+          <p class="theme-section__lead">Processors in data centres and safety-critical systems must tolerate faults and resist attacks, and real-time systems must also meet their deadlines. We detect errors and attacks in processors by lightweight parallel checking rather than lockstep duplication, make AI accelerators fault-tolerant and guarantee timing through time-predictable hardware and scheduling analysis. Next, we will integrate run-time checking into a safety-critical multi-core processor and make NPUs pre-emptible and fault-tolerant for mixed-criticality workloads.</p>
+        </header>
+        <div class="theme-section__diagram"><svg class="mf mf--dep" viewBox="0 0 360 130" role="img" aria-labelledby="mf-r-dep">
+      <title id="mf-r-dep">Parallel error detection: the main core logs its committed state and loaded values; small checker cores each replay one segment of its execution, in parallel, and compare the result with the main core's.</title>
+      <rect class="mf__box" x="1" y="12" width="100" height="92" rx="8"/>
+      <text class="mf__name" x="51" y="45" text-anchor="middle">main core</text>
+      <rect class="mf__stage" x="19.5" y="59" width="12" height="22" rx="2"/>
+      <rect class="mf__stage" x="36.5" y="59" width="12" height="22" rx="2"/>
+      <rect class="mf__stage" x="53.5" y="59" width="12" height="22" rx="2"/>
+      <rect class="mf__stage" x="70.5" y="59" width="12" height="22" rx="2"/>
+      <path class="mf__line" d="M101 58L116.6 58"/><path class="mf__head" d="M122 58L116 61.2L116 54.8Z"/>
+      <text class="mf__note" x="147" y="17" text-anchor="middle">state + loads</text>
+      <rect class="mf__plain" x="124" y="26" width="46" height="64" rx="6"/>
+      <path class="mf__entry" d="M132 34H162"/>
+      <path class="mf__entry" d="M132 50H162"/>
+      <path class="mf__entry" d="M132 66H162"/>
+      <path class="mf__entry" d="M132 82H162"/>
+      <path class="mf__line" d="M170 34L199 22.5"/><path class="mf__head" d="M204 20.5L199.6 25.7L197.2 19.7Z"/>
+      <rect class="mf__box" x="206" y="12" width="74" height="17" rx="4"/>
+      <text class="mf__sub mf__sub--ink" x="243" y="24.3" text-anchor="middle">checker</text>
+      <path class="mf__line mf__line--ink" d="M280 20.5L314.6 20.5"/><path class="mf__head mf__head--ink" d="M319.5 20.5L314 23.5L314 17.5Z"/>
+      <circle class="mf__cmp" cx="330" cy="20.5" r="9"/>
+      <text class="mf__cmp-label" x="330" y="24.5" text-anchor="middle">=</text>
+      <path class="mf__line" d="M170 50L198.6 46.2"/><path class="mf__head" d="M204 45.5L198.5 49.5L197.6 43.1Z"/>
+      <rect class="mf__box" x="206" y="37" width="74" height="17" rx="4"/>
+      <text class="mf__sub mf__sub--ink" x="243" y="49.3" text-anchor="middle">checker</text>
+      <path class="mf__line mf__line--ink" d="M280 45.5L314.6 45.5"/><path class="mf__head mf__head--ink" d="M319.5 45.5L314 48.5L314 42.5Z"/>
+      <circle class="mf__cmp" cx="330" cy="45.5" r="9"/>
+      <text class="mf__cmp-label" x="330" y="49.5" text-anchor="middle">=</text>
+      <path class="mf__line" d="M170 66L198.6 69.8"/><path class="mf__head" d="M204 70.5L197.6 72.9L198.5 66.5Z"/>
+      <rect class="mf__box" x="206" y="62" width="74" height="17" rx="4"/>
+      <text class="mf__sub mf__sub--ink" x="243" y="74.3" text-anchor="middle">checker</text>
+      <path class="mf__line mf__line--ink" d="M280 70.5L314.6 70.5"/><path class="mf__head mf__head--ink" d="M319.5 70.5L314 73.5L314 67.5Z"/>
+      <circle class="mf__cmp" cx="330" cy="70.5" r="9"/>
+      <text class="mf__cmp-label" x="330" y="74.5" text-anchor="middle">=</text>
+      <path class="mf__line" d="M170 82L199 93.5"/><path class="mf__head" d="M204 95.5L197.2 96.3L199.6 90.3Z"/>
+      <rect class="mf__box" x="206" y="87" width="74" height="17" rx="4"/>
+      <text class="mf__sub mf__sub--ink" x="243" y="99.3" text-anchor="middle">checker</text>
+      <path class="mf__line mf__line--ink" d="M280 95.5L314.6 95.5"/><path class="mf__head mf__head--ink" d="M319.5 95.5L314 98.5L314 92.5Z"/>
+      <circle class="mf__cmp" cx="330" cy="95.5" r="9"/>
+      <text class="mf__cmp-label" x="330" y="99.5" text-anchor="middle">=</text>
+      <text class="mf__note" x="51" y="124" text-anchor="middle">out-of-order</text>
+      <text class="mf__note" x="243" y="124" text-anchor="middle">parallel replay</text>
+      <text class="mf__note" x="330" y="124" text-anchor="middle">compare</text>
+    </svg></div>
+        <div class="theme-section__body">
+          <h3 class="visually-hidden">Research topics</h3>
+          <ol class="mechs">
+          <li class="mech" id="area-error-detection">
+            <h4 class="mech__title">Parallel error detection and security analysis</h4>
+            <p class="mech__text">Checker cores re-execute segments of a main core's committed execution in parallel to detect errors, including in privileged code and in multi-core real-time systems; a prototype has been taped out in 28&nbsp;nm. Programmable engines perform security analyses, such as shadow stacks, in parallel with execution.</p>
+            <p class="mech__evidence"><a class="cite" href="./publications.html#peek">PEEK<span>MICRO&nbsp;2026</span></a> <a class="cite" href="./publications.html#flexstep">FlexStep<span>DAC&nbsp;2025</span></a> <a class="cite" href="./publications.html#meek">MEEK<span>DAC&nbsp;2025</span></a> <a class="cite" href="./publications.html#fireguard">FireGuard<span>DAC&nbsp;2025</span></a></p>
+          </li>
+          <li class="mech" id="area-reliable-npu">
+            <h4 class="mech__title">Reliable AI accelerators</h4>
+            <p class="mech__text">RTL fault injection shows how faults propagate through the datapaths and inference stages of neural processing units (NPUs), including block floating-point (BFP) designs, and guides fault tolerance that detects, localises and corrects errors at low cost.</p>
+            <p class="mech__evidence"><a class="cite" href="./publications.html#strix">Strix<span>DAC&nbsp;2026</span></a> <a class="cite" href="./publications.html#reliable-bfp-npu">Reliable BFP NPU<span>DAC&nbsp;2026</span></a></p>
+          </li>
+          <li class="mech" id="area-predictable-hw">
+            <h4 class="mech__title">Time-predictable hardware and virtualisation</h4>
+            <p class="mech__text">We design hardware hypervisors, real-time input/output (I/O) control and virtualisation, interconnects, memory hierarchies, accelerator interfaces and imprecise-computing architectures for real-time and mixed-criticality systems, each with an analysis that bounds its timing.</p>
+            <p class="mech__evidence"><a class="cite" href="./publications.html#mesc">MESC<span>RTSS&nbsp;2024</span></a> <a class="cite" href="./publications.html#rota-io">ROTA-I/O<span>RTSS&nbsp;2024</span></a> <a class="cite" href="./publications.html#axi-icrt">AXI-ICRT<span>TC&nbsp;2023</span></a> <a class="cite" href="./publications.html#bluescale">BlueScale<span>DAC&nbsp;2022</span></a> <a class="cite" href="./publications.html#io-guard">I/O-GUARD<span>DAC&nbsp;2021</span></a> <a class="cite" href="./publications.html#bluevisor">BlueVisor<span>RTAS&nbsp;2018</span></a> <a class="mech__all" href="./publications.html#topic-predictable-hw">All 25 publications <span aria-hidden="true">&rarr;</span></a></p>
+          </li>
+          <li class="mech" id="area-rt-analysis">
+            <h4 class="mech__title">Real-time scheduling and analysis</h4>
+            <p class="mech__text">We develop partially clairvoyant and suspension-aware scheduling for mixed-criticality systems and, with collaborators, timing analyses for parallel real-time tasks.</p>
+            <p class="mech__evidence"><a class="cite" href="./publications.html#mcs3">MCS³<span>TCAD&nbsp;2026</span></a> <a class="cite" href="./publications.html#probabilistic-dag-rta">Probabilistic response-time analysis<span>RTSS&nbsp;2025</span></a> <a class="cite" href="./publications.html#multi-path-bound">Multi-path bound<span>TC&nbsp;2025</span></a> <a class="cite" href="./publications.html#pythia-mcs">Pythia-MCS<span>RTSS&nbsp;2020</span></a> <a class="mech__all" href="./publications.html#topic-rt-analysis">All 7 publications <span aria-hidden="true">&rarr;</span></a></p>
+          </li>
+          </ol>
+          <div class="theme-section__foot">
+            <a class="section__link" href="./publications.html#theme-dep">All 38 publications in this direction <span aria-hidden="true">&rarr;</span></a>
+          </div>
+        </div>
+      </section>
+      <section class="theme-section theme-section--eff" id="efficient" aria-labelledby="efficient-title">
+        <header class="theme-section__head">
+          <h2 class="theme-section__title" id="efficient-title">Efficient architecture</h2>
+          <p class="theme-section__lead">Many workloads, including machine-learning inference, are limited by the supply of data rather than by computation. We enable in-order cores and accelerators to tolerate memory latency, and co-design number formats and hardware for the inference of large language models (LLMs). Next, we will address irregular memory access with prefetching guided by execution order, and bring LLM inference to edge devices.</p>
+        </header>
+        <div class="theme-section__diagram"><svg class="mf mf--eff" viewBox="0 0 360 130" role="img" aria-labelledby="mf-r-eff">
+      <title id="mf-r-eff">Runahead execution: instead of stalling on a cache miss, the core runs ahead to issue later misses early, so that they hit in the cache and the program finishes sooner.</title>
+      <defs><pattern id="mf-hatch-r" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path class="mf__hatch" d="M0 0V6"/></pattern></defs>
+      <text class="mf__note" x="1" y="12">in-order core</text>
+      <text class="mf__note" x="1" y="66">with runahead</text>
+      <rect class="mf__box" x="1" y="18" width="55" height="22" rx="3"/>
+      <rect class="mf__stall" x="56" y="18" width="94" height="22" rx="3" fill="url(#mf-hatch-r)"/>
+      <text class="mf__sub mf__sub--halo" x="103" y="33" text-anchor="middle">miss A</text>
+      <rect class="mf__box" x="150" y="18" width="46" height="22" rx="3"/>
+      <rect class="mf__stall" x="196" y="18" width="94" height="22" rx="3" fill="url(#mf-hatch-r)"/>
+      <text class="mf__sub mf__sub--halo" x="243" y="33" text-anchor="middle">miss B</text>
+      <rect class="mf__box" x="290" y="18" width="46" height="22" rx="3"/>
+      <rect class="mf__box" x="1" y="72" width="55" height="22" rx="3"/>
+      <rect class="mf__ahead" x="56" y="72" width="94" height="22" rx="3"/>
+      <text class="mf__sub mf__sub--c" x="103" y="87" text-anchor="middle">run ahead</text>
+      <rect class="mf__box" x="150" y="72" width="46" height="22" rx="3"/>
+      <rect class="mf__box" x="196" y="72" width="46" height="22" rx="3"/>
+      <text class="mf__sub" x="219" y="87" text-anchor="middle">B hit</text>
+      <path class="mf__line mf__line--dash" d="M102 97C112 110 190 110 201 99.7"/>
+      <path class="mf__head" d="M205 96L202.8 102.4L198.4 97.8Z"/>
+      <text class="mf__note" x="153" y="124" text-anchor="middle">B fetched early</text>
+      <path class="mf__guide" d="M336 42V89.0"/>
+      <path class="mf__bracket" d="M242.7 83.0H336M336 78.0V88.0"/>
+      <text class="mf__note" x="289" y="77" text-anchor="middle">time saved</text>
+    </svg></div>
+        <div class="theme-section__body">
+          <h3 class="visually-hidden">Research topics</h3>
+          <ol class="mechs">
+          <li class="mech" id="area-memory">
+            <h4 class="mech__title">Runahead, prefetching and memory systems</h4>
+            <p class="mech__text">We develop runahead execution and prefetching for in-order cores and NPUs, together with cache resizing for multi-core systems-on-chip and memory optimisation for deep-neural-network systems with non-uniform memory access.</p>
+            <p class="mech__evidence"><a class="cite" href="./publications.html#mere">MERE<span>CODES+ISSS&nbsp;2025</span></a> <a class="cite" href="./publications.html#nvr">NVR<span>DAC&nbsp;2025</span></a> <a class="cite" href="./publications.html#hopscotch">Hopscotch<span>TPDS&nbsp;2024</span></a> <a class="mech__all" href="./publications.html#topic-memory">All 4 publications <span aria-hidden="true">&rarr;</span></a></p>
+          </li>
+          <li class="mech" id="area-numerics">
+            <h4 class="mech__title">Number formats and efficient LLM inference</h4>
+            <p class="mech__text">We co-design block floating-point formats and vector quantisation with the datapaths of LLM accelerators and, with collaborating groups, approximate nonlinear operators and compress LLMs by post-training quantisation and low-rank decomposition.</p>
+            <p class="mech__evidence"><a class="cite" href="./publications.html#nli">NLI<span>ICLR&nbsp;2026</span></a> <a class="cite" href="./publications.html#vq-edge-llm">Vector quantisation for edge LLMs<span>ICCD&nbsp;2026</span></a> <a class="cite" href="./publications.html#s2vd">S2VD<span>ICASSP&nbsp;2026</span></a> <a class="cite" href="./publications.html#bbal">BBAL<span>DAC&nbsp;2025</span></a> <a class="cite" href="./publications.html#db-attn">DB-Attn<span>AAAI&nbsp;2025</span></a> <a class="mech__all" href="./publications.html#topic-numerics">All 8 publications <span aria-hidden="true">&rarr;</span></a></p>
+          </li>
+          <li class="mech" id="area-accelerators">
+            <h4 class="mech__title">Reconfigurable and compute-in-memory accelerators</h4>
+            <p class="mech__text">With collaborating groups, we add a small cache and runahead execution to coarse-grained reconfigurable arrays (CGRAs) and balance compute and storage in compute-in-memory accelerators.</p>
+            <p class="mech__evidence"><a class="cite" href="./publications.html#cim-tuner">CIM-Tuner<span>DATE&nbsp;2026</span></a> <a class="cite" href="./publications.html#rethinking-cgra-memory">Memory-bound CGRAs<span>CODES+ISSS&nbsp;2025</span></a></p>
+          </li>
+          </ol>
+          <div class="theme-section__foot">
+            <a class="section__link" href="./publications.html#theme-eff">All 14 publications in this direction <span aria-hidden="true">&rarr;</span></a>
+          </div>
+        </div>
+      </section>
+      <section class="theme-section theme-section--eda" id="design-automation" aria-labelledby="design-automation-title">
+        <header class="theme-section__head">
+          <h2 class="theme-section__title" id="design-automation-title">Design automation</h2>
+          <p class="theme-section__lead">Verification accounts for much of the effort in chip development, and AI-generated designs will add to it. We automate the design, verification and assurance of hardware and systems software with LLMs and LLM agents grounded in simulation, coverage and assertions, and we accelerate simulation and fuzzing. Next, we will scale from blocks to systems-on-chip, with repository-level RTL generation, SoC-level verification and faster hardware/software co-simulation.</p>
+        </header>
+        <div class="theme-section__diagram"><svg class="mf mf--eda" viewBox="0 0 360 122" role="img" aria-labelledby="mf-r-eda">
+      <title id="mf-r-eda">Design automation: LLM agents generate RTL and tests from a specification, and refine them with coverage and assertion feedback from simulation that runs many instances of the design in parallel.</title>
+      <rect class="mf__plain" x="1" y="46" width="46" height="28" rx="6"/>
+      <text class="mf__sub mf__sub--ink" x="24" y="64.5" text-anchor="middle">spec</text>
+      <path class="mf__line mf__line--ink" d="M47 60L64.6 60"/><path class="mf__head mf__head--ink" d="M70 60L64 63.2L64 56.8Z"/>
+      <rect class="mf__box" x="72" y="18" width="104" height="84" rx="8"/>
+      <text class="mf__name" x="124" y="50" text-anchor="middle">LLM agents</text>
+      <text class="mf__sub" x="124" y="68" text-anchor="middle">generate</text>
+      <text class="mf__sub" x="124" y="82" text-anchor="middle">test · debug</text>
+      <rect class="mf__box mf__box--stack" x="258" y="18" width="100" height="76" rx="8"/>
+      <rect class="mf__box mf__box--stack" x="254" y="22" width="100" height="76" rx="8"/>
+      <rect class="mf__box" x="250" y="26" width="100" height="76" rx="8"/>
+      <text class="mf__name" x="300" y="58" text-anchor="middle">simulation</text>
+      <text class="mf__sub" x="300" y="76" text-anchor="middle">parallel DUTs</text>
+      <path class="mf__line" d="M176 44L242.6 44"/><path class="mf__head" d="M248 44L242 47.2L242 40.8Z"/>
+      <text class="mf__note" x="212" y="36" text-anchor="middle">RTL, tests</text>
+      <path class="mf__line" d="M250 84L183.4 84"/><path class="mf__head" d="M178 84L184 80.8L184 87.2Z"/>
+      <text class="mf__note" x="214" y="100" text-anchor="middle">coverage,</text>
+      <text class="mf__note" x="214" y="113" text-anchor="middle">assertions</text>
+    </svg></div>
+        <div class="theme-section__body">
+          <h3 class="visually-hidden">Research topics</h3>
+          <ol class="mechs">
+          <li class="mech" id="area-llm-verification">
+            <h4 class="mech__title">LLM-aided verification</h4>
+            <p class="mech__text">We use LLM agents to test and repair RTL and to generate Universal Verification Methodology (UVM) testbenches from specifications, refined by coverage feedback; with collaborating groups, we also build reference models and benchmarks.</p>
+            <p class="mech__evidence"><a class="cite" href="./publications.html#uvmarvel">UVMarvel<span>DAC&nbsp;2026</span></a> <a class="cite" href="./publications.html#chipmodeler">ChipModeler<span>DAC&nbsp;2026</span></a> <a class="cite" href="./publications.html#uvllm">UVLLM<span>DAC&nbsp;2025</span></a> <a class="cite" href="./publications.html#uvm2">UVM²<span>ICCAD&nbsp;2025</span></a> <a class="mech__all" href="./publications.html#topic-llm-verification">All 6 publications <span aria-hidden="true">&rarr;</span></a></p>
+          </li>
+          <li class="mech" id="area-llm-debug">
+            <h4 class="mech__title">LLM-aided debugging and repair</h4>
+            <p class="mech__text">With collaborating groups, we locate and repair syntactic and functional bugs in RTL with LLMs guided by compiler, simulation and assertion feedback.</p>
+            <p class="mech__evidence"><a class="cite" href="./publications.html#rtl-debug-dual-agent">Dual-agent RTL debugging<span>ICCAD&nbsp;2026</span></a> <a class="cite" href="./publications.html#assertsolver">AssertSolver<span>DAC&nbsp;2025</span></a> <a class="cite" href="./publications.html#veridebug">VeriDebug<span>ICLAD&nbsp;2025</span></a> <a class="cite" href="./publications.html#meic">MEIC<span>ICCAD&nbsp;2024</span></a> <a class="mech__all" href="./publications.html#topic-llm-debug">All 6 publications <span aria-hidden="true">&rarr;</span></a></p>
+          </li>
+          <li class="mech" id="area-llm-generation">
+            <h4 class="mech__title">LLM-aided generation and synthesis</h4>
+            <p class="mech__text">With collaborating groups, we generate hardware from specifications with LLMs and other generative models, in Verilog, Chisel and <span class="nowrap">Verilog-A</span>, and automate design-space exploration for high-level synthesis and the synthesis of nonlinear operators.</p>
+            <p class="mech__evidence"><a class="cite" href="./publications.html#agentic-rtl-generation">Agentic RTL generation and debugging<span>ICCAD&nbsp;2026</span></a> <a class="cite" href="./publications.html#verilog-rl-testbench-feedback">Verilog LLM with testbench feedback<span>DAC&nbsp;2026</span></a> <a class="cite" href="./publications.html#circuitdiff">CircuitDiff<span>DAC&nbsp;2026</span></a> <a class="cite" href="./publications.html#symnlo">SymNLO<span>CASES&nbsp;2026</span></a> <a class="mech__all" href="./publications.html#topic-llm-generation">All 9 publications <span aria-hidden="true">&rarr;</span></a></p>
+          </li>
+          <li class="mech" id="area-verification-acceleration">
+            <h4 class="mech__title">Accelerated simulation, fuzzing and FPGA debugging</h4>
+            <p class="mech__text">We accelerate processor verification through parallel execution of the design under test (DUT) guided by an instruction-set simulator (ISS), coordinated fuzzing and faster debugging of field-programmable gate array (FPGA) prototypes by reconstructing processor state in simulation.</p>
+            <p class="mech__evidence"><a class="cite" href="./publications.html#iss-guided-dut-parallelism">ISS-guided DUT parallelism<span>HPCA&nbsp;2027</span></a> <a class="cite" href="./publications.html#cpu-fuzzing-coordination">Coordinated CPU fuzzing<span>DAC&nbsp;2026</span></a> <a class="cite" href="./publications.html#prelude">Prelude<span>DAC&nbsp;2026</span></a></p>
+          </li>
+          <li class="mech" id="area-safe-software">
+            <h4 class="mech__title">Safe systems software</h4>
+            <p class="mech__text">We develop methods and tools for safer systems software in Rust, including LLM-aided repair of undefined behaviour.</p>
+            <p class="mech__evidence"><a class="cite" href="./publications.html#akirarust">AkiraRust<span>DAC&nbsp;2026</span></a> <a class="cite" href="./publications.html#thetis-lathe">Thetis-Lathe<span>TECS&nbsp;2025</span></a> <a class="cite" href="./publications.html#rust-fast-slow-thinking">Rust undefined-behaviour repair with LLMs<span>DAC&nbsp;2025</span></a> <a class="cite" href="./publications.html#thetis">Thetis<span>AS&nbsp;2023</span></a></p>
+          </li>
+          <li class="mech" id="area-assurance-automation">
+            <h4 class="mech__title">Safety assurance and analysis automation</h4>
+            <p class="mech__text">Work led by collaborators in safety engineering and real-time systems automates safety analysis and assurance-case management, and uses LLM agents to help construct machine-checked schedulability proofs.</p>
+            <p class="mech__evidence"><a class="cite" href="./publications.html#prosabuddy">ProsaBuddy<span>RTSS&nbsp;2026</span></a> <a class="cite" href="./publications.html#decisive-tcad">DECISIVE<span>TCAD&nbsp;2023</span></a> <a class="cite" href="./publications.html#assurance-case-management">Assurance-case management<span>TCAD&nbsp;2023</span></a> <a class="mech__all" href="./publications.html#topic-assurance-automation">All 4 publications <span aria-hidden="true">&rarr;</span></a></p>
+          </li>
+          </ol>
+          <div class="theme-section__foot">
+            <a class="section__link" href="./publications.html#theme-eda">All 32 publications in this direction <span aria-hidden="true">&rarr;</span></a>
+          </div>
+        </div>
+      </section>
+
+    <section class="connect connect--beyond" aria-labelledby="beyond-title">
+      <h2 class="subhead" id="beyond-title">Group and collaborators</h2>
+      <p>
+        This research is conducted by the members of the <a href="./group.html">group</a> together with
+        many collaborators; joint work in other fields is listed under
+        <a href="./publications.html#theme-oth">other collaborations</a>. Prospective students and
+        researchers are referred to the <a href="./index.html#join">open positions</a>.
+      </p>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer__inner">
+      <div class="site-footer__id">
+        <p class="site-footer__name">Zhe Jiang <span lang="zh-CN">江哲</span></p>
+        <p>School of Integrated Circuits, Southeast University, Nanjing, China</p>
+        <p><a href="mailto:zhejiang.arch@gmail.com">zhejiang.arch@gmail.com</a> &middot; <a href="https://scholar.google.com/citations?hl=en&amp;user=V5e-7hcAAAAJ&amp;view_op=list_works&amp;sortby=pubdate" rel="noopener">Google&nbsp;Scholar</a></p>
+      </div>
+      <nav class="site-footer__nav" aria-label="Site">
+        <a href="./index.html">About</a> <a href="./research.html">Research</a> <a href="./publications.html">Publications</a> <a href="./group.html">Group</a> <a href="./awards.html">Awards</a> <a href="./service.html">Service</a> <a href="./mentors.html">Mentors</a>
+      </nav>
+    </div>
+    <div class="site-footer__meta">
+      <p>See also the homepage of my collaborator, Prof&nbsp;<a href="https://wrwei.github.io/" rel="noopener">Ran&nbsp;Wei</a>.</p>
+      <p>&copy; Zhe Jiang &middot; Design inspired by <a href="https://jonbarron.info/" rel="noopener">Jon Barron's template</a>.</p>
+    </div>
+  </footer>
+
+  <script>
+  /* Narrow screens: keep a keyboard-focused link of the scrolling navigation
+     clear of the faded edges (28px left, 36px right). */
+  (n => n && n.addEventListener('focusin', e => {
+    const a = e.target.getBoundingClientRect(), r = n.getBoundingClientRect();
+    if (a.left < r.left + 28) n.scrollLeft -= r.left + 28 - a.left;
+    else if (a.right > r.right - 36) n.scrollLeft += a.right - r.right + 36;
+  }))(document.querySelector('.nav'));
+  </script>
+  <script data-goatcounter="https://zhejiang7777.goatcounter.com/count"
+          async src="https://gc.zgo.at/count.js"></script>
+
+</body>
+</html>

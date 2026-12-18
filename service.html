@@ -2,13 +2,25 @@
 <html lang="en-GB">
 <head>
   <meta charset="UTF-8">
-  <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="author" content="Zhe Jiang">
-  <meta name="description" content="Academic service of Zhe Jiang — programme committee memberships.">
+  <meta name="description" content="Academic service of Zhe Jiang: programme committee memberships including HPCA, ISCA, DAC and DATE.">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#121418" media="(prefers-color-scheme: dark)">
 
-  <title>Service &middot; Zhe Jiang &middot; Architecture &amp; Design Automation</title>
+  <title>Service &middot; Zhe Jiang &middot; Computer Architecture &amp; Design Automation</title>
 
+  <link rel="canonical" href="https://zhejianguk.github.io/service.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Zhe Jiang">
+  <meta property="og:title" content="Service &middot; Zhe Jiang &middot; Computer Architecture &amp; Design Automation">
+  <meta property="og:description" content="Academic service of Zhe Jiang: programme committee memberships including HPCA, ISCA, DAC and DATE.">
+  <meta property="og:url" content="https://zhejianguk.github.io/service.html">
+  <meta property="og:image" content="https://zhejianguk.github.io/images/zhejiang.jpeg">
+  <meta name="twitter:card" content="summary">
+
+  <link rel="icon" type="image/png" href="images/dragonite.png">
   <link rel="preconnect" href="https://gc.zgo.at" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="fonts/Inter.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="fonts/SourceSerifPro-400.woff2" crossorigin>
@@ -16,93 +28,121 @@
 </head>
 <body>
 
-  <nav class="topnav" aria-label="Primary">
-    <div class="topnav__inner">
-      <div class="topnav__brand">
-        <img class="topnav__mascot" src="images/dragonite.png" alt="" decoding="async">
-        <a href="./index.html">Zhe&nbsp;Jiang</a>
-        <span class="topnav__alias"></span>
-      </div>
-      <div class="topnav__links">
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="masthead">
+    <div class="masthead__inner">
+      <a class="brand" href="./index.html">
+        <img class="brand__mascot" src="images/dragonite.png" alt="" width="26" height="26" decoding="async">
+        <span class="brand__name">Zhe&nbsp;Jiang</span>
+        <span class="brand__alias" aria-hidden="true"></span>
+      </a>
+      <nav class="nav" aria-label="Primary">
         <a href="./index.html">About</a>
-        <a href="./group.html">Group</a>
+        <a href="./research.html">Research</a>
         <a href="./publications.html">Publications</a>
+        <a href="./group.html">Group</a>
         <a href="./awards.html">Awards</a>
+        <a href="./service.html" aria-current="page">Service</a>
         <a href="./mentors.html">Mentors</a>
-        <a href="./service.html" class="is-active">Service</a>
-        <a href="https://scholar.google.com/citations?hl=en&amp;user=V5e-7hcAAAAJ&amp;view_op=list_works&amp;sortby=pubdate" rel="noopener">Scholar</a>
-        <a href="mailto:zhejiang.arch@gmail.com">Email</a>
-      </div>
+        <span class="nav__ext">
+          <a href="https://scholar.google.com/citations?hl=en&amp;user=V5e-7hcAAAAJ&amp;view_op=list_works&amp;sortby=pubdate" rel="noopener">Scholar</a>
+          <a href="mailto:zhejiang.arch@gmail.com">Email</a>
+        </span>
+      </nav>
     </div>
-  </nav>
+  </header>
 
-  <main class="site">
+  <main id="main" class="page page--narrow">
 
-    <header class="page-header">
-      <h1>Service</h1>
-      <p>I am grateful to give back to the community through programme committee work.
-        The list below covers some TPC memberships since 2020.</p>
+    <header class="page-head">
+      <h1 class="page-head__title">Service</h1>
+      <p class="page-head__lead">I have served on the technical programme committees of conferences in computer architecture,
+      design automation, real-time systems and artificial intelligence; selected memberships are listed below.</p>
     </header>
 
-    <!-- ============== Conference TPC ================================== -->
-    <section class="section">
-      <h2 class="section__title">Technical programme committee</h2>
-
+    <section class="section" aria-labelledby="tpc-title">
+      <h2 class="section__title" id="tpc-title">Technical programme committees</h2>
+      <div class="table-wrap">
       <table class="service-table">
         <thead>
           <tr>
-            <th class="service-table__venue">Venue</th>
-            <th class="service-table__name">Conference</th>
-            <th class="service-table__years">Years</th>
+            <th scope="col">Venue</th>
+            <th scope="col">Conference</th>
+            <th scope="col" class="service-table__years">Years</th>
           </tr>
         </thead>
         <tbody>
           <tr>
             <td><span class="chip">HPCA</span></td>
             <td>IEEE International Symposium on High-Performance Computer Architecture</td>
-            <td>2027</td>
+            <td class="service-table__years">2027</td>
           </tr>
           <tr>
             <td><span class="chip">ISCA</span></td>
             <td>International Symposium on Computer Architecture</td>
-            <td>2026</td>
+            <td class="service-table__years">2026</td>
           </tr>
           <tr>
             <td><span class="chip">DAC</span></td>
             <td>Design Automation Conference</td>
-            <td>2022, 2023</td>
+            <td class="service-table__years">2022, 2023</td>
           </tr>
           <tr>
             <td><span class="chip">DATE</span></td>
             <td>Design, Automation and Test in Europe</td>
-            <td>2024, 2025, 2026, 2027</td>
+            <td class="service-table__years">2024, 2025, 2026, 2027</td>
           </tr>
           <tr>
             <td><span class="chip">RTSS</span></td>
             <td>IEEE Real-Time Systems Symposium</td>
-            <td>2023, 2024, 2025</td>
+            <td class="service-table__years">2023, 2024, 2025</td>
           </tr>
           <tr>
             <td><span class="chip">RTAS</span></td>
             <td>IEEE Real-Time and Embedded Technology and Applications Symposium</td>
-            <td>2021, 2025, 2027</td>
+            <td class="service-table__years">2021, 2025, 2027</td>
           </tr>
           <tr>
             <td><span class="chip">AAAI</span></td>
             <td>AAAI Conference on Artificial Intelligence</td>
-            <td>2025, 2026</td>
+            <td class="service-table__years">2025, 2026</td>
           </tr>
         </tbody>
       </table>
+      </div>
     </section>
 
-    <footer class="footer">
-      <div>&copy; Zhe Jiang &middot; School of Integrated Circuits, Southeast University.</div>
-      <div><a href="./index.html">&larr; Home</a></div>
-    </footer>
+    <p class="page-foot-links">See also: <a href="./awards.html">Awards</a> &middot; <a href="./publications.html">Publications</a></p>
 
   </main>
 
+  <footer class="site-footer">
+    <div class="site-footer__inner">
+      <div class="site-footer__id">
+        <p class="site-footer__name">Zhe Jiang <span lang="zh-CN">江哲</span></p>
+        <p>School of Integrated Circuits, Southeast University, Nanjing, China</p>
+        <p><a href="mailto:zhejiang.arch@gmail.com">zhejiang.arch@gmail.com</a> &middot; <a href="https://scholar.google.com/citations?hl=en&amp;user=V5e-7hcAAAAJ&amp;view_op=list_works&amp;sortby=pubdate" rel="noopener">Google&nbsp;Scholar</a></p>
+      </div>
+      <nav class="site-footer__nav" aria-label="Site">
+        <a href="./index.html">About</a> <a href="./research.html">Research</a> <a href="./publications.html">Publications</a> <a href="./group.html">Group</a> <a href="./awards.html">Awards</a> <a href="./service.html">Service</a> <a href="./mentors.html">Mentors</a>
+      </nav>
+    </div>
+    <div class="site-footer__meta">
+      <p>See also the homepage of my collaborator, Prof&nbsp;<a href="https://wrwei.github.io/" rel="noopener">Ran&nbsp;Wei</a>.</p>
+      <p>&copy; Zhe Jiang &middot; Design inspired by <a href="https://jonbarron.info/" rel="noopener">Jon Barron's template</a>.</p>
+    </div>
+  </footer>
+
+  <script>
+  /* Narrow screens: keep a keyboard-focused link of the scrolling navigation
+     clear of the faded edges (28px left, 36px right). */
+  (n => n && n.addEventListener('focusin', e => {
+    const a = e.target.getBoundingClientRect(), r = n.getBoundingClientRect();
+    if (a.left < r.left + 28) n.scrollLeft -= r.left + 28 - a.left;
+    else if (a.right > r.right - 36) n.scrollLeft += a.right - r.right + 36;
+  }))(document.querySelector('.nav'));
+  </script>
   <script data-goatcounter="https://zhejiang7777.goatcounter.com/count"
           async src="https://gc.zgo.at/count.js"></script>
 
