@@ -201,7 +201,7 @@ a {
 a:hover { color: var(--accent-h); text-decoration: underline; }
 /* The focus ring follows each control's own shape; only bare text links get
    a small radius (setting one on pills or buttons would square them off). */
-a:focus-visible, button:focus-visible, input:focus-visible {
+a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visible {
   outline: 2px solid var(--accent-h);
   outline-offset: 2px;
 }
@@ -496,19 +496,18 @@ ul, ol { margin: 0; padding: 0; }
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 44px 36px;
 }
-/* Each direction is an open column: title, diagram, sentence, topics, links. */
+/* Each direction is an open column: title, diagram, sentence, link. */
 .theme-card {
   --c: var(--accent); --c-bg: var(--accent-bg);
   display: flex;
   flex-direction: column;
 }
 /* Wide screens: share row tracks across the three cards (CSS subgrid), so
-   labels, titles, the evidence rows and the links line up from card to card. */
+   titles, diagrams, sentences and links line up from card to card. */
 @media (min-width: 1101px) {
   @supports (grid-template-rows: subgrid) {
-    .theme-grid { grid-template-rows: repeat(5, auto); row-gap: 0; }
-    .theme-card { display: grid; grid-row: span 5; grid-template-rows: subgrid; }
-    .theme-card__links { align-self: end; }
+    .theme-grid { grid-template-rows: repeat(4, auto); row-gap: 0; }
+    .theme-card { display: grid; grid-row: span 4; grid-template-rows: subgrid; }
   }
 }
 .theme-card--dep { --c: var(--dep); --c-bg: var(--dep-bg); }
@@ -521,26 +520,14 @@ ul, ol { margin: 0; padding: 0; }
   line-height: 1.32;
   margin-bottom: 10px;
 }
-.theme-card__text { font-size: 0.97rem; color: var(--ink-2); line-height: 1.6; }
-.theme-card__topics { list-style: none; margin: 14px 0 18px; display: grid; align-content: start; gap: 5px; font-family: var(--font-sans); font-size: 0.86rem; line-height: 1.4; }
-.theme-card__topics li { position: relative; padding-left: 14px; }
-.theme-card__topics li::before { content: ""; position: absolute; left: 0; top: 0.6em; width: 4px; height: 4px; border-radius: 50%; background: var(--ink-3); }
-.theme-card__topics a { color: var(--ink-2); }
-.theme-card__topics a:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 0.2em; }
+.theme-card__text { margin: 0; font-size: 0.97rem; color: var(--ink-2); line-height: 1.6; max-width: var(--measure); }
 .theme-card__links {
-  margin: auto 0 0;
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: 6px 16px;
+  margin: 14px 0 0;
   font-family: var(--font-sans);
   font-size: 0.86rem;
   font-weight: 600;
 }
 .theme-card__more, .theme-card__more:hover { color: var(--accent); }
-.theme-card__papers-link { color: var(--ink-3); font-weight: 550; }
-.theme-card__papers-link:hover { color: var(--ink); }
 .theme-card__diagram { max-width: 360px; margin: 4px 0 16px; }
 
 /* ---------- Architecture-style diagrams --------------------------------
@@ -582,6 +569,8 @@ ul, ol { margin: 0; padding: 0; }
 .sel-pub__year { font-family: var(--font-mono); font-size: 0.74rem; color: var(--ink-3); }
 .sel-pub .chip { color: var(--ink-2); background: none; border: 0; padding: 0; font-size: 0.74rem; }
 .sel-pub__summary { margin: 6px 0 6px; color: var(--ink-2); font-size: 1rem; }
+.sel-pub__body { max-width: var(--measure); }
+.sel-pub .pub__title { text-wrap: balance; }
 .sel-pub__theme { margin: 8px 0 0; }
 
 /* ---------- Impact (home) ---------------------------------------------- */
@@ -747,7 +736,7 @@ a.theme-chip--eda:hover { color: var(--eda); }
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 4px 16px;
+  gap: 8px 16px;
   margin: 0;
   font-family: var(--font-sans);
   font-size: 0.8rem;
@@ -1126,21 +1115,19 @@ html:has(.page--pubs) { --filter-h: 92px; scroll-padding-top: calc(var(--mast-h)
   .group-list { grid-template-columns: 1fr; }
 }
 
-/* Tablet and narrow desktop: each theme card reads in two columns, the outcome,
-   diagram and mechanism on the left and the evidence on the right, instead of
-   one very wide column. */
-@media (min-width: 601px) and (max-width: 1100px) {
+/* Tablet and narrow desktop: the diagram sits beside its sentence instead of
+   above one very wide column; below 760px the cards stack as on phones. */
+@media (min-width: 760px) and (max-width: 1100px) {
   .theme-card {
     display: grid;
-    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
-    grid-template-rows: auto auto 1fr auto;
+    grid-template-columns: minmax(0, 340px) minmax(0, 1fr);
+    grid-template-rows: auto auto 1fr;
     column-gap: 36px;
   }
-  .theme-card__title { grid-column: 1; grid-row: 1; }
-  .theme-card__diagram { grid-column: 1; grid-row: 2; }
-  .theme-card__text  { grid-column: 1; grid-row: 3; }
-  .theme-card__links { grid-column: 1 / -1; grid-row: 4; margin-top: 8px; justify-content: flex-start; gap: 6px 24px; }
-  .theme-card__topics { grid-column: 2; grid-row: 2 / span 2; align-self: start; margin: 0; }
+  .theme-card__title { grid-column: 1 / -1; grid-row: 1; }
+  .theme-card__diagram { grid-column: 1; grid-row: 2 / span 2; align-self: start; margin-bottom: 0; }
+  .theme-card__text  { grid-column: 2; grid-row: 2; margin-top: -4px; }
+  .theme-card__links { grid-column: 2; grid-row: 3; }
 }
 
 /* Stacked masthead: the brand above a full-width, horizontally scrolling
