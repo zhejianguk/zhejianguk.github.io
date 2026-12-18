@@ -60,7 +60,6 @@
 
     <section class="hero" aria-labelledby="hero-name">
       <div class="hero__text">
-        <p class="eyebrow">Computer architecture &middot; Electronic design automation</p>
         <h1 class="hero__name" id="hero-name">Zhe Jiang <span class="hero__cn" lang="zh-CN">江哲</span></h1>
         <p class="hero__role">
           Academic Faculty, <a href="https://www.seu.edu.cn/english/main.htm" rel="noopener">School of Integrated Circuits, Southeast University</a>, Nanjing
@@ -68,11 +67,10 @@
 
         <p class="hero__tagline">Dependable, efficient and verifiable computing systems</p>
         <p class="hero__lead">
-          My research spans computer architecture and electronic design automation, with the aim of
-          building computing systems that are efficient, dependable and verifiable at scale. As these
-          systems become more parallel and heterogeneous, two costs dominate: supplying data to computation,
-          and establishing that a system is correct, safe and secure. Our group addresses these costs in
-          three directions: dependable architecture, efficient architecture and design automation.
+          My research spans computer architecture and electronic design automation. As computing systems
+          grow more parallel and heterogeneous, they become harder to trust, to supply with data and to
+          verify. Our group addresses these challenges in three directions: dependable architecture,
+          efficient architecture and design automation.
         </p>
 
         <p class="hero__context">
@@ -85,9 +83,7 @@
 
         <ul class="hero__links">
           <li><a class="btn btn--primary" href="./research.html">Research statement</a></li>
-          <li><a class="btn" href="./publications.html">Publications</a></li>
-          <li><a class="btn" href="./group.html">Group</a></li>
-          <li><a class="btn" href="#join">Open positions</a></li>
+          <li><a class="btn btn--quiet" href="#join">Open positions</a></li>
           <li><a class="btn btn--quiet" href="https://scholar.google.com/citations?hl=en&amp;user=V5e-7hcAAAAJ&amp;view_op=list_works&amp;sortby=pubdate" rel="noopener">Google&nbsp;Scholar</a></li>
           <li><a class="btn btn--quiet" href="mailto:zhejiang.arch@gmail.com">Email</a></li>
         </ul>
@@ -100,12 +96,10 @@
 
     <section class="section" id="research" aria-labelledby="research-title">
       <header class="section__head">
-        <p class="eyebrow">Research</p>
         <h2 class="section__title" id="research-title">Research directions</h2>
       </header>
       <div class="theme-grid">
           <article class="theme-card theme-card--dep">
-            <p class="theme-card__label">Direction 01</p>
             <h3 class="theme-card__title">Dependable architecture</h3>
             <div class="theme-card__diagram"><svg class="dg dg--dep" viewBox="0 0 360 106" role="img" aria-labelledby="dg-h-dep">
       <title id="dg-h-dep">Dependable architecture: checking, fault tolerance and real-time guarantees, applied now to CPUs, NPUs and systems-on-chip, and next to chiplet-based systems.</title>
@@ -130,8 +124,7 @@
       <text class="dg__tag" x="87.5" y="59.0" text-anchor="middle">now</text>
       <text class="dg__tag" x="325.8" y="59.0">next</text>
     </svg></div>
-            <p class="theme-card__text">Reliability, security and timing guarantees for processors, AI accelerators and real-time systems, provided by lightweight checking, fault tolerance and time-predictable hardware rather than by duplication.</p>
-            <p class="theme-card__kw">Research topics</p>
+            <p class="theme-card__text">We provide reliability, security and timing guarantees for processors, accelerators and real-time systems through time-predictable hardware, fault tolerance and lightweight checking rather than duplication.</p>
             <ul class="theme-card__topics">
               <li><a href="./research.html#area-error-detection">Parallel error detection and security analysis</a></li>
               <li><a href="./research.html#area-reliable-npu">Reliable AI accelerators</a></li>
@@ -144,7 +137,6 @@
             </p>
           </article>
           <article class="theme-card theme-card--eff">
-            <p class="theme-card__label">Direction 02</p>
             <h3 class="theme-card__title">Efficient architecture</h3>
             <div class="theme-card__diagram"><svg class="dg dg--eff" viewBox="0 0 360 106" role="img" aria-labelledby="dg-h-eff">
       <title id="dg-h-eff">Efficient architecture: runahead execution, prefetching and co-designed number formats, applied now to in-order cores, NPUs and CGRAs, and next to heterogeneous systems-on-chip in which CPUs and NPUs share a memory hierarchy.</title>
@@ -169,8 +161,7 @@
       <text class="dg__tag" x="87.5" y="59.0" text-anchor="middle">now</text>
       <text class="dg__tag" x="325.8" y="59.0">next</text>
     </svg></div>
-            <p class="theme-card__text">Architectures in which in-order cores, neural processing units (NPUs) and coarse-grained reconfigurable arrays (CGRAs) tolerate memory latency, and number formats for the efficient inference of large language models (LLMs).</p>
-            <p class="theme-card__kw">Research topics</p>
+            <p class="theme-card__text">We enable in-order cores and accelerators to tolerate memory latency, and co-design number formats and hardware for the inference of large language models (LLMs).</p>
             <ul class="theme-card__topics">
               <li><a href="./research.html#area-memory">Runahead, prefetching and memory systems</a></li>
               <li><a href="./research.html#area-numerics">Number formats and efficient LLM inference</a></li>
@@ -182,7 +173,6 @@
             </p>
           </article>
           <article class="theme-card theme-card--eda">
-            <p class="theme-card__label">Direction 03</p>
             <h3 class="theme-card__title">Design automation</h3>
             <div class="theme-card__diagram"><svg class="dg dg--eda" viewBox="0 0 360 106" role="img" aria-labelledby="dg-h-eda">
       <title id="dg-h-eda">Design automation: LLM agents and accelerated simulation, applied now to RTL generation, verification and debugging, and next to specification and architecture.</title>
@@ -219,8 +209,7 @@
       <text class="dg__tag" x="68.4" y="59.0" text-anchor="middle">next</text>
       <text class="dg__tag" x="217.2" y="59.0" text-anchor="middle">now</text>
     </svg></div>
-            <p class="theme-card__text">The automation of design, verification and assurance for hardware and systems software, with LLMs and LLM agents grounded in simulation, coverage and assertion feedback, and with faster simulation, fuzzing and FPGA debugging.</p>
-            <p class="theme-card__kw">Research topics</p>
+            <p class="theme-card__text">We automate the design, verification and assurance of hardware and systems software with LLMs and LLM agents grounded in simulation, coverage and assertions, and we accelerate simulation and fuzzing.</p>
             <ul class="theme-card__topics">
               <li><a href="./research.html#area-llm-verification">LLM-aided verification</a></li>
               <li><a href="./research.html#area-llm-debug">LLM-aided debugging and repair</a></li>
@@ -235,13 +224,11 @@
             </p>
           </article>
       </div>
-      <p class="section__more"><a href="./research.html">Read the research statement <span aria-hidden="true">&rarr;</span></a></p>
     </section>
 
     <section class="section" id="selected" aria-labelledby="selected-title">
       <header class="section__head section__head--row">
         <div>
-          <p class="eyebrow">Publications</p>
           <h2 class="section__title" id="selected-title">Selected publications</h2>
         </div>
         <a class="section__link" href="./publications.html">All 91 publications, by topic <span aria-hidden="true">&rarr;</span></a>
@@ -251,27 +238,24 @@
           <div class="sel-pub__venue"><span class="chip">MICRO</span> <span class="sel-pub__year">2026</span></div>
           <div class="sel-pub__body">
             <a class="pub__title" href="https://arxiv.org/abs/2610.03045" rel="noopener">PEEK: Heterogeneous Parallelism for Privileged Error Detection in Safety-Critical Processors</a>
-            <p class="sel-pub__summary">Extends heterogeneous parallel error detection to privileged execution, avoiding the synchronisation costs and deadlocks of a naive extension, and demonstrates full-privilege protection in RTL on a full system running Linux.</p>
+            <p class="sel-pub__summary">Extends heterogeneous parallel error detection to privileged execution, demonstrated in a register-transfer-level (RTL) implementation of a full system running Linux.</p>
             <p class="pub__authors"><span class="au">Tinglue&nbsp;Wang</span>, <span class="au">Zhenghui&nbsp;Guo</span>, <span class="au">Bing&nbsp;Guo</span>, <span class="au">Jiapeng&nbsp;Guan</span>, <span class="au">Renshuang&nbsp;Jiang</span>, <span class="au">Jie&nbsp;Zhang</span>, <span class="au">Jing&nbsp;Li</span>, <span class="au">Xin&nbsp;Si</span>, <span class="au">Sam&nbsp;Ainsworth</span>, and <span class="au me">Zhe&nbsp;Jiang</span></p>
-            <p class="sel-pub__theme"><a class="theme-chip theme-chip--dep" href="./research.html#dependable">Dependable architecture</a></p>
           </div>
         </li>
         <li class="sel-pub sel-pub--dep">
           <div class="sel-pub__venue"><span class="chip">DAC</span> <span class="sel-pub__year">2026</span></div>
           <div class="sel-pub__body">
             <a class="pub__title" href="https://doi.org/10.1145/3770743.3803896" rel="noopener">Strix: Re-thinking NPU Reliability from a System Perspective</a>
-            <p class="sel-pub__summary">Presents a full-stack reliability framework for NPUs on an open-source system-on-chip, which protects each stage of the inference pipeline against its dominant failure modes and detects, localises and corrects faults within a microsecond, at a 1.04&times; slowdown.</p>
+            <p class="sel-pub__summary">Presents a full-stack reliability framework for NPUs that detects, localises and corrects faults within a microsecond, at a 1.04&times; slowdown.</p>
             <p class="pub__authors"><span class="au">Jiapeng&nbsp;Guan</span>, <span class="au">Jie&nbsp;Zhang</span>, <span class="au">Hao&nbsp;Zhou</span>, <span class="au">Ran&nbsp;Wei</span>, <span class="au">Dean&nbsp;You</span>, <span class="au">Hui&nbsp;Wang</span>, <span class="au">Yingquan&nbsp;Wang</span>, <span class="au">Tinglue&nbsp;Wang</span>, <span class="au">Xudong&nbsp;Zhao</span>, <span class="au">Jing&nbsp;Li</span>, and <span class="au me">Zhe&nbsp;Jiang</span></p>
-            <p class="sel-pub__theme"><a class="theme-chip theme-chip--dep" href="./research.html#dependable">Dependable architecture</a></p>
           </div>
         </li>
         <li class="sel-pub sel-pub--eff">
           <div class="sel-pub__venue"><span class="chip">DAC</span> <span class="sel-pub__year">2025</span></div>
           <div class="sel-pub__body">
             <a class="pub__title" href="https://doi.org/10.1109/DAC63849.2025.11132724" rel="noopener">NVR: Vector Runahead on NPUs for Sparse Memory Access</a>
-            <p class="sel-pub__summary">Introduces runahead execution for NPUs, achieving a 4&times; average speedup on sparse workloads over an NPU without prefetching, at under 5% hardware overhead.</p>
+            <p class="sel-pub__summary">Extends vector runahead to NPUs, achieving a 4&times; average speedup on sparse workloads over an NPU without prefetching, at under 5% hardware overhead.</p>
             <p class="pub__authors"><span class="au">Hui&nbsp;Wang</span>, <span class="au">Zhengpeng&nbsp;Zhao</span>, <span class="au">Jing&nbsp;Wang</span>, <span class="au">Yushu&nbsp;Du</span>, <span class="au">Yuan&nbsp;Cheng</span>, <span class="au">Bing&nbsp;Guo</span>, <span class="au">He&nbsp;Xiao</span>, <span class="au">Chenhao&nbsp;Ma</span>, <span class="au">Xiaomeng&nbsp;Han</span>, <span class="au">Dean&nbsp;You</span>, <span class="au">Jiapeng&nbsp;Guan</span>, <span class="au">Ran&nbsp;Wei</span>, <span class="au">Dawei&nbsp;Yang</span>, and <span class="au me">Zhe&nbsp;Jiang</span></p>
-            <p class="sel-pub__theme"><a class="theme-chip theme-chip--eff" href="./research.html#efficient">Efficient architecture</a></p>
           </div>
         </li>
         <li class="sel-pub sel-pub--eff">
@@ -280,7 +264,6 @@
             <a class="pub__title" href="https://doi.org/10.1109/DAC63849.2025.11132978" rel="noopener">BBAL: A Bidirectional Block Floating-Point-Based Quantisation Accelerator for Large Language Models</a>
             <p class="sel-pub__summary">Proposes a bidirectional block floating-point format and accelerator for LLM inference, achieving 22% higher accuracy than an outlier-aware accelerator at similar efficiency.</p>
             <p class="pub__authors"><span class="au">Xiaomeng&nbsp;Han</span>, <span class="au">Yuan&nbsp;Cheng</span>, <span class="au">Jing&nbsp;Wang</span>, <span class="au">Junyang&nbsp;Lu</span>, <span class="au">Hui&nbsp;Wang</span>, <span class="au">Xuanxi&nbsp;Zhang</span>, <span class="au">Ning&nbsp;Xu</span>, <span class="au">Dawei&nbsp;Yang</span>, and <span class="au me">Zhe&nbsp;Jiang</span></p>
-            <p class="sel-pub__theme"><a class="theme-chip theme-chip--eff" href="./research.html#efficient">Efficient architecture</a></p>
           </div>
         </li>
         <li class="sel-pub sel-pub--eda">
@@ -289,16 +272,14 @@
             <span class="pub__title">ISS-Guided DUT Parallelism for CPU Verification</span>
             <p class="sel-pub__summary">Uses an instruction-set simulator to guide the parallel execution of the CPU under test, thereby accelerating CPU verification.</p>
             <p class="pub__authors"><span class="au">Jialin&nbsp;Sun</span>, <span class="au">Yuchen&nbsp;Hu</span>, <span class="au">Dean&nbsp;You</span>, <span class="au">Yushu&nbsp;Du</span>, <span class="au">Hui&nbsp;Wang</span>, <span class="au">Xinwei&nbsp;Fang</span>, and <span class="au me">Zhe&nbsp;Jiang</span></p>
-            <p class="sel-pub__theme"><a class="theme-chip theme-chip--eda" href="./research.html#design-automation">Design automation</a></p>
           </div>
         </li>
         <li class="sel-pub sel-pub--eda">
           <div class="sel-pub__venue"><span class="chip">DAC</span> <span class="sel-pub__year">2026</span></div>
           <div class="sel-pub__body">
             <a class="pub__title" href="https://doi.org/10.1145/3770743.3811404" rel="noopener">UVMarvel: An Automated LLM-aided UVM Machine for Subsystem-level RTL Verification</a>
-            <p class="sel-pub__summary">Generates protocol-compliant, subsystem-level Universal Verification Methodology (UVM) testbenches from heterogeneous specifications across mainstream bus protocols.</p>
+            <p class="sel-pub__summary">Generates protocol-compliant, subsystem-level Universal Verification Methodology (UVM) testbenches from heterogeneous specifications across standard bus protocols.</p>
             <p class="pub__authors"><span class="au">Junhao&nbsp;Ye</span>, <span class="au">Dingrong&nbsp;Pan</span>, <span class="au">Hanyuan&nbsp;Liu</span>, <span class="au">Yuchen&nbsp;Hu</span>, <span class="au">Jie&nbsp;Zhou</span>, <span class="au">Ke&nbsp;Xu</span>, <span class="au">Xinwei&nbsp;Fang</span>, <span class="au">Xi&nbsp;Wang</span>, <span class="au">Nan&nbsp;Guan</span>, and <span class="au me">Zhe&nbsp;Jiang</span></p>
-            <p class="sel-pub__theme"><a class="theme-chip theme-chip--eda" href="./research.html#design-automation">Design automation</a></p>
           </div>
         </li>
       </ol>
@@ -307,7 +288,6 @@
     <section class="section" id="impact" aria-labelledby="impact-title">
       <header class="section__head section__head--row">
         <div>
-          <p class="eyebrow">Impact</p>
           <h2 class="section__title" id="impact-title">Impact and recognition</h2>
         </div>
         <a class="section__link" href="./awards.html">Awards <span aria-hidden="true">&rarr;</span></a>
@@ -318,32 +298,17 @@
           <dd>A prototype of privileged parallel error detection (<a href="./publications.html#peek">PEEK</a>) has been taped out in 28&nbsp;nm.</dd>
         </div>
         <div class="impact__row">
-          <dt>Industry</dt>
-          <dd>Member of the teams that delivered Arm Neoverse compute subsystems for many-core server systems-on-chip (<em>Genesis</em>, 5&nbsp;nm; <em>Bravo</em>, 3&nbsp;nm)
-          and the Renesas RH850/U2A16 automotive microcontroller (28&nbsp;nm); see <a href="#bio">career</a>.</dd>
-        </div>
-        <div class="impact__row">
           <dt>Open source</dt>
           <dd>Source code for <a href="https://anonymous.4open.science/r/PEEK-3000" rel="noopener">PEEK</a> and
           <a href="https://anonymous.4open.science/r/FlexStep-DAC25-7B0C" rel="noopener">FlexStep</a>, and the
           <a href="https://github.com/SEU-ACAL/reproduce-AssertSolver-DAC-25" rel="noopener">AssertSolver</a> model and testbench.</dd>
         </div>
         <div class="impact__row">
-          <dt>Honours</dt>
-          <dd>Early Career Award (Overseas), National Natural Science Foundation of China, 2022; ACM SIGBED China
-          Rising Star Award, 2023; second place, Hack@DAC&nbsp;2026.</dd>
-        </div>
-        <div class="impact__row">
           <dt>Awards</dt>
-          <dd>Co-authored papers received the <strong>Outstanding Paper Award</strong> at RTSS&nbsp;2026
-          (<a href="./publications.html#prosabuddy">ProsaBuddy</a>) and the <strong>Best Paper Award</strong> at CODES+ISSS&nbsp;2025
-          (<a href="./publications.html#rethinking-cgra-memory">memory-bound CGRAs</a>), and were Best Paper candidates at DAC&nbsp;2026
-          (<a href="./publications.html#chipmodeler">ChipModeler</a>) and CASES&nbsp;2026 (<a href="./publications.html#symnlo">SymNLO</a>).</dd>
-        </div>
-        <div class="impact__row">
-          <dt>Venues</dt>
-          <dd>Papers at <a href="./publications.html#iss-guided-dut-parallelism">HPCA&nbsp;2027</a> and <a href="./publications.html#peek">MICRO&nbsp;2026</a>;
-          11 papers at DAC&nbsp;2025 and 11 at DAC&nbsp;2026.</dd>
+          <dd>Early Career Award (Overseas), National Natural Science Foundation of China, 2022; ACM SIGBED China
+          Rising Star Award, 2023; second place, Hack@DAC&nbsp;2026. Co-authored papers received the Outstanding
+          Paper Award at RTSS&nbsp;2026 and the Best Paper Award at CODES+ISSS&nbsp;2025, and were Best Paper
+          candidates at DAC&nbsp;2026 and CASES&nbsp;2026.</dd>
         </div>
         <div class="impact__row">
           <dt>Service</dt>
@@ -354,38 +319,23 @@
 
     <section class="section" id="join" aria-labelledby="join-title">
       <div class="callout">
-        <p class="callout__badge">Recruiting</p>
         <h2 class="callout__title" id="join-title">Open positions</h2>
         <p>
           The group is recruiting PhD and Master's students for <strong>2027</strong> entry, together with
-          research assistants, postdoctoral fellows and hardware/software engineers, in its three research directions:
+          research assistants, postdoctoral fellows and hardware/software engineers, in all three research
+          directions.
         </p>
-        <ul class="callout__list">
-          <li><a href="./research.html#dependable">Dependable architecture</a> for out-of-order CPUs, NPUs and systems-on-chip,
-          for example checker-core microarchitecture on RISC-V and fault tolerance for NPUs;</li>
-          <li><a href="./research.html#efficient">Efficient architecture</a> for memory-bound and AI workloads,
-          for example runahead execution, prefetching and number formats for LLM inference;</li>
-          <li><a href="./research.html#design-automation">Design automation</a>,
-          for example agentic RTL generation and debugging, UVM automation and accelerated CPU verification.</li>
-        </ul>
         <p class="callout__contact">
           Applicants should send a CV and a brief statement of research interests to
           <a href="mailto:zhejiang.arch@gmail.com">zhejiang.arch@gmail.com</a>. Prospective Master's students are welcome to join as
-          final-year undergraduates. The <a href="./group.html">group page</a> describes the current members' research.
+          final-year undergraduates.
         </p>
       </div>
     </section>
 
     <section class="section" id="bio" aria-labelledby="bio-title">
       <header class="section__head">
-        <p class="eyebrow">Biography</p>
         <h2 class="section__title" id="bio-title">Career</h2>
-        <p class="section__intro">
-          I lead a research group at the School of Integrated Circuits, Southeast University, following a
-          decade in the United Kingdom spanning doctoral research, industrial chip development and
-          postdoctoral research. This industrial experience, in automotive functional safety and in
-          data-centre systems-on-chip, continues to inform the group's research agenda.
-        </p>
       </header>
 
       <ol class="timeline">
@@ -430,7 +380,7 @@
           </div>
           <p class="timeline__where">Department of Central Engineering, Arm, United Kingdom.</p>
           <p class="timeline__detail">
-            Worked on the architecture and microarchitecture of server systems-on-chip. The team delivered
+            Worked on the architecture and microarchitecture of server systems-on-chip (SoCs). The team delivered
             several many-core (128- and 256-core) SoCs based on
             <a href="https://www.arm.com/products/silicon-ip-cpu/neoverse/neoverse-n2" rel="noopener">Neoverse</a>
             processors (<a href="https://www.arm.com/architecture/learn-the-architecture/a-profile" rel="noopener">Armv9</a>),
@@ -444,11 +394,11 @@
             <a class="timeline__org" href="https://www.renesas.com/" rel="noopener">Renesas Electronics</a>
             <span class="timeline__period">2018&ndash;2020</span>
           </div>
-          <p class="timeline__where">Functional Safety Competency Centre (FSCC), Renesas Electronics, United Kingdom.</p>
+          <p class="timeline__where">Functional Safety Competency Centre, Renesas Electronics, United Kingdom.</p>
           <p class="timeline__detail">
             Worked on the architecture and safety architecture of automotive microcontrollers. The team delivered several
             <a href="https://en.wikipedia.org/wiki/Automotive_Safety_Integrity_Level" rel="noopener">ASIL</a>-D
-            microcontrollers for the electronic control units (ECUs) of Bosch and Denso, including
+            microcontrollers for the electronic control units of Bosch and Denso, including
             <a href="https://www.renesas.com/in/en/products/microcontrollers-microprocessors/rh850-automotive-mcus/rh850u2a16-automotive-microcontrollers-features-four-400mhz-cpu-cores-dual-core-lock-step-structure-coming-soon" rel="noopener">RH850/U2A16 (28&nbsp;nm)</a>,
             described by Renesas as <a href="https://www.renesas.com/us/en/about/press-room/renesas-electronics-accelerates-automotive-ecu-integration-worlds-first-28nm-cross-domain-flash-mcu" rel="noopener">the world's first 28&nbsp;nm cross-domain flash MCU featuring virtualisation</a>.
           </p>
@@ -473,14 +423,13 @@
         </li>
       </ol>
 
-      <div class="bio-short">
-        <h3 class="bio-short__label">Short biography <span>for talk announcements</span></h3>
+      <details class="bio-short">
+        <summary class="bio-short__label">Short biography <span>for talk announcements</span></summary>
         <p>
           Zhe Jiang, Academic Faculty at the School of Integrated Circuits, Southeast University, Nanjing,
-          leads a research group working on dependable, efficient and real-time processor and accelerator
-          architectures and on the automation of design, verification and assurance for hardware and systems
-          software. After receiving a PhD from
-          the University of York, Zhe Jiang was a safety architect on Renesas ASIL-D automotive
+          leads a research group working on dependable architecture, efficient architecture and design
+          automation. After receiving a PhD from
+          the University of York, Zhe Jiang was a safety architect on Renesas automotive
           microcontrollers, a design engineer on Arm Neoverse server compute subsystems and a postdoctoral
           researcher in the Computer Architecture Group at the University of Cambridge. The group's research has
           appeared at MICRO, DAC and ICCAD, with a paper to appear at HPCA&nbsp;2027, and co-authored papers
@@ -488,7 +437,7 @@
           China Rising Star Award in 2023 and has served on the programme committees of ISCA&nbsp;2026 and
           HPCA&nbsp;2027.
         </p>
-      </div>
+      </details>
     </section>
   </main>
 
