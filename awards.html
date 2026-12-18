@@ -2,13 +2,23 @@
 <html lang="en-GB">
 <head>
   <meta charset="UTF-8">
-  <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="author" content="Zhe Jiang">
-  <meta name="description" content="Selected honours, best paper awards and nominations, and competition results of Zhe Jiang and his research group.">
+  <meta name="description" content="Honours, best-paper awards and nominations, and competition results of Zhe Jiang and his research group.">
+  <meta name="color-scheme" content="light dark">
 
-  <title>Awards &middot; Zhe Jiang &middot; Architecture &amp; Design Automation</title>
+  <title>Awards &middot; Zhe Jiang &middot; Computer Architecture &amp; Design Automation</title>
 
+  <link rel="canonical" href="https://zhejianguk.github.io/awards.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Zhe Jiang">
+  <meta property="og:title" content="Awards &middot; Zhe Jiang &middot; Computer Architecture &amp; Design Automation">
+  <meta property="og:description" content="Honours, best-paper awards and nominations, and competition results of Zhe Jiang and his research group.">
+  <meta property="og:url" content="https://zhejianguk.github.io/awards.html">
+  <meta property="og:image" content="https://zhejianguk.github.io/images/zhejiang.jpeg">
+  <meta name="twitter:card" content="summary">
+
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="preconnect" href="https://gc.zgo.at" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="fonts/Inter.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="fonts/SourceSerifPro-400.woff2" crossorigin>
@@ -16,49 +26,112 @@
 </head>
 <body>
 
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- ============== Top navigation =================================== -->
   <nav class="topnav" aria-label="Primary">
     <div class="topnav__inner">
       <div class="topnav__brand">
-        <img class="topnav__mascot" src="images/dragonite.png" alt="" decoding="async">
+        <img class="topnav__mascot" src="images/dragonite.png" alt="" width="39" height="28" decoding="async">
         <a href="./index.html">Zhe&nbsp;Jiang</a>
         <span class="topnav__alias"></span>
       </div>
       <div class="topnav__links">
         <a href="./index.html">About</a>
-        <a href="./group.html">Group</a>
+        <a href="./research.html">Research</a>
         <a href="./publications.html">Publications</a>
+        <a href="./group.html">Group</a>
         <a href="./awards.html" class="is-active" aria-current="page">Awards</a>
-        <a href="./mentors.html">Mentors</a>
         <a href="./service.html">Service</a>
-        <a href="https://scholar.google.com/citations?hl=en&amp;user=V5e-7hcAAAAJ&amp;view_op=list_works&amp;sortby=pubdate" rel="noopener">Scholar</a>
-        <a href="mailto:zhejiang.arch@gmail.com">Email</a>
+        <a href="./mentors.html">Mentors</a>
+        <span class="topnav__ext">
+          <a href="https://scholar.google.com/citations?hl=en&amp;user=V5e-7hcAAAAJ&amp;view_op=list_works&amp;sortby=pubdate" rel="noopener">Scholar</a>
+          <a href="mailto:zhejiang.arch@gmail.com">Email</a>
+        </span>
       </div>
     </div>
   </nav>
 
-  <main class="site">
+  <main class="site" id="main">
 
     <header class="page-header">
+      <span class="page-header__eyebrow">Recognition</span>
       <h1>Awards</h1>
-      <p>Selected awards and honours.</p>
+      <p>
+        Selected awards and honours. The paper awards belong first to the students and
+        collaborators who led the work; each is linked to its entry in the
+        <a href="./publications.html">publication list</a> and to the
+        <a href="./research.html">research theme</a> it advances.
+      </p>
     </header>
 
-    <ul class="award-list">
-      <li><strong>2026</strong> &mdash; Outstanding Paper, RTSS (<a href="https://arxiv.org/abs/2610.03796" rel="noopener">ProsaBuddy</a>).</li>
-      <li><strong>2026</strong> &mdash; Best Paper Candidate, CASES (SymNLO).</li>
-      <li><strong>2026</strong> &mdash; Best Paper Candidate, DAC (ChipModeler).</li>
-      <li><strong>2026</strong> &mdash; 2nd Place, Hack@DAC, the world's largest hardware hacking competition.</li>
-      <li><strong>2025</strong> &mdash; Best Paper Award, CODES+ISSS (<a href="https://dl.acm.org/doi/abs/10.1145/3760386" rel="noopener">Re-thinking Memory-Bound Limitations in CGRAs</a>).</li>
-      <li><strong>2024</strong> &mdash; Huawei Zijin Scholar.</li>
-      <li><strong>2024</strong> &mdash; Xiaomi Young Scholar.</li>
-      <li><strong>2023</strong> &mdash; ACM SIGBED China Rising Star Award.</li>
-      <li><strong>2022</strong> &mdash; Early Career Award (Overseas), NSFC.</li>
-      <li><strong>2022</strong> &mdash; Outstanding Researcher, Churchill College, University of Cambridge.</li>
-    </ul>
+    <section aria-labelledby="awards-papers">
+      <h2 class="subhead" id="awards-papers">Paper awards</h2>
+      <ul class="award-list">
+        <li>
+          <span class="when">2026</span>
+          <span class="what"><strong>Outstanding Paper</strong> <span class="chip">RTSS</span> <a class="tag tag--agile" href="./research.html#agile">Design &amp; verification</a>
+            <small><a href="./publications.html#prosabuddy">ProsaBuddy: Assisting Mechanized Real-Time Schedulability Analysis with LLM-based Agents</a></small></span>
+        </li>
+        <li>
+          <span class="when">2026</span>
+          <span class="what"><strong>Best Paper Candidate</strong> <span class="chip">CASES</span> <a class="tag tag--agile" href="./research.html#agile">Design &amp; verification</a>
+            <small><a href="./publications.html#symnlo">SymNLO: Automated and High-Accuracy Hardware Synthesis for General Nonlinear Operators</a></small></span>
+        </li>
+        <li>
+          <span class="when">2026</span>
+          <span class="what"><strong>Best Paper Candidate</strong> <span class="chip">DAC</span> <a class="tag tag--agile" href="./research.html#agile">Design &amp; verification</a>
+            <small><a href="./publications.html#chipmodeler">ChipModeler: LLM-Aided Reference Model Design for Agile Hardware Verification</a></small></span>
+        </li>
+        <li>
+          <span class="when">2025</span>
+          <span class="what"><strong>Best Paper Award</strong> <span class="chip">CODES+ISSS</span> <a class="tag tag--eff" href="./research.html#efficient">Efficient execution</a>
+            <small><a href="./publications.html#rethinking-cgra-memory">Re-thinking Memory-Bound Limitations in CGRAs</a></small></span>
+        </li>
+      </ul>
+    </section>
 
+    <section aria-labelledby="awards-competitions">
+      <h2 class="subhead" id="awards-competitions">Competitions</h2>
+      <ul class="award-list">
+        <li>
+          <span class="when">2026</span>
+          <span class="what"><strong>2nd Place, Hack@DAC</strong> <a class="tag tag--agile" href="./research.html#agile">Design &amp; verification</a>
+            <small>The world's largest hardware hacking competition.</small></span>
+        </li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="awards-honours">
+      <h2 class="subhead" id="awards-honours">Honours</h2>
+      <ul class="award-list">
+        <li>
+          <span class="when">2024</span>
+          <span class="what"><strong>Huawei Zijin Scholar</strong></span>
+        </li>
+        <li>
+          <span class="when">2024</span>
+          <span class="what"><strong>Xiaomi Young Scholar</strong></span>
+        </li>
+        <li>
+          <span class="when">2023</span>
+          <span class="what"><strong>ACM SIGBED China Rising Star Award</strong></span>
+        </li>
+        <li>
+          <span class="when">2022</span>
+          <span class="what"><strong>Early Career Award (Overseas)</strong>, NSFC</span>
+        </li>
+        <li>
+          <span class="when">2022</span>
+          <span class="what"><strong>Outstanding Researcher</strong>, Churchill College, University of Cambridge</span>
+        </li>
+      </ul>
+    </section>
+
+    <!-- ============== Footer =========================================== -->
     <footer class="footer">
       <div>&copy; Zhe Jiang &middot; School of Integrated Circuits, Southeast University.</div>
-      <div><a href="./index.html">&larr; Home</a></div>
+      <nav class="footer__nav" aria-label="Footer"><a href="./index.html">About</a><a href="./research.html">Research</a><a href="./publications.html">Publications</a><a href="./group.html">Group</a><a href="./service.html">Service</a><a href="./mentors.html">Mentors</a></nav>
     </footer>
 
   </main>

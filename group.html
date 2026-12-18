@@ -2,13 +2,23 @@
 <html lang="en-GB">
 <head>
   <meta charset="UTF-8">
-  <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="author" content="Zhe Jiang">
-  <meta name="description" content="Zhe Jiang's research group studies dependable processor architecture and architecture-guided RTL implementation and verification.">
+  <meta name="description" content="Members and alumni of Zhe Jiang's research group at Southeast University, working on dependable and efficient processor architecture and LLM-aided design and verification.">
+  <meta name="color-scheme" content="light dark">
 
-  <title>Group &middot; Zhe Jiang &middot; Architecture &amp; Design Automation</title>
+  <title>Group &middot; Zhe Jiang &middot; Computer Architecture &amp; Design Automation</title>
 
+  <link rel="canonical" href="https://zhejianguk.github.io/group.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Zhe Jiang">
+  <meta property="og:title" content="Group &middot; Zhe Jiang &middot; Computer Architecture &amp; Design Automation">
+  <meta property="og:description" content="Members and alumni of Zhe Jiang's research group at Southeast University, working on dependable and efficient processor architecture and LLM-aided design and verification.">
+  <meta property="og:url" content="https://zhejianguk.github.io/group.html">
+  <meta property="og:image" content="https://zhejianguk.github.io/images/zhejiang.jpeg">
+  <meta name="twitter:card" content="summary">
+
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="preconnect" href="https://gc.zgo.at" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="fonts/Inter.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="fonts/SourceSerifPro-400.woff2" crossorigin>
@@ -16,46 +26,63 @@
 </head>
 <body>
 
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- ============== Top navigation =================================== -->
   <nav class="topnav" aria-label="Primary">
     <div class="topnav__inner">
       <div class="topnav__brand">
-        <img class="topnav__mascot" src="images/dragonite.png" alt="" decoding="async">
+        <img class="topnav__mascot" src="images/dragonite.png" alt="" width="39" height="28" decoding="async">
         <a href="./index.html">Zhe&nbsp;Jiang</a>
         <span class="topnav__alias"></span>
       </div>
       <div class="topnav__links">
         <a href="./index.html">About</a>
-        <a href="./group.html" class="is-active">Group</a>
+        <a href="./research.html">Research</a>
         <a href="./publications.html">Publications</a>
+        <a href="./group.html" class="is-active" aria-current="page">Group</a>
         <a href="./awards.html">Awards</a>
-        <a href="./mentors.html">Mentors</a>
         <a href="./service.html">Service</a>
-        <a href="https://scholar.google.com/citations?hl=en&amp;user=V5e-7hcAAAAJ&amp;view_op=list_works&amp;sortby=pubdate" rel="noopener">Scholar</a>
-        <a href="mailto:zhejiang.arch@gmail.com">Email</a>
+        <a href="./mentors.html">Mentors</a>
+        <span class="topnav__ext">
+          <a href="https://scholar.google.com/citations?hl=en&amp;user=V5e-7hcAAAAJ&amp;view_op=list_works&amp;sortby=pubdate" rel="noopener">Scholar</a>
+          <a href="mailto:zhejiang.arch@gmail.com">Email</a>
+        </span>
       </div>
     </div>
   </nav>
 
-  <main class="site">
+  <main class="site" id="main">
 
     <header class="page-header">
+      <span class="page-header__eyebrow">People</span>
       <h1>Group</h1>
-      <p>I am lucky enough to work with a wonderful range of people across several research domains &mdash; from processor architecture and reliability through to LLM-aided RTL design and verification.</p>
+      <p>I am lucky enough to work with a wonderful range of people. Together we cover the three
+        themes of the group's <a href="./research.html">research programme</a>, from processor
+        architecture and reliability through to LLM-aided RTL design and verification, and most
+        projects cross more than one of them.</p>
     </header>
+
+    <p class="legend">
+      <span>Each card is marked with the themes its owner works on:</span>
+      <a class="tag tag--dep" href="./research.html#dependable">Dependable execution</a> <a class="tag tag--eff" href="./research.html#efficient">Efficient execution</a> <a class="tag tag--agile" href="./research.html#agile">Design &amp; verification</a>
+    </p>
 
     <!-- ============== PhD students ===================================== -->
     <header class="role-header">
       <h2 class="role-header__title">PhD students</h2>
+      <span class="role-header__count">12</span>
     </header>
 
     <ul class="group-list">
 
-      <li class="member">
-        <img class="member__photo" loading="lazy" decoding="async" src="./images/zhoujie.jpg" alt="Jie Zhou">
+      <li class="member" id="jie-zhou">
+        <img class="member__photo" width="200" height="200" loading="lazy" decoding="async" src="./images/zhoujie.jpg" alt="Jie Zhou">
         <div class="member__body">
           <div class="member__head">
             <h3 class="member__name">Jie Zhou</h3>
             <span class="member__role">PhD Student</span>
+            <span class="member__themes"><a class="tag tag--agile" href="./research.html#agile">Design &amp; verification</a></span>
           </div>
           <p class="member__bio">
             Jie is committed to exploring the application of LLMs in the realm of Hardware
@@ -65,12 +92,13 @@
         </div>
       </li>
 
-      <li class="member">
-        <img class="member__photo" loading="lazy" decoding="async" src="./images/xiaomeng.jpg" alt="Xiaomeng Han">
+      <li class="member" id="xiaomeng-han">
+        <img class="member__photo" width="200" height="200" loading="lazy" decoding="async" src="./images/xiaomeng.jpg" alt="Xiaomeng Han">
         <div class="member__body">
           <div class="member__head">
             <h3 class="member__name">Xiaomeng Han</h3>
             <span class="member__role">PhD Student</span>
+            <span class="member__themes"><a class="tag tag--eff" href="./research.html#efficient">Efficient execution</a></span>
           </div>
           <p class="member__bio">
             Xiaomeng focuses on software/hardware co-design of LLMs. He is committed to the edge
@@ -80,13 +108,14 @@
         </div>
       </li>
 
-      <li class="member">
-        <img class="member__photo" loading="lazy" decoding="async" src="./images/renshuang.jpg" alt="Renshuang Jiang">
+      <li class="member" id="renshuang-jiang">
+        <img class="member__photo" width="200" height="200" loading="lazy" decoding="async" src="./images/renshuang.jpg" alt="Renshuang Jiang">
         <div class="member__body">
           <div class="member__head">
             <h3 class="member__name">Renshuang Jiang</h3>
             <span class="member__role">PhD Student</span>
             <span class="member__cosup">co-supervised with Pan Dong @ NUDT</span>
+            <span class="member__themes"><a class="tag tag--dep" href="./research.html#dependable">Dependable execution</a><a class="tag tag--agile" href="./research.html#agile">Design &amp; verification</a></span>
           </div>
           <p class="member__bio">
             Renshuang works on modular operating-system architecture, including flexible isolation
@@ -96,13 +125,14 @@
         </div>
       </li>
 
-      <li class="member">
-        <img class="member__photo" loading="lazy" decoding="async" src="./images/kexu.jpg" alt="Ke Xu">
+      <li class="member" id="ke-xu">
+        <img class="member__photo" width="200" height="200" loading="lazy" decoding="async" src="./images/kexu.jpg" alt="Ke Xu">
         <div class="member__body">
           <div class="member__head">
             <h3 class="member__name">Ke Xu</h3>
             <span class="member__role">PhD Student</span>
             <span class="member__cosup">co-supervised with Weiwei Shan @ SEU</span>
+            <span class="member__themes"><a class="tag tag--agile" href="./research.html#agile">Design &amp; verification</a></span>
           </div>
           <p class="member__bio">
             Ke is a PhD candidate in Electronic Science and Technology at Southeast University. His
@@ -113,13 +143,14 @@
         </div>
       </li>
 
-      <li class="member">
-        <img class="member__photo" loading="lazy" decoding="async" src="./images/yuchen.jpg" alt="Yuchen Hu">
+      <li class="member" id="yuchen-hu">
+        <img class="member__photo" width="200" height="200" loading="lazy" decoding="async" src="./images/yuchen.jpg" alt="Yuchen Hu">
         <div class="member__body">
           <div class="member__head">
             <h3 class="member__name">Yuchen Hu</h3>
             <span class="member__role">PhD Student</span>
             <span class="member__cosup">co-supervised with Weiwei Shan @ SEU</span>
+            <span class="member__themes"><a class="tag tag--agile" href="./research.html#agile">Design &amp; verification</a></span>
           </div>
           <p class="member__bio">
             Yuchen's research interests include the application of Large Language Models (LLMs) in
@@ -131,12 +162,13 @@
         </div>
       </li>
 
-      <li class="member">
-        <img class="member__photo" loading="lazy" decoding="async" src="./images/tinglve.jpg" alt="Tinglue Wang">
+      <li class="member" id="tinglue-wang">
+        <img class="member__photo" width="200" height="200" loading="lazy" decoding="async" src="./images/tinglve.jpg" alt="Tinglue Wang">
         <div class="member__body">
           <div class="member__head">
             <h3 class="member__name">Tinglue Wang</h3>
             <span class="member__role">PhD Student</span>
+            <span class="member__themes"><a class="tag tag--dep" href="./research.html#dependable">Dependable execution</a></span>
           </div>
           <p class="member__bio">
             Tinglue completed his undergraduate studies at the School of Electronic Science and
@@ -147,12 +179,13 @@
         </div>
       </li>
 
-      <li class="member">
-        <img class="member__photo" loading="lazy" decoding="async" src="./images/zhenghui.jpg" alt="Zhenghui Zheng">
+      <li class="member" id="zhenghui-zheng">
+        <img class="member__photo" width="200" height="200" loading="lazy" decoding="async" src="./images/zhenghui.jpg" alt="Zhenghui Zheng">
         <div class="member__body">
           <div class="member__head">
             <h3 class="member__name">Zhenghui Zheng</h3>
             <span class="member__role">PhD Student</span>
+            <span class="member__themes"><a class="tag tag--dep" href="./research.html#dependable">Dependable execution</a><a class="tag tag--eff" href="./research.html#efficient">Efficient execution</a></span>
           </div>
           <p class="member__bio">
             Hui is interested in computer-architecture design, real-time operating systems, and
@@ -162,12 +195,13 @@
         </div>
       </li>
 
-      <li class="member">
-        <img class="member__photo" loading="lazy" decoding="async" src="./images/hui.jpg" alt="Hui Wang">
+      <li class="member" id="hui-wang">
+        <img class="member__photo" width="200" height="200" loading="lazy" decoding="async" src="./images/hui.jpg" alt="Hui Wang">
         <div class="member__body">
           <div class="member__head">
             <h3 class="member__name">Hui Wang</h3>
             <span class="member__role">PhD Student</span>
+            <span class="member__themes"><a class="tag tag--eff" href="./research.html#efficient">Efficient execution</a></span>
           </div>
           <p class="member__bio">
             Hui's research interests centre on MLSys. He is dedicated to achieving efficient ML
@@ -177,12 +211,13 @@
         </div>
       </li>
 
-      <li class="member">
-        <img class="member__photo" loading="lazy" decoding="async" src="./images/dean.jpg" alt="Dean You">
+      <li class="member" id="dean-you">
+        <img class="member__photo" width="200" height="200" loading="lazy" decoding="async" src="./images/dean.jpg" alt="Dean You">
         <div class="member__body">
           <div class="member__head">
             <h3 class="member__name">Dean You</h3>
             <span class="member__role">PhD Student</span>
+            <span class="member__themes"><a class="tag tag--eff" href="./research.html#efficient">Efficient execution</a><a class="tag tag--dep" href="./research.html#dependable">Dependable execution</a></span>
           </div>
           <p class="member__bio">
             Dean's research interests centre on architectural techniques for: data prefetching for
@@ -192,15 +227,16 @@
         </div>
       </li>
 
-      <li class="member">
-        <img class="member__photo" loading="lazy" decoding="async" src="./images/junhao.jpg" alt="Junhao Ye">
+      <li class="member" id="junhao-ye">
+        <img class="member__photo" width="200" height="200" loading="lazy" decoding="async" src="./images/junhao.jpg" alt="Junhao Ye">
         <div class="member__body">
           <div class="member__head">
             <h3 class="member__name">Junhao Ye</h3>
             <span class="member__role">PhD Student</span>
+            <span class="member__themes"><a class="tag tag--agile" href="./research.html#agile">Design &amp; verification</a></span>
           </div>
           <p class="member__bio">
-            Junhao's research interests center on LLM-aided RTL verification. He is currently
+            Junhao's research interests centre on LLM-aided RTL verification. He is currently
             working on UVM-based automation covering testbench and stimulus generation, as well as
             simulation feedback and refinement. He is also a content creator on social media.
             <a href="https://rrrichard-yjh.github.io/" rel="noopener">Homepage</a> &middot;
@@ -209,12 +245,13 @@
         </div>
       </li>
 
-      <li class="member">
-        <img class="member__photo" loading="lazy" decoding="async" src="./images/jialin.jpg" alt="Jialin Sun">
+      <li class="member" id="jialin-sun">
+        <img class="member__photo" width="200" height="200" loading="lazy" decoding="async" src="./images/jialin.jpg" alt="Jialin Sun">
         <div class="member__body">
           <div class="member__head">
             <h3 class="member__name">Jialin Sun</h3>
             <span class="member__role">PhD Student</span>
+            <span class="member__themes"><a class="tag tag--agile" href="./research.html#agile">Design &amp; verification</a></span>
           </div>
           <p class="member__bio">
             Jialin currently focuses on hardware/software co-simulation accelerators.
@@ -222,12 +259,13 @@
         </div>
       </li>
 
-      <li class="member">
-        <img class="member__photo" loading="lazy" decoding="async" src="./images/jiapeng.jpg" alt="Jiapeng Guan">
+      <li class="member" id="jiapeng-guan">
+        <img class="member__photo" width="200" height="200" loading="lazy" decoding="async" src="./images/jiapeng.jpg" alt="Jiapeng Guan">
         <div class="member__body">
           <div class="member__head">
             <h3 class="member__name">Jiapeng Guan</h3>
             <span class="member__role">PhD Student</span>
+            <span class="member__themes"><a class="tag tag--eff" href="./research.html#efficient">Efficient execution</a><a class="tag tag--dep" href="./research.html#dependable">Dependable execution</a></span>
           </div>
           <p class="member__bio">
             Jiapeng is committed to exploring LLM-based performance modelling for NPUs, drawing on
@@ -241,16 +279,18 @@
     <!-- ============== Master's students ================================ -->
     <header class="role-header">
       <h2 class="role-header__title">Master's students</h2>
+      <span class="role-header__count">13</span>
     </header>
 
     <ul class="group-list">
 
-      <li class="member">
-        <img class="member__photo" loading="lazy" decoding="async" src="./images/zhihang.jpg" alt="Zhihang Tan">
+      <li class="member" id="zhihang-tan">
+        <img class="member__photo" width="200" height="200" loading="lazy" decoding="async" src="./images/zhihang.jpg" alt="Zhihang Tan">
         <div class="member__body">
           <div class="member__head">
             <h3 class="member__name">Zhihang Tan</h3>
             <span class="member__role">Master's Student</span>
+            <span class="member__themes"><a class="tag tag--eff" href="./research.html#efficient">Efficient execution</a></span>
           </div>
           <p class="member__bio">
             Zhihang focuses on hardware-based techniques for data prefetching to address memory
@@ -261,12 +301,13 @@
         </div>
       </li>
 
-      <li class="member">
-        <img class="member__photo" loading="lazy" decoding="async" src="./images/xiaoxuan.jpg" alt="Xiaoxuan Wang">
+      <li class="member" id="xiaoxuan-wang">
+        <img class="member__photo" width="200" height="200" loading="lazy" decoding="async" src="./images/xiaoxuan.jpg" alt="Xiaoxuan Wang">
         <div class="member__body">
           <div class="member__head">
             <h3 class="member__name">Xiaoxuan Wang</h3>
             <span class="member__role">Master's Student</span>
+            <span class="member__themes"><a class="tag tag--eff" href="./research.html#efficient">Efficient execution</a></span>
           </div>
           <p class="member__bio">
             Xiaoxuan focuses on hardware-based techniques for data prefetching, based on the
@@ -276,12 +317,13 @@
         </div>
       </li>
 
-      <li class="member">
-        <img class="member__photo" loading="lazy" decoding="async" src="./images/shiyue.jpg" alt="Shiyue Zhang">
+      <li class="member" id="shiyue-zhang">
+        <img class="member__photo" width="200" height="200" loading="lazy" decoding="async" src="./images/shiyue.jpg" alt="Shiyue Zhang">
         <div class="member__body">
           <div class="member__head">
             <h3 class="member__name">Shiyue Zhang</h3>
             <span class="member__role">Master's Student</span>
+            <span class="member__themes"><a class="tag tag--agile" href="./research.html#agile">Design &amp; verification</a></span>
           </div>
           <p class="member__bio">
             Shiyue completed her undergraduate studies at the School of Electronic Science and
@@ -292,12 +334,13 @@
         </div>
       </li>
 
-      <li class="member">
-        <img class="member__photo" loading="lazy" decoding="async" src="./images/jiezhang.jpg" alt="Jie Zhang">
+      <li class="member" id="jie-zhang">
+        <img class="member__photo" width="200" height="200" loading="lazy" decoding="async" src="./images/jiezhang.jpg" alt="Jie Zhang">
         <div class="member__body">
           <div class="member__head">
             <h3 class="member__name">Jie Zhang</h3>
             <span class="member__role">Master's Student</span>
+            <span class="member__themes"><a class="tag tag--eff" href="./research.html#efficient">Efficient execution</a><a class="tag tag--dep" href="./research.html#dependable">Dependable execution</a></span>
           </div>
           <p class="member__bio">
             Jie's research interests centre on efficient AI systems, including NPU architecture,
@@ -307,12 +350,13 @@
         </div>
       </li>
 
-      <li class="member">
-        <img class="member__photo" loading="lazy" decoding="async" src="./images/bingguo.jpg" alt="Bing Guo">
+      <li class="member" id="bing-guo">
+        <img class="member__photo" width="200" height="200" loading="lazy" decoding="async" src="./images/bingguo.jpg" alt="Bing Guo">
         <div class="member__body">
           <div class="member__head">
             <h3 class="member__name">Bing Guo</h3>
             <span class="member__role">Master's Student</span>
+            <span class="member__themes"><a class="tag tag--dep" href="./research.html#dependable">Dependable execution</a><a class="tag tag--eff" href="./research.html#efficient">Efficient execution</a></span>
           </div>
           <p class="member__bio">
             Bing's research interests include, but are not limited to, reliability, data
@@ -322,12 +366,13 @@
         </div>
       </li>
 
-      <li class="member">
-        <img class="member__photo" loading="lazy" decoding="async" src="./images/zhenyuan.jpg" alt="Zhenyuan Wang">
+      <li class="member" id="zhenyuan-wang">
+        <img class="member__photo" width="200" height="200" loading="lazy" decoding="async" src="./images/zhenyuan.jpg" alt="Zhenyuan Wang">
         <div class="member__body">
           <div class="member__head">
             <h3 class="member__name">Zhenyuan Wang</h3>
             <span class="member__role">Master's Student</span>
+            <span class="member__themes"><a class="tag tag--eff" href="./research.html#efficient">Efficient execution</a></span>
           </div>
           <p class="member__bio">
             Zhenyuan focuses on processor design and optimisation, and is currently exploring data
@@ -337,12 +382,13 @@
         </div>
       </li>
 
-      <li class="member">
-        <img class="member__photo" loading="lazy" decoding="async" src="./images/junyang.jpg" alt="Junyang Lu">
+      <li class="member" id="junyang-lu">
+        <img class="member__photo" width="200" height="200" loading="lazy" decoding="async" src="./images/junyang.jpg" alt="Junyang Lu">
         <div class="member__body">
           <div class="member__head">
             <h3 class="member__name">Junyang Lu</h3>
             <span class="member__role">Master's Student</span>
+            <span class="member__themes"><a class="tag tag--agile" href="./research.html#agile">Design &amp; verification</a></span>
           </div>
           <p class="member__bio">
             Junyang is working on repository-level RTL code completion through iterative
@@ -354,12 +400,13 @@
         </div>
       </li>
 
-      <li class="member">
-        <img class="member__photo" loading="lazy" decoding="async" src="./images/xinyao.jpg" alt="Xinyao Jiao">
+      <li class="member" id="xinyao-jiao">
+        <img class="member__photo" width="200" height="200" loading="lazy" decoding="async" src="./images/xinyao.jpg" alt="Xinyao Jiao">
         <div class="member__body">
           <div class="member__head">
             <h3 class="member__name">Xinyao Jiao</h3>
             <span class="member__role">Master's Student</span>
+            <span class="member__themes"><a class="tag tag--agile" href="./research.html#agile">Design &amp; verification</a></span>
           </div>
           <p class="member__bio">
             Xinyao is working on repository-level RTL code generation based on multimodal
@@ -370,12 +417,13 @@
         </div>
       </li>
 
-      <li class="member">
-        <img class="member__photo" loading="lazy" decoding="async" src="./images/jiaming.jpg" alt="Jiaming Suo">
+      <li class="member" id="jiaming-suo">
+        <img class="member__photo" width="200" height="200" loading="lazy" decoding="async" src="./images/jiaming.jpg" alt="Jiaming Suo">
         <div class="member__body">
           <div class="member__head">
             <h3 class="member__name">Jiaming Suo</h3>
             <span class="member__role">Master's Student</span>
+            <span class="member__themes"><a class="tag tag--dep" href="./research.html#dependable">Dependable execution</a><a class="tag tag--eff" href="./research.html#efficient">Efficient execution</a></span>
           </div>
           <p class="member__bio">
             Jiaming focuses on the design of reliable and efficient quantisation accelerators. His
@@ -386,12 +434,13 @@
         </div>
       </li>
 
-      <li class="member">
-        <img class="member__photo" loading="lazy" decoding="async" src="./images/yongyuan.jpg" alt="Yongyuan Dai">
+      <li class="member" id="yongyuan-dai">
+        <img class="member__photo" width="200" height="200" loading="lazy" decoding="async" src="./images/yongyuan.jpg" alt="Yongyuan Dai">
         <div class="member__body">
           <div class="member__head">
             <h3 class="member__name">Yongyuan Dai</h3>
             <span class="member__role">Master's Student</span>
+            <span class="member__themes"><a class="tag tag--agile" href="./research.html#agile">Design &amp; verification</a></span>
           </div>
           <p class="member__bio">
             Yongyuan focuses on NPU simulation and verification, with an emphasis on differential
@@ -401,12 +450,13 @@
         </div>
       </li>
 
-      <li class="member">
-        <img class="member__photo" loading="lazy" decoding="async" src="./images/shiwen.jpg" alt="Shiwen Gao">
+      <li class="member" id="shiwen-gao">
+        <img class="member__photo" width="200" height="200" loading="lazy" decoding="async" src="./images/shiwen.jpg" alt="Shiwen Gao">
         <div class="member__body">
           <div class="member__head">
             <h3 class="member__name">Shiwen Gao</h3>
             <span class="member__role">Master's Student</span>
+            <span class="member__themes"><a class="tag tag--agile" href="./research.html#agile">Design &amp; verification</a></span>
           </div>
           <p class="member__bio">
             Shiwen is a Master's student at the School of Integrated Circuits, Southeast
@@ -415,12 +465,13 @@
         </div>
       </li>
 
-      <li class="member">
-        <img class="member__photo" loading="lazy" decoding="async" src="./images/sen.jpg" alt="Sen Wang">
+      <li class="member" id="sen-wang">
+        <img class="member__photo" width="200" height="200" loading="lazy" decoding="async" src="./images/sen.jpg" alt="Sen Wang">
         <div class="member__body">
           <div class="member__head">
             <h3 class="member__name">Sen Wang</h3>
             <span class="member__role">Master's Student</span>
+            <span class="member__themes"><a class="tag tag--eff" href="./research.html#efficient">Efficient execution</a></span>
           </div>
           <p class="member__bio">
             Sen's research interests include branch prediction and low-power processor design. His
@@ -430,12 +481,13 @@
         </div>
       </li>
 
-      <li class="member">
-        <img class="member__photo" loading="lazy" decoding="async" src="./images/hanyuan.jpg" alt="Hanyuan Liu's anime avatar">
+      <li class="member" id="hanyuan-liu">
+        <img class="member__photo" width="200" height="200" loading="lazy" decoding="async" src="./images/hanyuan.jpg" alt="Hanyuan Liu's anime avatar">
         <div class="member__body">
           <div class="member__head">
             <h3 class="member__name">Hanyuan Liu</h3>
             <span class="member__role">Master's Student</span>
+            <span class="member__themes"><a class="tag tag--agile" href="./research.html#agile">Design &amp; verification</a></span>
           </div>
           <p class="member__bio">
             Hanyuan's research interests include automated SystemVerilog Assertion (SVA)
@@ -450,16 +502,18 @@
     <!-- ============== Engineers ======================================== -->
     <header class="role-header">
       <h2 class="role-header__title">Engineers</h2>
+      <span class="role-header__count">4</span>
     </header>
 
     <ul class="group-list">
 
-      <li class="member">
-        <img class="member__photo" loading="lazy" decoding="async" src="./images/dingrong.jpg" alt="Dingrong Pan">
+      <li class="member" id="dingrong-pan">
+        <img class="member__photo" width="200" height="200" loading="lazy" decoding="async" src="./images/dingrong.jpg" alt="Dingrong Pan">
         <div class="member__body">
           <div class="member__head">
             <h3 class="member__name">Dingrong Pan</h3>
             <span class="member__role">Hardware Engineer &middot; Part-time PhD Student</span>
+            <span class="member__themes"><a class="tag tag--agile" href="./research.html#agile">Design &amp; verification</a></span>
           </div>
           <p class="member__bio">
             Dingrong is a hardware verification engineer and part-time PhD student. Her research
@@ -469,12 +523,13 @@
         </div>
       </li>
 
-      <li class="member">
-        <img class="member__photo" loading="lazy" decoding="async" src="./images/youshu.jpg" alt="Youshu Ji">
+      <li class="member" id="youshu-ji">
+        <img class="member__photo" width="200" height="200" loading="lazy" decoding="async" src="./images/youshu.jpg" alt="Youshu Ji">
         <div class="member__body">
           <div class="member__head">
             <h3 class="member__name">Youshu Ji</h3>
             <span class="member__role">AI Engineer</span>
+            <span class="member__themes"><a class="tag tag--agile" href="./research.html#agile">Design &amp; verification</a></span>
           </div>
           <p class="member__bio">
             Youshu is an AI engineer, currently working on our project of LLM-based agile
@@ -484,12 +539,13 @@
         </div>
       </li>
 
-      <li class="member">
-        <img class="member__photo" loading="lazy" decoding="async" src="./images/yushu.jpg" alt="Yushu Du">
+      <li class="member" id="yushu-du">
+        <img class="member__photo" width="200" height="200" loading="lazy" decoding="async" src="./images/yushu.jpg" alt="Yushu Du">
         <div class="member__body">
           <div class="member__head">
             <h3 class="member__name">Yushu Du</h3>
             <span class="member__role">Hardware Engineer</span>
+            <span class="member__themes"><a class="tag tag--agile" href="./research.html#agile">Design &amp; verification</a></span>
           </div>
           <p class="member__bio">
             Yushu is a hardware engineer working on UVM-based verification for CPU designs.
@@ -499,12 +555,13 @@
         </div>
       </li>
 
-      <li class="member">
-        <img class="member__photo" loading="lazy" decoding="async" src="./images/chuanwang.jpg" alt="Chuanwang Xiong">
+      <li class="member" id="chuanwang-xiong">
+        <img class="member__photo" width="200" height="200" loading="lazy" decoding="async" src="./images/chuanwang.jpg" alt="Chuanwang Xiong">
         <div class="member__body">
           <div class="member__head">
             <h3 class="member__name">Chuanwang Xiong</h3>
             <span class="member__role">AI Engineer</span>
+            <span class="member__themes"><a class="tag tag--agile" href="./research.html#agile">Design &amp; verification</a></span>
           </div>
           <p class="member__bio">
             Chuanwang is an AI engineer focusing on
@@ -575,9 +632,10 @@
 
     </ul>
 
+    <!-- ============== Footer =========================================== -->
     <footer class="footer">
       <div>&copy; Zhe Jiang &middot; School of Integrated Circuits, Southeast University.</div>
-      <div><a href="./index.html">&larr; Home</a></div>
+      <nav class="footer__nav" aria-label="Footer"><a href="./index.html">About</a><a href="./research.html">Research</a><a href="./publications.html">Publications</a><a href="./awards.html">Awards</a><a href="./service.html">Service</a><a href="./mentors.html">Mentors</a></nav>
     </footer>
 
   </main>

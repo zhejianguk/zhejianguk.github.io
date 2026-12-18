@@ -2,13 +2,23 @@
 <html lang="en-GB">
 <head>
   <meta charset="UTF-8">
-  <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="author" content="Zhe Jiang">
-  <meta name="description" content="Mentors of Zhe Jiang.">
+  <meta name="description" content="The academic and industrial mentors of Zhe Jiang, at Cambridge, Arm, Renesas and York, and the research threads each of them started.">
+  <meta name="color-scheme" content="light dark">
 
-  <title>Mentors &middot; Zhe Jiang &middot; Architecture &amp; Design Automation</title>
+  <title>Mentors &middot; Zhe Jiang &middot; Computer Architecture &amp; Design Automation</title>
 
+  <link rel="canonical" href="https://zhejianguk.github.io/mentors.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Zhe Jiang">
+  <meta property="og:title" content="Mentors &middot; Zhe Jiang &middot; Computer Architecture &amp; Design Automation">
+  <meta property="og:description" content="The academic and industrial mentors of Zhe Jiang, at Cambridge, Arm, Renesas and York, and the research threads each of them started.">
+  <meta property="og:url" content="https://zhejianguk.github.io/mentors.html">
+  <meta property="og:image" content="https://zhejianguk.github.io/images/zhejiang.jpeg">
+  <meta name="twitter:card" content="summary">
+
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="preconnect" href="https://gc.zgo.at" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="fonts/Inter.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="fonts/SourceSerifPro-400.woff2" crossorigin>
@@ -16,37 +26,49 @@
 </head>
 <body>
 
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- ============== Top navigation =================================== -->
   <nav class="topnav" aria-label="Primary">
     <div class="topnav__inner">
       <div class="topnav__brand">
-        <img class="topnav__mascot" src="images/dragonite.png" alt="" decoding="async">
+        <img class="topnav__mascot" src="images/dragonite.png" alt="" width="39" height="28" decoding="async">
         <a href="./index.html">Zhe&nbsp;Jiang</a>
         <span class="topnav__alias"></span>
       </div>
       <div class="topnav__links">
         <a href="./index.html">About</a>
-        <a href="./group.html">Group</a>
+        <a href="./research.html">Research</a>
         <a href="./publications.html">Publications</a>
+        <a href="./group.html">Group</a>
         <a href="./awards.html">Awards</a>
-        <a href="./mentors.html" class="is-active">Mentors</a>
         <a href="./service.html">Service</a>
-        <a href="https://scholar.google.com/citations?hl=en&amp;user=V5e-7hcAAAAJ&amp;view_op=list_works&amp;sortby=pubdate" rel="noopener">Scholar</a>
-        <a href="mailto:zhejiang.arch@gmail.com">Email</a>
+        <a href="./mentors.html" class="is-active" aria-current="page">Mentors</a>
+        <span class="topnav__ext">
+          <a href="https://scholar.google.com/citations?hl=en&amp;user=V5e-7hcAAAAJ&amp;view_op=list_works&amp;sortby=pubdate" rel="noopener">Scholar</a>
+          <a href="mailto:zhejiang.arch@gmail.com">Email</a>
+        </span>
       </div>
     </div>
   </nav>
 
-  <main class="site">
+  <main class="site" id="main">
 
     <header class="page-header">
+      <span class="page-header__eyebrow">Acknowledgement</span>
       <h1>Mentors</h1>
-      <p>I am grateful for the academic and professional mentorship that has shaped my research. The colleagues below have made particularly important contributions to my development as a researcher and mentor.</p>
+      <p>
+        I am grateful for the academic and professional mentorship that has shaped my research.
+        The colleagues below have made particularly important contributions to my development as
+        a researcher and mentor, and each of them started a thread that runs through the group's
+        <a href="./research.html">research</a> today.
+      </p>
     </header>
 
     <ul class="mentor-list">
 
       <li class="mentor-card">
-        <img class="mentor-card__photo" loading="lazy" decoding="async" src="./images/tim.png" alt="Timothy M. Jones">
+        <img class="mentor-card__photo" loading="lazy" decoding="async" src="./images/tim.png" alt="Timothy M. Jones" width="110" height="110">
         <div class="mentor-card__body">
           <h2 class="mentor-card__name">
             <a href="https://www.cl.cam.ac.uk/~tmj32/" rel="noopener">Prof. Timothy M. Jones</a>
@@ -66,11 +88,12 @@
             security, offering valuable insights and guidance as I investigated fundamental concepts
             and stayed abreast of emerging trends in these areas.
           </p>
+          <p class="mentor-card__thread">Thread: heterogeneous parallelism for reliability and security &nbsp;<a class="tag tag--dep" href="./research.html#dependable">Dependable execution</a></p>
         </div>
       </li>
 
       <li class="mentor-card">
-        <img class="mentor-card__photo" loading="lazy" decoding="async" src="./images/dayu.jpeg" alt="Dayu Shi">
+        <img class="mentor-card__photo" loading="lazy" decoding="async" src="./images/dayu.jpeg" alt="Dayu Shi" width="110" height="110">
         <div class="mentor-card__body">
           <h2 class="mentor-card__name">
             <a href="https://www.linkedin.com/in/dayu-shi-986991142/" rel="noopener">Dr. Dayu Shi</a>
@@ -91,11 +114,12 @@
             (micro-)architecture and design automation, helping me to gain a deeper understanding
             of real-world industry challenges and best practices.
           </p>
+          <p class="mentor-card__thread">Thread: SoC microarchitecture and design automation at industrial scale &nbsp;<a class="tag tag--agile" href="./research.html#agile">Design &amp; verification</a></p>
         </div>
       </li>
 
       <li class="mentor-card">
-        <img class="mentor-card__photo" loading="lazy" decoding="async" src="./images/rabih.jpg" alt="Rabih ah">
+        <img class="mentor-card__photo" loading="lazy" decoding="async" src="./images/rabih.jpg" alt="Rabih ah" width="110" height="110">
         <div class="mentor-card__body">
           <h2 class="mentor-card__name">
             <a href="https://www.linkedin.com/in/rabih-ah-25b20a228/" rel="noopener">Mr. Rabih ah</a>
@@ -114,11 +138,12 @@
             anticipating and addressing potential safety challenges in hardware design and
             enhancing my ability to deliver high-quality, safety-focused designs.
           </p>
+          <p class="mentor-card__thread">Thread: functional safety in hardware design &nbsp;<a class="tag tag--dep" href="./research.html#dependable">Dependable execution</a></p>
         </div>
       </li>
 
       <li class="mentor-card">
-        <img class="mentor-card__photo" loading="lazy" decoding="async" src="./images/neil.jpg" alt="Neil Audsley">
+        <img class="mentor-card__photo" loading="lazy" decoding="async" src="./images/neil.jpg" alt="Neil Audsley" width="110" height="110">
         <div class="mentor-card__body">
           <h2 class="mentor-card__name">
             <a href="https://www.city.ac.uk/about/people/academics/neil-audsley" rel="noopener">Prof. Neil Audsley</a>
@@ -140,14 +165,16 @@
             giving me indispensable guidance that helped me to develop my research vision,
             thinking and methodologies, and bringing me into the world of academia.
           </p>
+          <p class="mentor-card__thread">Thread: predictable hardware for real-time systems &nbsp;<a class="tag tag--eff" href="./research.html#efficient">Efficient execution</a></p>
         </div>
       </li>
 
     </ul>
 
+    <!-- ============== Footer =========================================== -->
     <footer class="footer">
       <div>&copy; Zhe Jiang &middot; School of Integrated Circuits, Southeast University.</div>
-      <div><a href="./index.html">&larr; Home</a></div>
+      <nav class="footer__nav" aria-label="Footer"><a href="./index.html">About</a><a href="./research.html">Research</a><a href="./publications.html">Publications</a><a href="./group.html">Group</a><a href="./awards.html">Awards</a><a href="./service.html">Service</a></nav>
     </footer>
 
   </main>

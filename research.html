@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="author" content="Zhe Jiang">
+  <meta name="description" content="The research programme of Zhe Jiang's group: dependable execution, efficient and predictable execution, and agile design and verification, unified by heterogeneous parallelism.">
+  <meta name="color-scheme" content="light dark">
+
+  <title>Research &middot; Zhe Jiang &middot; Computer Architecture &amp; Design Automation</title>
+
+  <link rel="canonical" href="https://zhejianguk.github.io/research.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Zhe Jiang">
+  <meta property="og:title" content="Research &middot; Zhe Jiang &middot; Computer Architecture &amp; Design Automation">
+  <meta property="og:description" content="The research programme of Zhe Jiang's group: dependable execution, efficient and predictable execution, and agile design and verification, unified by heterogeneous parallelism.">
+  <meta property="og:url" content="https://zhejianguk.github.io/research.html">
+  <meta property="og:image" content="https://zhejianguk.github.io/images/zhejiang.jpeg">
+  <meta name="twitter:card" content="summary">
+
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="preconnect" href="https://gc.zgo.at" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="fonts/Inter.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="fonts/SourceSerifPro-400.woff2" crossorigin>
+  <link rel="stylesheet" type="text/css" href="stylesheet.css">
+</head>
+<body>
+
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- ============== Top navigation =================================== -->
+  <nav class="topnav" aria-label="Primary">
+    <div class="topnav__inner">
+      <div class="topnav__brand">
+        <img class="topnav__mascot" src="images/dragonite.png" alt="" width="39" height="28" decoding="async">
+        <a href="./index.html">Zhe&nbsp;Jiang</a>
+        <span class="topnav__alias"></span>
+      </div>
+      <div class="topnav__links">
+        <a href="./index.html">About</a>
+        <a href="./research.html" class="is-active" aria-current="page">Research</a>
+        <a href="./publications.html">Publications</a>
+        <a href="./group.html">Group</a>
+        <a href="./awards.html">Awards</a>
+        <a href="./service.html">Service</a>
+        <a href="./mentors.html">Mentors</a>
+        <span class="topnav__ext">
+          <a href="https://scholar.google.com/citations?hl=en&amp;user=V5e-7hcAAAAJ&amp;view_op=list_works&amp;sortby=pubdate" rel="noopener">Scholar</a>
+          <a href="mailto:zhejiang.arch@gmail.com">Email</a>
+        </span>
+      </div>
+    </div>
+  </nav>
+
+  <main class="site" id="main">
+
+    <header class="page-header">
+      <span class="page-header__eyebrow">Research programme</span>
+      <h1>Processors that are fast, and known to be right</h1>
+      <p>
+        My group works on computer architecture around the CPU, and on the design automation that
+        turns an architecture into verified silicon. This page sets out the question behind the
+        work, the technique that unifies it, and the three themes through which we pursue it.
+      </p>
+    </header>
+
+    <nav class="toc" aria-label="On this page">
+      <span class="toc__label">On this page</span>
+      <a href="#question">The question</a>
+      <a href="#technique">The technique</a>
+      <a href="#dependable">Dependable execution</a>
+      <a href="#efficient">Efficient execution</a>
+      <a href="#agile">Design &amp; verification</a>
+      <a href="#outlook">Outlook</a>
+      <a href="#method">How we work</a>
+    </nav>
+
+    <!-- ============== The question ===================================== -->
+    <section class="programme" id="question" aria-labelledby="question-title">
+      <h2 class="programme__index" id="question-title">The question</h2>
+      <p class="thesis">
+        The hard problem of processor design is shifting from computing fast to knowing that
+        the computation is right.
+      </p>
+      <div class="prose">
+        <p>
+          Performance now comes from speculation, parallelism and specialised accelerators, and
+          the price is state. A modern out-of-order core holds hundreds of instructions in flight;
+          a system-on-chip surrounds it with caches, interconnects and accelerators that each keep
+          their own. Two consequences follow. In the field, there is more state in which a
+          transient fault or an attack can hide, and the classical remedy, a duplicated core in
+          lockstep, doubles the silicon. Before tape-out, there is more behaviour to verify, and
+          verification already takes the larger share of a chip's development effort.
+        </p>
+        <p>
+          Both pressures are rising. High-performance CPUs and NPUs are moving into vehicles,
+          robots and other safety-critical systems that once ran on simple microcontrollers. Data
+          centres operate at a scale where rare silent errors become routine. Language models can
+          now produce RTL far faster than anyone can check it. In each case the limit is the same:
+          not how fast we can compute, but how cheaply we can check.
+        </p>
+      </div>
+    </section>
+
+    <!-- ============== The technique ==================================== -->
+    <section class="programme" id="technique" aria-labelledby="technique-title">
+      <span class="programme__index">The technique</span>
+      <h2 class="programme__title" id="technique-title">Run ahead, confirm independently, recover</h2>
+      <div class="prose">
+        <p>
+          Processors already contain the answer. An out-of-order core guesses, proceeds, checks
+          later and rolls back when it was wrong. We take this technique out of the pipeline and
+          apply it wherever checking is the bottleneck:
+          <span class="principle">let one execution run ahead, let a second, independent one
+          confirm it, and recover when the two disagree.</span>
+        </p>
+        <p>
+          The two executions differ in kind: a wide core and narrow ones, a helper thread and the
+          main pipeline, a language model and a simulator. The pairing is therefore
+          <strong>heterogeneous</strong>, and the checking runs <strong>in parallel</strong> with
+          the work instead of in series with it. That is what keeps it cheap.
+        </p>
+      </div>
+      <figure class="levels" aria-labelledby="levels-caption">
+        <div class="levels__head" aria-hidden="true">
+          <span>Where</span>
+          <span>Runs ahead</span>
+          <span></span>
+          <span>Confirms</span>
+          <span>What it buys</span>
+        </div>
+        <ol class="levels__list">
+          <li class="level level--dep">
+            <div class="level__where">In the field<small>Dependable execution</small></div>
+            <div class="level__box">Out-of-order core<small>commits at full speed</small></div>
+            <div class="level__link">checkpoints<br>+ logs</div>
+            <div class="level__box level__box--check">Small in-order cores<small>re-execute each segment and compare</small></div>
+            <div class="level__result">Faults and attacks caught within microseconds, in user and kernel code</div>
+          </li>
+          <li class="level level--eff">
+            <div class="level__where">In the pipeline<small>Efficient execution</small></div>
+            <div class="level__box">Runahead helper<small>speculates past stalled loads</small></div>
+            <div class="level__link">warmed<br>caches</div>
+            <div class="level__box level__box--check">Main pipeline<small>commits the real work, without the misses</small></div>
+            <div class="level__result">Near out-of-order speed from in-order cores and NPUs</div>
+          </li>
+          <li class="level level--agile">
+            <div class="level__where">Before tape-out<small>Design &amp; verification</small></div>
+            <div class="level__box">LLM agents, reference models<small>propose RTL, tests and expected behaviour</small></div>
+            <div class="level__link">designs<br>+ stimuli</div>
+            <div class="level__box level__box--check">Simulators, coverage, FPGAs<small>accept the design, or send it back for repair</small></div>
+            <div class="level__result">Coverage closure in hours instead of days</div>
+          </li>
+        </ol>
+        <figcaption class="levels__caption" id="levels-caption">
+          One technique at three levels: one execution runs ahead, and a second, independent one confirms it.
+        </figcaption>
+      </figure>
+
+    </section>
+
+    <!-- ============== Theme 1 ========================================== -->
+    <section class="programme programme--dep" id="dependable" aria-labelledby="dependable-title">
+      <span class="programme__index">Theme 01</span>
+      <h2 class="programme__title" id="dependable-title">Dependable execution</h2>
+      <p class="programme__question">Can a processor check itself without a second copy of itself?</p>
+
+      <div class="programme__grid">
+        <div class="programme__body">
+          <h3>Why it matters</h3>
+          <p>
+            Safety standards expect a hardware fault to be detected within a bounded time. The
+            usual answer, dual-core lockstep, pays for a second core that does no useful work.
+            That is tolerable for a microcontroller and prohibitive for an out-of-order
+            superscalar core.
+          </p>
+
+          <h3>Approach</h3>
+          <p>
+            We divide the main core's execution into segments bounded by register checkpoints,
+            forward the checkpoints and a log of memory accesses to small in-order cores, and let
+            those cores re-execute the segments in parallel and compare the results. MEEK showed
+            that this can be built into a real out-of-order core, in RTL, under a full operating
+            system. PEEK extended it from user programs to the kernel, which meant taming
+            control-register snapshots, trap handling and lock-induced deadlock. FlexStep made the
+            checking asynchronous, selective and pre-emptible, so that a real-time scheduler
+            decides which tasks are checked and when.
+          </p>
+          <p>
+            The same observation path serves security: FireGuard streams committed instructions
+            to programmable analysis cores that run shadow stacks and memory-safety checks. Strix
+            and our block-floating-point NPU carry the idea to accelerators, giving each stage of
+            the inference pipeline a check matched to the way it fails. Above the instruction set,
+            <a href="./publications.html#thetis-lathe">Thetis-Lathe</a> removes unnecessary
+            <code>unsafe</code> Rust from system software at the source.
+          </p>
+
+          <h3>Key publications</h3>
+          <ul class="kp">
+            <li>
+              <span class="kp__title"><a href="./publications.html#peek">PEEK</a></span>
+              <span class="kp__venue"><span class="chip">MICRO</span> <span class="year">2026</span></span>
+              <span class="kp__what">The first parallel error-detection architecture to cover privileged execution. Linux on a four-wide out-of-order core runs within 3% of lockstep at 27% area overhead; a reduced design has been taped out in 28&nbsp;nm.</span>
+            </li>
+            <li>
+              <span class="kp__title"><a href="./publications.html#meek">MEEK</a></span>
+              <span class="kp__venue"><span class="chip">DAC</span> <span class="year">2025</span></span>
+              <span class="kp__what">Heterogeneous parallel error detection built in full RTL on a real out-of-order core: 1.4% (SPECint&nbsp;2006) and 4.4% (PARSEC) slowdown with microsecond-level detection.</span>
+            </li>
+            <li>
+              <span class="kp__title"><a href="./publications.html#fireguard">FireGuard</a></span>
+              <span class="kp__venue"><span class="chip">DAC</span> <span class="year">2025</span></span>
+              <span class="kp__what">The first implementation of fine-grained instruction analysis on a real out-of-order superscalar core; a shadow stack costs 2.1% with four analysis cores.</span>
+            </li>
+            <li>
+              <span class="kp__title"><a href="./publications.html#flexstep">FlexStep</a></span>
+              <span class="kp__venue"><span class="chip">DAC</span> <span class="year">2025</span></span>
+              <span class="kp__what">Asynchronous, selective and pre-emptible error detection for multi-core real-time systems, at 1.07% slowdown and 2.21% area.</span>
+            </li>
+            <li>
+              <span class="kp__title"><a href="./publications.html#strix">Strix</a></span>
+              <span class="kp__venue"><span class="chip">DAC</span> <span class="year">2026</span></span>
+              <span class="kp__what">NPU reliability treated at system level: sub-microsecond detection and correction at a 1.04&times; slowdown.</span>
+            </li>
+            <li>
+              <span class="kp__title"><a href="./publications.html#bfp-npu">A reliable BFP-based NPU</a></span>
+              <span class="kp__venue"><span class="chip">DAC</span> <span class="year">2026</span></span>
+              <span class="kp__what">Separate protection for mantissa and exponent paths gives above 98% detection coverage at 3.55% performance overhead.</span>
+            </li>
+          </ul>
+
+          <h3>Next</h3>
+          <p>
+            Recovery as well as detection; protection that spans multi-core and heterogeneous
+            SoCs; and silent data corruption in server-class cores.
+          </p>
+          <p class="section__more"><a href="./publications.html?theme=dep">All publications in this theme</a></p>
+        </div>
+
+        <aside class="aside" aria-label="Dependable execution at a glance">
+          <h3>At a glance</h3>
+          <ul class="facts">
+            <li><b>&lt; 3%</b> slower than lockstep, with user and kernel code both checked <cite>PEEK &middot; MICRO '26</cite></li>
+            <li><b>27%</b> area over an unprotected core, where lockstep adds more than 100% <cite>PEEK &middot; MICRO '26</cite></li>
+            <li><b>28&nbsp;nm</b> tape-out of a reduced design <cite>PEEK &middot; MICRO '26</cite></li>
+          </ul>
+          <h3>People</h3>
+          <p class="people"><a href="./group.html#renshuang-jiang">Renshuang&nbsp;Jiang</a>, <a href="./group.html#tinglue-wang">Tinglue&nbsp;Wang</a>, <a href="./group.html#zhenghui-zheng">Zhenghui&nbsp;Zheng</a>, <a href="./group.html#dean-you">Dean&nbsp;You</a>, <a href="./group.html#jiapeng-guan">Jiapeng&nbsp;Guan</a>, <a href="./group.html#jie-zhang">Jie&nbsp;Zhang</a>, <a href="./group.html#bing-guo">Bing&nbsp;Guo</a>, <a href="./group.html#jiaming-suo">Jiaming&nbsp;Suo</a></p>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ============== Theme 2 ========================================== -->
+    <section class="programme programme--eff" id="efficient" aria-labelledby="efficient-title">
+      <span class="programme__index">Theme 02</span>
+      <h2 class="programme__title" id="efficient-title">Efficient, predictable execution</h2>
+      <p class="programme__question">Where does performance come from when the core cannot simply grow?</p>
+
+      <div class="programme__grid">
+        <div class="programme__body">
+          <h3>Why it matters</h3>
+          <p>
+            Embedded and edge processors live within fixed budgets of area, energy and time, yet
+            are now asked to run memory-bound and AI workloads. In a real-time system a result that
+            arrives late is as wrong as one that is incorrect, so performance must also be
+            predictable. Efficiency also decides whether checking is adopted at all: on a
+            high-performance core, protection is affordable at a few per cent and not at the price
+            of a second core.
+          </p>
+
+          <h3>Approach</h3>
+          <p>
+            The helper execution that checks a core can also run ahead of it. MERE brings runahead
+            execution to a scalar in-order core through hardware/software co-design, and NVR gives
+            an NPU a speculative sub-thread that issues vector loads ahead of sparse, irregular
+            accesses. For LLM inference at the edge we design the number format and the arithmetic
+            together: new block floating-point formats, and accelerators built around them, cover
+            both the linear layers of a transformer and non-linear ones such as attention.
+          </p>
+          <p>
+            For timing, MESC makes a DNN accelerator pre-emptible at the level of single
+            instructions, while Hopscotch, the
+            <a href="./publications.html#l15-cache">L1.5 cache</a> and
+            <a href="./publications.html#rota-io">ROTA-I/O</a> keep data movement analysable.
+            This line continues a decade of work on real-time hypervisors, interconnects, memory
+            and I/O for many-core SoCs, and on mixed-criticality scheduling, most recently
+            <a href="./publications.html#mcs3">MCS<sup>3</sup></a>.
+          </p>
+
+          <h3>Key publications</h3>
+          <ul class="kp">
+            <li>
+              <span class="kp__title"><a href="./publications.html#mere">MERE</a></span>
+              <span class="kp__venue"><span class="chip">CODES+ISSS</span> <span class="year">2025</span></span>
+              <span class="kp__what">Runahead execution on a scalar in-order core, co-designed from SoC to operating system: 93.5% of a two-wide out-of-order core's performance for under 5% area and power.</span>
+            </li>
+            <li>
+              <span class="kp__title"><a href="./publications.html#nvr">NVR</a></span>
+              <span class="kp__venue"><span class="chip">DAC</span> <span class="year">2025</span></span>
+              <span class="kp__what">Vector runahead for NPUs: 90% fewer cache misses than state-of-the-art prefetching and a 4&times; average speed-up on sparse workloads, for under 5% hardware.</span>
+            </li>
+            <li>
+              <span class="kp__title"><a href="./publications.html#bbal">BBAL</a></span>
+              <span class="kp__venue"><span class="chip">DAC</span> <span class="year">2025</span></span>
+              <span class="kp__what">A bidirectional block floating-point format and accelerator for LLMs: 22% better accuracy than an outlier-aware accelerator at similar efficiency.</span>
+            </li>
+            <li>
+              <span class="kp__title"><a href="./publications.html#db-attn">Pushing the Limits of BFP</a></span>
+              <span class="kp__venue"><span class="chip">AAAI</span> <span class="year">2025</span></span>
+              <span class="kp__what">Block floating point extended to non-linear layers such as attention; Softmax in LLaMA runs 74% faster on GPU with negligible loss of accuracy.</span>
+            </li>
+            <li>
+              <span class="kp__title"><a href="./publications.html#mesc">MESC</a></span>
+              <span class="kp__venue"><span class="chip">RTSS</span> <span class="year">2024</span></span>
+              <span class="kp__what">Instruction-level pre-emption for DNN accelerators in mixed-criticality systems: priority and criticality inversions are resolved 250&times; and 300&times; faster.</span>
+            </li>
+            <li>
+              <span class="kp__title"><a href="./publications.html#hopscotch">Hopscotch</a></span>
+              <span class="kp__venue"><span class="chip">TPDS</span> <span class="year">2024</span></span>
+              <span class="kp__what">A resizable L1 cache shared within a computing cluster, with the schedulability analysis to size it.</span>
+            </li>
+          </ul>
+
+          <h3>Next</h3>
+          <p>
+            NPUs that prefetch, pre-empt and protect themselves at once, and performance models
+            precise enough for automated exploration of their design space.
+          </p>
+          <p class="section__more"><a href="./publications.html?theme=eff">All publications in this theme</a></p>
+        </div>
+
+        <aside class="aside" aria-label="Efficient execution at a glance">
+          <h3>At a glance</h3>
+          <ul class="facts">
+            <li><b>93.5%</b> of a two-wide out-of-order core's performance from a scalar in-order core <cite>MERE &middot; CODES+ISSS '25</cite></li>
+            <li><b>4&times;</b> average speed-up on sparse NPU workloads <cite>NVR &middot; DAC '25</cite></li>
+            <li><b>&lt; 5%</b> added hardware in both designs <cite>MERE, NVR</cite></li>
+          </ul>
+          <h3>People</h3>
+          <p class="people"><a href="./group.html#xiaomeng-han">Xiaomeng&nbsp;Han</a>, <a href="./group.html#zhenghui-zheng">Zhenghui&nbsp;Zheng</a>, <a href="./group.html#hui-wang">Hui&nbsp;Wang</a>, <a href="./group.html#dean-you">Dean&nbsp;You</a>, <a href="./group.html#jiapeng-guan">Jiapeng&nbsp;Guan</a>, <a href="./group.html#zhihang-tan">Zhihang&nbsp;Tan</a>, <a href="./group.html#xiaoxuan-wang">Xiaoxuan&nbsp;Wang</a>, <a href="./group.html#jie-zhang">Jie&nbsp;Zhang</a>, <a href="./group.html#bing-guo">Bing&nbsp;Guo</a>, <a href="./group.html#zhenyuan-wang">Zhenyuan&nbsp;Wang</a>, <a href="./group.html#jiaming-suo">Jiaming&nbsp;Suo</a>, <a href="./group.html#sen-wang">Sen&nbsp;Wang</a></p>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ============== Theme 3 ========================================== -->
+    <section class="programme programme--agile" id="agile" aria-labelledby="agile-title">
+      <span class="programme__index">Theme 03</span>
+      <h2 class="programme__title" id="agile-title">Agile design and verification</h2>
+      <p class="programme__question">Can a design be verified as fast as it is written?</p>
+
+      <div class="programme__grid">
+        <div class="programme__body">
+          <h3>Why it matters</h3>
+          <p>
+            Verification already takes most of the effort of developing a chip, and language
+            models widen the gap: they produce plausible RTL in seconds, with no evidence that it
+            is correct.
+          </p>
+
+          <h3>Approach</h3>
+          <p>
+            We treat the output of a language model as speculation, and commit only what
+            executable evidence confirms. MEIC established the loop for RTL debugging: iterate
+            between the model and the simulator. UVLLM, UVM&sup2; and UVMarvel moved it into the
+            industry's verification methodology, generating UVM testbenches, closing coverage, and
+            scaling from single IP blocks to bus-level subsystems.
+            <a href="./publications.html#assertsolver">AssertSolver</a> trains an open model on its
+            own mistakes to resolve assertion failures, and two ICCAD&nbsp;2026 papers
+            (<a href="./publications.html#right-track">dual-agent debugging</a>,
+            <a href="./publications.html#work-smarter">agentic generation and debugging</a>)
+            organise the loop as co-operating agents.
+          </p>
+          <p>
+            For processors, we parallelise the checking itself. Our HPCA&nbsp;2027 design uses the
+            instruction-set simulator to guide many instances of the design under test, Prelude
+            reconstructs microarchitectural state so that a failure seen on FPGA can be replayed in
+            simulation, and LiFU coordinates heterogeneous CPU fuzzers instead of running them in
+            isolation. The loop also reaches the software closest to the hardware:
+            <a href="./publications.html#rustbrain">RustBrain</a> and AkiraRust repair undefined
+            behaviour in Rust with fast and slow reasoning, checkpoints and rollback.
+          </p>
+
+          <h3>Key publications</h3>
+          <ul class="kp">
+            <li>
+              <span class="kp__title"><a href="./publications.html#iss-guided-dut-parallelism">ISS-Guided DUT Parallelism</a></span>
+              <span class="kp__venue"><span class="chip">HPCA</span> <span class="year">2027</span></span>
+              <span class="kp__what">CPU verification in which the instruction-set simulator guides many instances of the design under test in parallel.</span>
+            </li>
+            <li>
+              <span class="kp__title"><a href="./publications.html#uvmarvel">UVMarvel</a></span>
+              <span class="kp__venue"><span class="chip">DAC</span> <span class="year">2026</span></span>
+              <span class="kp__what">LLM agents generate subsystem-level UVM testbenches: 95.65% average code coverage on six industrial designs, reaching 90% in 4.5 hours, about 20&times; faster than the manual flow.</span>
+            </li>
+            <li>
+              <span class="kp__title"><a href="./publications.html#lifu">LiFU (Beyond Fuzzer Islands)</a></span>
+              <span class="kp__venue"><span class="chip">DAC</span> <span class="year">2026</span></span>
+              <span class="kp__what">Coordinated CPU fuzzers reach 93.4% line and 95.7% condition coverage on BOOM with about 40% fewer tests than the best single fuzzer.</span>
+            </li>
+            <li>
+              <span class="kp__title"><a href="./publications.html#prelude">Prelude</a></span>
+              <span class="kp__venue"><span class="chip">DAC</span> <span class="year">2026</span></span>
+              <span class="kp__what">Priming-guided state reconstruction lets a failure seen on FPGA be replayed in simulation from a snapshot under 0.001% of the full state.</span>
+            </li>
+            <li>
+              <span class="kp__title"><a href="./publications.html#uvm2">UVM&sup2;</a></span>
+              <span class="kp__venue"><span class="chip">ICCAD</span> <span class="year">2025</span></span>
+              <span class="kp__what">Automated UVM testbench generation with coverage feedback: 87.44% code and 89.58% function coverage on average.</span>
+            </li>
+            <li>
+              <span class="kp__title"><a href="./publications.html#uvllm">UVLLM</a></span>
+              <span class="kp__venue"><span class="chip">DAC</span> <span class="year">2025</span></span>
+              <span class="kp__what">LLM repair placed inside a UVM flow, with fault localisation and rollback of harmful edits.</span>
+            </li>
+            <li>
+              <span class="kp__title"><a href="./publications.html#meic">MEIC</a></span>
+              <span class="kp__venue"><span class="chip">ICCAD</span> <span class="year">2024</span></span>
+              <span class="kp__what">The iterative loop between language model and simulator for RTL debugging: 93% of syntax and 78% of functional errors fixed.</span>
+            </li>
+            <li>
+              <span class="kp__title"><a href="./publications.html#akirarust">AkiraRust</a></span>
+              <span class="kp__venue"><span class="chip">DAC</span> <span class="year">2026</span></span>
+              <span class="kp__what">Feedback-guided switching between fast and slow reasoning repairs undefined behaviour in Rust with about 92% semantic correctness.</span>
+            </li>
+          </ul>
+
+          <h3>Next</h3>
+          <p>
+            From subsystems to complete processors; agents judged by coverage closure and formal
+            properties instead of plausibility; and regressions that finish in hours on FPGA.
+          </p>
+          <p class="section__more"><a href="./publications.html?theme=agile">All publications in this theme</a></p>
+        </div>
+
+        <aside class="aside" aria-label="Agile design and verification at a glance">
+          <h3>At a glance</h3>
+          <ul class="facts">
+            <li><b>95.65%</b> average code coverage on six industrial subsystems <cite>UVMarvel &middot; DAC '26</cite></li>
+            <li><b>20&times;</b> faster than the manual flow to 90% coverage <cite>UVMarvel &middot; DAC '26</cite></li>
+            <li><b>2nd place</b> at Hack@DAC&nbsp;2026 <cite><a href="./awards.html">Awards</a></cite></li>
+          </ul>
+          <h3>People</h3>
+          <p class="people"><a href="./group.html#jie-zhou">Jie&nbsp;Zhou</a>, <a href="./group.html#renshuang-jiang">Renshuang&nbsp;Jiang</a>, <a href="./group.html#ke-xu">Ke&nbsp;Xu</a>, <a href="./group.html#yuchen-hu">Yuchen&nbsp;Hu</a>, <a href="./group.html#junhao-ye">Junhao&nbsp;Ye</a>, <a href="./group.html#jialin-sun">Jialin&nbsp;Sun</a>, <a href="./group.html#shiyue-zhang">Shiyue&nbsp;Zhang</a>, <a href="./group.html#junyang-lu">Junyang&nbsp;Lu</a>, <a href="./group.html#xinyao-jiao">Xinyao&nbsp;Jiao</a>, <a href="./group.html#yongyuan-dai">Yongyuan&nbsp;Dai</a>, <a href="./group.html#shiwen-gao">Shiwen&nbsp;Gao</a>, <a href="./group.html#hanyuan-liu">Hanyuan&nbsp;Liu</a>, <a href="./group.html#dingrong-pan">Dingrong&nbsp;Pan</a>, <a href="./group.html#youshu-ji">Youshu&nbsp;Ji</a>, <a href="./group.html#yushu-du">Yushu&nbsp;Du</a>, <a href="./group.html#chuanwang-xiong">Chuanwang&nbsp;Xiong</a></p>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ============== Outlook ========================================== -->
+    <section class="programme" id="outlook" aria-labelledby="outlook-title">
+      <span class="programme__index">Outlook</span>
+      <h2 class="programme__title" id="outlook-title">Where this is going</h2>
+      <ol class="outlook">
+        <li>
+          <strong>Self-checking by default</strong>
+          Error detection and security monitoring that cover the whole software stack on
+          server-class cores and NPUs for a few per cent of performance, extended from detection to
+          recovery and from single cores to heterogeneous SoCs.
+        </li>
+        <li>
+          <strong>Verification at the pace of generation</strong>
+          Agents that take a specification to RTL together with the evidence for it (coverage,
+          assertions and differential tests), from single blocks to subsystems to complete
+          processors.
+        </li>
+        <li>
+          <strong>One checking interface, from simulation to silicon</strong>
+          The checkpoints and logs that let small cores audit a large core in the field are the
+          ones that let a reference model audit a design before tape-out. We want architectures
+          specified with this interface from the start, so that a processor is verified and
+          protected by the same mechanism.
+        </li>
+      </ol>
+    </section>
+
+    <!-- ============== Method =========================================== -->
+    <section class="programme" id="method" aria-labelledby="method-title">
+      <span class="programme__index">Method</span>
+      <h2 class="programme__title" id="method-title">How we work</h2>
+      <div class="prose">
+        <p>
+          We build what we propose. Designs are written in RTL on open RISC-V platforms (the BOOM
+          and Rocket cores, the Gemmini NPU), boot Linux on FPGA, are costed at 28&nbsp;nm, and
+          a first design has been taped out. Verification tools are evaluated on these processors and
+          on industrial subsystems, and code and benchmarks are released with the papers wherever
+          possible.
+        </p>
+        <p>
+          The insistence on complete systems comes from the route that led here: timing
+          predictability from real-time systems research at York, functional safety from ASIL-D
+          automotive microcontrollers at Renesas, many-core server SoCs at Arm, and, at Cambridge
+          with Timothy M. Jones and Sam Ainsworth, the heterogeneous parallel error detection on
+          which the first theme builds. The <a href="./index.html#biography">biography</a> and
+          <a href="./mentors.html">mentors</a> pages tell that story.
+        </p>
+      </div>
+      <p class="linkrow">
+        <a href="./publications.html">Publications</a> &nbsp;&middot;&nbsp;
+        <a href="./group.html">Group</a> &nbsp;&middot;&nbsp;
+        <a href="./index.html#join">Open positions</a>
+      </p>
+    </section>
+
+    <!-- ============== Footer =========================================== -->
+    <footer class="footer">
+      <div>&copy; Zhe Jiang &middot; School of Integrated Circuits, Southeast University.</div>
+      <nav class="footer__nav" aria-label="Footer"><a href="./index.html">About</a><a href="./publications.html">Publications</a><a href="./group.html">Group</a><a href="./awards.html">Awards</a><a href="./service.html">Service</a><a href="./mentors.html">Mentors</a></nav>
+    </footer>
+
+  </main>
+
+  <script data-goatcounter="https://zhejiang7777.goatcounter.com/count"
+          async src="https://gc.zgo.at/count.js"></script>
+
+</body>
+</html>
