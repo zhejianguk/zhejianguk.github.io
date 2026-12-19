@@ -107,10 +107,9 @@
     <!-- ============== The technique ==================================== -->
     <section class="band programme" id="technique" aria-labelledby="technique-title">
       <div class="band__label">
-        <p class="band__title">The technique</p>
+        <h2 class="band__title" id="technique-title">The technique</h2>
       </div>
       <div class="band__body">
-      <h2 class="programme__title" id="technique-title">Run ahead, confirm independently, recover</h2>
       <div class="cols">
         <div><p>
           Processors already contain the answer. An out-of-order core guesses, proceeds, checks
@@ -200,30 +199,23 @@
 
       <div class="programme__grid">
         <div class="programme__body">
-          <h3>Why it matters</h3>
           <p>
-            Safety standards expect a hardware fault to be detected within a bounded time. The
-            usual answer, dual-core lockstep, pays for a second core that does no useful work.
-            That is tolerable for a microcontroller and prohibitive for an out-of-order
-            superscalar core.
+            Safety standards expect a hardware fault to be detected within a bounded time, and the
+            usual answer, dual-core lockstep, pays for a second core that does no useful work:
+            tolerable for a microcontroller, prohibitive for an out-of-order superscalar core. We
+            instead divide the main core's execution into segments bounded by register
+            checkpoints, forward the checkpoints and a log of memory accesses to small in-order
+            cores, and let those cores re-execute the segments in parallel and compare the
+            results.
           </p>
-
-          <h3>Approach</h3>
           <p>
-            We divide the main core's execution into segments bounded by register checkpoints,
-            forward the checkpoints and a log of memory accesses to small in-order cores, and let
-            those cores re-execute the segments in parallel and compare the results. We have built
-            this into a real out-of-order core, in RTL, under a full operating system, and
-            extended it from user programs to the kernel, which meant taming control-register
-            snapshots, trap handling and lock-induced deadlock. The checking can also be made
+            We have built this into a real out-of-order core, in RTL and under a full operating
+            system, covering the kernel as well as user programs, and made the checking
             asynchronous, selective and pre-emptible, so that a real-time scheduler decides which
-            tasks are checked and when.
-          </p>
-          <p>
-            The same observation path serves security: committed instructions are streamed to
-            programmable analysis cores that run shadow stacks and memory-safety checks. The idea
-            also carries over to accelerators, where each stage of an NPU's inference pipeline
-            receives a check matched to the way it fails.
+            tasks are checked and when. The same observation path serves security, by streaming
+            committed instructions to programmable analysis cores, and carries over to
+            accelerators, where each stage of an NPU's inference pipeline receives a check matched
+            to the way it fails.
           </p>
           <p class="section__more"><a href="./publications.html?theme=het">Papers in this theme</a></p>
         </div>
@@ -248,32 +240,21 @@
 
       <div class="programme__grid">
         <div class="programme__body">
-          <h3>Why it matters</h3>
           <p>
             Embedded and edge processors live within fixed budgets of area, energy and time, yet
             are now asked to run memory-bound and AI workloads. For these workloads the limit is
-            rarely the arithmetic; it is the time spent waiting for data. In a real-time system a
-            result that arrives late is as wrong as one that is incorrect, so that time must also
-            be predictable. Efficiency also decides whether checking is adopted at all: on a
-            high-performance core, protection is affordable at a few per cent and not at the price
-            of a second core.
-          </p>
-
-          <h3>Approach</h3>
-          <p>
-            The helper execution that checks a core can also run ahead of it. We bring runahead
-            execution to a scalar in-order core through hardware/software co-design, and give an
-            NPU a speculative sub-thread that issues vector loads ahead of sparse, irregular
-            accesses. For LLM inference at the edge we design the number representation, the
-            arithmetic and the accelerator together, so that both the linear layers of a
-            transformer and non-linear ones such as attention fit the memory of an edge device.
+            rarely the arithmetic; it is the time spent waiting for data, and in a real-time system
+            that time must also be predictable. The helper execution that checks a core can also
+            run ahead of it: we bring runahead execution to a scalar in-order core through
+            hardware/software co-design, and give an NPU a speculative sub-thread that issues
+            vector loads ahead of sparse, irregular accesses.
           </p>
           <p>
-            For timing, we make DNN accelerators pre-emptible at the level of single
-            instructions, and keep data movement analysable with a resizable shared L1 cache, an
-            additional cache level between L1 and L2, and time-predictable I/O. This line
-            continues a decade of work on real-time hypervisors, interconnects, memory and I/O
-            for many-core SoCs, and on mixed-criticality scheduling.
+            For LLM inference at the edge, we design the number representation, the arithmetic and
+            the accelerator together, so that a transformer fits the memory of an edge device. For
+            timing, we make DNN accelerators pre-emptible at the level of single instructions, and
+            keep data movement analysable with a resizable shared L1 cache, an additional cache
+            level between L1 and L2, and time-predictable I/O.
           </p>
           <p class="section__more"><a href="./publications.html?theme=uarch">Papers in this theme</a></p>
         </div>
@@ -298,30 +279,21 @@
 
       <div class="programme__grid">
         <div class="programme__body">
-          <h3>Why it matters</h3>
           <p>
             Verification already takes most of the effort of developing a chip, and language
             models widen the gap: they produce plausible RTL in seconds, with no evidence that it
-            is correct.
-          </p>
-
-          <h3>Approach</h3>
-          <p>
-            We treat the output of a language model as speculation, and commit only what
-            executable evidence confirms. The loop began with RTL debugging: iterate between the
-            model and the simulator. It then moved into the industry's verification methodology,
-            generating UVM testbenches, closing coverage, and scaling from single IP blocks to
-            bus-level subsystems. Open models trained on their own mistakes resolve assertion
-            failures, and co-operating agents divide generation from debugging.
+            is correct. We treat the output of a language model as speculation, and commit only
+            what executable evidence confirms. Agents iterate with the simulator to debug RTL,
+            generate UVM testbenches and close coverage, and scale from single IP blocks to
+            bus-level subsystems.
           </p>
           <p>
-            For processors, we parallelise the checking itself. An instruction-set simulator
-            guides many instances of the design under test, microarchitectural state is
+            For processors, we parallelise the checking itself: an instruction-set simulator guides
+            many instances of the design under test on FPGA, microarchitectural state is
             reconstructed so that a failure seen on FPGA can be replayed in simulation, and
-            heterogeneous CPU fuzzers are coordinated instead of running in isolation. The loop
-            also reaches the software closest to the hardware: we remove unnecessary
-            <code>unsafe</code> Rust from system software, and repair undefined behaviour with
-            fast and slow reasoning, checkpoints and rollback.
+            heterogeneous CPU fuzzers are coordinated instead of running in isolation. The same
+            loop reaches the software closest to the hardware, where it removes unnecessary
+            <code>unsafe</code> Rust and repairs undefined behaviour.
           </p>
           <p class="section__more"><a href="./publications.html?theme=agile">Papers in this theme</a></p>
         </div>
