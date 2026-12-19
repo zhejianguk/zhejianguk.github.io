@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en-GB">
+<html lang="en-GB" data-title-en="Group &middot; Zhe Jiang &middot; Computer Architecture &amp; Design Automation" data-title-zh="团队 &middot; 江哲 &middot; 计算机体系结构与设计自动化">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -8,6 +8,7 @@
   <meta name="color-scheme" content="light dark">
 
   <title>Group &middot; Zhe Jiang &middot; Computer Architecture &amp; Design Automation</title>
+  <script>(function(){var d=document.documentElement,s=null,l=null,t=null;try{s=window.localStorage}catch(e){}var q=/[?&]lang=(zh|en)/.exec(location.search);try{l=q?q[1]:s&&s.getItem('lang');t=s&&s.getItem('theme');if(q&&s){s.setItem('lang',l)}}catch(e){}if(l!=='zh'&&l!=='en'){l=/^zh/i.test(navigator.language||'')?'zh':'en'}if(l==='zh'){d.setAttribute('data-lang','zh');d.lang='zh-Hans';var z=d.getAttribute('data-title-zh');if(z){document.title=z}}if(t==='dark'||t==='light'){d.setAttribute('data-theme',t)}})();</script>
 
   <link rel="canonical" href="https://zhejianguk.github.io/group.html">
   <meta property="og:type" content="website">
@@ -26,28 +27,34 @@
 </head>
 <body>
 
-  <a class="skip-link" href="#main">Skip to content</a>
+  <a class="skip-link" href="#main"><span data-l="en">Skip to content</span><span data-l="zh" lang="zh-Hans">跳到正文</span></a>
 
   <!-- ============== Top navigation =================================== -->
   <nav class="topnav" aria-label="Primary">
     <div class="topnav__inner">
       <div class="topnav__brand">
         <img class="topnav__mascot" src="images/dragonite.png" alt="" width="39" height="28" decoding="async">
-        <a href="./index.html">Zhe&nbsp;Jiang</a>
+        <a href="./index.html"><span data-l="en">Zhe&nbsp;Jiang</span><span data-l="zh" lang="zh-Hans">江哲</span></a>
         <span class="topnav__alias"></span>
       </div>
       <div class="topnav__links">
-        <a href="./index.html">About</a>
-        <a href="./research.html">Research</a>
-        <a href="./publications.html">Publications</a>
-        <a href="./group.html" class="is-active" aria-current="page">Group</a>
-        <a href="./awards.html">Awards</a>
-        <a href="./service.html">Service</a>
-        <a href="./mentors.html">Mentors</a>
+        <a href="./index.html"><span data-l="en">About</span><span data-l="zh" lang="zh-Hans">主页</span></a>
+        <a href="./research.html"><span data-l="en">Research</span><span data-l="zh" lang="zh-Hans">研究</span></a>
+        <a href="./publications.html"><span data-l="en">Publications</span><span data-l="zh" lang="zh-Hans">论文</span></a>
+        <a href="./group.html" class="is-active" aria-current="page"><span data-l="en">Group</span><span data-l="zh" lang="zh-Hans">团队</span></a>
+        <a href="./awards.html"><span data-l="en">Awards</span><span data-l="zh" lang="zh-Hans">获奖</span></a>
+        <a href="./service.html"><span data-l="en">Service</span><span data-l="zh" lang="zh-Hans">学术服务</span></a>
+        <a href="./mentors.html"><span data-l="en">Mentors</span><span data-l="zh" lang="zh-Hans">导师</span></a>
         <span class="topnav__ext">
           <a href="https://scholar.google.com/citations?hl=en&amp;user=V5e-7hcAAAAJ&amp;view_op=list_works&amp;sortby=pubdate" rel="noopener">Scholar</a>
-          <a href="mailto:zhejiang.arch@gmail.com">Email</a>
+          <a href="mailto:zhejiang.arch@gmail.com"><span data-l="en">Email</span><span data-l="zh" lang="zh-Hans">邮箱</span></a>
         </span>
+      </div>
+      <div class="topnav__tools">
+        <button type="button" class="navbtn" id="lang-toggle" hidden
+                aria-label="切换到中文 / Switch to English"><span data-l="en" lang="zh-Hans">中文</span><span data-l="zh" lang="en">EN</span></button>
+        <button type="button" class="navbtn navbtn--icon" id="theme-toggle" hidden
+                aria-label="Switch between light and dark / 切换浅色与深色"><svg class="icon icon--moon" viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path d="M20 14.2A8 8 0 0 1 9.8 4a8 8 0 1 0 10.2 10.2Z"/></svg><svg class="icon icon--sun" viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5.3 5.3l1.7 1.7M17 17l1.7 1.7M5.3 18.7L7 17M17 7l1.7-1.7"/></svg></button>
       </div>
     </div>
   </nav>
@@ -55,24 +62,26 @@
   <main class="site" id="main">
 
     <header class="page-header">
-      <span class="page-header__eyebrow">People</span>
-      <h1>Group</h1>
-      <p>I am lucky enough to work with a wonderful range of people. Together we cover the three
+      <span class="page-header__eyebrow"><span data-l="en">People</span><span data-l="zh" lang="zh-Hans">成员</span></span>
+      <h1><span data-l="en">Group</span><span data-l="zh" lang="zh-Hans">团队</span></h1>
+      <p><span data-l="en">I am lucky enough to work with a wonderful range of people. Together we cover the three
         themes of the group's <a href="./research.html">research programme</a>, from processor
         architecture and reliability through to LLM-aided RTL design and verification, and most
-        projects cross more than one of them.</p>
+        projects cross more than one of them.</span>
+        <span data-l="zh" lang="zh-Hans">我很幸运能与一群出色的伙伴共事。我们共同覆盖课题组的三个<a href="./research.html">研究方向</a>，从处理器体系结构与可靠性，到大语言模型辅助的
+        RTL 设计与验证，多数项目都跨越不止一个方向。</span></p>
     </header>
 
     <p class="legend">
-      <span>Each card is marked with the themes its owner works on:</span>
-      <a class="tag tag--het" href="./research.html#parallelism">Heterogeneous parallelism</a> <a class="tag tag--uarch" href="./research.html#microarchitecture">Memory-centric microarchitecture</a> <a class="tag tag--agile" href="./research.html#agile">Agile design &amp; verification</a>
+      <span><span data-l="en">Each card is marked with the themes its owner works on:</span><span data-l="zh" lang="zh-Hans">每张卡片标注了该成员所从事的方向：</span></span>
+      <a class="tag tag--het" href="./research.html#parallelism"><span data-l="en">Heterogeneous parallelism</span><span data-l="zh" lang="zh-Hans">异构并行</span></a> <a class="tag tag--uarch" href="./research.html#microarchitecture"><span data-l="en">Memory-centric microarchitecture</span><span data-l="zh" lang="zh-Hans">以存储为中心的微体系结构</span></a> <a class="tag tag--agile" href="./research.html#agile"><span data-l="en">Agile design &amp; verification</span><span data-l="zh" lang="zh-Hans">敏捷设计与验证</span></a>
     </p>
 
     <!-- ============== PhD students ===================================== -->
     <section class="band">
       <header class="band__label">
-        <h2 class="band__title">PhD students</h2>
-        <span class="band__note">12 members</span>
+        <h2 class="band__title"><span data-l="en">PhD students</span><span data-l="zh" lang="zh-Hans">博士研究生</span></h2>
+        <span class="band__note"><span data-l="en">12 members</span><span data-l="zh" lang="zh-Hans">12 人</span></span>
       </header>
       <div class="band__body">
 
@@ -83,13 +92,14 @@
         <div class="member__body">
           <div class="member__head">
             <h3 class="member__name">Jie Zhou</h3>
-            <span class="member__role">PhD Student</span>
-            <span class="member__themes"><a class="tag tag--agile" href="./research.html#agile">Agile design &amp; verification</a></span>
+            <span class="member__role"><span data-l="en">PhD Student</span><span data-l="zh" lang="zh-Hans">博士研究生</span></span>
+            <span class="member__themes"><a class="tag tag--agile" href="./research.html#agile"><span data-l="en">Agile design &amp; verification</span><span data-l="zh" lang="zh-Hans">敏捷设计与验证</span></a></span>
           </div>
           <p class="member__bio">
-            Jie is committed to exploring the application of LLMs in the realm of Hardware
+            <span data-l="en">Jie is committed to exploring the application of LLMs in the realm of Hardware
             Description Languages (HDLs), with a focus on automating the generation and debugging
-            processes.
+            processes.</span>
+            <span data-l="zh" lang="zh-Hans">致力于探索大语言模型（LLM）在硬件描述语言（HDL）领域的应用，重点关注代码生成与调试过程的自动化。</span>
           </p>
         </div>
       </li>
@@ -99,13 +109,14 @@
         <div class="member__body">
           <div class="member__head">
             <h3 class="member__name">Xiaomeng Han</h3>
-            <span class="member__role">PhD Student</span>
-            <span class="member__themes"><a class="tag tag--uarch" href="./research.html#microarchitecture">Memory-centric microarchitecture</a></span>
+            <span class="member__role"><span data-l="en">PhD Student</span><span data-l="zh" lang="zh-Hans">博士研究生</span></span>
+            <span class="member__themes"><a class="tag tag--uarch" href="./research.html#microarchitecture"><span data-l="en">Memory-centric microarchitecture</span><span data-l="zh" lang="zh-Hans">以存储为中心的微体系结构</span></a></span>
           </div>
           <p class="member__bio">
-            Xiaomeng focuses on software/hardware co-design of LLMs. He is committed to the edge
+            <span data-l="en">Xiaomeng focuses on software/hardware co-design of LLMs. He is committed to the edge
             deployment of LLMs through software/hardware co-design, accelerating the application of
-            LLMs in real-world scenarios.
+            LLMs in real-world scenarios.</span>
+            <span data-l="zh" lang="zh-Hans">专注于大语言模型的软硬件协同设计，致力于借此实现大语言模型的边缘部署，加速其在真实场景中的落地。</span>
           </p>
         </div>
       </li>
@@ -115,14 +126,15 @@
         <div class="member__body">
           <div class="member__head">
             <h3 class="member__name">Renshuang Jiang</h3>
-            <span class="member__role">PhD Student</span>
-            <span class="member__cosup">co-supervised with Pan Dong @ NUDT</span>
-            <span class="member__themes"><a class="tag tag--het" href="./research.html#parallelism">Heterogeneous parallelism</a><a class="tag tag--agile" href="./research.html#agile">Agile design &amp; verification</a></span>
+            <span class="member__role"><span data-l="en">PhD Student</span><span data-l="zh" lang="zh-Hans">博士研究生</span></span>
+            <span class="member__cosup"><span data-l="en">co-supervised with Pan Dong @ NUDT</span><span data-l="zh" lang="zh-Hans">与 Pan Dong（国防科技大学）联合指导</span></span>
+            <span class="member__themes"><a class="tag tag--het" href="./research.html#parallelism"><span data-l="en">Heterogeneous parallelism</span><span data-l="zh" lang="zh-Hans">异构并行</span></a><a class="tag tag--agile" href="./research.html#agile"><span data-l="en">Agile design &amp; verification</span><span data-l="zh" lang="zh-Hans">敏捷设计与验证</span></a></span>
           </div>
           <p class="member__bio">
-            Renshuang works on modular operating-system architecture, including flexible isolation
+            <span data-l="en">Renshuang works on modular operating-system architecture, including flexible isolation
             and refactoring systems. She has previously worked on enhancing the safety of the Rust
-            programming language and is also interested in using Rust to rewrite operating systems.
+            programming language and is also interested in using Rust to rewrite operating systems.</span>
+            <span data-l="zh" lang="zh-Hans">研究模块化的操作系统架构，包括灵活的隔离机制与系统重构。此前从事提升 Rust 语言安全性的工作，也对用 Rust 重写操作系统感兴趣。</span>
           </p>
         </div>
       </li>
@@ -132,15 +144,16 @@
         <div class="member__body">
           <div class="member__head">
             <h3 class="member__name">Ke Xu</h3>
-            <span class="member__role">PhD Student</span>
-            <span class="member__cosup">co-supervised with Weiwei Shan @ SEU</span>
-            <span class="member__themes"><a class="tag tag--agile" href="./research.html#agile">Agile design &amp; verification</a></span>
+            <span class="member__role"><span data-l="en">PhD Student</span><span data-l="zh" lang="zh-Hans">博士研究生</span></span>
+            <span class="member__cosup"><span data-l="en">co-supervised with Weiwei Shan @ SEU</span><span data-l="zh" lang="zh-Hans">与 Weiwei Shan（东南大学）联合指导</span></span>
+            <span class="member__themes"><a class="tag tag--agile" href="./research.html#agile"><span data-l="en">Agile design &amp; verification</span><span data-l="zh" lang="zh-Hans">敏捷设计与验证</span></a></span>
           </div>
           <p class="member__bio">
-            Ke is a PhD candidate in Electronic Science and Technology at Southeast University. His
+            <span data-l="en">Ke is a PhD candidate in Electronic Science and Technology at Southeast University. His
             current research focuses on leveraging LLMs for RTL code debugging and multi-server
             simulation.
-            <a href="https://github.com/Satan-23333" rel="noopener">GitHub</a>.
+            <a href="https://github.com/Satan-23333" rel="noopener">GitHub</a>.</span>
+            <span data-l="zh" lang="zh-Hans">东南大学电子科学与技术专业博士候选人。目前的研究聚焦于利用大语言模型进行 RTL 代码调试和多服务器仿真。<a href="https://github.com/Satan-23333" rel="noopener">GitHub</a>。</span>
           </p>
         </div>
       </li>
@@ -150,16 +163,17 @@
         <div class="member__body">
           <div class="member__head">
             <h3 class="member__name">Yuchen Hu</h3>
-            <span class="member__role">PhD Student</span>
-            <span class="member__cosup">co-supervised with Weiwei Shan @ SEU</span>
-            <span class="member__themes"><a class="tag tag--agile" href="./research.html#agile">Agile design &amp; verification</a></span>
+            <span class="member__role"><span data-l="en">PhD Student</span><span data-l="zh" lang="zh-Hans">博士研究生</span></span>
+            <span class="member__cosup"><span data-l="en">co-supervised with Weiwei Shan @ SEU</span><span data-l="zh" lang="zh-Hans">与 Weiwei Shan（东南大学）联合指导</span></span>
+            <span class="member__themes"><a class="tag tag--agile" href="./research.html#agile"><span data-l="en">Agile design &amp; verification</span><span data-l="zh" lang="zh-Hans">敏捷设计与验证</span></a></span>
           </div>
           <p class="member__bio">
-            Yuchen's research interests include the application of Large Language Models (LLMs) in
+            <span data-l="en">Yuchen's research interests include the application of Large Language Models (LLMs) in
             hardware design verification. He focuses on integrating LLMs with the Universal
             Verification Methodology (UVM) to automate the testing and repair of error-prone RTL
             code, aiming to improve verification efficiency and overcome the limitations of
-            existing methods.
+            existing methods.</span>
+            <span data-l="zh" lang="zh-Hans">研究兴趣包括大语言模型在硬件设计验证中的应用。重点是将大语言模型与通用验证方法学（UVM）相结合，对易出错的 RTL 代码进行自动化测试与修复，以提高验证效率并突破现有方法的局限。</span>
           </p>
         </div>
       </li>
@@ -169,14 +183,15 @@
         <div class="member__body">
           <div class="member__head">
             <h3 class="member__name">Tinglue Wang</h3>
-            <span class="member__role">PhD Student</span>
-            <span class="member__themes"><a class="tag tag--het" href="./research.html#parallelism">Heterogeneous parallelism</a></span>
+            <span class="member__role"><span data-l="en">PhD Student</span><span data-l="zh" lang="zh-Hans">博士研究生</span></span>
+            <span class="member__themes"><a class="tag tag--het" href="./research.html#parallelism"><span data-l="en">Heterogeneous parallelism</span><span data-l="zh" lang="zh-Hans">异构并行</span></a></span>
           </div>
           <p class="member__bio">
-            Tinglue completed his undergraduate studies at the School of Electronic Science and
+            <span data-l="en">Tinglue completed his undergraduate studies at the School of Electronic Science and
             Engineering, SEU. He is interested in SoC/CPU architecture and digital circuit design,
             and is working on a safety-critical multi-core CPU architecture project based on the
-            Berkeley Chipyard platform.
+            Berkeley Chipyard platform.</span>
+            <span data-l="zh" lang="zh-Hans">本科毕业于东南大学电子科学与工程学院。对 SoC/CPU 体系结构和数字电路设计感兴趣，目前参与基于伯克利 Chipyard 平台的安全关键多核 CPU 体系结构项目。</span>
           </p>
         </div>
       </li>
@@ -186,13 +201,14 @@
         <div class="member__body">
           <div class="member__head">
             <h3 class="member__name">Zhenghui Zheng</h3>
-            <span class="member__role">PhD Student</span>
-            <span class="member__themes"><a class="tag tag--het" href="./research.html#parallelism">Heterogeneous parallelism</a><a class="tag tag--uarch" href="./research.html#microarchitecture">Memory-centric microarchitecture</a></span>
+            <span class="member__role"><span data-l="en">PhD Student</span><span data-l="zh" lang="zh-Hans">博士研究生</span></span>
+            <span class="member__themes"><a class="tag tag--het" href="./research.html#parallelism"><span data-l="en">Heterogeneous parallelism</span><span data-l="zh" lang="zh-Hans">异构并行</span></a><a class="tag tag--uarch" href="./research.html#microarchitecture"><span data-l="en">Memory-centric microarchitecture</span><span data-l="zh" lang="zh-Hans">以存储为中心的微体系结构</span></a></span>
           </div>
           <p class="member__bio">
-            Hui is interested in computer-architecture design, real-time operating systems, and
+            <span data-l="en">Hui is interested in computer-architecture design, real-time operating systems, and
             computer theory such as scheduling, while also enjoying history, literature and
-            philosophy.
+            philosophy.</span>
+            <span data-l="zh" lang="zh-Hans">对计算机体系结构设计、实时操作系统以及调度等计算机理论感兴趣，也喜欢历史、文学和哲学。</span>
           </p>
         </div>
       </li>
@@ -202,13 +218,14 @@
         <div class="member__body">
           <div class="member__head">
             <h3 class="member__name">Hui Wang</h3>
-            <span class="member__role">PhD Student</span>
-            <span class="member__themes"><a class="tag tag--uarch" href="./research.html#microarchitecture">Memory-centric microarchitecture</a></span>
+            <span class="member__role"><span data-l="en">PhD Student</span><span data-l="zh" lang="zh-Hans">博士研究生</span></span>
+            <span class="member__themes"><a class="tag tag--uarch" href="./research.html#microarchitecture"><span data-l="en">Memory-centric microarchitecture</span><span data-l="zh" lang="zh-Hans">以存储为中心的微体系结构</span></a></span>
           </div>
           <p class="member__bio">
-            Hui's research interests centre on MLSys. He is dedicated to achieving efficient ML
+            <span data-l="en">Hui's research interests centre on MLSys. He is dedicated to achieving efficient ML
             through the study of machine-learning algorithms and software/hardware infrastructure.
-            <a href="https://github.com/shirohasuki" rel="noopener">GitHub</a>.
+            <a href="https://github.com/shirohasuki" rel="noopener">GitHub</a>.</span>
+            <span data-l="zh" lang="zh-Hans">研究兴趣集中于机器学习系统（MLSys），致力于通过研究机器学习算法与软硬件基础设施来实现高效的机器学习。<a href="https://github.com/shirohasuki" rel="noopener">GitHub</a>。</span>
           </p>
         </div>
       </li>
@@ -218,13 +235,14 @@
         <div class="member__body">
           <div class="member__head">
             <h3 class="member__name">Dean You</h3>
-            <span class="member__role">PhD Student</span>
-            <span class="member__themes"><a class="tag tag--uarch" href="./research.html#microarchitecture">Memory-centric microarchitecture</a><a class="tag tag--het" href="./research.html#parallelism">Heterogeneous parallelism</a></span>
+            <span class="member__role"><span data-l="en">PhD Student</span><span data-l="zh" lang="zh-Hans">博士研究生</span></span>
+            <span class="member__themes"><a class="tag tag--uarch" href="./research.html#microarchitecture"><span data-l="en">Memory-centric microarchitecture</span><span data-l="zh" lang="zh-Hans">以存储为中心的微体系结构</span></a><a class="tag tag--het" href="./research.html#parallelism"><span data-l="en">Heterogeneous parallelism</span><span data-l="zh" lang="zh-Hans">异构并行</span></a></span>
           </div>
           <p class="member__bio">
-            Dean's research interests centre on architectural techniques for: data prefetching for
+            <span data-l="en">Dean's research interests centre on architectural techniques for: data prefetching for
             irregular memory-access patterns in hardware; run-time hardware support for processor
-            security and reliability; and fine-grained pre-emptive techniques for NPUs.
+            security and reliability; and fine-grained pre-emptive techniques for NPUs.</span>
+            <span data-l="zh" lang="zh-Hans">研究兴趣集中于以下体系结构技术：面向不规则访存模式的硬件数据预取；面向处理器安全性与可靠性的运行时硬件支持；以及面向 NPU 的细粒度抢占技术。</span>
           </p>
         </div>
       </li>
@@ -234,15 +252,16 @@
         <div class="member__body">
           <div class="member__head">
             <h3 class="member__name">Junhao Ye</h3>
-            <span class="member__role">PhD Student</span>
-            <span class="member__themes"><a class="tag tag--agile" href="./research.html#agile">Agile design &amp; verification</a></span>
+            <span class="member__role"><span data-l="en">PhD Student</span><span data-l="zh" lang="zh-Hans">博士研究生</span></span>
+            <span class="member__themes"><a class="tag tag--agile" href="./research.html#agile"><span data-l="en">Agile design &amp; verification</span><span data-l="zh" lang="zh-Hans">敏捷设计与验证</span></a></span>
           </div>
           <p class="member__bio">
-            Junhao's research interests centre on LLM-aided RTL verification. He is currently
+            <span data-l="en">Junhao's research interests centre on LLM-aided RTL verification. He is currently
             working on UVM-based automation covering testbench and stimulus generation, as well as
             simulation feedback and refinement. He is also a content creator on social media.
             <a href="https://rrrichard-yjh.github.io/" rel="noopener">Homepage</a> &middot;
-            <a href="https://space.bilibili.com/674491625?spm_id_from=333.1007.0.0" rel="noopener">Bilibili</a>.
+            <a href="https://space.bilibili.com/674491625?spm_id_from=333.1007.0.0" rel="noopener">Bilibili</a>.</span>
+            <span data-l="zh" lang="zh-Hans">研究兴趣集中于大语言模型辅助的 RTL 验证。目前从事基于 UVM 的自动化研究，涵盖测试平台与激励生成，以及仿真反馈与迭代优化。同时也是一名社交媒体内容创作者。<a href="https://rrrichard-yjh.github.io/" rel="noopener">主页</a> &middot; <a href="https://space.bilibili.com/674491625?spm_id_from=333.1007.0.0" rel="noopener">哔哩哔哩</a>。</span>
           </p>
         </div>
       </li>
@@ -252,11 +271,12 @@
         <div class="member__body">
           <div class="member__head">
             <h3 class="member__name">Jialin Sun</h3>
-            <span class="member__role">PhD Student</span>
-            <span class="member__themes"><a class="tag tag--agile" href="./research.html#agile">Agile design &amp; verification</a></span>
+            <span class="member__role"><span data-l="en">PhD Student</span><span data-l="zh" lang="zh-Hans">博士研究生</span></span>
+            <span class="member__themes"><a class="tag tag--agile" href="./research.html#agile"><span data-l="en">Agile design &amp; verification</span><span data-l="zh" lang="zh-Hans">敏捷设计与验证</span></a></span>
           </div>
           <p class="member__bio">
-            Jialin currently focuses on hardware/software co-simulation accelerators.
+            <span data-l="en">Jialin currently focuses on hardware/software co-simulation accelerators.</span>
+            <span data-l="zh" lang="zh-Hans">目前专注于软硬件协同仿真加速器。</span>
           </p>
         </div>
       </li>
@@ -266,12 +286,13 @@
         <div class="member__body">
           <div class="member__head">
             <h3 class="member__name">Jiapeng Guan</h3>
-            <span class="member__role">PhD Student</span>
-            <span class="member__themes"><a class="tag tag--uarch" href="./research.html#microarchitecture">Memory-centric microarchitecture</a><a class="tag tag--het" href="./research.html#parallelism">Heterogeneous parallelism</a></span>
+            <span class="member__role"><span data-l="en">PhD Student</span><span data-l="zh" lang="zh-Hans">博士研究生</span></span>
+            <span class="member__themes"><a class="tag tag--uarch" href="./research.html#microarchitecture"><span data-l="en">Memory-centric microarchitecture</span><span data-l="zh" lang="zh-Hans">以存储为中心的微体系结构</span></a><a class="tag tag--het" href="./research.html#parallelism"><span data-l="en">Heterogeneous parallelism</span><span data-l="zh" lang="zh-Hans">异构并行</span></a></span>
           </div>
           <p class="member__bio">
-            Jiapeng is committed to exploring LLM-based performance modelling for NPUs, drawing on
-            his prior experience in NPU design and real-time systems.
+            <span data-l="en">Jiapeng is committed to exploring LLM-based performance modelling for NPUs, drawing on
+            his prior experience in NPU design and real-time systems.</span>
+            <span data-l="zh" lang="zh-Hans">致力于探索基于大语言模型的 NPU 性能建模，此前有 NPU 设计与实时系统方面的研究经验。</span>
           </p>
         </div>
       </li>
@@ -284,8 +305,8 @@
 
     <section class="band">
       <header class="band__label">
-        <h2 class="band__title">Master's students</h2>
-        <span class="band__note">13 members</span>
+        <h2 class="band__title"><span data-l="en">Master's students</span><span data-l="zh" lang="zh-Hans">硕士研究生</span></h2>
+        <span class="band__note"><span data-l="en">13 members</span><span data-l="zh" lang="zh-Hans">13 人</span></span>
       </header>
       <div class="band__body">
 
@@ -296,14 +317,15 @@
         <div class="member__body">
           <div class="member__head">
             <h3 class="member__name">Zhihang Tan</h3>
-            <span class="member__role">Master's Student</span>
-            <span class="member__themes"><a class="tag tag--uarch" href="./research.html#microarchitecture">Memory-centric microarchitecture</a></span>
+            <span class="member__role"><span data-l="en">Master's Student</span><span data-l="zh" lang="zh-Hans">硕士研究生</span></span>
+            <span class="member__themes"><a class="tag tag--uarch" href="./research.html#microarchitecture"><span data-l="en">Memory-centric microarchitecture</span><span data-l="zh" lang="zh-Hans">以存储为中心的微体系结构</span></a></span>
           </div>
           <p class="member__bio">
-            Zhihang focuses on hardware-based techniques for data prefetching to address memory
+            <span data-l="en">Zhihang focuses on hardware-based techniques for data prefetching to address memory
             latency in CPUs, particularly for irregular memory-access patterns in large-scale data
             processing. Future work may extend to using simulators for broader evaluation and
-            optimisation.
+            optimisation.</span>
+            <span data-l="zh" lang="zh-Hans">专注于基于硬件的数据预取技术，以缓解 CPU 的访存延迟，尤其针对大规模数据处理中的不规则访存模式。后续工作可能扩展到利用模拟器进行更广泛的评估与优化。</span>
           </p>
         </div>
       </li>
@@ -313,13 +335,14 @@
         <div class="member__body">
           <div class="member__head">
             <h3 class="member__name">Xiaoxuan Wang</h3>
-            <span class="member__role">Master's Student</span>
-            <span class="member__themes"><a class="tag tag--uarch" href="./research.html#microarchitecture">Memory-centric microarchitecture</a></span>
+            <span class="member__role"><span data-l="en">Master's Student</span><span data-l="zh" lang="zh-Hans">硕士研究生</span></span>
+            <span class="member__themes"><a class="tag tag--uarch" href="./research.html#microarchitecture"><span data-l="en">Memory-centric microarchitecture</span><span data-l="zh" lang="zh-Hans">以存储为中心的微体系结构</span></a></span>
           </div>
           <p class="member__bio">
-            Xiaoxuan focuses on hardware-based techniques for data prefetching, based on the
+            <span data-l="en">Xiaoxuan focuses on hardware-based techniques for data prefetching, based on the
             execution order of instructions and the access patterns of data. Future work may extend
-            to the architecture and optimisation of out-of-order processors.
+            to the architecture and optimisation of out-of-order processors.</span>
+            <span data-l="zh" lang="zh-Hans">专注于基于硬件的数据预取技术，依据指令的执行顺序和数据的访问模式进行预取。后续工作可能扩展到乱序处理器的体系结构与优化。</span>
           </p>
         </div>
       </li>
@@ -329,14 +352,15 @@
         <div class="member__body">
           <div class="member__head">
             <h3 class="member__name">Shiyue Zhang</h3>
-            <span class="member__role">Master's Student</span>
-            <span class="member__themes"><a class="tag tag--agile" href="./research.html#agile">Agile design &amp; verification</a></span>
+            <span class="member__role"><span data-l="en">Master's Student</span><span data-l="zh" lang="zh-Hans">硕士研究生</span></span>
+            <span class="member__themes"><a class="tag tag--agile" href="./research.html#agile"><span data-l="en">Agile design &amp; verification</span><span data-l="zh" lang="zh-Hans">敏捷设计与验证</span></a></span>
           </div>
           <p class="member__bio">
-            Shiyue completed her undergraduate studies at the School of Electronic Science and
+            <span data-l="en">Shiyue completed her undergraduate studies at the School of Electronic Science and
             Engineering, Southeast University. She is interested in the application of LLMs to
             circuits and digital circuit design, and is conducting research on the application of
-            LLMs in circuits.
+            LLMs in circuits.</span>
+            <span data-l="zh" lang="zh-Hans">本科毕业于东南大学电子科学与工程学院。对大语言模型在电路与数字电路设计中的应用感兴趣，目前正开展这一方向的研究。</span>
           </p>
         </div>
       </li>
@@ -346,13 +370,14 @@
         <div class="member__body">
           <div class="member__head">
             <h3 class="member__name">Jie Zhang</h3>
-            <span class="member__role">Master's Student</span>
-            <span class="member__themes"><a class="tag tag--uarch" href="./research.html#microarchitecture">Memory-centric microarchitecture</a><a class="tag tag--het" href="./research.html#parallelism">Heterogeneous parallelism</a></span>
+            <span class="member__role"><span data-l="en">Master's Student</span><span data-l="zh" lang="zh-Hans">硕士研究生</span></span>
+            <span class="member__themes"><a class="tag tag--uarch" href="./research.html#microarchitecture"><span data-l="en">Memory-centric microarchitecture</span><span data-l="zh" lang="zh-Hans">以存储为中心的微体系结构</span></a><a class="tag tag--het" href="./research.html#parallelism"><span data-l="en">Heterogeneous parallelism</span><span data-l="zh" lang="zh-Hans">异构并行</span></a></span>
           </div>
           <p class="member__bio">
-            Jie's research interests centre on efficient AI systems, including NPU architecture,
+            <span data-l="en">Jie's research interests centre on efficient AI systems, including NPU architecture,
             reliable AI accelerator design, and optimisation techniques for large language model
-            inference.
+            inference.</span>
+            <span data-l="zh" lang="zh-Hans">研究兴趣集中于高效的 AI 系统，包括 NPU 体系结构、可靠的 AI 加速器设计，以及大语言模型推理的优化技术。</span>
           </p>
         </div>
       </li>
@@ -362,13 +387,14 @@
         <div class="member__body">
           <div class="member__head">
             <h3 class="member__name">Bing Guo</h3>
-            <span class="member__role">Master's Student</span>
-            <span class="member__themes"><a class="tag tag--het" href="./research.html#parallelism">Heterogeneous parallelism</a><a class="tag tag--uarch" href="./research.html#microarchitecture">Memory-centric microarchitecture</a></span>
+            <span class="member__role"><span data-l="en">Master's Student</span><span data-l="zh" lang="zh-Hans">硕士研究生</span></span>
+            <span class="member__themes"><a class="tag tag--het" href="./research.html#parallelism"><span data-l="en">Heterogeneous parallelism</span><span data-l="zh" lang="zh-Hans">异构并行</span></a><a class="tag tag--uarch" href="./research.html#microarchitecture"><span data-l="en">Memory-centric microarchitecture</span><span data-l="zh" lang="zh-Hans">以存储为中心的微体系结构</span></a></span>
           </div>
           <p class="member__bio">
-            Bing's research interests include, but are not limited to, reliability, data
+            <span data-l="en">Bing's research interests include, but are not limited to, reliability, data
             prefetching, replacement algorithms and branch prediction. He focuses on developing
-            efficient hardware techniques to improve processor performance and dependability.
+            efficient hardware techniques to improve processor performance and dependability.</span>
+            <span data-l="zh" lang="zh-Hans">研究兴趣包括但不限于可靠性、数据预取、替换算法和分支预测，专注于开发高效的硬件技术，以提升处理器的性能与可靠性。</span>
           </p>
         </div>
       </li>
@@ -378,13 +404,14 @@
         <div class="member__body">
           <div class="member__head">
             <h3 class="member__name">Zhenyuan Wang</h3>
-            <span class="member__role">Master's Student</span>
-            <span class="member__themes"><a class="tag tag--uarch" href="./research.html#microarchitecture">Memory-centric microarchitecture</a></span>
+            <span class="member__role"><span data-l="en">Master's Student</span><span data-l="zh" lang="zh-Hans">硕士研究生</span></span>
+            <span class="member__themes"><a class="tag tag--uarch" href="./research.html#microarchitecture"><span data-l="en">Memory-centric microarchitecture</span><span data-l="zh" lang="zh-Hans">以存储为中心的微体系结构</span></a></span>
           </div>
           <p class="member__bio">
-            Zhenyuan focuses on processor design and optimisation, and is currently exploring data
+            <span data-l="en">Zhenyuan focuses on processor design and optimisation, and is currently exploring data
             prefetching for irregular access patterns. His work aims to improve processor
-            performance through advanced prefetching techniques and architectural optimisations.
+            performance through advanced prefetching techniques and architectural optimisations.</span>
+            <span data-l="zh" lang="zh-Hans">专注于处理器设计与优化，目前在探索面向不规则访存模式的数据预取，旨在通过先进的预取技术和体系结构优化来提升处理器性能。</span>
           </p>
         </div>
       </li>
@@ -394,15 +421,16 @@
         <div class="member__body">
           <div class="member__head">
             <h3 class="member__name">Junyang Lu</h3>
-            <span class="member__role">Master's Student</span>
-            <span class="member__themes"><a class="tag tag--agile" href="./research.html#agile">Agile design &amp; verification</a></span>
+            <span class="member__role"><span data-l="en">Master's Student</span><span data-l="zh" lang="zh-Hans">硕士研究生</span></span>
+            <span class="member__themes"><a class="tag tag--agile" href="./research.html#agile"><span data-l="en">Agile design &amp; verification</span><span data-l="zh" lang="zh-Hans">敏捷设计与验证</span></a></span>
           </div>
           <p class="member__bio">
-            Junyang is working on repository-level RTL code completion through iterative
+            <span data-l="en">Junyang is working on repository-level RTL code completion through iterative
             retrieval-augmented generation (RAG). This work aims to automate hardware design by
             leveraging cross-file context to improve generation accuracy. The research addresses
             semantic gaps through iterative retrieval, seeking to enhance the performance and
-            reliability of large language models in complex RTL development.
+            reliability of large language models in complex RTL development.</span>
+            <span data-l="zh" lang="zh-Hans">研究基于迭代式检索增强生成（RAG）的仓库级 RTL 代码补全，旨在利用跨文件上下文提高生成准确率，推动硬件设计自动化。该研究通过迭代检索弥合语义鸿沟，以提升大语言模型在复杂 RTL 开发中的性能与可靠性。</span>
           </p>
         </div>
       </li>
@@ -412,14 +440,15 @@
         <div class="member__body">
           <div class="member__head">
             <h3 class="member__name">Xinyao Jiao</h3>
-            <span class="member__role">Master's Student</span>
-            <span class="member__themes"><a class="tag tag--agile" href="./research.html#agile">Agile design &amp; verification</a></span>
+            <span class="member__role"><span data-l="en">Master's Student</span><span data-l="zh" lang="zh-Hans">硕士研究生</span></span>
+            <span class="member__themes"><a class="tag tag--agile" href="./research.html#agile"><span data-l="en">Agile design &amp; verification</span><span data-l="zh" lang="zh-Hans">敏捷设计与验证</span></a></span>
           </div>
           <p class="member__bio">
-            Xinyao is working on repository-level RTL code generation based on multimodal
+            <span data-l="en">Xinyao is working on repository-level RTL code generation based on multimodal
             retrieval-augmented generation (RAG), aiming to improve the automation and efficiency
             of hardware design. Her research combines code, specifications and simulation signals
-            to improve the accuracy and reliability of RTL development.
+            to improve the accuracy and reliability of RTL development.</span>
+            <span data-l="zh" lang="zh-Hans">研究基于多模态检索增强生成（RAG）的仓库级 RTL 代码生成，旨在提升硬件设计的自动化程度与效率。研究结合代码、设计规格和仿真信号，以提高 RTL 开发的准确性与可靠性。</span>
           </p>
         </div>
       </li>
@@ -429,14 +458,15 @@
         <div class="member__body">
           <div class="member__head">
             <h3 class="member__name">Jiaming Suo</h3>
-            <span class="member__role">Master's Student</span>
-            <span class="member__themes"><a class="tag tag--het" href="./research.html#parallelism">Heterogeneous parallelism</a><a class="tag tag--uarch" href="./research.html#microarchitecture">Memory-centric microarchitecture</a></span>
+            <span class="member__role"><span data-l="en">Master's Student</span><span data-l="zh" lang="zh-Hans">硕士研究生</span></span>
+            <span class="member__themes"><a class="tag tag--het" href="./research.html#parallelism"><span data-l="en">Heterogeneous parallelism</span><span data-l="zh" lang="zh-Hans">异构并行</span></a><a class="tag tag--uarch" href="./research.html#microarchitecture"><span data-l="en">Memory-centric microarchitecture</span><span data-l="zh" lang="zh-Hans">以存储为中心的微体系结构</span></a></span>
           </div>
           <p class="member__bio">
-            Jiaming focuses on the design of reliable and efficient quantisation accelerators. His
+            <span data-l="en">Jiaming focuses on the design of reliable and efficient quantisation accelerators. His
             research interests lie in hardware architectures and hardware/software co-design for
             improving the reliability of quantised neural-network computation, with an emphasis on
-            low-overhead error-detection and protection mechanisms for AI accelerators.
+            low-overhead error-detection and protection mechanisms for AI accelerators.</span>
+            <span data-l="zh" lang="zh-Hans">专注于可靠且高效的量化加速器设计。研究兴趣在于提升量化神经网络计算可靠性的硬件体系结构与软硬件协同设计，侧重面向 AI 加速器的低开销错误检测与保护机制。</span>
           </p>
         </div>
       </li>
@@ -446,13 +476,14 @@
         <div class="member__body">
           <div class="member__head">
             <h3 class="member__name">Yongyuan Dai</h3>
-            <span class="member__role">Master's Student</span>
-            <span class="member__themes"><a class="tag tag--agile" href="./research.html#agile">Agile design &amp; verification</a></span>
+            <span class="member__role"><span data-l="en">Master's Student</span><span data-l="zh" lang="zh-Hans">硕士研究生</span></span>
+            <span class="member__themes"><a class="tag tag--agile" href="./research.html#agile"><span data-l="en">Agile design &amp; verification</span><span data-l="zh" lang="zh-Hans">敏捷设计与验证</span></a></span>
           </div>
           <p class="member__bio">
-            Yongyuan focuses on NPU simulation and verification, with an emphasis on differential
+            <span data-l="en">Yongyuan focuses on NPU simulation and verification, with an emphasis on differential
             testing across different levels of abstraction. His current work explores efficient
-            co-simulation and verification methodologies for NPU architectures.
+            co-simulation and verification methodologies for NPU architectures.</span>
+            <span data-l="zh" lang="zh-Hans">专注于 NPU 的仿真与验证，侧重跨不同抽象层次的差分测试。目前在探索面向 NPU 体系结构的高效协同仿真与验证方法。</span>
           </p>
         </div>
       </li>
@@ -462,12 +493,13 @@
         <div class="member__body">
           <div class="member__head">
             <h3 class="member__name">Shiwen Gao</h3>
-            <span class="member__role">Master's Student</span>
-            <span class="member__themes"><a class="tag tag--agile" href="./research.html#agile">Agile design &amp; verification</a></span>
+            <span class="member__role"><span data-l="en">Master's Student</span><span data-l="zh" lang="zh-Hans">硕士研究生</span></span>
+            <span class="member__themes"><a class="tag tag--agile" href="./research.html#agile"><span data-l="en">Agile design &amp; verification</span><span data-l="zh" lang="zh-Hans">敏捷设计与验证</span></a></span>
           </div>
           <p class="member__bio">
-            Shiwen is a Master's student at the School of Integrated Circuits, Southeast
-            University. Her research focuses on leveraging LLMs for RTL code debugging.
+            <span data-l="en">Shiwen is a Master's student at the School of Integrated Circuits, Southeast
+            University. Her research focuses on leveraging LLMs for RTL code debugging.</span>
+            <span data-l="zh" lang="zh-Hans">东南大学集成电路学院硕士研究生，研究聚焦于利用大语言模型进行 RTL 代码调试。</span>
           </p>
         </div>
       </li>
@@ -477,13 +509,14 @@
         <div class="member__body">
           <div class="member__head">
             <h3 class="member__name">Sen Wang</h3>
-            <span class="member__role">Master's Student</span>
-            <span class="member__themes"><a class="tag tag--uarch" href="./research.html#microarchitecture">Memory-centric microarchitecture</a></span>
+            <span class="member__role"><span data-l="en">Master's Student</span><span data-l="zh" lang="zh-Hans">硕士研究生</span></span>
+            <span class="member__themes"><a class="tag tag--uarch" href="./research.html#microarchitecture"><span data-l="en">Memory-centric microarchitecture</span><span data-l="zh" lang="zh-Hans">以存储为中心的微体系结构</span></a></span>
           </div>
           <p class="member__bio">
-            Sen's research interests include branch prediction and low-power processor design. His
+            <span data-l="en">Sen's research interests include branch prediction and low-power processor design. His
             work aims to improve processor performance through advanced branch-prediction
-            techniques and reduce energy consumption through low-power architectural techniques.
+            techniques and reduce energy consumption through low-power architectural techniques.</span>
+            <span data-l="zh" lang="zh-Hans">研究兴趣包括分支预测和低功耗处理器设计，旨在通过先进的分支预测技术提升处理器性能，并通过低功耗体系结构技术降低能耗。</span>
           </p>
         </div>
       </li>
@@ -493,13 +526,14 @@
         <div class="member__body">
           <div class="member__head">
             <h3 class="member__name">Hanyuan Liu</h3>
-            <span class="member__role">Master's Student</span>
-            <span class="member__themes"><a class="tag tag--agile" href="./research.html#agile">Agile design &amp; verification</a></span>
+            <span class="member__role"><span data-l="en">Master's Student</span><span data-l="zh" lang="zh-Hans">硕士研究生</span></span>
+            <span class="member__themes"><a class="tag tag--agile" href="./research.html#agile"><span data-l="en">Agile design &amp; verification</span><span data-l="zh" lang="zh-Hans">敏捷设计与验证</span></a></span>
           </div>
           <p class="member__bio">
-            Hanyuan's research interests include automated SystemVerilog Assertion (SVA)
+            <span data-l="en">Hanyuan's research interests include automated SystemVerilog Assertion (SVA)
             generation, UVM testbench automation, and coverage-driven stimulus generation and
-            refinement. Outside of his research, he enjoys anime and AI-assisted video creation.
+            refinement. Outside of his research, he enjoys anime and AI-assisted video creation.</span>
+            <span data-l="zh" lang="zh-Hans">研究兴趣包括 SystemVerilog 断言（SVA）的自动生成、UVM 测试平台自动化，以及覆盖率驱动的激励生成与优化。研究之余，喜欢动漫和 AI 辅助的视频创作。</span>
           </p>
         </div>
       </li>
@@ -512,8 +546,8 @@
 
     <section class="band">
       <header class="band__label">
-        <h2 class="band__title">Engineers</h2>
-        <span class="band__note">4 members</span>
+        <h2 class="band__title"><span data-l="en">Engineers</span><span data-l="zh" lang="zh-Hans">工程师</span></h2>
+        <span class="band__note"><span data-l="en">4 members</span><span data-l="zh" lang="zh-Hans">4 人</span></span>
       </header>
       <div class="band__body">
 
@@ -524,13 +558,14 @@
         <div class="member__body">
           <div class="member__head">
             <h3 class="member__name">Dingrong Pan</h3>
-            <span class="member__role">Hardware Engineer &middot; Part-time PhD Student</span>
-            <span class="member__themes"><a class="tag tag--agile" href="./research.html#agile">Agile design &amp; verification</a></span>
+            <span class="member__role"><span data-l="en">Hardware Engineer &middot; Part-time PhD Student</span><span data-l="zh" lang="zh-Hans">硬件工程师 &middot; 在职博士研究生</span></span>
+            <span class="member__themes"><a class="tag tag--agile" href="./research.html#agile"><span data-l="en">Agile design &amp; verification</span><span data-l="zh" lang="zh-Hans">敏捷设计与验证</span></a></span>
           </div>
           <p class="member__bio">
-            Dingrong is a hardware verification engineer and part-time PhD student. Her research
+            <span data-l="en">Dingrong is a hardware verification engineer and part-time PhD student. Her research
             applies LLM-based methods to SoC verification and RTL debugging, informed by prior
-            experience in IP-level verification.
+            experience in IP-level verification.</span>
+            <span data-l="zh" lang="zh-Hans">硬件验证工程师、在职博士研究生。研究将基于大语言模型的方法应用于 SoC 验证和 RTL 调试，此前有 IP 级验证的经验。</span>
           </p>
         </div>
       </li>
@@ -540,13 +575,14 @@
         <div class="member__body">
           <div class="member__head">
             <h3 class="member__name">Youshu Ji</h3>
-            <span class="member__role">AI Engineer</span>
-            <span class="member__themes"><a class="tag tag--agile" href="./research.html#agile">Agile design &amp; verification</a></span>
+            <span class="member__role"><span data-l="en">AI Engineer</span><span data-l="zh" lang="zh-Hans">AI 工程师</span></span>
+            <span class="member__themes"><a class="tag tag--agile" href="./research.html#agile"><span data-l="en">Agile design &amp; verification</span><span data-l="zh" lang="zh-Hans">敏捷设计与验证</span></a></span>
           </div>
           <p class="member__bio">
-            Youshu is an AI engineer, currently working on our project of LLM-based agile
+            <span data-l="en">Youshu is an AI engineer, currently working on our project of LLM-based agile
             hardware design and verification.
-            <a href="https://github.com/lvzii" rel="noopener">GitHub</a>.
+            <a href="https://github.com/lvzii" rel="noopener">GitHub</a>.</span>
+            <span data-l="zh" lang="zh-Hans">AI 工程师，目前参与课题组基于大语言模型的敏捷硬件设计与验证项目。<a href="https://github.com/lvzii" rel="noopener">GitHub</a>。</span>
           </p>
         </div>
       </li>
@@ -556,13 +592,14 @@
         <div class="member__body">
           <div class="member__head">
             <h3 class="member__name">Yushu Du</h3>
-            <span class="member__role">Hardware Engineer</span>
-            <span class="member__themes"><a class="tag tag--agile" href="./research.html#agile">Agile design &amp; verification</a></span>
+            <span class="member__role"><span data-l="en">Hardware Engineer</span><span data-l="zh" lang="zh-Hans">硬件工程师</span></span>
+            <span class="member__themes"><a class="tag tag--agile" href="./research.html#agile"><span data-l="en">Agile design &amp; verification</span><span data-l="zh" lang="zh-Hans">敏捷设计与验证</span></a></span>
           </div>
           <p class="member__bio">
-            Yushu is a hardware engineer working on UVM-based verification for CPU designs.
+            <span data-l="en">Yushu is a hardware engineer working on UVM-based verification for CPU designs.
             His current work focuses on UVM testbench development and functional verification
-            of processor RTL.
+            of processor RTL.</span>
+            <span data-l="zh" lang="zh-Hans">硬件工程师，从事面向 CPU 设计的 UVM 验证，目前的工作集中于 UVM 测试平台开发和处理器 RTL 的功能验证。</span>
           </p>
         </div>
       </li>
@@ -572,14 +609,15 @@
         <div class="member__body">
           <div class="member__head">
             <h3 class="member__name">Chuanwang Xiong</h3>
-            <span class="member__role">AI Engineer</span>
-            <span class="member__themes"><a class="tag tag--agile" href="./research.html#agile">Agile design &amp; verification</a></span>
+            <span class="member__role"><span data-l="en">AI Engineer</span><span data-l="zh" lang="zh-Hans">AI 工程师</span></span>
+            <span class="member__themes"><a class="tag tag--agile" href="./research.html#agile"><span data-l="en">Agile design &amp; verification</span><span data-l="zh" lang="zh-Hans">敏捷设计与验证</span></a></span>
           </div>
           <p class="member__bio">
-            Chuanwang is an AI engineer focusing on
+            <span data-l="en">Chuanwang is an AI engineer focusing on
             AI-driven methods for EDA. His current work explores the use of LLMs to support hardware
             design verification, with an emphasis on automating verification tasks and improving
-            debugging efficiency.
+            debugging efficiency.</span>
+            <span data-l="zh" lang="zh-Hans">AI 工程师，专注于 AI 驱动的 EDA 方法。目前探索利用大语言模型支持硬件设计验证，侧重验证任务的自动化和调试效率的提升。</span>
           </p>
         </div>
       </li>
@@ -592,58 +630,63 @@
 
     <section class="band">
       <header class="band__label">
-        <h2 class="band__title">Previous group members</h2>
+        <h2 class="band__title"><span data-l="en">Previous group members</span><span data-l="zh" lang="zh-Hans">往届成员</span></h2>
       </header>
       <div class="band__body">
 
-    <p>Former group members continue their careers in academia and the semiconductor industry.</p>
+    <p><span data-l="en">Former group members continue their careers in academia and the semiconductor industry.</span><span data-l="zh" lang="zh-Hans">往届成员在学术界和半导体产业界继续他们的事业。</span></p>
 
     <ul class="alumni">
 
       <li>
         <span class="alumni__name">Wei Tang</span>
-        <span class="alumni__role">&middot; former Master's Student</span>
+        <span class="alumni__role"><span data-l="en">&middot; former Master's Student</span><span data-l="zh" lang="zh-Hans">&middot; 往届硕士研究生</span></span>
         <p class="alumni__detail">
-          Now a CPU design engineer at Xiaomi. Wei worked on safety-critical RISC-V SoCs,
-          microarchitectural RTL, and checker hardware between primary and redundant cores.
+          <span data-l="en">Now a CPU design engineer at Xiaomi. Wei worked on safety-critical RISC-V SoCs,
+          microarchitectural RTL, and checker hardware between primary and redundant cores.</span>
+          <span data-l="zh" lang="zh-Hans">现为小米 CPU 设计工程师。在组期间从事安全关键 RISC-V SoC、微体系结构 RTL，以及主核与冗余核之间的检查硬件方面的工作。</span>
         </p>
       </li>
 
       <li>
         <span class="alumni__name">Yiming Li</span>
-        <span class="alumni__role">&middot; former Master's Student</span>
+        <span class="alumni__role"><span data-l="en">&middot; former Master's Student</span><span data-l="zh" lang="zh-Hans">&middot; 往届硕士研究生</span></span>
         <p class="alumni__detail">
-          Now a design engineer at OmniVision Group. Yiming worked on safety-critical RISC-V
-          processor microarchitecture, including redundant execution and error-detection mechanisms.
+          <span data-l="en">Now a design engineer at OmniVision Group. Yiming worked on safety-critical RISC-V
+          processor microarchitecture, including redundant execution and error-detection mechanisms.</span>
+          <span data-l="zh" lang="zh-Hans">现为豪威集团（OmniVision）设计工程师。在组期间从事安全关键 RISC-V 处理器的微体系结构研究，包括冗余执行与错误检测机制。</span>
         </p>
       </li>
 
       <li>
         <span class="alumni__name">Jing Wang</span>
-        <span class="alumni__role">&middot; former Research Assistant</span>
+        <span class="alumni__role"><span data-l="en">&middot; former Research Assistant</span><span data-l="zh" lang="zh-Hans">&middot; 往届研究助理</span></span>
         <p class="alumni__detail">
-          Now a PhD researcher at Huazhong University of Science &amp; Technology (HUST). Jing
-          worked on prefetching and quantisation for NPUs.
+          <span data-l="en">Now a PhD researcher at Huazhong University of Science &amp; Technology (HUST). Jing
+          worked on prefetching and quantisation for NPUs.</span>
+          <span data-l="zh" lang="zh-Hans">现为华中科技大学博士研究生。在组期间从事面向 NPU 的预取与量化研究。</span>
         </p>
       </li>
 
       <li>
         <span class="alumni__name">Yunpeng Zhu</span>
-        <span class="alumni__role">&middot; former Master's Student</span>
+        <span class="alumni__role"><span data-l="en">&middot; former Master's Student</span><span data-l="zh" lang="zh-Hans">&middot; 往届硕士研究生</span></span>
         <p class="alumni__detail">
-          Now an IC design engineer at BYD. Yunpeng researched instruction-analysis coprocessors
+          <span data-l="en">Now an IC design engineer at BYD. Yunpeng researched instruction-analysis coprocessors
           (shadow stack, address sanitiser, etc.) and architectural support and hardware/software
-          co-design for scalar processors.
+          co-design for scalar processors.</span>
+          <span data-l="zh" lang="zh-Hans">现为比亚迪集成电路设计工程师。在组期间研究指令分析协处理器（影子栈、地址消毒器等），以及面向标量处理器的体系结构支持与软硬件协同设计。</span>
         </p>
       </li>
 
       <li>
         <span class="alumni__name">Hongtao Liu</span>
-        <span class="alumni__role">&middot; former Master's Student</span>
+        <span class="alumni__role"><span data-l="en">&middot; former Master's Student</span><span data-l="zh" lang="zh-Hans">&middot; 往届硕士研究生</span></span>
         <p class="alumni__detail">
-          Now an IC design engineer at Huawei. Hongtao worked on high-speed interconnects between
+          <span data-l="en">Now an IC design engineer at Huawei. Hongtao worked on high-speed interconnects between
           CPU and accelerators, focusing on optimising data-transfer protocols and reducing
-          communication latency in heterogeneous computing systems.
+          communication latency in heterogeneous computing systems.</span>
+          <span data-l="zh" lang="zh-Hans">现为华为集成电路设计工程师。在组期间从事 CPU 与加速器之间的高速互连研究，重点是优化数据传输协议、降低异构计算系统中的通信延迟。</span>
         </p>
       </li>
 
@@ -653,15 +696,16 @@
 
     <!-- ============== Footer =========================================== -->
     <footer class="footer">
-      <div class="footer__name">Zhe&nbsp;Jiang</div>
+      <div class="footer__name"><span data-l="en">Zhe&nbsp;Jiang</span><span data-l="zh" lang="zh-Hans">江哲</span></div>
       <div class="footer__body">
-        <nav class="footer__nav" aria-label="Footer"><a href="./index.html">About</a><a href="./research.html">Research</a><a href="./publications.html">Publications</a><a href="./group.html" aria-current="page">Group</a><a href="./awards.html">Awards</a><a href="./service.html">Service</a><a href="./mentors.html">Mentors</a><a href="https://scholar.google.com/citations?hl=en&amp;user=V5e-7hcAAAAJ&amp;view_op=list_works&amp;sortby=pubdate" rel="noopener">Scholar</a><a href="mailto:zhejiang.arch@gmail.com">Email</a></nav>
-        <p class="footer__meta">&copy; Zhe Jiang &middot; School of Integrated Circuits, Southeast University.</p>
+        <nav class="footer__nav" aria-label="Footer"><a href="./index.html"><span data-l="en">About</span><span data-l="zh" lang="zh-Hans">主页</span></a><a href="./research.html"><span data-l="en">Research</span><span data-l="zh" lang="zh-Hans">研究</span></a><a href="./publications.html"><span data-l="en">Publications</span><span data-l="zh" lang="zh-Hans">论文</span></a><a href="./group.html" aria-current="page"><span data-l="en">Group</span><span data-l="zh" lang="zh-Hans">团队</span></a><a href="./awards.html"><span data-l="en">Awards</span><span data-l="zh" lang="zh-Hans">获奖</span></a><a href="./service.html"><span data-l="en">Service</span><span data-l="zh" lang="zh-Hans">学术服务</span></a><a href="./mentors.html"><span data-l="en">Mentors</span><span data-l="zh" lang="zh-Hans">导师</span></a><a href="https://scholar.google.com/citations?hl=en&amp;user=V5e-7hcAAAAJ&amp;view_op=list_works&amp;sortby=pubdate" rel="noopener">Scholar</a><a href="mailto:zhejiang.arch@gmail.com"><span data-l="en">Email</span><span data-l="zh" lang="zh-Hans">邮箱</span></a></nav>
+        <p class="footer__meta"><span data-l="en">&copy; Zhe Jiang &middot; School of Integrated Circuits, Southeast University.</span><span data-l="zh" lang="zh-Hans">&copy; 江哲 &middot; 东南大学集成电路学院</span></p>
       </div>
     </footer>
 
   </main>
 
+  <script src="site.js" defer></script>
   <script data-goatcounter="https://zhejiang7777.goatcounter.com/count"
           async src="https://gc.zgo.at/count.js"></script>
 

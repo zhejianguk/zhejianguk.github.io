@@ -155,6 +155,8 @@
   --font-serif:  "Source Serif Pro", "Charter", "Cambria", Georgia, "Noto Serif SC", serif;
   --font-sans:   "Inter", -apple-system, "Helvetica Neue", Arial, "Noto Sans SC", sans-serif;
   --font-mono:   "JetBrains Mono", "SF Mono", "Menlo", Consolas, monospace;
+  --font-zh:     "Inter", -apple-system, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei",
+                 "Noto Sans CJK SC", "Noto Sans SC", "Source Han Sans SC", sans-serif;
 
   --radius:      6px;
   --max-width:   1136px;
@@ -165,8 +167,11 @@
   --shadow-md:   0 6px 18px rgba(15, 23, 42, 0.08);
 }
 
+/* Dark scheme: followed from the system unless the reader chose light, and
+   forced when the reader chose dark (data-theme on <html>, set by the
+   button in the navigation and remembered). The two blocks must match. */
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not([data-theme="light"]) {
     --c-bg:        #0f1216;
     --c-surface:   #161a20;
     --c-raised:    #171b21;
@@ -188,7 +193,6 @@
     --c-chip-bg:   #17263a;
     --c-chip-br:   #2f4a6b;
 
-
     --c-award-fg:  #f0dca0;
     --c-award-bg:  #2a2310;
     --c-award-br:  #5d4c17;
@@ -207,8 +211,52 @@
 
     --shadow-sm:   0 1px 2px rgba(0, 0, 0, 0.4);
     --shadow-md:   0 6px 18px rgba(0, 0, 0, 0.45);
+    color-scheme: dark;
   }
 }
+:root[data-theme="dark"] {
+  --c-bg:        #0f1216;
+  --c-surface:   #161a20;
+  --c-raised:    #171b21;
+  --c-border:    #272c35;
+  --c-rule:      #39404b;
+  --c-text:      #e7e9ec;
+  --c-muted:     #c2c7cf;
+  --c-soft:      #949ba6;
+  --c-accent:    #f3f4f6;
+  --c-link:      #9cc2f5;
+  --c-hover:     #c5dcfb;
+  --c-mark:      #5a4a12;
+  --c-nav-bg:    rgba(15, 18, 22, 0.9);
+  --c-grid:      rgba(231, 233, 236, 0.06);
+  --c-open:      #4ade80;
+  --c-open-halo: rgba(74, 222, 128, 0.2);
+
+  --c-chip-fg:   #bcd6f5;
+  --c-chip-bg:   #17263a;
+  --c-chip-br:   #2f4a6b;
+
+  --c-award-fg:  #f0dca0;
+  --c-award-bg:  #2a2310;
+  --c-award-br:  #5d4c17;
+  --c-award-dot: #d9b441;
+  --c-note-fg:   #c9d6e4;
+  --c-note-bg:   #18212b;
+  --c-note-br:   #2c3b4c;
+  --c-note-dot:  #8db7dc;
+
+  --c-het:       #9db0f5;
+  --c-het-bg:    #1a2140;
+  --c-uarch:       #6fd0bd;
+  --c-uarch-bg:    #102a26;
+  --c-agile:     #e8ae6a;
+  --c-agile-bg:  #2c2010;
+
+  --shadow-sm:   0 1px 2px rgba(0, 0, 0, 0.4);
+  --shadow-md:   0 6px 18px rgba(0, 0, 0, 0.45);
+  color-scheme: dark;
+}
+:root[data-theme="light"] { color-scheme: light; }
 
 /* ---------- Reset / base ------------------------------------------------ */
 *, *::before, *::after { box-sizing: border-box; }
@@ -922,6 +970,7 @@ a.tag:hover { text-decoration: none; filter: brightness(0.94); color: var(--tone
 .callout .callout__action { margin-top: 18px; }
 .callout .btn::after { content: "\2192"; }
 
+.callout__side { display: grid; gap: 14px; align-content: start; }
 .callout__themes {
   list-style: none;
   margin: 0;
@@ -929,8 +978,7 @@ a.tag:hover { text-decoration: none; filter: brightness(0.94); color: var(--tone
   display: grid;
   gap: 14px;
 }
-.callout__themes::before {
-  content: "Open on three themes";
+.callout__label {
   line-height: 1.6;
   font-family: var(--font-mono);
   font-size: 0.7rem;
@@ -956,7 +1004,7 @@ a.tag:hover { text-decoration: none; filter: brightness(0.94); color: var(--tone
   color: var(--c-text);
 }
 .callout__themes a:hover { color: var(--tone); text-decoration: none; }
-.callout__themes span {
+.callout__themes li > span {
   display: block;
   margin-top: 2px;
   font-size: 0.9rem;
@@ -1064,16 +1112,6 @@ a.tag:hover { text-decoration: none; filter: brightness(0.94); color: var(--tone
   gap: 44px;
   align-items: start;
 }
-.programme__body h3 {
-  font-family: var(--font-mono);
-  font-size: 0.7rem;
-  font-weight: 600;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--c-soft);
-  margin: 24px 0 8px 0;
-}
-.programme__body h3:first-child { margin-top: 0; }
 .programme__body p { margin: 0 0 0.8em 0; }
 
 /* The theme's block diagram stays beside its description while it is read. */
@@ -1820,3 +1858,135 @@ code {
   .pub, .member, .mentor-card, .programme, .arch__block { break-inside: avoid; }
 }
 
+/* ---------- Two languages ----------------------------------------------- */
+/* Every page carries English and Chinese side by side; the script in <head>
+   sets data-lang on <html> before the first paint. Without JavaScript the
+   page reads in English. */
+html:not([data-lang="zh"]) [data-l="zh"],
+html[data-lang="zh"] [data-l="en"] { display: none !important; }
+
+[data-l="zh"] {
+  font-family: var(--font-zh);
+  font-style: normal;
+  letter-spacing: 0.01em;
+  font-feature-settings: "kern";
+}
+[data-l="zh"] .principle,
+.programme__question [data-l="zh"],
+.arch__question [data-l="zh"] { font-style: normal; font-weight: 600; }
+[data-l="zh"] code { letter-spacing: 0; }
+
+/* Chinese text needs more leading than Latin text of the same size. */
+html[data-lang="zh"] .hero__text,
+html[data-lang="zh"] .prose,
+html[data-lang="zh"] .cols p,
+html[data-lang="zh"] .page-header p,
+html[data-lang="zh"] .programme__body p,
+html[data-lang="zh"] .callout__main p,
+html[data-lang="zh"] .bio__where,
+html[data-lang="zh"] .bio__detail,
+html[data-lang="zh"] .arch__text,
+html[data-lang="zh"] .member__bio,
+html[data-lang="zh"] .alumni__detail,
+html[data-lang="zh"] .mentor-card__text,
+html[data-lang="zh"] .note { line-height: 1.8; }
+/* Headline phrases break between clauses, not inside them. */
+.ph { display: inline-block; text-wrap: balance; }
+html[data-lang="zh"] p,
+html[data-lang="zh"] li { text-wrap: pretty; }
+html[data-lang="zh"] .arch__question,
+html[data-lang="zh"] .programme__question,
+html[data-lang="zh"] .callout__themes li > span { text-wrap: balance; }
+html[data-lang="zh"] .hero__lead { line-height: 1.42; }
+html[data-lang="zh"] .thesis { line-height: 1.34; }
+html[data-lang="zh"] .hero__name,
+html[data-lang="zh"] .page-header h1 { line-height: 1.16; }
+
+/* Small capital labels: Chinese has no capitals, so it gets a little more size. */
+.hero__facts dt [data-l="zh"],
+.eyebrow [data-l="zh"],
+.page-header__eyebrow [data-l="zh"],
+.kicker [data-l="zh"],
+.badge [data-l="zh"],
+.callout__label [data-l="zh"],
+.toc__label [data-l="zh"],
+.filter__label [data-l="zh"],
+.year-nav__label [data-l="zh"],
+.band__note [data-l="zh"],
+.mentor-card__role [data-l="zh"],
+.arch__rail b [data-l="zh"],
+.count [data-l="zh"] { font-size: 1.12em; letter-spacing: 0.1em; }
+p.band__title [data-l="zh"] { letter-spacing: 0.06em; }
+.tag [data-l="zh"], .chip [data-l="zh"] { letter-spacing: 0.02em; }
+.arch__link [data-l="zh"] { font-size: 1.08em; }
+
+/* ---------- Language and colour-scheme buttons -------------------------- */
+.topnav__brand { margin-right: auto; }
+.topnav__tools {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.navbtn {
+  -webkit-appearance: none;
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 30px;
+  min-width: 32px;
+  margin: 0;
+  padding: 0 9px;
+  border: 1px solid var(--c-border);
+  border-radius: var(--radius);
+  background: transparent;
+  color: var(--c-muted);
+  font-family: var(--font-zh);
+  font-size: 0.78rem;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  transition: color .12s ease, border-color .12s ease, background-color .12s ease;
+}
+.navbtn:hover { color: var(--c-accent); border-color: var(--c-rule); background: var(--c-surface); }
+.navbtn[hidden] { display: none; }
+.navbtn--icon { width: 32px; padding: 0; }
+.navbtn [data-l] { font-size: inherit; letter-spacing: inherit; }
+.icon {
+  display: block;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+/* The button shows where a press leads: a moon by day, a sun by night. */
+.icon--sun { display: none; }
+:root[data-theme="dark"] .icon--sun { display: block; }
+:root[data-theme="dark"] .icon--moon { display: none; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .icon--sun { display: block; }
+  :root:not([data-theme="light"]) .icon--moon { display: none; }
+}
+
+/* When the links no longer fit beside the name, the buttons stay on the first
+   row and the links take the row below. Chinese labels are shorter, so that
+   happens later. Below 760px the links already scroll sideways. */
+@media (max-width: 1060px) {
+  html:not([data-lang="zh"]) .topnav__tools { order: 2; }
+  html:not([data-lang="zh"]) .topnav__links { order: 3; }
+}
+@media (min-width: 761px) and (max-width: 1060px) {
+  html:not([data-lang="zh"]) .topnav__links { width: 100%; }
+}
+@media (max-width: 900px) {
+  .topnav__tools { order: 2; }
+  .topnav__links { order: 3; }
+}
+@media (min-width: 761px) and (max-width: 900px) {
+  .topnav__links { width: 100%; }
+}
+@media print {
+  .topnav__tools { display: none !important; }
+}
