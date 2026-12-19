@@ -71,8 +71,6 @@
       <a href="#parallelism">Heterogeneous parallelism</a>
       <a href="#microarchitecture">Memory-centric microarchitecture</a>
       <a href="#agile">Agile design &amp; verification</a>
-      <a href="#outlook">Outlook</a>
-      <a href="#method">How we work</a>
     </nav>
 
     <!-- ============== The question ===================================== -->
@@ -227,12 +225,6 @@
             also carries over to accelerators, where each stage of an NPU's inference pipeline
             receives a check matched to the way it fails.
           </p>
-
-          <h3>Next</h3>
-          <p>
-            Recovery as well as detection; protection that spans multi-core and heterogeneous
-            SoCs; and silent data corruption in server-class cores.
-          </p>
           <p class="section__more"><a href="./publications.html?theme=het">Papers in this theme</a></p>
         </div>
 
@@ -283,12 +275,6 @@
             continues a decade of work on real-time hypervisors, interconnects, memory and I/O
             for many-core SoCs, and on mixed-criticality scheduling.
           </p>
-
-          <h3>Next</h3>
-          <p>
-            NPUs that prefetch, pre-empt and protect themselves at once, and performance models
-            precise enough for automated exploration of their design space.
-          </p>
           <p class="section__more"><a href="./publications.html?theme=uarch">Papers in this theme</a></p>
         </div>
 
@@ -337,12 +323,6 @@
             <code>unsafe</code> Rust from system software, and repair undefined behaviour with
             fast and slow reasoning, checkpoints and rollback.
           </p>
-
-          <h3>Next</h3>
-          <p>
-            From subsystems to complete processors; agents judged by coverage closure and formal
-            properties instead of plausibility; and regressions that finish in hours on FPGA.
-          </p>
           <p class="section__more"><a href="./publications.html?theme=agile">Papers in this theme</a></p>
         </div>
 
@@ -352,69 +332,6 @@
           </div>
         </aside>
       </div>
-      </div>
-    </section>
-
-    <!-- ============== Outlook ========================================== -->
-    <section class="band programme" id="outlook" aria-labelledby="outlook-title">
-      <div class="band__label">
-        <p class="band__title">Outlook</p>
-      </div>
-      <div class="band__body">
-      <h2 class="programme__title" id="outlook-title">Where this is going</h2>
-      <ol class="outlook">
-        <li>
-          <strong>Self-checking by default</strong>
-          Error detection and security monitoring that cover the whole software stack on
-          server-class cores and NPUs for a few per cent of performance, extended from detection to
-          recovery and from single cores to heterogeneous SoCs.
-        </li>
-        <li>
-          <strong>Verification at the pace of generation</strong>
-          Agents that take a specification to RTL together with the evidence for it (coverage,
-          assertions and differential tests), from single blocks to subsystems to complete
-          processors.
-        </li>
-        <li>
-          <strong>One checking interface, from simulation to silicon</strong>
-          The checkpoints and logs that let small cores audit a large core in the field are the
-          ones that let a reference model audit a design before tape-out. We want architectures
-          specified with this interface from the start, so that a processor is verified and
-          protected by the same mechanism.
-        </li>
-      </ol>
-      </div>
-    </section>
-
-    <!-- ============== Method =========================================== -->
-    <section class="band programme" id="method" aria-labelledby="method-title">
-      <div class="band__label">
-        <p class="band__title">Method</p>
-      </div>
-      <div class="band__body">
-      <h2 class="programme__title" id="method-title">How we work</h2>
-      <div class="cols">
-        <div><p>
-          We build what we propose. Designs are written in RTL on open RISC-V platforms (the BOOM
-          and Rocket cores, the Gemmini NPU), boot Linux on FPGA, are costed at 28&nbsp;nm, and
-          a first design has been taped out. Verification tools are evaluated on these processors and
-          on industrial subsystems, and code and benchmarks are released with the papers wherever
-          possible.
-        </p></div>
-        <div><p>
-          The insistence on complete systems comes from the route that led here: timing
-          predictability from real-time systems research at York, functional safety from ASIL-D
-          automotive microcontrollers at Renesas, many-core server SoCs at Arm, and, at Cambridge
-          with Timothy M. Jones and Sam Ainsworth, the heterogeneous parallel error detection on
-          which the first theme builds. The <a href="./index.html#biography">biography</a> and
-          <a href="./mentors.html">mentors</a> pages tell that story.
-        </p></div>
-      </div>
-      <p class="linkrow">
-        <a href="./publications.html">Publications</a> &nbsp;&middot;&nbsp;
-        <a href="./group.html">Group</a> &nbsp;&middot;&nbsp;
-        <a href="./index.html#join">Open positions</a>
-      </p>
       </div>
     </section>
 
