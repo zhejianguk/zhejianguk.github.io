@@ -202,69 +202,32 @@
           <p>
             We divide the main core's execution into segments bounded by register checkpoints,
             forward the checkpoints and a log of memory accesses to small in-order cores, and let
-            those cores re-execute the segments in parallel and compare the results. MEEK showed
-            that this can be built into a real out-of-order core, in RTL, under a full operating
-            system. PEEK extended it from user programs to the kernel, which meant taming
-            control-register snapshots, trap handling and lock-induced deadlock. FlexStep made the
-            checking asynchronous, selective and pre-emptible, so that a real-time scheduler
-            decides which tasks are checked and when.
+            those cores re-execute the segments in parallel and compare the results. We have built
+            this into a real out-of-order core, in RTL, under a full operating system, and
+            extended it from user programs to the kernel, which meant taming control-register
+            snapshots, trap handling and lock-induced deadlock. The checking can also be made
+            asynchronous, selective and pre-emptible, so that a real-time scheduler decides which
+            tasks are checked and when.
           </p>
           <p>
-            The same observation path serves security: FireGuard streams committed instructions
-            to programmable analysis cores that run shadow stacks and memory-safety checks. Strix
-            and our block-floating-point NPU carry the idea to accelerators, giving each stage of
-            the inference pipeline a check matched to the way it fails.
+            The same observation path serves security: committed instructions are streamed to
+            programmable analysis cores that run shadow stacks and memory-safety checks. The idea
+            also carries over to accelerators, where each stage of an NPU's inference pipeline
+            receives a check matched to the way it fails.
           </p>
-
-          <h3>Key publications</h3>
-          <ul class="kp">
-            <li>
-              <span class="kp__title"><a href="./publications.html#peek">PEEK</a></span>
-              <span class="kp__venue"><span class="chip">MICRO</span> <span class="year">2026</span></span>
-              <span class="kp__what">The first parallel error-detection architecture to cover privileged execution. Linux on a four-wide out-of-order core runs within 3% of lockstep at 27% area overhead; a reduced design has been taped out in 28&nbsp;nm.</span>
-            </li>
-            <li>
-              <span class="kp__title"><a href="./publications.html#meek">MEEK</a></span>
-              <span class="kp__venue"><span class="chip">DAC</span> <span class="year">2025</span></span>
-              <span class="kp__what">Heterogeneous parallel error detection built in full RTL on a real out-of-order core: 1.4% (SPECint&nbsp;2006) and 4.4% (PARSEC) slowdown with microsecond-level detection.</span>
-            </li>
-            <li>
-              <span class="kp__title"><a href="./publications.html#fireguard">FireGuard</a></span>
-              <span class="kp__venue"><span class="chip">DAC</span> <span class="year">2025</span></span>
-              <span class="kp__what">The first implementation of fine-grained instruction analysis on a real out-of-order superscalar core; a shadow stack costs 2.1% with four analysis cores.</span>
-            </li>
-            <li>
-              <span class="kp__title"><a href="./publications.html#flexstep">FlexStep</a></span>
-              <span class="kp__venue"><span class="chip">DAC</span> <span class="year">2025</span></span>
-              <span class="kp__what">Asynchronous, selective and pre-emptible error detection for multi-core real-time systems, at 1.07% slowdown and 2.21% area.</span>
-            </li>
-            <li>
-              <span class="kp__title"><a href="./publications.html#strix">Strix</a></span>
-              <span class="kp__venue"><span class="chip">DAC</span> <span class="year">2026</span></span>
-              <span class="kp__what">NPU reliability treated at system level: sub-microsecond detection and correction at a 1.04&times; slowdown.</span>
-            </li>
-            <li>
-              <span class="kp__title"><a href="./publications.html#bfp-npu">A reliable BFP-based NPU</a></span>
-              <span class="kp__venue"><span class="chip">DAC</span> <span class="year">2026</span></span>
-              <span class="kp__what">Separate protection for mantissa and exponent paths gives above 98% detection coverage at 3.55% performance overhead.</span>
-            </li>
-          </ul>
 
           <h3>Next</h3>
           <p>
             Recovery as well as detection; protection that spans multi-core and heterogeneous
             SoCs; and silent data corruption in server-class cores.
           </p>
-          <p class="section__more"><a href="./publications.html?theme=het">All publications in this theme</a></p>
+          <p class="section__more"><a href="./publications.html?theme=het">Papers in this theme</a></p>
         </div>
 
-        <aside class="aside" aria-label="Heterogeneous parallelism at a glance">
-          <h3>At a glance</h3>
-          <ul class="facts">
-            <li><b>&lt; 3%</b> slower than lockstep, with user and kernel code both checked <cite>PEEK &middot; MICRO '26</cite></li>
-            <li><b>27%</b> area over an unprotected core, where lockstep adds more than 100% <cite>PEEK &middot; MICRO '26</cite></li>
-            <li><b>28&nbsp;nm</b> tape-out of a reduced design <cite>PEEK &middot; MICRO '26</cite></li>
-          </ul>
+        <aside class="aside" aria-label="Heterogeneous parallelism in brief">
+          <div class="aside__diagram">
+            <svg class="diagram" viewBox="0 0 260 160" role="img" aria-label="Block diagram: an out-of-order core audited by small in-order cores"><title>Block diagram: an out-of-order core audited by small in-order cores</title><desc>An out-of-order main core forwards register checkpoints and a memory log through a queue to four small in-order cores. The small cores re-execute and compare; a mismatch raises an error to the main core.</desc><rect class="d-box" x="4" y="4" width="92" height="108" rx="3"/><text class="d-label" x="50" y="23" text-anchor="middle">Main core</text><text class="d-sub" x="50" y="36" text-anchor="middle">out-of-order</text><rect class="d-cell" x="10" y="48" width="18" height="20" rx="2"/><text class="d-mono" x="19" y="61.2" text-anchor="middle">IF</text><rect class="d-cell" x="30" y="48" width="18" height="20" rx="2"/><text class="d-mono" x="39" y="61.2" text-anchor="middle">RN</text><rect class="d-cell" x="50" y="48" width="18" height="20" rx="2"/><text class="d-mono" x="59" y="61.2" text-anchor="middle">EX</text><rect class="d-cell" x="70" y="48" width="20" height="20" rx="2"/><text class="d-mono" x="80" y="61.2" text-anchor="middle">CM</text><rect class="d-cell" x="10" y="74" width="39" height="20" rx="2"/><text class="d-mono" x="29.5" y="87.2" text-anchor="middle">ROB</text><rect class="d-cell" x="51" y="74" width="39" height="20" rx="2"/><text class="d-mono" x="70.5" y="87.2" text-anchor="middle">LSQ</text><path class="d-wire d-wire--key" d="M96 58L110 58"/><path class="d-head d-head--key" d="M115 58L108.5 61.3L108.5 54.7Z"/><rect class="d-box d-box--key" x="115" y="46" width="36" height="24" rx="3"/><path class="d-wire d-wire--key" d="M124 50V66M133 50V66M142 50V66"/><text class="d-mono" x="133" y="87" text-anchor="middle">checkpoints</text><text class="d-mono" x="133" y="98" text-anchor="middle">+ memory log</text><path class="d-wire d-wire--key" d="M151 58L165 58"/><path class="d-head d-head--key" d="M170 58L163.5 61.3L163.5 54.7Z"/><rect class="d-group" x="170" y="4" width="86" height="108" rx="3"/><rect class="d-box d-box--key" x="175" y="10" width="76" height="21" rx="3"/><text class="d-mono d-mono--sm" x="213" y="23.8" text-anchor="middle">in-order core</text><rect class="d-box d-box--key" x="175" y="35" width="76" height="21" rx="3"/><text class="d-mono d-mono--sm" x="213" y="48.8" text-anchor="middle">in-order core</text><rect class="d-box d-box--key" x="175" y="60" width="76" height="21" rx="3"/><text class="d-mono d-mono--sm" x="213" y="73.8" text-anchor="middle">in-order core</text><rect class="d-box d-box--key" x="175" y="85" width="76" height="21" rx="3"/><text class="d-mono d-mono--sm" x="213" y="98.8" text-anchor="middle">in-order core</text><path class="d-wire d-wire--key" d="M213 112V122"/><circle class="d-box d-box--key" cx="213" cy="130" r="8"/><text class="d-mono d-mono--key" x="213" y="133.6" text-anchor="middle">=</text><path class="d-wire d-wire--key" d="M205 130L50 130L50 117"/><path class="d-head d-head--key" d="M50 112L53.3 118.5L46.7 118.5Z"/><text class="d-mono" x="128" y="147" text-anchor="middle">mismatch: error raised</text></svg>
+          </div>
           <h3>People</h3>
           <p class="people"><a href="./group.html#renshuang-jiang">Renshuang&nbsp;Jiang</a>, <a href="./group.html#tinglue-wang">Tinglue&nbsp;Wang</a>, <a href="./group.html#zhenghui-zheng">Zhenghui&nbsp;Zheng</a>, <a href="./group.html#dean-you">Dean&nbsp;You</a>, <a href="./group.html#jiapeng-guan">Jiapeng&nbsp;Guan</a>, <a href="./group.html#jie-zhang">Jie&nbsp;Zhang</a>, <a href="./group.html#bing-guo">Bing&nbsp;Guo</a>, <a href="./group.html#jiaming-suo">Jiaming&nbsp;Suo</a></p>
         </aside>
@@ -291,72 +254,33 @@
 
           <h3>Approach</h3>
           <p>
-            The helper execution that checks a core can also run ahead of it. MERE brings runahead
-            execution to a scalar in-order core through hardware/software co-design, and NVR gives
-            an NPU a speculative sub-thread that issues vector loads ahead of sparse, irregular
+            The helper execution that checks a core can also run ahead of it. We bring runahead
+            execution to a scalar in-order core through hardware/software co-design, and give an
+            NPU a speculative sub-thread that issues vector loads ahead of sparse, irregular
             accesses. For LLM inference at the edge we design the number format and the arithmetic
             together: new block floating-point formats, and accelerators built around them, cover
             both the linear layers of a transformer and non-linear ones such as attention.
           </p>
           <p>
-            For timing, MESC makes a DNN accelerator pre-emptible at the level of single
-            instructions, while Hopscotch, the
-            <a href="./publications.html#l15-cache">L1.5 cache</a> and
-            <a href="./publications.html#rota-io">ROTA-I/O</a> keep data movement analysable.
-            This line continues a decade of work on real-time hypervisors, interconnects, memory
-            and I/O for many-core SoCs, and on mixed-criticality scheduling, most recently
-            <a href="./publications.html#mcs3">MCS<sup>3</sup></a>.
+            For timing, we make DNN accelerators pre-emptible at the level of single
+            instructions, and keep data movement analysable with a resizable shared L1 cache, an
+            additional cache level between L1 and L2, and time-predictable I/O. This line
+            continues a decade of work on real-time hypervisors, interconnects, memory and I/O
+            for many-core SoCs, and on mixed-criticality scheduling.
           </p>
-
-          <h3>Key publications</h3>
-          <ul class="kp">
-            <li>
-              <span class="kp__title"><a href="./publications.html#mere">MERE</a></span>
-              <span class="kp__venue"><span class="chip">CODES+ISSS</span> <span class="year">2025</span></span>
-              <span class="kp__what">Runahead execution on a scalar in-order core, co-designed from SoC to operating system: 93.5% of a two-wide out-of-order core's performance for under 5% area and power.</span>
-            </li>
-            <li>
-              <span class="kp__title"><a href="./publications.html#nvr">NVR</a></span>
-              <span class="kp__venue"><span class="chip">DAC</span> <span class="year">2025</span></span>
-              <span class="kp__what">Vector runahead for NPUs: 90% fewer cache misses than state-of-the-art prefetching and a 4&times; average speed-up on sparse workloads, for under 5% hardware.</span>
-            </li>
-            <li>
-              <span class="kp__title"><a href="./publications.html#bbal">BBAL</a></span>
-              <span class="kp__venue"><span class="chip">DAC</span> <span class="year">2025</span></span>
-              <span class="kp__what">A bidirectional block floating-point format and accelerator for LLMs: 22% better accuracy than an outlier-aware accelerator at similar efficiency.</span>
-            </li>
-            <li>
-              <span class="kp__title"><a href="./publications.html#db-attn">Pushing the Limits of BFP</a></span>
-              <span class="kp__venue"><span class="chip">AAAI</span> <span class="year">2025</span></span>
-              <span class="kp__what">Block floating point extended to non-linear layers such as attention; Softmax in LLaMA runs 74% faster on GPU with negligible loss of accuracy.</span>
-            </li>
-            <li>
-              <span class="kp__title"><a href="./publications.html#mesc">MESC</a></span>
-              <span class="kp__venue"><span class="chip">RTSS</span> <span class="year">2024</span></span>
-              <span class="kp__what">Instruction-level pre-emption for DNN accelerators in mixed-criticality systems: priority and criticality inversions are resolved 250&times; and 300&times; faster.</span>
-            </li>
-            <li>
-              <span class="kp__title"><a href="./publications.html#hopscotch">Hopscotch</a></span>
-              <span class="kp__venue"><span class="chip">TPDS</span> <span class="year">2024</span></span>
-              <span class="kp__what">A resizable L1 cache shared within a computing cluster, with the schedulability analysis to size it.</span>
-            </li>
-          </ul>
 
           <h3>Next</h3>
           <p>
             NPUs that prefetch, pre-empt and protect themselves at once, and performance models
             precise enough for automated exploration of their design space.
           </p>
-          <p class="section__more"><a href="./publications.html?theme=uarch">All publications in this theme</a></p>
+          <p class="section__more"><a href="./publications.html?theme=uarch">Papers in this theme</a></p>
         </div>
 
-        <aside class="aside" aria-label="Efficient microarchitecture at a glance">
-          <h3>At a glance</h3>
-          <ul class="facts">
-            <li><b>93.5%</b> of a two-wide out-of-order core's performance from a scalar in-order core <cite>MERE &middot; CODES+ISSS '25</cite></li>
-            <li><b>4&times;</b> average speed-up on sparse NPU workloads <cite>NVR &middot; DAC '25</cite></li>
-            <li><b>&lt; 5%</b> added hardware in both designs <cite>MERE, NVR</cite></li>
-          </ul>
+        <aside class="aside" aria-label="Efficient microarchitecture in brief">
+          <div class="aside__diagram">
+            <svg class="diagram" viewBox="0 0 260 160" role="img" aria-label="Block diagram: a pipeline with a runahead engine, caches and a block floating-point datapath"><title>Block diagram: a pipeline with a runahead engine, caches and a block floating-point datapath</title><desc>A main pipeline of an in-order core or NPU exchanges checkpoints with a runahead engine that issues prefetches to the cache hierarchy (L1, L1.5 and L2) ahead of the pipeline's own loads. A block floating-point datapath exchanges tensors with memory and I/O of bounded latency.</desc><rect class="d-box" x="4" y="4" width="112" height="40" rx="3"/><text class="d-label" x="60" y="21.5" text-anchor="middle">Main pipeline</text><text class="d-sub" x="60" y="35" text-anchor="middle">in-order core or NPU</text><path class="d-wire d-wire--key" d="M30 49L30 53"/><path class="d-head d-head--key" d="M30 58L26.7 51.5L33.3 51.5Z"/><path class="d-head d-head--key" d="M30 44L33.3 50.5L26.7 50.5Z"/><text class="d-mono" x="38" y="54.5" text-anchor="start">checkpoint</text><rect class="d-box d-box--key" x="4" y="58" width="112" height="40" rx="3"/><text class="d-label" x="60" y="75.5" text-anchor="middle">Runahead engine</text><text class="d-sub" x="60" y="89" text-anchor="middle">runs past stalled loads</text><rect class="d-box d-box--key" x="4" y="116" width="112" height="40" rx="3"/><text class="d-label" x="60" y="133.5" text-anchor="middle">BFP datapath</text><text class="d-sub" x="60" y="147" text-anchor="middle">block floating point</text><rect class="d-box" x="172" y="4" width="84" height="94" rx="3"/><text class="d-label" x="214" y="20" text-anchor="middle">Caches</text><rect class="d-cell" x="180" y="28" width="68" height="18" rx="2"/><text class="d-mono" x="214" y="40.2" text-anchor="middle">L1</text><rect class="d-cell d-cell--key" x="180" y="50" width="68" height="18" rx="2"/><text class="d-mono" x="214" y="62.2" text-anchor="middle">L1.5</text><rect class="d-cell" x="180" y="72" width="68" height="18" rx="2"/><text class="d-mono" x="214" y="84.2" text-anchor="middle">L2</text><rect class="d-box" x="172" y="116" width="84" height="40" rx="3"/><text class="d-label" x="214" y="133.5" text-anchor="middle">Memory, I/O</text><text class="d-sub" x="214" y="147" text-anchor="middle">bounded latency</text><path class="d-wire" d="M214 103L214 111"/><path class="d-head" d="M214 116L210.7 109.5L217.3 109.5Z"/><path class="d-head" d="M214 98L217.3 104.5L210.7 104.5Z"/><path class="d-wire" d="M116 24L167 24"/><path class="d-head" d="M172 24L165.5 27.3L165.5 20.7Z"/><text class="d-mono" x="144" y="19" text-anchor="middle">loads</text><path class="d-wire d-wire--key d-wire--dashed" d="M116 78L167 78"/><path class="d-head d-head--key" d="M172 78L165.5 81.3L165.5 74.7Z"/><text class="d-mono" x="144" y="73" text-anchor="middle">prefetch</text><path class="d-wire" d="M121 136L167 136"/><path class="d-head" d="M172 136L165.5 139.3L165.5 132.7Z"/><path class="d-head" d="M116 136L122.5 132.7L122.5 139.3Z"/><text class="d-mono" x="144" y="131" text-anchor="middle">tensors</text></svg>
+          </div>
           <h3>People</h3>
           <p class="people"><a href="./group.html#xiaomeng-han">Xiaomeng&nbsp;Han</a>, <a href="./group.html#zhenghui-zheng">Zhenghui&nbsp;Zheng</a>, <a href="./group.html#hui-wang">Hui&nbsp;Wang</a>, <a href="./group.html#dean-you">Dean&nbsp;You</a>, <a href="./group.html#jiapeng-guan">Jiapeng&nbsp;Guan</a>, <a href="./group.html#zhihang-tan">Zhihang&nbsp;Tan</a>, <a href="./group.html#xiaoxuan-wang">Xiaoxuan&nbsp;Wang</a>, <a href="./group.html#jie-zhang">Jie&nbsp;Zhang</a>, <a href="./group.html#bing-guo">Bing&nbsp;Guo</a>, <a href="./group.html#zhenyuan-wang">Zhenyuan&nbsp;Wang</a>, <a href="./group.html#jiaming-suo">Jiaming&nbsp;Suo</a>, <a href="./group.html#sen-wang">Sen&nbsp;Wang</a></p>
         </aside>
@@ -381,87 +305,34 @@
           <h3>Approach</h3>
           <p>
             We treat the output of a language model as speculation, and commit only what
-            executable evidence confirms. MEIC established the loop for RTL debugging: iterate
-            between the model and the simulator. UVLLM, UVM&sup2; and UVMarvel moved it into the
-            industry's verification methodology, generating UVM testbenches, closing coverage, and
-            scaling from single IP blocks to bus-level subsystems.
-            <a href="./publications.html#assertsolver">AssertSolver</a> trains an open model on its
-            own mistakes to resolve assertion failures, and two ICCAD&nbsp;2026 papers
-            (<a href="./publications.html#right-track">dual-agent debugging</a>,
-            <a href="./publications.html#work-smarter">agentic generation and debugging</a>)
-            organise the loop as co-operating agents.
+            executable evidence confirms. The loop began with RTL debugging: iterate between the
+            model and the simulator. It then moved into the industry's verification methodology,
+            generating UVM testbenches, closing coverage, and scaling from single IP blocks to
+            bus-level subsystems. Open models trained on their own mistakes resolve assertion
+            failures, and co-operating agents divide generation from debugging.
           </p>
           <p>
-            For processors, we parallelise the checking itself. Our HPCA&nbsp;2027 design uses the
-            instruction-set simulator to guide many instances of the design under test, Prelude
-            reconstructs microarchitectural state so that a failure seen on FPGA can be replayed in
-            simulation, and LiFU coordinates heterogeneous CPU fuzzers instead of running them in
-            isolation. The loop also reaches the software closest to the hardware:
-            <a href="./publications.html#thetis-lathe">Thetis-Lathe</a> removes unnecessary
-            <code>unsafe</code> Rust from system software, and
-            <a href="./publications.html#rustbrain">RustBrain</a> and AkiraRust repair undefined
-            behaviour in Rust with fast and slow reasoning, checkpoints and rollback.
+            For processors, we parallelise the checking itself. An instruction-set simulator
+            guides many instances of the design under test, microarchitectural state is
+            reconstructed so that a failure seen on FPGA can be replayed in simulation, and
+            heterogeneous CPU fuzzers are coordinated instead of running in isolation. The loop
+            also reaches the software closest to the hardware: we remove unnecessary
+            <code>unsafe</code> Rust from system software, and repair undefined behaviour with
+            fast and slow reasoning, checkpoints and rollback.
           </p>
-
-          <h3>Key publications</h3>
-          <ul class="kp">
-            <li>
-              <span class="kp__title"><a href="./publications.html#iss-guided-dut-parallelism">ISS-Guided DUT Parallelism</a></span>
-              <span class="kp__venue"><span class="chip">HPCA</span> <span class="year">2027</span></span>
-              <span class="kp__what">CPU verification in which the instruction-set simulator guides many instances of the design under test in parallel.</span>
-            </li>
-            <li>
-              <span class="kp__title"><a href="./publications.html#uvmarvel">UVMarvel</a></span>
-              <span class="kp__venue"><span class="chip">DAC</span> <span class="year">2026</span></span>
-              <span class="kp__what">LLM agents generate subsystem-level UVM testbenches: 95.65% average code coverage on six industrial designs, reaching 90% in 4.5 hours, about 20&times; faster than the manual flow.</span>
-            </li>
-            <li>
-              <span class="kp__title"><a href="./publications.html#lifu">LiFU (Beyond Fuzzer Islands)</a></span>
-              <span class="kp__venue"><span class="chip">DAC</span> <span class="year">2026</span></span>
-              <span class="kp__what">Coordinated CPU fuzzers reach 93.4% line and 95.7% condition coverage on BOOM with about 40% fewer tests than the best single fuzzer.</span>
-            </li>
-            <li>
-              <span class="kp__title"><a href="./publications.html#prelude">Prelude</a></span>
-              <span class="kp__venue"><span class="chip">DAC</span> <span class="year">2026</span></span>
-              <span class="kp__what">Priming-guided state reconstruction lets a failure seen on FPGA be replayed in simulation from a snapshot under 0.001% of the full state.</span>
-            </li>
-            <li>
-              <span class="kp__title"><a href="./publications.html#uvm2">UVM&sup2;</a></span>
-              <span class="kp__venue"><span class="chip">ICCAD</span> <span class="year">2025</span></span>
-              <span class="kp__what">Automated UVM testbench generation with coverage feedback: 87.44% code and 89.58% function coverage on average.</span>
-            </li>
-            <li>
-              <span class="kp__title"><a href="./publications.html#uvllm">UVLLM</a></span>
-              <span class="kp__venue"><span class="chip">DAC</span> <span class="year">2025</span></span>
-              <span class="kp__what">LLM repair placed inside a UVM flow, with fault localisation and rollback of harmful edits.</span>
-            </li>
-            <li>
-              <span class="kp__title"><a href="./publications.html#meic">MEIC</a></span>
-              <span class="kp__venue"><span class="chip">ICCAD</span> <span class="year">2024</span></span>
-              <span class="kp__what">The iterative loop between language model and simulator for RTL debugging: 93% of syntax and 78% of functional errors fixed.</span>
-            </li>
-            <li>
-              <span class="kp__title"><a href="./publications.html#akirarust">AkiraRust</a></span>
-              <span class="kp__venue"><span class="chip">DAC</span> <span class="year">2026</span></span>
-              <span class="kp__what">Feedback-guided switching between fast and slow reasoning repairs undefined behaviour in Rust with about 92% semantic correctness.</span>
-            </li>
-          </ul>
 
           <h3>Next</h3>
           <p>
             From subsystems to complete processors; agents judged by coverage closure and formal
             properties instead of plausibility; and regressions that finish in hours on FPGA.
           </p>
-          <p class="section__more"><a href="./publications.html?theme=agile">All publications in this theme</a></p>
+          <p class="section__more"><a href="./publications.html?theme=agile">Papers in this theme</a></p>
         </div>
 
-        <aside class="aside" aria-label="Agile design and verification at a glance">
-          <h3>At a glance</h3>
-          <ul class="facts">
-            <li><b>95.65%</b> average code coverage on six industrial subsystems <cite>UVMarvel &middot; DAC '26</cite></li>
-            <li><b>20&times;</b> faster than the manual flow to 90% coverage <cite>UVMarvel &middot; DAC '26</cite></li>
-            <li><b>2nd place</b> at Hack@DAC&nbsp;2026 <cite><a href="./awards.html">Awards</a></cite></li>
-          </ul>
+        <aside class="aside" aria-label="Agile design and verification in brief">
+          <div class="aside__diagram">
+            <svg class="diagram" viewBox="0 0 260 160" role="img" aria-label="Block diagram: LLM agents, parallel designs under test and a reference model"><title>Block diagram: LLM agents, parallel designs under test and a reference model</title><desc>LLM agents write RTL and tests for many copies of the design under test on FPGA. Their behaviour is compared with a reference model; the results feed coverage, and coverage holes and mismatches return to the agents for repair.</desc><rect class="d-box d-box--key" x="4" y="10" width="100" height="40" rx="3"/><text class="d-label" x="54" y="27.5" text-anchor="middle">LLM agents</text><text class="d-sub" x="54" y="41" text-anchor="middle">write RTL and tests</text><path class="d-wire" d="M104 30L165 30"/><path class="d-head" d="M170 30L163.5 33.3L163.5 26.7Z"/><text class="d-mono d-mono--sm" x="137" y="25" text-anchor="middle">RTL + tests</text><rect class="d-box" x="180" y="18" width="76" height="40" rx="3"/><rect class="d-box" x="175" y="14" width="76" height="40" rx="3"/><rect class="d-box" x="170" y="10" width="76" height="40" rx="3"/><text class="d-label" x="208" y="27.5" text-anchor="middle">DUT &#215; N</text><text class="d-sub" x="208" y="41" text-anchor="middle">on FPGA</text><path class="d-wire" d="M213 58L213 69"/><path class="d-head" d="M213 74L209.7 67.5L216.3 67.5Z"/><circle class="d-box d-box--key" cx="213" cy="82" r="8"/><text class="d-mono d-mono--key" x="213" y="85.6" text-anchor="middle">=</text><path class="d-wire d-wire--key" d="M213 110L213 95"/><path class="d-head d-head--key" d="M213 90L216.3 96.5L209.7 96.5Z"/><rect class="d-box d-box--key" x="170" y="110" width="86" height="40" rx="3"/><text class="d-label" x="213" y="127.5" text-anchor="middle">Reference</text><text class="d-sub" x="213" y="141" text-anchor="middle">ISS, assertions</text><path class="d-wire" d="M205 82L80 82L80 105"/><path class="d-head" d="M80 110L76.7 103.5L83.3 103.5Z"/><text class="d-mono" x="142" y="77" text-anchor="middle">results</text><rect class="d-box" x="4" y="110" width="100" height="40" rx="3"/><text class="d-label" x="54" y="127.5" text-anchor="middle">Coverage</text><text class="d-sub" x="54" y="141" text-anchor="middle">holes, mismatches</text><path class="d-wire d-wire--key" d="M28 110L28 55"/><path class="d-head d-head--key" d="M28 50L31.3 56.5L24.7 56.5Z"/><text class="d-mono" x="36" y="84" text-anchor="start">repair</text></svg>
+          </div>
           <h3>People</h3>
           <p class="people"><a href="./group.html#jie-zhou">Jie&nbsp;Zhou</a>, <a href="./group.html#renshuang-jiang">Renshuang&nbsp;Jiang</a>, <a href="./group.html#ke-xu">Ke&nbsp;Xu</a>, <a href="./group.html#yuchen-hu">Yuchen&nbsp;Hu</a>, <a href="./group.html#junhao-ye">Junhao&nbsp;Ye</a>, <a href="./group.html#jialin-sun">Jialin&nbsp;Sun</a>, <a href="./group.html#shiyue-zhang">Shiyue&nbsp;Zhang</a>, <a href="./group.html#junyang-lu">Junyang&nbsp;Lu</a>, <a href="./group.html#xinyao-jiao">Xinyao&nbsp;Jiao</a>, <a href="./group.html#yongyuan-dai">Yongyuan&nbsp;Dai</a>, <a href="./group.html#shiwen-gao">Shiwen&nbsp;Gao</a>, <a href="./group.html#hanyuan-liu">Hanyuan&nbsp;Liu</a>, <a href="./group.html#dingrong-pan">Dingrong&nbsp;Pan</a>, <a href="./group.html#youshu-ji">Youshu&nbsp;Ji</a>, <a href="./group.html#yushu-du">Yushu&nbsp;Du</a>, <a href="./group.html#chuanwang-xiong">Chuanwang&nbsp;Xiong</a></p>
         </aside>

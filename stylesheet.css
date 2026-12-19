@@ -714,27 +714,6 @@ sub      { bottom: -0.25em; }
 .diagram .d-mono--sm { font-size: 8.4px; }
 .diagram .d-mono--key { fill: var(--tone); font-weight: 700; font-size: 10px; }
 
-/* ---------- Highlights -------------------------------------------------- */
-.news { list-style: none; margin: 0 0 8px 0; padding: 0; }
-.news li {
-  display: grid;
-  grid-template-columns: 64px 1fr;
-  gap: 14px;
-  padding: 8px 0;
-  border-bottom: 1px dashed var(--c-border);
-  font-size: 0.97rem;
-}
-.news li:last-child { border-bottom: 0; }
-.news time,
-.news .when {
-  font-family: var(--font-mono);
-  font-size: 0.78rem;
-  font-weight: 600;
-  color: var(--c-soft);
-  padding-top: 3px;
-  font-variant-numeric: tabular-nums;
-}
-
 /* ---------- Tag / chip primitives -------------------------------------- */
 .chip {
   display: inline-block;
@@ -751,7 +730,6 @@ sub      { bottom: -0.25em; }
   white-space: nowrap;
 }
 .pub__venue .chip,
-.kp .chip,
 .award-list .chip {
   color: var(--c-chip-fg);
   background: var(--c-chip-bg);
@@ -957,7 +935,7 @@ h2.programme__index { margin-bottom: 12px; }
 }
 .programme__grid {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 290px;
+  grid-template-columns: minmax(0, 1fr) 320px;
   gap: 36px;
   align-items: start;
 }
@@ -983,31 +961,12 @@ h2.programme__index { margin-bottom: 12px; }
   font-family: var(--font-sans);
 }
 .aside h3:first-child { margin-top: 0; }
-.facts { list-style: none; margin: 0 0 4px 0; padding: 0; }
-.facts li {
-  padding: 8px 0;
-  border-bottom: 1px dashed var(--c-border);
-  font-size: 0.82rem;
-  line-height: 1.45;
-  color: var(--c-muted);
-}
-.facts li:last-child { border-bottom: 0; }
-.facts b {
-  display: block;
-  font-family: var(--font-sans);
-  font-size: 1.22rem;
-  font-weight: 700;
-  letter-spacing: -0.015em;
-  line-height: 1.2;
-  color: var(--tone);
-  font-variant-numeric: tabular-nums;
-}
-.facts cite {
-  font-style: normal;
-  font-family: var(--font-mono);
-  font-size: 0.68rem;
-  color: var(--c-soft);
-  white-space: nowrap;
+.aside__diagram {
+  margin: 0 0 14px 0;
+  padding: 10px 8px 8px 8px;
+  border: 1px solid var(--c-border);
+  border-radius: var(--radius);
+  background: var(--c-surface);
 }
 .people {
   margin: 0;
@@ -1015,27 +974,6 @@ h2.programme__index { margin-bottom: 12px; }
   line-height: 1.7;
   color: var(--c-muted);
 }
-
-/* Key publications inside a programme */
-.kp { list-style: none; margin: 4px 0 6px 0; padding: 0; }
-.kp li {
-  padding: 9px 0;
-  border-bottom: 1px dashed var(--c-border);
-  font-size: 0.95rem;
-  line-height: 1.5;
-}
-.kp li:last-child { border-bottom: 0; }
-.kp__title { font-weight: 600; color: var(--c-text); }
-.kp__title a { color: inherit; }
-.kp__title a:hover { color: var(--c-link); }
-.kp__venue { margin-left: 6px; white-space: nowrap; }
-.kp__venue .year {
-  font-family: var(--font-mono);
-  font-size: 0.74rem;
-  color: var(--c-soft);
-  margin-left: 2px;
-}
-.kp__what { display: block; color: var(--c-muted); font-size: 0.92rem; }
 
 .outlook {
   list-style: none;
@@ -1688,9 +1626,7 @@ code {
 /* ---------- Responsive -------------------------------------------------- */
 @media (max-width: 860px) {
   .programme__grid { grid-template-columns: 1fr; gap: 20px; }
-  .aside { order: -1; }
-  .facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 0 18px; }
-  .facts li:last-child { border-bottom: 1px dashed var(--c-border); }
+  .aside__diagram { max-width: 360px; }
   .outlook { grid-template-columns: 1fr; }
 
   /* The block diagram stacks; links between blocks turn vertical. */
@@ -1788,7 +1724,7 @@ code {
   .topnav__mascot { height: 22px; }
   .topnav__brand { font-size: 0.92rem; }
   .topnav__alias { font-size: 0.72rem; padding-left: 6px; }
-  .news li, .award-list li { grid-template-columns: 46px 1fr; gap: 10px; }
+  .award-list li { grid-template-columns: 46px 1fr; gap: 10px; }
   .mentor-card { grid-template-columns: 1fr; }
   .bio__org { margin-left: 0; }
   .bio__role { display: block; }

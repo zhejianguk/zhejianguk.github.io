@@ -156,7 +156,7 @@
             <div class="arch__diagram">
               <svg class="diagram" viewBox="0 0 260 160" role="img" aria-label="Block diagram: an out-of-order core audited by small in-order cores"><title>Block diagram: an out-of-order core audited by small in-order cores</title><desc>An out-of-order main core forwards register checkpoints and a memory log through a queue to four small in-order cores. The small cores re-execute and compare; a mismatch raises an error to the main core.</desc><rect class="d-box" x="4" y="4" width="92" height="108" rx="3"/><text class="d-label" x="50" y="23" text-anchor="middle">Main core</text><text class="d-sub" x="50" y="36" text-anchor="middle">out-of-order</text><rect class="d-cell" x="10" y="48" width="18" height="20" rx="2"/><text class="d-mono" x="19" y="61.2" text-anchor="middle">IF</text><rect class="d-cell" x="30" y="48" width="18" height="20" rx="2"/><text class="d-mono" x="39" y="61.2" text-anchor="middle">RN</text><rect class="d-cell" x="50" y="48" width="18" height="20" rx="2"/><text class="d-mono" x="59" y="61.2" text-anchor="middle">EX</text><rect class="d-cell" x="70" y="48" width="20" height="20" rx="2"/><text class="d-mono" x="80" y="61.2" text-anchor="middle">CM</text><rect class="d-cell" x="10" y="74" width="39" height="20" rx="2"/><text class="d-mono" x="29.5" y="87.2" text-anchor="middle">ROB</text><rect class="d-cell" x="51" y="74" width="39" height="20" rx="2"/><text class="d-mono" x="70.5" y="87.2" text-anchor="middle">LSQ</text><path class="d-wire d-wire--key" d="M96 58L110 58"/><path class="d-head d-head--key" d="M115 58L108.5 61.3L108.5 54.7Z"/><rect class="d-box d-box--key" x="115" y="46" width="36" height="24" rx="3"/><path class="d-wire d-wire--key" d="M124 50V66M133 50V66M142 50V66"/><text class="d-mono" x="133" y="87" text-anchor="middle">checkpoints</text><text class="d-mono" x="133" y="98" text-anchor="middle">+ memory log</text><path class="d-wire d-wire--key" d="M151 58L165 58"/><path class="d-head d-head--key" d="M170 58L163.5 61.3L163.5 54.7Z"/><rect class="d-group" x="170" y="4" width="86" height="108" rx="3"/><rect class="d-box d-box--key" x="175" y="10" width="76" height="21" rx="3"/><text class="d-mono d-mono--sm" x="213" y="23.8" text-anchor="middle">in-order core</text><rect class="d-box d-box--key" x="175" y="35" width="76" height="21" rx="3"/><text class="d-mono d-mono--sm" x="213" y="48.8" text-anchor="middle">in-order core</text><rect class="d-box d-box--key" x="175" y="60" width="76" height="21" rx="3"/><text class="d-mono d-mono--sm" x="213" y="73.8" text-anchor="middle">in-order core</text><rect class="d-box d-box--key" x="175" y="85" width="76" height="21" rx="3"/><text class="d-mono d-mono--sm" x="213" y="98.8" text-anchor="middle">in-order core</text><path class="d-wire d-wire--key" d="M213 112V122"/><circle class="d-box d-box--key" cx="213" cy="130" r="8"/><text class="d-mono d-mono--key" x="213" y="133.6" text-anchor="middle">=</text><path class="d-wire d-wire--key" d="M205 130L50 130L50 117"/><path class="d-head d-head--key" d="M50 112L53.3 118.5L46.7 118.5Z"/><text class="d-mono" x="128" y="147" text-anchor="middle">mismatch: error raised</text></svg>
             </div>
-            <p class="arch__text">Small in-order cores re-execute and audit a large out-of-order core, in user and kernel mode, within about 3% of lockstep's speed and at roughly a quarter of its area cost. The same structure monitors security and protects NPUs.</p>
+            <p class="arch__text">Small in-order cores re-execute and audit a large out-of-order core, in user and kernel mode, at a small fraction of the cost of duplicating it. The same structure monitors security and protects NPUs.</p>
             <p class="arch__more"><a href="./publications.html?theme=het">Papers in this theme</a></p>
           </article>
           <div class="arch__link">
@@ -213,50 +213,6 @@
         </p>
       </div>
       <p class="section__more"><a href="./research.html">Read the research programme</a></p>
-    </section>
-
-    <!-- ============== Highlights ======================================= -->
-    <section class="section" id="highlights" aria-labelledby="highlights-title">
-      <h2 class="section__title" id="highlights-title">Recent highlights</h2>
-      <ul class="news">
-        <li>
-          <span class="when">2027</span>
-          <span><a href="./publications.html#iss-guided-dut-parallelism">ISS-Guided DUT Parallelism for CPU Verification</a>
-          will appear at HPCA&nbsp;2027.</span>
-        </li>
-        <li>
-          <span class="when">2026</span>
-          <span><a href="./publications.html#peek">PEEK</a>, the first parallel error-detection
-          architecture to cover privileged execution, appears at MICRO&nbsp;2026.</span>
-        </li>
-        <li>
-          <span class="when">2026</span>
-          <span><a href="./publications.html#prosabuddy">ProsaBuddy</a> receives an Outstanding
-          Paper award at RTSS&nbsp;2026.</span>
-        </li>
-        <li>
-          <span class="when">2026</span>
-          <span>Eleven papers at DAC&nbsp;2026, with
-          <a href="./publications.html#chipmodeler">ChipModeler</a> a Best Paper Candidate, and
-          second place at Hack@DAC.</span>
-        </li>
-        <li>
-          <span class="when">2026</span>
-          <span><a href="./publications.html#symnlo">SymNLO</a> is a Best Paper Candidate at
-          CASES&nbsp;2026; two papers on agentic RTL generation and debugging appear at ICCAD&nbsp;2026.</span>
-        </li>
-        <li>
-          <span class="when">2026</span>
-          <span>Serving on the programme committees of ISCA&nbsp;2026 and HPCA&nbsp;2027
-          (<a href="./service.html">service</a>).</span>
-        </li>
-        <li>
-          <span class="when">2025</span>
-          <span><a href="./publications.html#rethinking-cgra-memory">Re-thinking Memory-Bound Limitations in CGRAs</a>
-          wins the Best Paper Award at CODES+ISSS&nbsp;2025
-          (<a href="./awards.html">all awards</a>).</span>
-        </li>
-      </ul>
     </section>
 
     <!-- ============== Join the group =================================== -->
