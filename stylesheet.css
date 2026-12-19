@@ -941,8 +941,7 @@ h2.programme__index { margin-bottom: 12px; }
   gap: 36px;
   align-items: start;
 }
-.programme__body h3,
-.aside h3 {
+.programme__body h3 {
   font-family: var(--font-mono);
   font-size: 0.7rem;
   font-weight: 600;
@@ -954,29 +953,14 @@ h2.programme__index { margin-bottom: 12px; }
 .programme__body h3:first-child { margin-top: 0; }
 .programme__body p { margin: 0 0 0.8em 0; }
 
+/* The theme's block diagram, beside its description. */
 .aside {
-  padding: 16px 16px 14px 16px;
+  padding: 14px 10px 10px 10px;
   border: 1px solid var(--c-border);
   border-top: 3px solid var(--tone);
   border-radius: var(--radius);
-  background: var(--c-raised);
-  font-family: var(--font-sans);
-}
-.aside h3:first-child { margin-top: 0; }
-.aside__diagram {
-  margin: 0 0 14px 0;
-  padding: 10px 8px 8px 8px;
-  border: 1px solid var(--c-border);
-  border-radius: var(--radius);
   background: var(--c-surface);
 }
-.people {
-  margin: 0;
-  font-size: 0.84rem;
-  line-height: 1.7;
-  color: var(--c-muted);
-}
-
 .outlook {
   list-style: none;
   counter-reset: outlook;
@@ -1628,7 +1612,7 @@ code {
 /* ---------- Responsive -------------------------------------------------- */
 @media (max-width: 860px) {
   .programme__grid { grid-template-columns: 1fr; gap: 20px; }
-  .aside__diagram { max-width: 360px; }
+  .aside { max-width: 380px; }
   .outlook { grid-template-columns: 1fr; }
 
   /* The block diagram stacks; links between blocks turn vertical. */
