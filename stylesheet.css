@@ -148,7 +148,7 @@
   /* Research themes */
   --c-het:       #2f4aa8;     /* heterogeneous parallelism */
   --c-het-bg:    #eef1fb;
-  --c-uarch:       #0b6b5d;     /* efficient microarchitecture */
+  --c-uarch:       #0b6b5d;     /* memory-centric microarchitecture */
   --c-uarch-bg:    #e9f5f2;
   --c-agile:     #96500c;     /* agile design and verification */
   --c-agile-bg:  #fbf1e4;
@@ -591,6 +591,7 @@ sub      { bottom: -0.25em; }
 .arch__row {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 66px minmax(0, 1fr) 66px minmax(0, 1fr);
+  grid-template-rows: auto auto 1fr auto;      /* head, diagram, text, link */
   align-items: stretch;
   padding: 16px 0;
 }
@@ -598,8 +599,9 @@ sub      { bottom: -0.25em; }
   --tone: var(--c-accent);
   --tone-bg: var(--c-surface);
   position: relative;
-  display: flex;
-  flex-direction: column;
+  grid-row: 1 / span 4;
+  display: grid;
+  grid-template-rows: subgrid;                 /* rows line up across the three blocks */
   padding: 14px 14px 12px 14px;
   border: 1px solid var(--c-rule);
   border-top: 3px solid var(--tone);
@@ -647,7 +649,6 @@ sub      { bottom: -0.25em; }
   color: var(--tone);
   margin: 0;
 }
-.arch__head { min-height: 5.7em; }
 .arch__diagram {
   margin: 10px 0 0 0;
   padding: 10px 8px 8px 8px;
@@ -673,10 +674,11 @@ sub      { bottom: -0.25em; }
 .arch__link {
   display: flex;
   flex-direction: column;
+  grid-row: 2;                                 /* level with the diagrams */
   align-items: center;
-  justify-content: flex-start;
+  justify-content: center;
   gap: 6px;
-  padding: 150px 2px 0 2px;
+  padding: 10px 2px 0 2px;
   font-family: var(--font-sans);
   font-size: 0.66rem;
   font-weight: 600;
@@ -1630,15 +1632,18 @@ code {
   .outlook { grid-template-columns: 1fr; }
 
   /* The block diagram stacks; links between blocks turn vertical. */
-  .arch__row { grid-template-columns: 1fr; padding: 14px 0; }
+  .arch__row { grid-template-columns: 1fr; grid-template-rows: none; padding: 14px 0; }
+  .arch__link { grid-row: auto; }
   .arch__block {
+    grid-row: auto;
+    grid-template-rows: none;
     display: grid;
     grid-template-columns: minmax(0, 300px) minmax(0, 1fr);
     grid-template-areas: "head head" "diagram text" "diagram more";
     gap: 0 18px;
     align-items: start;
   }
-  .arch__head { grid-area: head; min-height: 0; }
+  .arch__head { grid-area: head; }
   .arch__diagram { grid-area: diagram; }
   .arch__text { grid-area: text; margin-top: 10px; }
   .arch__more { grid-area: more; margin-top: 0; }

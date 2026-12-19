@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="author" content="Zhe Jiang">
-  <meta name="description" content="Zhe Jiang leads a research group at Southeast University on heterogeneous parallelism and efficient microarchitecture for processors, and on agile, LLM-aided design and verification.">
+  <meta name="description" content="Zhe Jiang leads a research group at Southeast University on heterogeneous parallelism and memory-centric microarchitecture for processors, and on agile, LLM-aided design and verification.">
   <meta name="color-scheme" content="light dark">
 
   <title>Zhe Jiang &middot; Computer Architecture &amp; Design Automation</title>
@@ -13,7 +13,7 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Zhe Jiang">
   <meta property="og:title" content="Zhe Jiang &middot; Computer Architecture &amp; Design Automation">
-  <meta property="og:description" content="Zhe Jiang leads a research group at Southeast University on heterogeneous parallelism and efficient microarchitecture for processors, and on agile, LLM-aided design and verification.">
+  <meta property="og:description" content="Zhe Jiang leads a research group at Southeast University on heterogeneous parallelism and memory-centric microarchitecture for processors, and on agile, LLM-aided design and verification.">
   <meta property="og:url" content="https://zhejianguk.github.io/">
   <meta property="og:image" content="https://zhejianguk.github.io/images/zhejiang.jpeg">
   <meta name="twitter:card" content="summary">
@@ -166,13 +166,13 @@
           <article class="arch__block arch__block--uarch">
             <div class="arch__head">
               <span class="arch__index">02</span>
-              <h3 class="arch__title"><a href="./research.html#microarchitecture">Efficient microarchitecture</a></h3>
+              <h3 class="arch__title"><a href="./research.html#microarchitecture">Memory-centric microarchitecture</a></h3>
               <p class="arch__question">Where does performance come from when the core cannot simply grow?</p>
             </div>
             <div class="arch__diagram">
-              <svg class="diagram" viewBox="0 0 260 160" role="img" aria-label="Block diagram: a pipeline with a runahead engine, caches and a block floating-point datapath"><title>Block diagram: a pipeline with a runahead engine, caches and a block floating-point datapath</title><desc>A main pipeline of an in-order core or NPU exchanges checkpoints with a runahead engine that issues prefetches to the cache hierarchy (L1, L1.5 and L2) ahead of the pipeline's own loads. A block floating-point datapath exchanges tensors with memory and I/O of bounded latency.</desc><rect class="d-box" x="4" y="4" width="112" height="40" rx="3"/><text class="d-label" x="60" y="21.5" text-anchor="middle">Main pipeline</text><text class="d-sub" x="60" y="35" text-anchor="middle">in-order core or NPU</text><path class="d-wire d-wire--key" d="M30 49L30 53"/><path class="d-head d-head--key" d="M30 58L26.7 51.5L33.3 51.5Z"/><path class="d-head d-head--key" d="M30 44L33.3 50.5L26.7 50.5Z"/><text class="d-mono" x="38" y="54.5" text-anchor="start">checkpoint</text><rect class="d-box d-box--key" x="4" y="58" width="112" height="40" rx="3"/><text class="d-label" x="60" y="75.5" text-anchor="middle">Runahead engine</text><text class="d-sub" x="60" y="89" text-anchor="middle">runs past stalled loads</text><rect class="d-box d-box--key" x="4" y="116" width="112" height="40" rx="3"/><text class="d-label" x="60" y="133.5" text-anchor="middle">BFP datapath</text><text class="d-sub" x="60" y="147" text-anchor="middle">block floating point</text><rect class="d-box" x="172" y="4" width="84" height="94" rx="3"/><text class="d-label" x="214" y="20" text-anchor="middle">Caches</text><rect class="d-cell" x="180" y="28" width="68" height="18" rx="2"/><text class="d-mono" x="214" y="40.2" text-anchor="middle">L1</text><rect class="d-cell d-cell--key" x="180" y="50" width="68" height="18" rx="2"/><text class="d-mono" x="214" y="62.2" text-anchor="middle">L1.5</text><rect class="d-cell" x="180" y="72" width="68" height="18" rx="2"/><text class="d-mono" x="214" y="84.2" text-anchor="middle">L2</text><rect class="d-box" x="172" y="116" width="84" height="40" rx="3"/><text class="d-label" x="214" y="133.5" text-anchor="middle">Memory, I/O</text><text class="d-sub" x="214" y="147" text-anchor="middle">bounded latency</text><path class="d-wire" d="M214 103L214 111"/><path class="d-head" d="M214 116L210.7 109.5L217.3 109.5Z"/><path class="d-head" d="M214 98L217.3 104.5L210.7 104.5Z"/><path class="d-wire" d="M116 24L167 24"/><path class="d-head" d="M172 24L165.5 27.3L165.5 20.7Z"/><text class="d-mono" x="144" y="19" text-anchor="middle">loads</text><path class="d-wire d-wire--key d-wire--dashed" d="M116 78L167 78"/><path class="d-head d-head--key" d="M172 78L165.5 81.3L165.5 74.7Z"/><text class="d-mono" x="144" y="73" text-anchor="middle">prefetch</text><path class="d-wire" d="M121 136L167 136"/><path class="d-head" d="M172 136L165.5 139.3L165.5 132.7Z"/><path class="d-head" d="M116 136L122.5 132.7L122.5 139.3Z"/><text class="d-mono" x="144" y="131" text-anchor="middle">tensors</text></svg>
+              <svg class="diagram" viewBox="0 0 260 160" role="img" aria-label="Block diagram: a pipeline with a runahead engine, a cache hierarchy and an accelerator"><title>Block diagram: a pipeline with a runahead engine, a cache hierarchy and an accelerator</title><desc>The main pipeline of an in-order core exchanges checkpoints with a runahead engine that issues prefetches to the cache hierarchy (L1, L1.5 and L2) ahead of the pipeline's own loads. A pre-emptible NPU exchanges tensors with memory and I/O of bounded latency.</desc><rect class="d-box" x="4" y="4" width="112" height="40" rx="3"/><text class="d-label" x="60" y="21.5" text-anchor="middle">Main pipeline</text><text class="d-sub" x="60" y="35" text-anchor="middle">in-order core</text><path class="d-wire d-wire--key" d="M30 49L30 53"/><path class="d-head d-head--key" d="M30 58L26.7 51.5L33.3 51.5Z"/><path class="d-head d-head--key" d="M30 44L33.3 50.5L26.7 50.5Z"/><text class="d-mono" x="38" y="54.5" text-anchor="start">checkpoint</text><rect class="d-box d-box--key" x="4" y="58" width="112" height="40" rx="3"/><text class="d-label" x="60" y="75.5" text-anchor="middle">Runahead engine</text><text class="d-sub" x="60" y="89" text-anchor="middle">runs past stalled loads</text><rect class="d-box d-box--key" x="4" y="116" width="112" height="40" rx="3"/><text class="d-label" x="60" y="133.5" text-anchor="middle">Accelerator</text><text class="d-sub" x="60" y="147" text-anchor="middle">pre-emptible NPU</text><rect class="d-box" x="172" y="4" width="84" height="94" rx="3"/><text class="d-label" x="214" y="20" text-anchor="middle">Caches</text><rect class="d-cell" x="180" y="28" width="68" height="18" rx="2"/><text class="d-mono" x="214" y="40.2" text-anchor="middle">L1</text><rect class="d-cell d-cell--key" x="180" y="50" width="68" height="18" rx="2"/><text class="d-mono" x="214" y="62.2" text-anchor="middle">L1.5</text><rect class="d-cell" x="180" y="72" width="68" height="18" rx="2"/><text class="d-mono" x="214" y="84.2" text-anchor="middle">L2</text><rect class="d-box" x="172" y="116" width="84" height="40" rx="3"/><text class="d-label" x="214" y="133.5" text-anchor="middle">Memory, I/O</text><text class="d-sub" x="214" y="147" text-anchor="middle">bounded latency</text><path class="d-wire" d="M214 103L214 111"/><path class="d-head" d="M214 116L210.7 109.5L217.3 109.5Z"/><path class="d-head" d="M214 98L217.3 104.5L210.7 104.5Z"/><path class="d-wire" d="M116 24L167 24"/><path class="d-head" d="M172 24L165.5 27.3L165.5 20.7Z"/><text class="d-mono" x="144" y="19" text-anchor="middle">loads</text><path class="d-wire d-wire--key d-wire--dashed" d="M116 78L167 78"/><path class="d-head d-head--key" d="M172 78L165.5 81.3L165.5 74.7Z"/><text class="d-mono" x="144" y="73" text-anchor="middle">prefetch</text><path class="d-wire" d="M121 136L167 136"/><path class="d-head" d="M172 136L165.5 139.3L165.5 132.7Z"/><path class="d-head" d="M116 136L122.5 132.7L122.5 139.3Z"/><text class="d-mono" x="144" y="131" text-anchor="middle">tensors</text></svg>
             </div>
-            <p class="arch__text">A lightweight engine runs ahead of the main pipeline to hide memory latency on small cores and NPUs. New number formats and pre-emptible accelerators bring LLM inference and real-time guarantees to the edge.</p>
+            <p class="arch__text">A lightweight engine runs ahead of the main pipeline to hide memory latency on small cores and NPUs. Caches, I/O and accelerators are shaped so that data moves quickly and in bounded time, bringing LLM inference and real-time guarantees to the edge.</p>
             <p class="arch__more"><a href="./publications.html?theme=uarch">Papers in this theme</a></p>
           </article>
           <div class="arch__link">
@@ -231,7 +231,7 @@
         </p>
         <ul>
           <li><a href="./research.html#parallelism">Heterogeneous parallelism</a>: self-checking out-of-order CPUs, NPUs and SoCs</li>
-          <li><a href="./research.html#microarchitecture">Efficient microarchitecture</a>: runahead, memory systems and LLM inference at the edge</li>
+          <li><a href="./research.html#microarchitecture">Memory-centric microarchitecture</a>: runahead, caches and data movement for edge CPUs and NPUs</li>
           <li><a href="./research.html#agile">Agile design and verification</a>: LLM-aided RTL design and FPGA-accelerated verification</li>
         </ul>
         <p class="callout__contact">
@@ -336,7 +336,7 @@
             input/output (I/O) sub-systems
             &nbsp;[<a href="https://etheses.whiterose.ac.uk/22608/1/Thesis_Final_V4.pdf" rel="noopener">Thesis: Real-Time I/O System for Many-core Embedded Systems</a>].
           </span>
-          <span class="bio__thread">Continues in <a class="tag tag--uarch" href="./research.html#microarchitecture">Efficient microarchitecture</a></span>
+          <span class="bio__thread">Continues in <a class="tag tag--uarch" href="./research.html#microarchitecture">Memory-centric microarchitecture</a></span>
         </li>
       </ul>
       <p class="section__more"><a href="./mentors.html">The mentors behind these stages</a></p>
