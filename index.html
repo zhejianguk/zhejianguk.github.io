@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="author" content="Zhe Jiang">
-  <meta name="description" content="Zhe Jiang leads a research group at Southeast University on heterogeneous parallelism and speculative microarchitecture for processors, and on agile, LLM-aided design and verification.">
+  <meta name="description" content="Zhe Jiang leads a research group at Southeast University on heterogeneous parallelism and high-performance microarchitecture for processors, and on agile, LLM-aided design and verification.">
   <meta name="color-scheme" content="light dark">
 
   <title>Zhe Jiang &middot; Computer Architecture &amp; Design Automation</title>
@@ -14,7 +14,7 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Zhe Jiang">
   <meta property="og:title" content="Zhe Jiang &middot; Computer Architecture &amp; Design Automation">
-  <meta property="og:description" content="Zhe Jiang leads a research group at Southeast University on heterogeneous parallelism and speculative microarchitecture for processors, and on agile, LLM-aided design and verification.">
+  <meta property="og:description" content="Zhe Jiang leads a research group at Southeast University on heterogeneous parallelism and high-performance microarchitecture for processors, and on agile, LLM-aided design and verification.">
   <meta property="og:url" content="https://zhejianguk.github.io/">
   <meta property="og:image" content="https://zhejianguk.github.io/images/zhejiang.jpeg">
   <meta name="twitter:card" content="summary">
@@ -93,13 +93,13 @@
           design automation needed to build them.
         </p>
         <p class="hero__text">
-          My group works on three themes: <strong>heterogeneous parallelism</strong>, which lets a
-          processor check itself for a few per cent of its performance;
-          <strong>speculative microarchitecture</strong>, which lets small cores and NPUs run
-          ahead of their memory within bounded time; and <strong>agile design and verification</strong>,
-          where LLM agents and FPGA acceleration check a design as quickly as it is written. We
-          build our systems in RTL, boot Linux on them on FPGA, and have begun taking them to
-          silicon.
+          My group works on three themes: <strong>heterogeneous parallelism</strong>, where
+          small cores check, protect and analyse a large one as it runs;
+          <strong>high-performance microarchitecture</strong>, which draws more from edge CPUs and
+          NPUs through runahead execution, vector units, caches and accelerators; and
+          <strong>agile design and verification</strong>, where LLM agents and FPGA acceleration
+          verify a design as quickly as it is written. We build our systems in RTL, boot Linux on
+          them on FPGA, and have begun taking them to silicon.
         </p>
 
         <div class="hero__links">
@@ -158,11 +158,11 @@
             <ul class="callout__themes">
               <li class="t-het">
                 <a href="./research.html#parallelism">Heterogeneous parallelism</a>
-                <span>Self-checking out-of-order CPUs, NPUs and SoCs</span>
+                <span>Small cores that check, protect and analyse large ones</span>
               </li>
               <li class="t-uarch">
-                <a href="./research.html#microarchitecture">Speculative microarchitecture</a>
-                <span>Runahead, speculative loads and predictable memory for edge CPUs and NPUs</span>
+                <a href="./research.html#microarchitecture">High-performance microarchitecture</a>
+                <span>Runahead, vector units, caches and accelerators for edge CPUs and NPUs</span>
               </li>
               <li class="t-agile">
                 <a href="./research.html#agile">Agile design and verification</a>
@@ -196,7 +196,7 @@
             <p class="bio__where"><a href="https://www.seu.edu.cn/english/main.htm" rel="noopener">School of Integrated Circuits</a>,
               <a href="https://www.seu.edu.cn/english/main.htm" rel="noopener">Southeast University</a>, Nanjing, China.</p>
             <p class="bio__detail">Leading a <a href="./group.html">research group</a> on heterogeneous parallelism,
-              speculative microarchitecture, and agile design and verification.</p>
+              high-performance microarchitecture, and agile design and verification.</p>
           </div>
         </li>
 
@@ -267,31 +267,30 @@
 
       <div class="band__body">
         <p class="thesis">
-          The hard problem of processor design is shifting from computing fast to knowing that
-          the computation is right.
+          The next gains in processors will come less from a larger core than from what works
+          beside it.
         </p>
 
         <div class="cols">
           <div>
             <h3 class="kicker">The problem</h3>
             <p>
-              Speculation, parallelism and heterogeneity have made the state of a modern processor
-              too large to protect by duplication and too intricate to verify by hand. This is
-              happening just as out-of-order CPUs and NPUs enter vehicles, robots and data centres,
-              and as language models begin to write hardware. Checking, rather than computing, is
-              becoming the scarce resource.
+              For decades a processor improved by enlarging its core. That path now returns less
+              with every generation, while more is asked of the processor than speed: it must be
+              dependable in vehicles and robots, secure in data centres, efficient enough to run AI
+              at the edge, and designed in months, not years.
             </p>
           </div>
           <div>
             <h3 class="kicker">The approach</h3>
             <p>
-              We aim to make checking cheap, continuous and automatic. One technique, borrowed
-              from the pipeline itself, runs through the work:
-              <span class="principle">let one execution run ahead, let a second, independent one
-              confirm it, and recover when the two disagree.</span>
-              Each theme takes a part of it: the first makes confirmation cheap, the second makes
-              running ahead worthwhile on cores that cannot grow, and the third turns the whole
-              loop on the design itself.
+              We keep the core as it is and build around it:
+              <span class="principle">smaller executions of a different kind work in parallel with
+              the main one, and do what it cannot afford to do for itself.</span>
+              Small cores check, protect and analyse a large core; engines, vector units and
+              accelerators raise the performance of a small one; and at design time, language
+              models and FPGAs write and verify alongside the engineer. These are the group's
+              three themes.
             </p>
           </div>
         </div>
@@ -300,20 +299,20 @@
       <div class="band__full band__figure">
       <figure class="arch" aria-labelledby="arch-caption">
         <p class="arch__rail arch__rail--top">
-          <b>One technique</b>
-          <span class="arch__steps">run ahead <i>&rarr;</i> confirm independently <i>&rarr;</i> recover</span>
+          <b>One principle</b>
+          <span class="arch__steps">a main execution <i>+</i> small, different helpers <i>&middot;</i> working in parallel</span>
         </p>
         <div class="arch__row">
           <article class="arch__block arch__block--het">
             <div class="arch__head">
               <span class="arch__index">01</span>
               <h3 class="arch__title"><a href="./research.html#parallelism">Heterogeneous parallelism</a></h3>
-              <p class="arch__question">Can a processor check itself without a second copy of itself?</p>
+              <p class="arch__question">What can small cores do for a large one?</p>
             </div>
             <div class="arch__diagram">
-              <svg class="diagram" viewBox="0 0 260 160" role="img" aria-label="Block diagram: an out-of-order core audited by small in-order cores"><title>Block diagram: an out-of-order core audited by small in-order cores</title><desc>An out-of-order main core forwards register checkpoints and a memory log through a queue to four small in-order cores. The small cores re-execute and compare; a mismatch raises an error to the main core.</desc><rect class="d-box" x="4" y="4" width="92" height="108" rx="3"/><text class="d-label" x="50" y="23" text-anchor="middle">Main core</text><text class="d-sub" x="50" y="36" text-anchor="middle">out-of-order</text><rect class="d-cell" x="10" y="48" width="18" height="20" rx="2"/><text class="d-mono" x="19" y="61.2" text-anchor="middle">IF</text><rect class="d-cell" x="30" y="48" width="18" height="20" rx="2"/><text class="d-mono" x="39" y="61.2" text-anchor="middle">RN</text><rect class="d-cell" x="50" y="48" width="18" height="20" rx="2"/><text class="d-mono" x="59" y="61.2" text-anchor="middle">EX</text><rect class="d-cell" x="70" y="48" width="20" height="20" rx="2"/><text class="d-mono" x="80" y="61.2" text-anchor="middle">CM</text><rect class="d-cell" x="10" y="74" width="39" height="20" rx="2"/><text class="d-mono" x="29.5" y="87.2" text-anchor="middle">ROB</text><rect class="d-cell" x="51" y="74" width="39" height="20" rx="2"/><text class="d-mono" x="70.5" y="87.2" text-anchor="middle">LSQ</text><path class="d-wire d-wire--key" d="M96 58L110 58"/><path class="d-head d-head--key" d="M115 58L108.5 61.3L108.5 54.7Z"/><rect class="d-box d-box--key" x="115" y="46" width="36" height="24" rx="3"/><path class="d-wire d-wire--key" d="M124 50V66M133 50V66M142 50V66"/><text class="d-mono" x="133" y="87" text-anchor="middle">checkpoints</text><text class="d-mono" x="133" y="98" text-anchor="middle">+ memory log</text><path class="d-wire d-wire--key" d="M151 58L165 58"/><path class="d-head d-head--key" d="M170 58L163.5 61.3L163.5 54.7Z"/><rect class="d-group" x="170" y="4" width="86" height="108" rx="3"/><rect class="d-box d-box--key" x="175" y="10" width="76" height="21" rx="3"/><text class="d-mono d-mono--sm" x="213" y="23.8" text-anchor="middle">in-order core</text><rect class="d-box d-box--key" x="175" y="35" width="76" height="21" rx="3"/><text class="d-mono d-mono--sm" x="213" y="48.8" text-anchor="middle">in-order core</text><rect class="d-box d-box--key" x="175" y="60" width="76" height="21" rx="3"/><text class="d-mono d-mono--sm" x="213" y="73.8" text-anchor="middle">in-order core</text><rect class="d-box d-box--key" x="175" y="85" width="76" height="21" rx="3"/><text class="d-mono d-mono--sm" x="213" y="98.8" text-anchor="middle">in-order core</text><path class="d-wire d-wire--key" d="M213 112V122"/><circle class="d-box d-box--key" cx="213" cy="130" r="8"/><text class="d-mono d-mono--key" x="213" y="133.6" text-anchor="middle">=</text><path class="d-wire d-wire--key" d="M205 130L50 130L50 117"/><path class="d-head d-head--key" d="M50 112L53.3 118.5L46.7 118.5Z"/><text class="d-mono" x="128" y="147" text-anchor="middle">mismatch: error raised</text></svg>
+              <svg class="diagram" viewBox="0 0 260 160" role="img" aria-label="Block diagram: an out-of-order core followed by small in-order cores"><title>Block diagram: an out-of-order core followed by small in-order cores</title><desc>An out-of-order main core forwards register checkpoints and a log of what it commits through a queue to small in-order cores. The small cores work through its execution in parallel, for error checking, security analysis and profiling, and report errors, attacks and bottlenecks back to the main core.</desc><rect class="d-box" x="4" y="4" width="92" height="108" rx="3"/><text class="d-label" x="50" y="23" text-anchor="middle">Main core</text><text class="d-sub" x="50" y="36" text-anchor="middle">out-of-order</text><rect class="d-cell" x="10" y="48" width="18" height="20" rx="2"/><text class="d-mono" x="19" y="61.2" text-anchor="middle">IF</text><rect class="d-cell" x="30" y="48" width="18" height="20" rx="2"/><text class="d-mono" x="39" y="61.2" text-anchor="middle">RN</text><rect class="d-cell" x="50" y="48" width="18" height="20" rx="2"/><text class="d-mono" x="59" y="61.2" text-anchor="middle">EX</text><rect class="d-cell" x="70" y="48" width="20" height="20" rx="2"/><text class="d-mono" x="80" y="61.2" text-anchor="middle">CM</text><rect class="d-cell" x="10" y="74" width="39" height="20" rx="2"/><text class="d-mono" x="29.5" y="87.2" text-anchor="middle">ROB</text><rect class="d-cell" x="51" y="74" width="39" height="20" rx="2"/><text class="d-mono" x="70.5" y="87.2" text-anchor="middle">LSQ</text><path class="d-wire d-wire--key" d="M96 58L110 58"/><path class="d-head d-head--key" d="M115 58L108.5 61.3L108.5 54.7Z"/><rect class="d-box d-box--key" x="115" y="46" width="36" height="24" rx="3"/><path class="d-wire d-wire--key" d="M124 50V66M133 50V66M142 50V66"/><text class="d-mono" x="133" y="87" text-anchor="middle">checkpoints</text><text class="d-mono" x="133" y="98" text-anchor="middle">+ commit log</text><path class="d-wire d-wire--key" d="M151 58L165 58"/><path class="d-head d-head--key" d="M170 58L163.5 61.3L163.5 54.7Z"/><rect class="d-group" x="170" y="4" width="86" height="108" rx="3"/><text class="d-label" x="213" y="21" text-anchor="middle">Little cores</text><text class="d-sub" x="213" y="33" text-anchor="middle">in-order</text><rect class="d-box d-box--key" x="175" y="42" width="76" height="19" rx="3"/><text class="d-mono d-mono--sm" x="213" y="54.8" text-anchor="middle">checking</text><rect class="d-box d-box--key" x="175" y="65" width="76" height="19" rx="3"/><text class="d-mono d-mono--sm" x="213" y="77.8" text-anchor="middle">security</text><rect class="d-box d-box--key" x="175" y="88" width="76" height="19" rx="3"/><text class="d-mono d-mono--sm" x="213" y="100.8" text-anchor="middle">profiling</text><path class="d-wire d-wire--key" d="M213 112L213 130L50 130L50 117"/><path class="d-head d-head--key" d="M50 112L53.3 118.5L46.7 118.5Z"/><text class="d-mono" x="128" y="147" text-anchor="middle">errors, attacks, bottlenecks</text></svg>
             </div>
-            <p class="arch__text">Small in-order cores re-execute and audit a large out-of-order core, in user and kernel mode, at a small fraction of the cost of duplicating it. The same structure monitors security and protects NPUs.</p>
+            <p class="arch__text">Small in-order cores follow a large out-of-order core through its checkpoints and commit log. They re-execute its work to detect errors, at a small fraction of the cost of duplicating it, and the same path serves security and performance analysis.</p>
             <p class="arch__more"><a href="./publications.html?theme=het">Papers in this theme</a></p>
           </article>
           <div class="arch__link">
@@ -323,13 +322,13 @@
           <article class="arch__block arch__block--uarch">
             <div class="arch__head">
               <span class="arch__index">02</span>
-              <h3 class="arch__title"><a href="./research.html#microarchitecture">Speculative microarchitecture</a></h3>
+              <h3 class="arch__title"><a href="./research.html#microarchitecture">High-performance microarchitecture</a></h3>
               <p class="arch__question">Where does performance come from when the core cannot simply grow?</p>
             </div>
             <div class="arch__diagram">
-              <svg class="diagram" viewBox="0 0 260 160" role="img" aria-label="Block diagram: a pipeline with a runahead engine, a cache hierarchy and an accelerator"><title>Block diagram: a pipeline with a runahead engine, a cache hierarchy and an accelerator</title><desc>The main pipeline of an in-order core exchanges checkpoints with a runahead engine that issues prefetches to the cache hierarchy (L1, L1.5 and L2) ahead of the pipeline's own loads. A pre-emptible NPU exchanges tensors with memory and I/O of bounded latency.</desc><rect class="d-box" x="4" y="4" width="112" height="40" rx="3"/><text class="d-label" x="60" y="21.5" text-anchor="middle">Main pipeline</text><text class="d-sub" x="60" y="35" text-anchor="middle">in-order core</text><path class="d-wire d-wire--key" d="M30 49L30 53"/><path class="d-head d-head--key" d="M30 58L26.7 51.5L33.3 51.5Z"/><path class="d-head d-head--key" d="M30 44L33.3 50.5L26.7 50.5Z"/><text class="d-mono" x="38" y="54.5" text-anchor="start">checkpoint</text><rect class="d-box d-box--key" x="4" y="58" width="112" height="40" rx="3"/><text class="d-label" x="60" y="75.5" text-anchor="middle">Runahead engine</text><text class="d-sub" x="60" y="89" text-anchor="middle">runs past stalled loads</text><rect class="d-box d-box--key" x="4" y="116" width="112" height="40" rx="3"/><text class="d-label" x="60" y="133.5" text-anchor="middle">Accelerator</text><text class="d-sub" x="60" y="147" text-anchor="middle">pre-emptible NPU</text><rect class="d-box" x="172" y="4" width="84" height="94" rx="3"/><text class="d-label" x="214" y="20" text-anchor="middle">Caches</text><rect class="d-cell" x="180" y="28" width="68" height="18" rx="2"/><text class="d-mono" x="214" y="40.2" text-anchor="middle">L1</text><rect class="d-cell d-cell--key" x="180" y="50" width="68" height="18" rx="2"/><text class="d-mono" x="214" y="62.2" text-anchor="middle">L1.5</text><rect class="d-cell" x="180" y="72" width="68" height="18" rx="2"/><text class="d-mono" x="214" y="84.2" text-anchor="middle">L2</text><rect class="d-box" x="172" y="116" width="84" height="40" rx="3"/><text class="d-label" x="214" y="133.5" text-anchor="middle">Memory, I/O</text><text class="d-sub" x="214" y="147" text-anchor="middle">bounded latency</text><path class="d-wire" d="M214 103L214 111"/><path class="d-head" d="M214 116L210.7 109.5L217.3 109.5Z"/><path class="d-head" d="M214 98L217.3 104.5L210.7 104.5Z"/><path class="d-wire" d="M116 24L167 24"/><path class="d-head" d="M172 24L165.5 27.3L165.5 20.7Z"/><text class="d-mono" x="144" y="19" text-anchor="middle">loads</text><path class="d-wire d-wire--key d-wire--dashed" d="M116 78L167 78"/><path class="d-head d-head--key" d="M172 78L165.5 81.3L165.5 74.7Z"/><text class="d-mono" x="144" y="73" text-anchor="middle">prefetch</text><path class="d-wire" d="M121 136L167 136"/><path class="d-head" d="M172 136L165.5 139.3L165.5 132.7Z"/><path class="d-head" d="M116 136L122.5 132.7L122.5 139.3Z"/><text class="d-mono" x="144" y="131" text-anchor="middle">tensors</text></svg>
+              <svg class="diagram" viewBox="0 0 260 160" role="img" aria-label="Block diagram: a pipeline with a runahead engine, a vector unit, an accelerator and a cache hierarchy"><title>Block diagram: a pipeline with a runahead engine, a vector unit, an accelerator and a cache hierarchy</title><desc>The main pipeline of an in-order core exchanges checkpoints with a runahead engine that issues prefetches to the cache hierarchy (L1, L1.5 and L2) ahead of the pipeline's own loads. A vector unit and an NPU take the data-parallel work and exchange data with memory and I/O of bounded latency.</desc><rect class="d-box" x="4" y="4" width="112" height="40" rx="3"/><text class="d-label" x="60" y="21.5" text-anchor="middle">Main pipeline</text><text class="d-sub" x="60" y="35" text-anchor="middle">in-order core</text><path class="d-wire d-wire--key" d="M30 49L30 53"/><path class="d-head d-head--key" d="M30 58L26.7 51.5L33.3 51.5Z"/><path class="d-head d-head--key" d="M30 44L33.3 50.5L26.7 50.5Z"/><text class="d-mono" x="38" y="54.5" text-anchor="start">checkpoint</text><rect class="d-box d-box--key" x="4" y="58" width="112" height="40" rx="3"/><text class="d-label" x="60" y="75.5" text-anchor="middle">Runahead engine</text><text class="d-sub" x="60" y="89" text-anchor="middle">runs past stalled loads</text><rect class="d-box d-box--key" x="4" y="116" width="112" height="40" rx="3"/><text class="d-label" x="60" y="133.5" text-anchor="middle">Vector unit, NPU</text><text class="d-sub" x="60" y="147" text-anchor="middle">for data-parallel work</text><rect class="d-box" x="172" y="4" width="84" height="94" rx="3"/><text class="d-label" x="214" y="20" text-anchor="middle">Caches</text><rect class="d-cell" x="180" y="28" width="68" height="18" rx="2"/><text class="d-mono" x="214" y="40.2" text-anchor="middle">L1</text><rect class="d-cell d-cell--key" x="180" y="50" width="68" height="18" rx="2"/><text class="d-mono" x="214" y="62.2" text-anchor="middle">L1.5</text><rect class="d-cell" x="180" y="72" width="68" height="18" rx="2"/><text class="d-mono" x="214" y="84.2" text-anchor="middle">L2</text><rect class="d-box" x="172" y="116" width="84" height="40" rx="3"/><text class="d-label" x="214" y="133.5" text-anchor="middle">Memory, I/O</text><text class="d-sub" x="214" y="147" text-anchor="middle">bounded latency</text><path class="d-wire" d="M214 103L214 111"/><path class="d-head" d="M214 116L210.7 109.5L217.3 109.5Z"/><path class="d-head" d="M214 98L217.3 104.5L210.7 104.5Z"/><path class="d-wire" d="M116 24L167 24"/><path class="d-head" d="M172 24L165.5 27.3L165.5 20.7Z"/><text class="d-mono" x="144" y="19" text-anchor="middle">loads</text><path class="d-wire d-wire--key d-wire--dashed" d="M116 78L167 78"/><path class="d-head d-head--key" d="M172 78L165.5 81.3L165.5 74.7Z"/><text class="d-mono" x="144" y="73" text-anchor="middle">prefetch</text><path class="d-wire" d="M121 136L167 136"/><path class="d-head" d="M172 136L165.5 139.3L165.5 132.7Z"/><path class="d-head" d="M116 136L122.5 132.7L122.5 139.3Z"/><text class="d-mono" x="144" y="131" text-anchor="middle">data</text></svg>
             </div>
-            <p class="arch__text">A lightweight engine runs ahead of the main pipeline, speculating past stalled loads on small cores and NPUs. Caches, I/O and accelerators are shaped so that the data it asks for arrives quickly and in bounded time, bringing LLM inference and real-time guarantees to the edge.</p>
+            <p class="arch__text">A lightweight engine runs ahead of the main pipeline to hide memory latency, while a vector unit and accelerators take on data-parallel work. Caches and I/O keep data moving quickly and in bounded time, bringing LLM inference and real-time guarantees to the edge.</p>
             <p class="arch__more"><a href="./publications.html?theme=uarch">Papers in this theme</a></p>
           </article>
           <div class="arch__link">
@@ -356,7 +355,7 @@
           <span class="arch__steps">open RISC-V RTL (BOOM, Rocket, Gemmini) <i>&middot;</i> Linux on FPGA <i>&middot;</i> 28&nbsp;nm silicon</span>
         </p>
         <figcaption class="arch__caption" id="arch-caption">
-          The three themes share one technique and one platform, and feed one another. Tinted
+          The three themes share one principle and one platform, and feed one another. Tinted
           blocks mark where our work sits.
         </figcaption>
       </figure>
@@ -366,8 +365,8 @@
         <p class="prose">
           The two halves of the programme feed each other. The processors we build are the hardest
           test cases for our verification tools, and the tools shorten the path to the next
-          processor. The goal is a processor that checks itself in the field, produced by a design
-          flow that verifies itself.
+          processor. The goal is a processor that is fast, looks after itself in the field, and
+          comes from a design flow that verifies itself.
         </p>
         <p class="section__more"><a href="./research.html">Read the research programme</a></p>
       </div>
