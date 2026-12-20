@@ -1422,42 +1422,29 @@ a.tag:hover { text-decoration: none; filter: brightness(0.94); color: var(--tone
 .pub__badge {
   display: inline-flex;
   align-items: center;
-  gap: 9px;
+  gap: 7px;
   max-width: 100%;
-  padding: 5px 12px 5px 6px;
+  padding: 4px 11px 4px 8px;
   border: 1px solid transparent;
-  border-radius: 7px;
+  border-radius: 6px;
   font-size: 0.81rem;
   font-weight: 600;
   line-height: 1.4;
   letter-spacing: 0.005em;
 }
-.pub__badge::before {
-  display: inline-grid;
-  place-items: center;
-  flex: 0 0 22px;
-  width: 22px;
-  height: 22px;
-  border-radius: 50%;
-  font-family: var(--font-sans);
-  font-size: 0.7rem;
-  font-style: normal;
-  line-height: 1;
+/* The symbol is a small drawing in the colour of its badge: a medal for an
+   award, the same medal in outline for a nomination, a spark for a note. */
+.pub__badge-icon {
+  flex: 0 0 auto;
+  display: block;
+  width: 18px;
+  height: 18px;
+  color: var(--c-award-dot);
 }
 .pub__badge--award {
   color: var(--c-award-fg);
   background: var(--c-award-bg);
   border-color: var(--c-award-br);
-}
-.pub__badge--award::before {
-  content: "\2605";
-  color: var(--c-award-bg);
-  background: var(--c-award-dot);
-}
-.pub__badge--candidate::before {
-  color: var(--c-award-dot);
-  background: transparent;
-  box-shadow: inset 0 0 0 1px var(--c-award-dot);
 }
 .pub__badge--note {
   color: var(--c-note-fg);
@@ -1468,11 +1455,11 @@ a.tag:hover { text-decoration: none; filter: brightness(0.94); color: var(--tone
   font-weight: 400;
   font-style: italic;
 }
-.pub__badge--note::before {
-  content: "\2726";
+.pub__badge--note .pub__badge-icon {
+  width: 14px;
+  height: 14px;
+  margin: 0 2px;
   color: var(--c-note-dot);
-  background: transparent;
-  box-shadow: inset 0 0 0 1px var(--c-note-br);
 }
 
 /* ---------- Awards page ------------------------------------------------- */

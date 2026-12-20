@@ -47,7 +47,8 @@
   function apply() {
     var shown = 0;
     pubs.forEach(function (pub) {
-      var ok = state.theme === 'all' || pub.getAttribute('data-theme') === state.theme;
+      var themes = (pub.getAttribute('data-theme') || '').split(' ');
+      var ok = state.theme === 'all' || themes.indexOf(state.theme) !== -1;
       pub.hidden = !ok;
       if (ok) { shown += 1; }
     });
