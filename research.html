@@ -65,14 +65,14 @@
       <p>
         My group works on computer architecture around the CPU, and on the design automation that
         turns an architecture into verified silicon. This page sets out the question behind the
-        work, the technique that unifies it, and the three themes through which we pursue it.
+        work, the approach that unifies it, and the three themes through which we pursue it.
       </p>
     </header>
 
     <nav class="toc" aria-label="On this page">
       <span class="toc__label">On this page</span>
       <a href="#question">The question</a>
-      <a href="#technique">The technique</a>
+      <a href="#technique">The approach</a>
       <a href="#parallelism">Heterogeneous parallelism</a>
       <a href="#microarchitecture">High-performance microarchitecture</a>
       <a href="#agile">Agile design &amp; verification</a>
@@ -85,23 +85,24 @@
       </div>
       <div class="band__body">
       <p class="thesis">
-        The next gains in processors will come less from a larger core than from what works
-        beside it.
+        The processor is no longer a single core that grows, but a system of different units
+        that work in parallel.
       </p>
       <div class="cols">
         <div><p>
           For decades a processor became better by becoming larger: a wider pipeline, a deeper
           instruction window, a bigger cache. That path is closing. Each addition to the core now
-          returns less performance for its area and energy, and embedded and edge processors,
-          which must run AI workloads within fixed budgets, cannot take it at all.
+          returns less performance for its area and energy. A chip is therefore assembled from
+          different units, large cores, small cores, vector units and NPUs, each good at one
+          kind of work and all running at once.
         </p></div>
         <div><p>
           At the same time, more is asked of the processor than speed. High-performance CPUs
           and NPUs are moving into vehicles, robots and other safety-critical systems, where
           faults must be detected and attacks contained. Data centres operate at a scale where
           rare silent errors become routine. Language models can now produce RTL far faster than
-          anyone can verify it. Performance, dependability and design effort have to improve
-          together, and a larger core improves none of them cheaply.
+          anyone can verify it. What decides the quality of a processor is now how its units work
+          together, how each of them is built, and how the whole is designed and verified.
         </p></div>
       </div>
       </div>
@@ -110,47 +111,44 @@
     <!-- ============== The technique ==================================== -->
     <section class="band programme" id="technique" aria-labelledby="technique-title">
       <div class="band__label">
-        <h2 class="band__title" id="technique-title">The technique</h2>
+        <h2 class="band__title" id="technique-title">The approach</h2>
       </div>
       <div class="band__body">
       <div class="cols">
         <div><p>
-          Our answer is to keep the core as it is and to build around it:
-          <span class="principle">pair the main execution with smaller ones of a
-          different kind, and let them work in parallel with it.</span>
-          The helpers are <strong>heterogeneous</strong>, so each can be small and specialised to
-          one job, and they work <strong>in parallel</strong>, so the main execution never waits
-          for them. That is what makes them cheap. It is also what connects the group's work: the
-          helper changes from theme to theme, but the pairing, and much of the hardware beneath
-          it, stays the same.
+          We treat the processor as a system and work on it at three levels. The first lies
+          <strong>between</strong> its units: a large core, small cores and an NPU run in
+          parallel, and what matters is how they share work, exchange state and watch over one
+          another. The second lies <strong>inside</strong> each unit: the microarchitecture that
+          lets a core or an accelerator do more within a fixed budget. The third is the
+          <strong>design flow</strong>, because a system of many different units is too large to
+          write and verify by hand.
         </p></div>
         <div><p>
-          What the helper does defines the three themes. In the first it looks on: small cores
-          check, protect and analyse what a large core has executed. In the second it computes:
-          an engine runs ahead of the pipeline, and a vector unit or an accelerator takes the
-          work the core does poorly. In the third the same pairing moves to design time, where
-          language models, simulators and FPGAs work alongside the engineer. The themes meet in
-          the hardware as well: the checkpoints that let small cores follow a large one also let
-          an engine run ahead of a pipeline, and every processor we build becomes a test case
-          for our verification tools.
+          The levels depend on one another, which is why we pursue them together. Cooperation
+          between units needs support inside them: the checkpoints that let small cores follow a
+          large one also let an engine run ahead of a pipeline. A faster unit pays off only if
+          the rest of the system can feed it and trust it. And every processor we build becomes a
+          test case for our verification tools, which in turn shorten the path to the next
+          one.
         </p></div>
       </div>
       </div>
       <div class="band__full band__figure">
       <figure class="arch arch--compact" aria-labelledby="arch-caption">
         <p class="arch__rail arch__rail--top">
-          <b>One principle</b>
-          <span class="arch__steps">a main execution <i>+</i> small, different helpers <i>&middot;</i> working in parallel</span>
+          <b>One system</b>
+          <span class="arch__steps">big cores <i>&middot;</i> little cores <i>&middot;</i> vector units <i>&middot;</i> NPUs <i>&middot;</i> working in parallel</span>
         </p>
         <div class="arch__row">
           <article class="arch__block arch__block--het">
             <div class="arch__head">
               <span class="arch__index">01</span>
               <h3 class="arch__title"><a href="#parallelism">Heterogeneous parallelism</a></h3>
-              <p class="arch__question">What can small cores do for a large one?</p>
+              <p class="arch__question">How should different computing units work together?</p>
             </div>
             <div class="arch__diagram">
-              <svg class="diagram" viewBox="0 0 260 160" role="img" aria-label="Block diagram: an out-of-order core followed by small in-order cores"><title>Block diagram: an out-of-order core followed by small in-order cores</title><desc>An out-of-order main core forwards register checkpoints and a log of what it commits through a queue to small in-order cores. The small cores work through its execution in parallel, for error checking, security analysis and profiling, and report errors, attacks and bottlenecks back to the main core.</desc><rect class="d-box" x="4" y="4" width="92" height="108" rx="3"/><text class="d-label" x="50" y="23" text-anchor="middle">Main core</text><text class="d-sub" x="50" y="36" text-anchor="middle">out-of-order</text><rect class="d-cell" x="10" y="48" width="18" height="20" rx="2"/><text class="d-mono" x="19" y="61.2" text-anchor="middle">IF</text><rect class="d-cell" x="30" y="48" width="18" height="20" rx="2"/><text class="d-mono" x="39" y="61.2" text-anchor="middle">RN</text><rect class="d-cell" x="50" y="48" width="18" height="20" rx="2"/><text class="d-mono" x="59" y="61.2" text-anchor="middle">EX</text><rect class="d-cell" x="70" y="48" width="20" height="20" rx="2"/><text class="d-mono" x="80" y="61.2" text-anchor="middle">CM</text><rect class="d-cell" x="10" y="74" width="39" height="20" rx="2"/><text class="d-mono" x="29.5" y="87.2" text-anchor="middle">ROB</text><rect class="d-cell" x="51" y="74" width="39" height="20" rx="2"/><text class="d-mono" x="70.5" y="87.2" text-anchor="middle">LSQ</text><path class="d-wire d-wire--key" d="M96 58L110 58"/><path class="d-head d-head--key" d="M115 58L108.5 61.3L108.5 54.7Z"/><rect class="d-box d-box--key" x="115" y="46" width="36" height="24" rx="3"/><path class="d-wire d-wire--key" d="M124 50V66M133 50V66M142 50V66"/><text class="d-mono" x="133" y="87" text-anchor="middle">checkpoints</text><text class="d-mono" x="133" y="98" text-anchor="middle">+ commit log</text><path class="d-wire d-wire--key" d="M151 58L165 58"/><path class="d-head d-head--key" d="M170 58L163.5 61.3L163.5 54.7Z"/><rect class="d-group" x="170" y="4" width="86" height="108" rx="3"/><text class="d-label" x="213" y="21" text-anchor="middle">Little cores</text><text class="d-sub" x="213" y="33" text-anchor="middle">in-order</text><rect class="d-box d-box--key" x="175" y="42" width="76" height="19" rx="3"/><text class="d-mono d-mono--sm" x="213" y="54.8" text-anchor="middle">checking</text><rect class="d-box d-box--key" x="175" y="65" width="76" height="19" rx="3"/><text class="d-mono d-mono--sm" x="213" y="77.8" text-anchor="middle">security</text><rect class="d-box d-box--key" x="175" y="88" width="76" height="19" rx="3"/><text class="d-mono d-mono--sm" x="213" y="100.8" text-anchor="middle">profiling</text><path class="d-wire d-wire--key" d="M213 112L213 130L50 130L50 117"/><path class="d-head d-head--key" d="M50 112L53.3 118.5L46.7 118.5Z"/><text class="d-mono" x="128" y="147" text-anchor="middle">errors, attacks, bottlenecks</text></svg>
+              <svg class="diagram" viewBox="0 0 260 160" role="img" aria-label="Block diagram: a big core, little cores and an NPU working in parallel"><title>Block diagram: a big core, little cores and an NPU working in parallel</title><desc>A big out-of-order core forwards register checkpoints and a log of what it commits through a queue to little in-order cores, which check it, analyse its security and profile it in parallel, and return errors and alerts. The big core offloads work to an NPU and can pre-empt it. All units exchange data through shared caches, memory and I/O.</desc><rect class="d-box" x="4" y="4" width="92" height="70" rx="3"/><text class="d-label" x="50" y="21" text-anchor="middle">Big core</text><text class="d-sub" x="50" y="33" text-anchor="middle">out-of-order</text><rect class="d-cell" x="10" y="44" width="19" height="20" rx="2"/><text class="d-mono" x="19.5" y="57.2" text-anchor="middle">IF</text><rect class="d-cell" x="31" y="44" width="19" height="20" rx="2"/><text class="d-mono" x="40.5" y="57.2" text-anchor="middle">RN</text><rect class="d-cell" x="52" y="44" width="19" height="20" rx="2"/><text class="d-mono" x="61.5" y="57.2" text-anchor="middle">EX</text><rect class="d-cell" x="73" y="44" width="17" height="20" rx="2"/><text class="d-mono" x="81.5" y="57.2" text-anchor="middle">CM</text><path class="d-wire d-wire--key" d="M96 22L114 22"/><path class="d-head d-head--key" d="M119 22L112.5 25.3L112.5 18.7Z"/><rect class="d-box d-box--key" x="119" y="11" width="32" height="22" rx="3"/><path class="d-wire d-wire--key" d="M127 15V29M135 15V29M143 15V29"/><path class="d-wire d-wire--key" d="M151 22L169 22"/><path class="d-head d-head--key" d="M174 22L167.5 25.3L167.5 18.7Z"/><text class="d-mono" x="135" y="45" text-anchor="middle">checkpoints</text><text class="d-mono" x="135" y="55" text-anchor="middle">+ commit log</text><path class="d-wire d-wire--key" d="M174 66L101 66"/><path class="d-head d-head--key" d="M96 66L102.5 62.7L102.5 69.3Z"/><text class="d-mono d-mono--sm" x="135" y="78" text-anchor="middle">errors, alerts</text><rect class="d-group" x="174" y="4" width="82" height="96" rx="3"/><text class="d-label" x="215" y="20" text-anchor="middle">Little cores</text><text class="d-sub" x="215" y="31" text-anchor="middle">in-order</text><rect class="d-box d-box--key" x="179" y="38" width="72" height="17" rx="3"/><text class="d-mono d-mono--sm" x="215" y="49.6" text-anchor="middle">checking</text><rect class="d-box d-box--key" x="179" y="58" width="72" height="17" rx="3"/><text class="d-mono d-mono--sm" x="215" y="69.6" text-anchor="middle">security</text><rect class="d-box d-box--key" x="179" y="78" width="72" height="17" rx="3"/><text class="d-mono d-mono--sm" x="215" y="89.6" text-anchor="middle">profiling</text><rect class="d-box d-box--key" x="4" y="116" width="92" height="40" rx="3"/><text class="d-label" x="50" y="133.5" text-anchor="middle">NPU</text><text class="d-sub" x="50" y="147" text-anchor="middle">accelerator</text><path class="d-wire d-wire--key" d="M50 79L50 111"/><path class="d-head d-head--key" d="M50 116L46.7 109.5L53.3 109.5Z"/><path class="d-head d-head--key" d="M50 74L53.3 80.5L46.7 80.5Z"/><text class="d-mono" x="58" y="98" text-anchor="start">offload, pre-empt</text><rect class="d-box" x="174" y="116" width="82" height="40" rx="3"/><text class="d-label" x="215" y="133.5" text-anchor="middle">Caches, I/O</text><text class="d-sub" x="215" y="147" text-anchor="middle">shared memory</text><path class="d-wire" d="M215 105L215 111"/><path class="d-head" d="M215 116L211.7 109.5L218.3 109.5Z"/><path class="d-head" d="M215 100L218.3 106.5L211.7 106.5Z"/><path class="d-wire" d="M101 136L169 136"/><path class="d-head" d="M174 136L167.5 139.3L167.5 132.7Z"/><path class="d-head" d="M96 136L102.5 132.7L102.5 139.3Z"/><text class="d-mono" x="135" y="131" text-anchor="middle">data</text></svg>
             </div>
           </article>
           <div class="arch__link">
@@ -189,7 +187,7 @@
           <span class="arch__steps">open RISC-V RTL (BOOM, Rocket, Gemmini) <i>&middot;</i> Linux on FPGA <i>&middot;</i> 28&nbsp;nm silicon</span>
         </p>
         <figcaption class="arch__caption" id="arch-caption">
-          The three themes share one principle and one platform, and feed one another. Tinted
+          The three themes study one system on one platform, and feed one another. Tinted
           blocks mark where our work sits.
         </figcaption>
       </figure>
@@ -203,36 +201,35 @@
       </div>
       <div class="band__body">
       <h2 class="programme__title" id="parallelism-title">Heterogeneous parallelism</h2>
-      <p class="programme__question">What can small cores do for a large one?</p>
+      <p class="programme__question">How should different computing units work together?</p>
 
       <div class="programme__grid">
         <div class="programme__body">
           <p>
-            A large out-of-order core has no capacity to spare for watching itself. Yet much of what
-            we need to know about its execution, whether it was correct, whether it was attacked,
-            where its time went, can be worked out by far simpler hardware a moment later. We
-            place small in-order cores beside the large one, forward to them register checkpoints
-            and a log of what it commits, and let them work through its execution in parallel,
-            segment by segment.
+            A system-on-chip now runs large out-of-order cores, small in-order cores, vector units
+            and NPUs side by side. Its value lies in the interactions: which unit does which
+            work, what one unit can do for another, and what happens when they compete for shared
+            caches, memory and time. We study these interactions in the architecture, and build
+            the paths between units, checkpoints, logs, queues and interfaces, that make
+            cooperation cheap.
           </p>
           <p>
-            Error detection is the most demanding use. Safety standards expect a hardware fault to
-            be detected within a bounded time, and the usual answer, dual-core lockstep, pays for
-            a second core that does no useful work. Our small cores instead re-execute the
-            segments and compare the results, on a real out-of-order core, in RTL and under a full
-            operating system, covering the kernel as well as user programs; the checking is
-            asynchronous, selective and pre-emptible, so that a real-time scheduler decides which
-            tasks are checked and when. The same path carries other analyses: programmable cores
-            follow the committed instruction stream to detect attacks or to profile performance,
-            and the approach extends to accelerators, where each stage of an NPU's inference
-            pipeline receives a check matched to the way it fails.
+            Some units work for others. Small in-order cores follow a large out-of-order core
+            through its register checkpoints and a log of what it commits, and re-execute its
+            work in parallel to detect hardware errors, under a full operating system and
+            without the second large core that lockstep requires. The same path lets
+            programmable cores analyse the committed instruction stream for attacks or for
+            performance. Other units share the work: between CPU and NPU, we design how tasks are
+            offloaded and how a running accelerator gives way to more urgent ones, so that a
+            mixed-criticality system keeps its timing guarantees, and each stage of an NPU's
+            inference pipeline receives a check matched to the way it fails.
           </p>
           <p class="section__more"><a href="./publications.html?theme=het">Papers in this theme</a></p>
         </div>
 
         <aside class="aside" aria-label="Heterogeneous parallelism in brief">
           <div>
-            <svg class="diagram" viewBox="0 0 260 160" role="img" aria-label="Block diagram: an out-of-order core followed by small in-order cores"><title>Block diagram: an out-of-order core followed by small in-order cores</title><desc>An out-of-order main core forwards register checkpoints and a log of what it commits through a queue to small in-order cores. The small cores work through its execution in parallel, for error checking, security analysis and profiling, and report errors, attacks and bottlenecks back to the main core.</desc><rect class="d-box" x="4" y="4" width="92" height="108" rx="3"/><text class="d-label" x="50" y="23" text-anchor="middle">Main core</text><text class="d-sub" x="50" y="36" text-anchor="middle">out-of-order</text><rect class="d-cell" x="10" y="48" width="18" height="20" rx="2"/><text class="d-mono" x="19" y="61.2" text-anchor="middle">IF</text><rect class="d-cell" x="30" y="48" width="18" height="20" rx="2"/><text class="d-mono" x="39" y="61.2" text-anchor="middle">RN</text><rect class="d-cell" x="50" y="48" width="18" height="20" rx="2"/><text class="d-mono" x="59" y="61.2" text-anchor="middle">EX</text><rect class="d-cell" x="70" y="48" width="20" height="20" rx="2"/><text class="d-mono" x="80" y="61.2" text-anchor="middle">CM</text><rect class="d-cell" x="10" y="74" width="39" height="20" rx="2"/><text class="d-mono" x="29.5" y="87.2" text-anchor="middle">ROB</text><rect class="d-cell" x="51" y="74" width="39" height="20" rx="2"/><text class="d-mono" x="70.5" y="87.2" text-anchor="middle">LSQ</text><path class="d-wire d-wire--key" d="M96 58L110 58"/><path class="d-head d-head--key" d="M115 58L108.5 61.3L108.5 54.7Z"/><rect class="d-box d-box--key" x="115" y="46" width="36" height="24" rx="3"/><path class="d-wire d-wire--key" d="M124 50V66M133 50V66M142 50V66"/><text class="d-mono" x="133" y="87" text-anchor="middle">checkpoints</text><text class="d-mono" x="133" y="98" text-anchor="middle">+ commit log</text><path class="d-wire d-wire--key" d="M151 58L165 58"/><path class="d-head d-head--key" d="M170 58L163.5 61.3L163.5 54.7Z"/><rect class="d-group" x="170" y="4" width="86" height="108" rx="3"/><text class="d-label" x="213" y="21" text-anchor="middle">Little cores</text><text class="d-sub" x="213" y="33" text-anchor="middle">in-order</text><rect class="d-box d-box--key" x="175" y="42" width="76" height="19" rx="3"/><text class="d-mono d-mono--sm" x="213" y="54.8" text-anchor="middle">checking</text><rect class="d-box d-box--key" x="175" y="65" width="76" height="19" rx="3"/><text class="d-mono d-mono--sm" x="213" y="77.8" text-anchor="middle">security</text><rect class="d-box d-box--key" x="175" y="88" width="76" height="19" rx="3"/><text class="d-mono d-mono--sm" x="213" y="100.8" text-anchor="middle">profiling</text><path class="d-wire d-wire--key" d="M213 112L213 130L50 130L50 117"/><path class="d-head d-head--key" d="M50 112L53.3 118.5L46.7 118.5Z"/><text class="d-mono" x="128" y="147" text-anchor="middle">errors, attacks, bottlenecks</text></svg>
+            <svg class="diagram" viewBox="0 0 260 160" role="img" aria-label="Block diagram: a big core, little cores and an NPU working in parallel"><title>Block diagram: a big core, little cores and an NPU working in parallel</title><desc>A big out-of-order core forwards register checkpoints and a log of what it commits through a queue to little in-order cores, which check it, analyse its security and profile it in parallel, and return errors and alerts. The big core offloads work to an NPU and can pre-empt it. All units exchange data through shared caches, memory and I/O.</desc><rect class="d-box" x="4" y="4" width="92" height="70" rx="3"/><text class="d-label" x="50" y="21" text-anchor="middle">Big core</text><text class="d-sub" x="50" y="33" text-anchor="middle">out-of-order</text><rect class="d-cell" x="10" y="44" width="19" height="20" rx="2"/><text class="d-mono" x="19.5" y="57.2" text-anchor="middle">IF</text><rect class="d-cell" x="31" y="44" width="19" height="20" rx="2"/><text class="d-mono" x="40.5" y="57.2" text-anchor="middle">RN</text><rect class="d-cell" x="52" y="44" width="19" height="20" rx="2"/><text class="d-mono" x="61.5" y="57.2" text-anchor="middle">EX</text><rect class="d-cell" x="73" y="44" width="17" height="20" rx="2"/><text class="d-mono" x="81.5" y="57.2" text-anchor="middle">CM</text><path class="d-wire d-wire--key" d="M96 22L114 22"/><path class="d-head d-head--key" d="M119 22L112.5 25.3L112.5 18.7Z"/><rect class="d-box d-box--key" x="119" y="11" width="32" height="22" rx="3"/><path class="d-wire d-wire--key" d="M127 15V29M135 15V29M143 15V29"/><path class="d-wire d-wire--key" d="M151 22L169 22"/><path class="d-head d-head--key" d="M174 22L167.5 25.3L167.5 18.7Z"/><text class="d-mono" x="135" y="45" text-anchor="middle">checkpoints</text><text class="d-mono" x="135" y="55" text-anchor="middle">+ commit log</text><path class="d-wire d-wire--key" d="M174 66L101 66"/><path class="d-head d-head--key" d="M96 66L102.5 62.7L102.5 69.3Z"/><text class="d-mono d-mono--sm" x="135" y="78" text-anchor="middle">errors, alerts</text><rect class="d-group" x="174" y="4" width="82" height="96" rx="3"/><text class="d-label" x="215" y="20" text-anchor="middle">Little cores</text><text class="d-sub" x="215" y="31" text-anchor="middle">in-order</text><rect class="d-box d-box--key" x="179" y="38" width="72" height="17" rx="3"/><text class="d-mono d-mono--sm" x="215" y="49.6" text-anchor="middle">checking</text><rect class="d-box d-box--key" x="179" y="58" width="72" height="17" rx="3"/><text class="d-mono d-mono--sm" x="215" y="69.6" text-anchor="middle">security</text><rect class="d-box d-box--key" x="179" y="78" width="72" height="17" rx="3"/><text class="d-mono d-mono--sm" x="215" y="89.6" text-anchor="middle">profiling</text><rect class="d-box d-box--key" x="4" y="116" width="92" height="40" rx="3"/><text class="d-label" x="50" y="133.5" text-anchor="middle">NPU</text><text class="d-sub" x="50" y="147" text-anchor="middle">accelerator</text><path class="d-wire d-wire--key" d="M50 79L50 111"/><path class="d-head d-head--key" d="M50 116L46.7 109.5L53.3 109.5Z"/><path class="d-head d-head--key" d="M50 74L53.3 80.5L46.7 80.5Z"/><text class="d-mono" x="58" y="98" text-anchor="start">offload, pre-empt</text><rect class="d-box" x="174" y="116" width="82" height="40" rx="3"/><text class="d-label" x="215" y="133.5" text-anchor="middle">Caches, I/O</text><text class="d-sub" x="215" y="147" text-anchor="middle">shared memory</text><path class="d-wire" d="M215 105L215 111"/><path class="d-head" d="M215 116L211.7 109.5L218.3 109.5Z"/><path class="d-head" d="M215 100L218.3 106.5L211.7 106.5Z"/><path class="d-wire" d="M101 136L169 136"/><path class="d-head" d="M174 136L167.5 139.3L167.5 132.7Z"/><path class="d-head" d="M96 136L102.5 132.7L102.5 139.3Z"/><text class="d-mono" x="135" y="131" text-anchor="middle">data</text></svg>
           </div>
         </aside>
       </div>
@@ -253,7 +250,7 @@
           <p>
             Embedded and edge processors live within fixed budgets of area, energy and time, yet
             are now asked to run memory-bound and AI workloads. Enlarging the core is not an option,
-            so performance has to come from what is placed around it. Where the limit is the wait
+            so performance has to come from a better microarchitecture. Where the limit is the wait
             for data, a lightweight engine runs ahead of the pipeline: we bring runahead execution
             to a scalar in-order core through hardware/software co-design, and give an NPU a
             speculative sub-thread that issues vector loads ahead of sparse, irregular accesses.
@@ -263,9 +260,9 @@
             fits the memory of an edge device.
           </p>
           <p>
-            Performance at the edge must also be predictable. We make DNN accelerators pre-emptible
-            at the level of single instructions, integrate accelerators into the core's pipeline,
-            and keep data movement analysable with a resizable shared L1 cache, an additional
+            Performance at the edge must also be predictable. We integrate accelerators into the
+            core's pipeline, make them pre-emptible at the level of single instructions, and
+            keep data movement analysable with a resizable shared L1 cache, an additional
             cache level between L1 and L2, and time-predictable I/O, so that the average case
             improves without giving up the bound on the worst.
           </p>
