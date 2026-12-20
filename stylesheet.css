@@ -1273,7 +1273,6 @@ a.tag:hover { text-decoration: none; filter: brightness(0.94); color: var(--tone
   color: var(--c-bg);
 }
 .filter button[aria-pressed="true"]::before { background: var(--c-bg) !important; }
-.filter button[data-lead] { margin-left: 0; }
 .filter__count {
   margin-left: auto;
   font-family: var(--font-mono);
@@ -1964,3 +1963,15 @@ code {
 .note a:hover,
 .footer__meta a:hover,
 .band__body > p:not(.section__more) a:hover { text-decoration-color: currentColor; }
+
+/* ---------- Single lists on the rail -------------------------------------
+   The awards and the service table are one list each: the year or the venue
+   sits in the rail, and the entry beside it. */
+@media (min-width: 861px) {
+  .award-list--rail li {
+    grid-template-columns: var(--rail) minmax(0, 1fr);
+    gap: var(--rail-gap);
+  }
+  .service-table--rail thead th:first-child,
+  .service-table--rail tbody td:first-child { width: calc(var(--rail) + var(--rail-gap)); }
+}
