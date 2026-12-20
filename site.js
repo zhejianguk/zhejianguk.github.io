@@ -38,19 +38,16 @@
   var pubs = Array.prototype.slice.call(document.querySelectorAll('li.pub'));
   var blocks = Array.prototype.slice.call(document.querySelectorAll('.year-block'));
   var themeButtons = Array.prototype.slice.call(bar.querySelectorAll('button[data-theme]'));
-  var leadButton = bar.querySelector('button[data-lead]');
   var counter = document.getElementById('pub-count');
   var known = themeButtons.map(function (b) { return b.getAttribute('data-theme'); });
-  var state = { theme: 'all', lead: false };
+  var state = { theme: 'all' };
 
   function plural(n) { return n + (n === 1 ? ' paper' : ' papers'); }
 
   function apply() {
     var shown = 0;
     pubs.forEach(function (pub) {
-      var role = pub.getAttribute('data-role');
-      var ok = (state.theme === 'all' || pub.getAttribute('data-theme') === state.theme) &&
-               (!state.lead || role === 'first' || role === 'last');
+      var ok = state.theme === 'all' || pub.getAttribute('data-theme') === state.theme;
       pub.hidden = !ok;
       if (ok) { shown += 1; }
     });
@@ -67,17 +64,13 @@
     themeButtons.forEach(function (b) {
       b.setAttribute('aria-pressed', String(b.getAttribute('data-theme') === state.theme));
     });
-    leadButton.setAttribute('aria-pressed', String(state.lead));
-    counter.textContent = (state.theme === 'all' && !state.lead)
-      ? '' : 'Showing ' + shown + ' of ' + pubs.length;
+    counter.textContent = state.theme === 'all' ? '' : 'Showing ' + shown + ' of ' + pubs.length;
   }
 
   function remember() {
     if (!window.history || !history.replaceState) { return; }
-    var query = [];
-    if (state.theme !== 'all') { query.push('theme=' + state.theme); }
-    if (state.lead) { query.push('lead=1'); }
-    history.replaceState(null, '', location.pathname + (query.length ? '?' + query.join('&') : '') + location.hash);
+    var query = state.theme === 'all' ? '' : '?theme=' + state.theme;
+    history.replaceState(null, '', location.pathname + query + location.hash);
   }
 
   themeButtons.forEach(function (b) {
@@ -87,23 +80,16 @@
       remember();
     });
   });
-  leadButton.addEventListener('click', function () {
-    state.lead = !state.lead;
-    apply();
-    remember();
-  });
 
   /* Links such as publications.html?theme=het arrive pre-filtered. */
   var theme = /[?&]theme=([a-z]+)/.exec(location.search);
   if (theme && known.indexOf(theme[1]) !== -1) { state.theme = theme[1]; }
-  state.lead = /[?&]lead=1/.test(location.search);
 
   /* A deep link to one paper must stay visible whatever the filter says. */
   function reveal() {
     var target = location.hash ? document.getElementById(location.hash.slice(1)) : null;
     if (!target || !target.classList.contains('pub')) { return false; }
     state.theme = 'all';
-    state.lead = false;
     return true;
   }
   window.addEventListener('hashchange', function () {
