@@ -1971,20 +1971,13 @@ p.band__title [data-l="zh"] { letter-spacing: 0.06em; }
 }
 
 /* When the links no longer fit beside the name, the buttons stay on the first
-   row and the links take the row below. Chinese labels are shorter, so that
-   happens later. Below 760px the links already scroll sideways. */
+   row and the links take the row below. Below 760px the links already scroll
+   sideways. */
 @media (max-width: 1060px) {
-  html:not([data-lang="zh"]) .topnav__tools { order: 2; }
-  html:not([data-lang="zh"]) .topnav__links { order: 3; }
-}
-@media (min-width: 761px) and (max-width: 1060px) {
-  html:not([data-lang="zh"]) .topnav__links { width: 100%; }
-}
-@media (max-width: 900px) {
   .topnav__tools { order: 2; }
   .topnav__links { order: 3; }
 }
-@media (min-width: 761px) and (max-width: 900px) {
+@media (min-width: 761px) and (max-width: 1060px) {
   .topnav__links { width: 100%; }
 }
 @media print {
