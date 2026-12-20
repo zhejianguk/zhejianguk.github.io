@@ -2,13 +2,24 @@
 <html lang="en-GB">
 <head>
   <meta charset="UTF-8">
-  <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="author" content="Zhe Jiang">
-  <meta name="description" content="Academic service of Zhe Jiang — programme committee memberships.">
+  <meta name="description" content="Academic service of Zhe Jiang: programme committee memberships in computer architecture, design automation, real-time systems and artificial intelligence.">
+  <meta name="color-scheme" content="light dark">
 
-  <title>Service &middot; Zhe Jiang &middot; Architecture &amp; Design Automation</title>
+  <title>Service &middot; Zhe Jiang &middot; Computer Architecture &amp; Design Automation</title>
+  <script>(function(){try{var t=window.localStorage.getItem('theme');if(t==='dark'||t==='light'){document.documentElement.setAttribute('data-theme',t)}}catch(e){}})();</script>
 
+  <link rel="canonical" href="https://zhejianguk.github.io/service.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Zhe Jiang">
+  <meta property="og:title" content="Service &middot; Zhe Jiang &middot; Computer Architecture &amp; Design Automation">
+  <meta property="og:description" content="Academic service of Zhe Jiang: programme committee memberships in computer architecture, design automation, real-time systems and artificial intelligence.">
+  <meta property="og:url" content="https://zhejianguk.github.io/service.html">
+  <meta property="og:image" content="https://zhejianguk.github.io/images/zhejiang.jpeg">
+  <meta name="twitter:card" content="summary">
+
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="preconnect" href="https://gc.zgo.at" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="fonts/Inter.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="fonts/SourceSerifPro-400.woff2" crossorigin>
@@ -16,47 +27,66 @@
 </head>
 <body>
 
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- ============== Top navigation =================================== -->
   <nav class="topnav" aria-label="Primary">
     <div class="topnav__inner">
       <div class="topnav__brand">
-        <img class="topnav__mascot" src="images/dragonite.png" alt="" decoding="async">
+        <img class="topnav__mascot" src="images/dragonite.png" alt="" width="39" height="28" decoding="async">
         <a href="./index.html">Zhe&nbsp;Jiang</a>
         <span class="topnav__alias"></span>
       </div>
       <div class="topnav__links">
         <a href="./index.html">About</a>
-        <a href="./group.html">Group</a>
+        <a href="./research.html">Research</a>
         <a href="./publications.html">Publications</a>
+        <a href="./group.html">Group</a>
         <a href="./awards.html">Awards</a>
+        <a href="./service.html" class="is-active" aria-current="page">Service</a>
         <a href="./mentors.html">Mentors</a>
-        <a href="./service.html" class="is-active">Service</a>
-        <a href="https://scholar.google.com/citations?hl=en&amp;user=V5e-7hcAAAAJ&amp;view_op=list_works&amp;sortby=pubdate" rel="noopener">Scholar</a>
-        <a href="mailto:zhejiang.arch@gmail.com">Email</a>
+        <span class="topnav__ext">
+          <a href="https://scholar.google.com/citations?hl=en&amp;user=V5e-7hcAAAAJ&amp;view_op=list_works&amp;sortby=pubdate" rel="noopener">Scholar</a>
+          <a href="mailto:zhejiang.arch@gmail.com">Email</a>
+        </span>
+      </div>
+      <div class="topnav__tools">
+        <button type="button" class="navbtn navbtn--icon" id="theme-toggle" hidden
+                aria-label="Switch between light and dark"><svg class="icon icon--moon" viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path d="M20 14.2A8 8 0 0 1 9.8 4a8 8 0 1 0 10.2 10.2Z"/></svg><svg class="icon icon--sun" viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5.3 5.3l1.7 1.7M17 17l1.7 1.7M5.3 18.7L7 17M17 7l1.7-1.7"/></svg></button>
       </div>
     </div>
   </nav>
 
-  <main class="site">
+  <main class="site" id="main">
 
     <header class="page-header">
+      <span class="page-header__eyebrow">Community</span>
       <h1>Service</h1>
-      <p>I am grateful to give back to the community through programme committee work.
-        The list below covers some TPC memberships since 2020.</p>
+      <p>
+        I am grateful to give back to the community through programme committee work. The list
+        below covers some of my technical programme committee memberships since 2020. They span
+        the communities in which the group <a href="./publications.html">publishes</a>: computer
+        architecture, design automation, real-time and embedded systems, and artificial intelligence.
+      </p>
     </header>
 
-    <!-- ============== Conference TPC ================================== -->
-    <section class="section">
-      <h2 class="section__title">Technical programme committee</h2>
-
+    <section class="band" aria-labelledby="svc-title">
+      <div class="band__label">
+        <h2 class="band__title" id="svc-title">Technical programme committees</h2>
+      </div>
+      <div class="band__body">
       <table class="service-table">
         <thead>
           <tr>
-            <th class="service-table__venue">Venue</th>
-            <th class="service-table__name">Conference</th>
-            <th class="service-table__years">Years</th>
+            <th scope="col">Venue</th>
+            <th scope="col">Conference</th>
+            <th scope="col">Years</th>
           </tr>
         </thead>
         <tbody>
+          <tr class="service-table__group">
+            <th colspan="3" scope="rowgroup">Computer architecture</th>
+          </tr>
           <tr>
             <td><span class="chip">HPCA</span></td>
             <td>IEEE International Symposium on High-Performance Computer Architecture</td>
@@ -66,6 +96,11 @@
             <td><span class="chip">ISCA</span></td>
             <td>International Symposium on Computer Architecture</td>
             <td>2026</td>
+          </tr>
+        </tbody>
+        <tbody>
+          <tr class="service-table__group">
+            <th colspan="3" scope="rowgroup">Design automation</th>
           </tr>
           <tr>
             <td><span class="chip">DAC</span></td>
@@ -77,6 +112,11 @@
             <td>Design, Automation and Test in Europe</td>
             <td>2024, 2025, 2026, 2027</td>
           </tr>
+        </tbody>
+        <tbody>
+          <tr class="service-table__group">
+            <th colspan="3" scope="rowgroup">Real-time and embedded systems</th>
+          </tr>
           <tr>
             <td><span class="chip">RTSS</span></td>
             <td>IEEE Real-Time Systems Symposium</td>
@@ -87,6 +127,11 @@
             <td>IEEE Real-Time and Embedded Technology and Applications Symposium</td>
             <td>2021, 2025, 2027</td>
           </tr>
+        </tbody>
+        <tbody>
+          <tr class="service-table__group">
+            <th colspan="3" scope="rowgroup">Artificial intelligence</th>
+          </tr>
           <tr>
             <td><span class="chip">AAAI</span></td>
             <td>AAAI Conference on Artificial Intelligence</td>
@@ -94,15 +139,21 @@
           </tr>
         </tbody>
       </table>
+      </div>
     </section>
 
+    <!-- ============== Footer =========================================== -->
     <footer class="footer">
-      <div>&copy; Zhe Jiang &middot; School of Integrated Circuits, Southeast University.</div>
-      <div><a href="./index.html">&larr; Home</a></div>
+      <div class="footer__name">Zhe&nbsp;Jiang</div>
+      <div class="footer__body">
+        <nav class="footer__nav" aria-label="Footer"><a href="./index.html">About</a><a href="./research.html">Research</a><a href="./publications.html">Publications</a><a href="./group.html">Group</a><a href="./awards.html">Awards</a><a href="./service.html" aria-current="page">Service</a><a href="./mentors.html">Mentors</a><a href="https://scholar.google.com/citations?hl=en&amp;user=V5e-7hcAAAAJ&amp;view_op=list_works&amp;sortby=pubdate" rel="noopener">Scholar</a><a href="mailto:zhejiang.arch@gmail.com">Email</a></nav>
+        <p class="footer__meta">&copy; Zhe Jiang &middot; School of Integrated Circuits, Southeast University.</p>
+      </div>
     </footer>
 
   </main>
 
+  <script src="site.js" defer></script>
   <script data-goatcounter="https://zhejiang7777.goatcounter.com/count"
           async src="https://gc.zgo.at/count.js"></script>
 

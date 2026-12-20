@@ -2,13 +2,24 @@
 <html lang="en-GB">
 <head>
   <meta charset="UTF-8">
-  <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="author" content="Zhe Jiang">
-  <meta name="description" content="Zhe Jiang's research group studies dependable processor architecture and architecture-guided RTL implementation and verification.">
+  <meta name="description" content="Members and alumni of Zhe Jiang's research group at Southeast University, working on heterogeneous parallelism, high-performance microarchitecture, and agile design and verification.">
+  <meta name="color-scheme" content="light dark">
 
-  <title>Group &middot; Zhe Jiang &middot; Architecture &amp; Design Automation</title>
+  <title>Group &middot; Zhe Jiang &middot; Computer Architecture &amp; Design Automation</title>
+  <script>(function(){try{var t=window.localStorage.getItem('theme');if(t==='dark'||t==='light'){document.documentElement.setAttribute('data-theme',t)}}catch(e){}})();</script>
 
+  <link rel="canonical" href="https://zhejianguk.github.io/group.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Zhe Jiang">
+  <meta property="og:title" content="Group &middot; Zhe Jiang &middot; Computer Architecture &amp; Design Automation">
+  <meta property="og:description" content="Members and alumni of Zhe Jiang's research group at Southeast University, working on heterogeneous parallelism, high-performance microarchitecture, and agile design and verification.">
+  <meta property="og:url" content="https://zhejianguk.github.io/group.html">
+  <meta property="og:image" content="https://zhejianguk.github.io/images/zhejiang.jpeg">
+  <meta name="twitter:card" content="summary">
+
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="preconnect" href="https://gc.zgo.at" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="fonts/Inter.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="fonts/SourceSerifPro-400.woff2" crossorigin>
@@ -16,42 +27,59 @@
 </head>
 <body>
 
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- ============== Top navigation =================================== -->
   <nav class="topnav" aria-label="Primary">
     <div class="topnav__inner">
       <div class="topnav__brand">
-        <img class="topnav__mascot" src="images/dragonite.png" alt="" decoding="async">
+        <img class="topnav__mascot" src="images/dragonite.png" alt="" width="39" height="28" decoding="async">
         <a href="./index.html">Zhe&nbsp;Jiang</a>
         <span class="topnav__alias"></span>
       </div>
       <div class="topnav__links">
         <a href="./index.html">About</a>
-        <a href="./group.html" class="is-active">Group</a>
+        <a href="./research.html">Research</a>
         <a href="./publications.html">Publications</a>
+        <a href="./group.html" class="is-active" aria-current="page">Group</a>
         <a href="./awards.html">Awards</a>
-        <a href="./mentors.html">Mentors</a>
         <a href="./service.html">Service</a>
-        <a href="https://scholar.google.com/citations?hl=en&amp;user=V5e-7hcAAAAJ&amp;view_op=list_works&amp;sortby=pubdate" rel="noopener">Scholar</a>
-        <a href="mailto:zhejiang.arch@gmail.com">Email</a>
+        <a href="./mentors.html">Mentors</a>
+        <span class="topnav__ext">
+          <a href="https://scholar.google.com/citations?hl=en&amp;user=V5e-7hcAAAAJ&amp;view_op=list_works&amp;sortby=pubdate" rel="noopener">Scholar</a>
+          <a href="mailto:zhejiang.arch@gmail.com">Email</a>
+        </span>
+      </div>
+      <div class="topnav__tools">
+        <button type="button" class="navbtn navbtn--icon" id="theme-toggle" hidden
+                aria-label="Switch between light and dark"><svg class="icon icon--moon" viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path d="M20 14.2A8 8 0 0 1 9.8 4a8 8 0 1 0 10.2 10.2Z"/></svg><svg class="icon icon--sun" viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5.3 5.3l1.7 1.7M17 17l1.7 1.7M5.3 18.7L7 17M17 7l1.7-1.7"/></svg></button>
       </div>
     </div>
   </nav>
 
-  <main class="site">
+  <main class="site" id="main">
 
     <header class="page-header">
+      <span class="page-header__eyebrow">People</span>
       <h1>Group</h1>
-      <p>I am lucky enough to work with a wonderful range of people across several research domains &mdash; from processor architecture and reliability through to LLM-aided RTL design and verification.</p>
+      <p>I am lucky enough to work with a wonderful range of people. Together we cover the three
+        themes of the group's <a href="./research.html">research programme</a>, from processor
+        architecture and reliability through to LLM-aided RTL design and verification, and most
+        projects cross more than one of them.</p>
     </header>
 
     <!-- ============== PhD students ===================================== -->
-    <header class="role-header">
-      <h2 class="role-header__title">PhD students</h2>
-    </header>
+    <section class="band">
+      <header class="band__label">
+        <h2 class="band__title">PhD students</h2>
+        <span class="band__note">12 members</span>
+      </header>
+      <div class="band__body">
 
     <ul class="group-list">
 
-      <li class="member">
-        <img class="member__photo" loading="lazy" decoding="async" src="./images/zhoujie.jpg" alt="Jie Zhou">
+      <li class="member" id="jie-zhou">
+        <img class="member__photo" width="200" height="200" loading="lazy" decoding="async" src="./images/zhoujie.jpg" alt="Jie Zhou">
         <div class="member__body">
           <div class="member__head">
             <h3 class="member__name">Jie Zhou</h3>
@@ -65,8 +93,8 @@
         </div>
       </li>
 
-      <li class="member">
-        <img class="member__photo" loading="lazy" decoding="async" src="./images/xiaomeng.jpg" alt="Xiaomeng Han">
+      <li class="member" id="xiaomeng-han">
+        <img class="member__photo" width="200" height="200" loading="lazy" decoding="async" src="./images/xiaomeng.jpg" alt="Xiaomeng Han">
         <div class="member__body">
           <div class="member__head">
             <h3 class="member__name">Xiaomeng Han</h3>
@@ -80,8 +108,8 @@
         </div>
       </li>
 
-      <li class="member">
-        <img class="member__photo" loading="lazy" decoding="async" src="./images/renshuang.jpg" alt="Renshuang Jiang">
+      <li class="member" id="renshuang-jiang">
+        <img class="member__photo" width="200" height="200" loading="lazy" decoding="async" src="./images/renshuang.jpg" alt="Renshuang Jiang">
         <div class="member__body">
           <div class="member__head">
             <h3 class="member__name">Renshuang Jiang</h3>
@@ -96,8 +124,8 @@
         </div>
       </li>
 
-      <li class="member">
-        <img class="member__photo" loading="lazy" decoding="async" src="./images/kexu.jpg" alt="Ke Xu">
+      <li class="member" id="ke-xu">
+        <img class="member__photo" width="200" height="200" loading="lazy" decoding="async" src="./images/kexu.jpg" alt="Ke Xu">
         <div class="member__body">
           <div class="member__head">
             <h3 class="member__name">Ke Xu</h3>
@@ -113,8 +141,8 @@
         </div>
       </li>
 
-      <li class="member">
-        <img class="member__photo" loading="lazy" decoding="async" src="./images/yuchen.jpg" alt="Yuchen Hu">
+      <li class="member" id="yuchen-hu">
+        <img class="member__photo" width="200" height="200" loading="lazy" decoding="async" src="./images/yuchen.jpg" alt="Yuchen Hu">
         <div class="member__body">
           <div class="member__head">
             <h3 class="member__name">Yuchen Hu</h3>
@@ -131,8 +159,8 @@
         </div>
       </li>
 
-      <li class="member">
-        <img class="member__photo" loading="lazy" decoding="async" src="./images/tinglve.jpg" alt="Tinglue Wang">
+      <li class="member" id="tinglue-wang">
+        <img class="member__photo" width="200" height="200" loading="lazy" decoding="async" src="./images/tinglve.jpg" alt="Tinglue Wang">
         <div class="member__body">
           <div class="member__head">
             <h3 class="member__name">Tinglue Wang</h3>
@@ -147,11 +175,11 @@
         </div>
       </li>
 
-      <li class="member">
-        <img class="member__photo" loading="lazy" decoding="async" src="./images/zhenghui.jpg" alt="Zhenghui Zheng">
+      <li class="member" id="zhenghui-guo">
+        <img class="member__photo" width="200" height="200" loading="lazy" decoding="async" src="./images/zhenghui.jpg" alt="Zhenghui Guo">
         <div class="member__body">
           <div class="member__head">
-            <h3 class="member__name">Zhenghui Zheng</h3>
+            <h3 class="member__name">Zhenghui Guo</h3>
             <span class="member__role">PhD Student</span>
           </div>
           <p class="member__bio">
@@ -162,8 +190,8 @@
         </div>
       </li>
 
-      <li class="member">
-        <img class="member__photo" loading="lazy" decoding="async" src="./images/hui.jpg" alt="Hui Wang">
+      <li class="member" id="hui-wang">
+        <img class="member__photo" width="200" height="200" loading="lazy" decoding="async" src="./images/hui.jpg" alt="Hui Wang">
         <div class="member__body">
           <div class="member__head">
             <h3 class="member__name">Hui Wang</h3>
@@ -177,8 +205,8 @@
         </div>
       </li>
 
-      <li class="member">
-        <img class="member__photo" loading="lazy" decoding="async" src="./images/dean.jpg" alt="Dean You">
+      <li class="member" id="dean-you">
+        <img class="member__photo" width="200" height="200" loading="lazy" decoding="async" src="./images/dean.jpg" alt="Dean You">
         <div class="member__body">
           <div class="member__head">
             <h3 class="member__name">Dean You</h3>
@@ -192,15 +220,15 @@
         </div>
       </li>
 
-      <li class="member">
-        <img class="member__photo" loading="lazy" decoding="async" src="./images/junhao.jpg" alt="Junhao Ye">
+      <li class="member" id="junhao-ye">
+        <img class="member__photo" width="200" height="200" loading="lazy" decoding="async" src="./images/junhao.jpg" alt="Junhao Ye">
         <div class="member__body">
           <div class="member__head">
             <h3 class="member__name">Junhao Ye</h3>
             <span class="member__role">PhD Student</span>
           </div>
           <p class="member__bio">
-            Junhao's research interests center on LLM-aided RTL verification. He is currently
+            Junhao's research interests centre on LLM-aided RTL verification. He is currently
             working on UVM-based automation covering testbench and stimulus generation, as well as
             simulation feedback and refinement. He is also a content creator on social media.
             <a href="https://rrrichard-yjh.github.io/" rel="noopener">Homepage</a> &middot;
@@ -209,8 +237,8 @@
         </div>
       </li>
 
-      <li class="member">
-        <img class="member__photo" loading="lazy" decoding="async" src="./images/jialin.jpg" alt="Jialin Sun">
+      <li class="member" id="jialin-sun">
+        <img class="member__photo" width="200" height="200" loading="lazy" decoding="async" src="./images/jialin.jpg" alt="Jialin Sun">
         <div class="member__body">
           <div class="member__head">
             <h3 class="member__name">Jialin Sun</h3>
@@ -222,8 +250,8 @@
         </div>
       </li>
 
-      <li class="member">
-        <img class="member__photo" loading="lazy" decoding="async" src="./images/jiapeng.jpg" alt="Jiapeng Guan">
+      <li class="member" id="jiapeng-guan">
+        <img class="member__photo" width="200" height="200" loading="lazy" decoding="async" src="./images/jiapeng.jpg" alt="Jiapeng Guan">
         <div class="member__body">
           <div class="member__head">
             <h3 class="member__name">Jiapeng Guan</h3>
@@ -237,16 +265,22 @@
       </li>
 
     </ul>
+      </div>
+    </section>
 
     <!-- ============== Master's students ================================ -->
-    <header class="role-header">
-      <h2 class="role-header__title">Master's students</h2>
-    </header>
+
+    <section class="band">
+      <header class="band__label">
+        <h2 class="band__title">Master's students</h2>
+        <span class="band__note">13 members</span>
+      </header>
+      <div class="band__body">
 
     <ul class="group-list">
 
-      <li class="member">
-        <img class="member__photo" loading="lazy" decoding="async" src="./images/zhihang.jpg" alt="Zhihang Tan">
+      <li class="member" id="zhihang-tan">
+        <img class="member__photo" width="200" height="200" loading="lazy" decoding="async" src="./images/zhihang.jpg" alt="Zhihang Tan">
         <div class="member__body">
           <div class="member__head">
             <h3 class="member__name">Zhihang Tan</h3>
@@ -261,8 +295,8 @@
         </div>
       </li>
 
-      <li class="member">
-        <img class="member__photo" loading="lazy" decoding="async" src="./images/xiaoxuan.jpg" alt="Xiaoxuan Wang">
+      <li class="member" id="xiaoxuan-wang">
+        <img class="member__photo" width="200" height="200" loading="lazy" decoding="async" src="./images/xiaoxuan.jpg" alt="Xiaoxuan Wang">
         <div class="member__body">
           <div class="member__head">
             <h3 class="member__name">Xiaoxuan Wang</h3>
@@ -276,8 +310,8 @@
         </div>
       </li>
 
-      <li class="member">
-        <img class="member__photo" loading="lazy" decoding="async" src="./images/shiyue.jpg" alt="Shiyue Zhang">
+      <li class="member" id="shiyue-zhang">
+        <img class="member__photo" width="200" height="200" loading="lazy" decoding="async" src="./images/shiyue.jpg" alt="Shiyue Zhang">
         <div class="member__body">
           <div class="member__head">
             <h3 class="member__name">Shiyue Zhang</h3>
@@ -292,8 +326,8 @@
         </div>
       </li>
 
-      <li class="member">
-        <img class="member__photo" loading="lazy" decoding="async" src="./images/jiezhang.jpg" alt="Jie Zhang">
+      <li class="member" id="jie-zhang">
+        <img class="member__photo" width="200" height="200" loading="lazy" decoding="async" src="./images/jiezhang.jpg" alt="Jie Zhang">
         <div class="member__body">
           <div class="member__head">
             <h3 class="member__name">Jie Zhang</h3>
@@ -307,8 +341,8 @@
         </div>
       </li>
 
-      <li class="member">
-        <img class="member__photo" loading="lazy" decoding="async" src="./images/bingguo.jpg" alt="Bing Guo">
+      <li class="member" id="bing-guo">
+        <img class="member__photo" width="200" height="200" loading="lazy" decoding="async" src="./images/bingguo.jpg" alt="Bing Guo">
         <div class="member__body">
           <div class="member__head">
             <h3 class="member__name">Bing Guo</h3>
@@ -322,8 +356,8 @@
         </div>
       </li>
 
-      <li class="member">
-        <img class="member__photo" loading="lazy" decoding="async" src="./images/zhenyuan.jpg" alt="Zhenyuan Wang">
+      <li class="member" id="zhenyuan-wang">
+        <img class="member__photo" width="200" height="200" loading="lazy" decoding="async" src="./images/zhenyuan.jpg" alt="Zhenyuan Wang">
         <div class="member__body">
           <div class="member__head">
             <h3 class="member__name">Zhenyuan Wang</h3>
@@ -337,8 +371,8 @@
         </div>
       </li>
 
-      <li class="member">
-        <img class="member__photo" loading="lazy" decoding="async" src="./images/junyang.jpg" alt="Junyang Lu">
+      <li class="member" id="junyang-lu">
+        <img class="member__photo" width="200" height="200" loading="lazy" decoding="async" src="./images/junyang.jpg" alt="Junyang Lu">
         <div class="member__body">
           <div class="member__head">
             <h3 class="member__name">Junyang Lu</h3>
@@ -354,8 +388,8 @@
         </div>
       </li>
 
-      <li class="member">
-        <img class="member__photo" loading="lazy" decoding="async" src="./images/xinyao.jpg" alt="Xinyao Jiao">
+      <li class="member" id="xinyao-jiao">
+        <img class="member__photo" width="200" height="200" loading="lazy" decoding="async" src="./images/xinyao.jpg" alt="Xinyao Jiao">
         <div class="member__body">
           <div class="member__head">
             <h3 class="member__name">Xinyao Jiao</h3>
@@ -370,8 +404,8 @@
         </div>
       </li>
 
-      <li class="member">
-        <img class="member__photo" loading="lazy" decoding="async" src="./images/jiaming.jpg" alt="Jiaming Suo">
+      <li class="member" id="jiaming-suo">
+        <img class="member__photo" width="200" height="200" loading="lazy" decoding="async" src="./images/jiaming.jpg" alt="Jiaming Suo">
         <div class="member__body">
           <div class="member__head">
             <h3 class="member__name">Jiaming Suo</h3>
@@ -386,8 +420,8 @@
         </div>
       </li>
 
-      <li class="member">
-        <img class="member__photo" loading="lazy" decoding="async" src="./images/yongyuan.jpg" alt="Yongyuan Dai">
+      <li class="member" id="yongyuan-dai">
+        <img class="member__photo" width="200" height="200" loading="lazy" decoding="async" src="./images/yongyuan.jpg" alt="Yongyuan Dai">
         <div class="member__body">
           <div class="member__head">
             <h3 class="member__name">Yongyuan Dai</h3>
@@ -401,8 +435,8 @@
         </div>
       </li>
 
-      <li class="member">
-        <img class="member__photo" loading="lazy" decoding="async" src="./images/shiwen.jpg" alt="Shiwen Gao">
+      <li class="member" id="shiwen-gao">
+        <img class="member__photo" width="200" height="200" loading="lazy" decoding="async" src="./images/shiwen.jpg" alt="Shiwen Gao">
         <div class="member__body">
           <div class="member__head">
             <h3 class="member__name">Shiwen Gao</h3>
@@ -415,8 +449,8 @@
         </div>
       </li>
 
-      <li class="member">
-        <img class="member__photo" loading="lazy" decoding="async" src="./images/sen.jpg" alt="Sen Wang">
+      <li class="member" id="sen-wang">
+        <img class="member__photo" width="200" height="200" loading="lazy" decoding="async" src="./images/sen.jpg" alt="Sen Wang">
         <div class="member__body">
           <div class="member__head">
             <h3 class="member__name">Sen Wang</h3>
@@ -430,8 +464,8 @@
         </div>
       </li>
 
-      <li class="member">
-        <img class="member__photo" loading="lazy" decoding="async" src="./images/hanyuan.jpg" alt="Hanyuan Liu's anime avatar">
+      <li class="member" id="hanyuan-liu">
+        <img class="member__photo" width="200" height="200" loading="lazy" decoding="async" src="./images/hanyuan.jpg" alt="Hanyuan Liu's anime avatar">
         <div class="member__body">
           <div class="member__head">
             <h3 class="member__name">Hanyuan Liu</h3>
@@ -446,16 +480,22 @@
       </li>
 
     </ul>
+      </div>
+    </section>
 
     <!-- ============== Engineers ======================================== -->
-    <header class="role-header">
-      <h2 class="role-header__title">Engineers</h2>
-    </header>
+
+    <section class="band">
+      <header class="band__label">
+        <h2 class="band__title">Engineers</h2>
+        <span class="band__note">4 members</span>
+      </header>
+      <div class="band__body">
 
     <ul class="group-list">
 
-      <li class="member">
-        <img class="member__photo" loading="lazy" decoding="async" src="./images/dingrong.jpg" alt="Dingrong Pan">
+      <li class="member" id="dingrong-pan">
+        <img class="member__photo" width="200" height="200" loading="lazy" decoding="async" src="./images/dingrong.jpg" alt="Dingrong Pan">
         <div class="member__body">
           <div class="member__head">
             <h3 class="member__name">Dingrong Pan</h3>
@@ -469,8 +509,8 @@
         </div>
       </li>
 
-      <li class="member">
-        <img class="member__photo" loading="lazy" decoding="async" src="./images/youshu.jpg" alt="Youshu Ji">
+      <li class="member" id="youshu-ji">
+        <img class="member__photo" width="200" height="200" loading="lazy" decoding="async" src="./images/youshu.jpg" alt="Youshu Ji">
         <div class="member__body">
           <div class="member__head">
             <h3 class="member__name">Youshu Ji</h3>
@@ -484,8 +524,8 @@
         </div>
       </li>
 
-      <li class="member">
-        <img class="member__photo" loading="lazy" decoding="async" src="./images/yushu.jpg" alt="Yushu Du">
+      <li class="member" id="yushu-du">
+        <img class="member__photo" width="200" height="200" loading="lazy" decoding="async" src="./images/yushu.jpg" alt="Yushu Du">
         <div class="member__body">
           <div class="member__head">
             <h3 class="member__name">Yushu Du</h3>
@@ -499,8 +539,8 @@
         </div>
       </li>
 
-      <li class="member">
-        <img class="member__photo" loading="lazy" decoding="async" src="./images/chuanwang.jpg" alt="Chuanwang Xiong">
+      <li class="member" id="chuanwang-xiong">
+        <img class="member__photo" width="200" height="200" loading="lazy" decoding="async" src="./images/chuanwang.jpg" alt="Chuanwang Xiong">
         <div class="member__body">
           <div class="member__head">
             <h3 class="member__name">Chuanwang Xiong</h3>
@@ -516,11 +556,16 @@
       </li>
 
     </ul>
+      </div>
+    </section>
 
     <!-- ============== Alumni =========================================== -->
-    <header class="role-header">
-      <h2 class="role-header__title">Previous group members</h2>
-    </header>
+
+    <section class="band">
+      <header class="band__label">
+        <h2 class="band__title">Previous group members</h2>
+      </header>
+      <div class="band__body">
 
     <p>Former group members continue their careers in academia and the semiconductor industry.</p>
 
@@ -574,14 +619,21 @@
       </li>
 
     </ul>
+      </div>
+    </section>
 
+    <!-- ============== Footer =========================================== -->
     <footer class="footer">
-      <div>&copy; Zhe Jiang &middot; School of Integrated Circuits, Southeast University.</div>
-      <div><a href="./index.html">&larr; Home</a></div>
+      <div class="footer__name">Zhe&nbsp;Jiang</div>
+      <div class="footer__body">
+        <nav class="footer__nav" aria-label="Footer"><a href="./index.html">About</a><a href="./research.html">Research</a><a href="./publications.html">Publications</a><a href="./group.html" aria-current="page">Group</a><a href="./awards.html">Awards</a><a href="./service.html">Service</a><a href="./mentors.html">Mentors</a><a href="https://scholar.google.com/citations?hl=en&amp;user=V5e-7hcAAAAJ&amp;view_op=list_works&amp;sortby=pubdate" rel="noopener">Scholar</a><a href="mailto:zhejiang.arch@gmail.com">Email</a></nav>
+        <p class="footer__meta">&copy; Zhe Jiang &middot; School of Integrated Circuits, Southeast University.</p>
+      </div>
     </footer>
 
   </main>
 
+  <script src="site.js" defer></script>
   <script data-goatcounter="https://zhejiang7777.goatcounter.com/count"
           async src="https://gc.zgo.at/count.js"></script>
 

@@ -2,13 +2,24 @@
 <html lang="en-GB">
 <head>
   <meta charset="UTF-8">
-  <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="author" content="Zhe Jiang">
-  <meta name="description" content="Mentors of Zhe Jiang.">
+  <meta name="description" content="The academic and industrial mentors of Zhe Jiang, at Cambridge, Arm, Renesas and York.">
+  <meta name="color-scheme" content="light dark">
 
-  <title>Mentors &middot; Zhe Jiang &middot; Architecture &amp; Design Automation</title>
+  <title>Mentors &middot; Zhe Jiang &middot; Computer Architecture &amp; Design Automation</title>
+  <script>(function(){try{var t=window.localStorage.getItem('theme');if(t==='dark'||t==='light'){document.documentElement.setAttribute('data-theme',t)}}catch(e){}})();</script>
 
+  <link rel="canonical" href="https://zhejianguk.github.io/mentors.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Zhe Jiang">
+  <meta property="og:title" content="Mentors &middot; Zhe Jiang &middot; Computer Architecture &amp; Design Automation">
+  <meta property="og:description" content="The academic and industrial mentors of Zhe Jiang, at Cambridge, Arm, Renesas and York.">
+  <meta property="og:url" content="https://zhejianguk.github.io/mentors.html">
+  <meta property="og:image" content="https://zhejianguk.github.io/images/zhejiang.jpeg">
+  <meta name="twitter:card" content="summary">
+
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="preconnect" href="https://gc.zgo.at" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="fonts/Inter.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="fonts/SourceSerifPro-400.woff2" crossorigin>
@@ -16,43 +27,61 @@
 </head>
 <body>
 
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- ============== Top navigation =================================== -->
   <nav class="topnav" aria-label="Primary">
     <div class="topnav__inner">
       <div class="topnav__brand">
-        <img class="topnav__mascot" src="images/dragonite.png" alt="" decoding="async">
+        <img class="topnav__mascot" src="images/dragonite.png" alt="" width="39" height="28" decoding="async">
         <a href="./index.html">Zhe&nbsp;Jiang</a>
         <span class="topnav__alias"></span>
       </div>
       <div class="topnav__links">
         <a href="./index.html">About</a>
-        <a href="./group.html">Group</a>
+        <a href="./research.html">Research</a>
         <a href="./publications.html">Publications</a>
+        <a href="./group.html">Group</a>
         <a href="./awards.html">Awards</a>
-        <a href="./mentors.html" class="is-active">Mentors</a>
         <a href="./service.html">Service</a>
-        <a href="https://scholar.google.com/citations?hl=en&amp;user=V5e-7hcAAAAJ&amp;view_op=list_works&amp;sortby=pubdate" rel="noopener">Scholar</a>
-        <a href="mailto:zhejiang.arch@gmail.com">Email</a>
+        <a href="./mentors.html" class="is-active" aria-current="page">Mentors</a>
+        <span class="topnav__ext">
+          <a href="https://scholar.google.com/citations?hl=en&amp;user=V5e-7hcAAAAJ&amp;view_op=list_works&amp;sortby=pubdate" rel="noopener">Scholar</a>
+          <a href="mailto:zhejiang.arch@gmail.com">Email</a>
+        </span>
+      </div>
+      <div class="topnav__tools">
+        <button type="button" class="navbtn navbtn--icon" id="theme-toggle" hidden
+                aria-label="Switch between light and dark"><svg class="icon icon--moon" viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path d="M20 14.2A8 8 0 0 1 9.8 4a8 8 0 1 0 10.2 10.2Z"/></svg><svg class="icon icon--sun" viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5.3 5.3l1.7 1.7M17 17l1.7 1.7M5.3 18.7L7 17M17 7l1.7-1.7"/></svg></button>
       </div>
     </div>
   </nav>
 
-  <main class="site">
+  <main class="site" id="main">
 
     <header class="page-header">
+      <span class="page-header__eyebrow">Acknowledgement</span>
       <h1>Mentors</h1>
-      <p>I am grateful for the academic and professional mentorship that has shaped my research. The colleagues below have made particularly important contributions to my development as a researcher and mentor.</p>
+      <p>
+        I am grateful for the academic and professional mentorship that has shaped my research.
+        The colleagues below have made particularly important contributions to my development as
+        a researcher and mentor.
+      </p>
     </header>
 
     <ul class="mentor-list">
 
-      <li class="mentor-card">
-        <img class="mentor-card__photo" loading="lazy" decoding="async" src="./images/tim.png" alt="Timothy M. Jones">
-        <div class="mentor-card__body">
+      <li class="mentor-card band">
+        <div class="band__label">
+          <img class="mentor-card__photo" loading="lazy" decoding="async" src="./images/tim.png" alt="Timothy M. Jones" width="110" height="110">
+          <p class="mentor-card__role">Postdoctoral mentor</p>
+          <p class="mentor-card__period">2021&ndash;2024</p>
+        </div>
+        <div class="mentor-card__body band__body">
           <h2 class="mentor-card__name">
             <a href="https://www.cl.cam.ac.uk/~tmj32/" rel="noopener">Prof. Timothy M. Jones</a>
           </h2>
           <p class="mentor-card__title">Professor &middot; University of Cambridge</p>
-          <p class="mentor-card__role">Postdoctoral mentor &middot; 2021&ndash;2024</p>
           <p class="mentor-card__text">
             Prof. Timothy M. Jones is a Professor at the University of Cambridge Computer Laboratory,
             as well as a Fellow and 1956 College Lecturer at Gonville and Caius College, where he is
@@ -69,14 +98,17 @@
         </div>
       </li>
 
-      <li class="mentor-card">
-        <img class="mentor-card__photo" loading="lazy" decoding="async" src="./images/dayu.jpeg" alt="Dayu Shi">
-        <div class="mentor-card__body">
+      <li class="mentor-card band">
+        <div class="band__label">
+          <img class="mentor-card__photo" loading="lazy" decoding="async" src="./images/dayu.jpeg" alt="Dayu Shi" width="110" height="110">
+          <p class="mentor-card__role">Industry mentor</p>
+          <p class="mentor-card__period">2020&ndash;2022</p>
+        </div>
+        <div class="mentor-card__body band__body">
           <h2 class="mentor-card__name">
             <a href="https://www.linkedin.com/in/dayu-shi-986991142/" rel="noopener">Dr. Dayu Shi</a>
           </h2>
           <p class="mentor-card__title">Principal Architect &middot; Arm Ltd.</p>
-          <p class="mentor-card__role">Industry mentor &middot; 2020&ndash;2022</p>
           <p class="mentor-card__text">
             Dr. Dayu Shi is a Principal Architect at Arm Ltd. and has over 15 years of experience
             in electronic-system and IC design. During his tenure at Arm, he has held various
@@ -94,14 +126,17 @@
         </div>
       </li>
 
-      <li class="mentor-card">
-        <img class="mentor-card__photo" loading="lazy" decoding="async" src="./images/rabih.jpg" alt="Rabih ah">
-        <div class="mentor-card__body">
+      <li class="mentor-card band">
+        <div class="band__label">
+          <img class="mentor-card__photo" loading="lazy" decoding="async" src="./images/rabih.jpg" alt="Rabih ah" width="110" height="110">
+          <p class="mentor-card__role">Industry mentor</p>
+          <p class="mentor-card__period">2018&ndash;2020</p>
+        </div>
+        <div class="mentor-card__body band__body">
           <h2 class="mentor-card__name">
             <a href="https://www.linkedin.com/in/rabih-ah-25b20a228/" rel="noopener">Mr. Rabih ah</a>
           </h2>
           <p class="mentor-card__title">Senior Manager &middot; Renesas Electronics</p>
-          <p class="mentor-card__role">Industry mentor &middot; 2018&ndash;2020</p>
           <p class="mentor-card__text">
             Mr. Rabih ah is a Senior Manager at Renesas Electronics with more than 30 years of
             experience in architecture, design and verification. He has led the development of
@@ -117,14 +152,17 @@
         </div>
       </li>
 
-      <li class="mentor-card">
-        <img class="mentor-card__photo" loading="lazy" decoding="async" src="./images/neil.jpg" alt="Neil Audsley">
-        <div class="mentor-card__body">
+      <li class="mentor-card band">
+        <div class="band__label">
+          <img class="mentor-card__photo" loading="lazy" decoding="async" src="./images/neil.jpg" alt="Neil Audsley" width="110" height="110">
+          <p class="mentor-card__role">PhD supervisor</p>
+          <p class="mentor-card__period">2014&ndash;2018</p>
+        </div>
+        <div class="mentor-card__body band__body">
           <h2 class="mentor-card__name">
             <a href="https://www.city.ac.uk/about/people/academics/neil-audsley" rel="noopener">Prof. Neil Audsley</a>
           </h2>
           <p class="mentor-card__title">Deputy Dean &middot; City, University of London</p>
-          <p class="mentor-card__role">PhD supervisor &middot; 2014&ndash;2018</p>
           <p class="mentor-card__text">
             Prof. Neil Audsley is a Professor at City, University of London, as well as the Deputy
             Dean of the School of Science and Technology and Director of the STEM Digital Academy.
@@ -145,13 +183,18 @@
 
     </ul>
 
+    <!-- ============== Footer =========================================== -->
     <footer class="footer">
-      <div>&copy; Zhe Jiang &middot; School of Integrated Circuits, Southeast University.</div>
-      <div><a href="./index.html">&larr; Home</a></div>
+      <div class="footer__name">Zhe&nbsp;Jiang</div>
+      <div class="footer__body">
+        <nav class="footer__nav" aria-label="Footer"><a href="./index.html">About</a><a href="./research.html">Research</a><a href="./publications.html">Publications</a><a href="./group.html">Group</a><a href="./awards.html">Awards</a><a href="./service.html">Service</a><a href="./mentors.html" aria-current="page">Mentors</a><a href="https://scholar.google.com/citations?hl=en&amp;user=V5e-7hcAAAAJ&amp;view_op=list_works&amp;sortby=pubdate" rel="noopener">Scholar</a><a href="mailto:zhejiang.arch@gmail.com">Email</a></nav>
+        <p class="footer__meta">&copy; Zhe Jiang &middot; School of Integrated Circuits, Southeast University.</p>
+      </div>
     </footer>
 
   </main>
 
+  <script src="site.js" defer></script>
   <script data-goatcounter="https://zhejiang7777.goatcounter.com/count"
           async src="https://gc.zgo.at/count.js"></script>
 

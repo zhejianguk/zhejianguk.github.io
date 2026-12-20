@@ -2,283 +2,389 @@
 <html lang="en-GB">
 <head>
   <meta charset="UTF-8">
-  <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="author" content="Zhe Jiang">
-  <meta name="description" content="Zhe Jiang researches dependable processor architecture and architecture-guided, LLM-aided RTL implementation and verification.">
+  <meta name="description" content="Zhe Jiang leads a research group at Southeast University on heterogeneous parallelism and high-performance microarchitecture for processors, and on agile, LLM-aided design and verification.">
+  <meta name="color-scheme" content="light dark">
 
-  <title>Zhe Jiang &middot; Architecture &amp; Design Automation</title>
+  <title>Zhe Jiang &middot; Computer Architecture &amp; Design Automation</title>
+  <script>(function(){try{var t=window.localStorage.getItem('theme');if(t==='dark'||t==='light'){document.documentElement.setAttribute('data-theme',t)}}catch(e){}})();</script>
 
+  <link rel="canonical" href="https://zhejianguk.github.io/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Zhe Jiang">
+  <meta property="og:title" content="Zhe Jiang &middot; Computer Architecture &amp; Design Automation">
+  <meta property="og:description" content="Zhe Jiang leads a research group at Southeast University on heterogeneous parallelism and high-performance microarchitecture for processors, and on agile, LLM-aided design and verification.">
+  <meta property="og:url" content="https://zhejianguk.github.io/">
+  <meta property="og:image" content="https://zhejianguk.github.io/images/zhejiang.jpeg">
+  <meta name="twitter:card" content="summary">
+
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="preconnect" href="https://gc.zgo.at" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="fonts/Inter.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="fonts/SourceSerifPro-400.woff2" crossorigin>
   <link rel="stylesheet" type="text/css" href="stylesheet.css">
   <link rel="preload" as="image" href="images/zhejiang.jpeg" fetchpriority="high">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Zhe Jiang",
+    "alternateName": "江哲",
+    "url": "https://zhejianguk.github.io/",
+    "image": "https://zhejianguk.github.io/images/zhejiang.jpeg",
+    "jobTitle": "Academic Faculty",
+    "affiliation": {
+      "@type": "CollegeOrUniversity",
+      "name": "School of Integrated Circuits, Southeast University"
+    },
+    "knowsAbout": ["Computer architecture", "Microarchitecture", "Heterogeneous parallelism", "Dependable computing",
+                   "Electronic design automation", "Hardware verification", "RISC-V"],
+    "sameAs": ["https://scholar.google.com/citations?user=V5e-7hcAAAAJ"]
+  }
+  </script>
 </head>
-
 <body>
+
+  <a class="skip-link" href="#main">Skip to content</a>
 
   <!-- ============== Top navigation =================================== -->
   <nav class="topnav" aria-label="Primary">
     <div class="topnav__inner">
       <div class="topnav__brand">
-        <img class="topnav__mascot" src="images/dragonite.png" alt="" decoding="async">
+        <img class="topnav__mascot" src="images/dragonite.png" alt="" width="39" height="28" decoding="async">
         <a href="./index.html">Zhe&nbsp;Jiang</a>
         <span class="topnav__alias"></span>
       </div>
       <div class="topnav__links">
-        <a href="./index.html" class="is-active">About</a>
-        <a href="./group.html">Group</a>
+        <a href="./index.html" class="is-active" aria-current="page">About</a>
+        <a href="./research.html">Research</a>
         <a href="./publications.html">Publications</a>
+        <a href="./group.html">Group</a>
         <a href="./awards.html">Awards</a>
-        <a href="./mentors.html">Mentors</a>
         <a href="./service.html">Service</a>
-        <a href="https://scholar.google.com/citations?hl=en&amp;user=V5e-7hcAAAAJ&amp;view_op=list_works&amp;sortby=pubdate" rel="noopener">Scholar</a>
-        <a href="mailto:zhejiang.arch@gmail.com">Email</a>
+        <a href="./mentors.html">Mentors</a>
+        <span class="topnav__ext">
+          <a href="https://scholar.google.com/citations?hl=en&amp;user=V5e-7hcAAAAJ&amp;view_op=list_works&amp;sortby=pubdate" rel="noopener">Scholar</a>
+          <a href="mailto:zhejiang.arch@gmail.com">Email</a>
+        </span>
+      </div>
+      <div class="topnav__tools">
+        <button type="button" class="navbtn navbtn--icon" id="theme-toggle" hidden
+                aria-label="Switch between light and dark"><svg class="icon icon--moon" viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path d="M20 14.2A8 8 0 0 1 9.8 4a8 8 0 1 0 10.2 10.2Z"/></svg><svg class="icon icon--sun" viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5.3 5.3l1.7 1.7M17 17l1.7 1.7M5.3 18.7L7 17M17 7l1.7-1.7"/></svg></button>
       </div>
     </div>
   </nav>
 
-  <main class="site">
+  <main class="site" id="main">
 
     <!-- ============== Hero ============================================= -->
     <section class="hero">
       <div class="hero__intro">
-        <h1 class="hero__name">Zhe Jiang <span class="cn">江哲</span></h1>
+        <p class="eyebrow">Computer architecture &middot; Design automation</p>
+        <h1 class="hero__name">Zhe Jiang <span class="cn" lang="zh-Hans">江哲</span></h1>
         <p class="hero__role">
           Academic Faculty &middot;
           <a href="https://www.seu.edu.cn/english/main.htm" rel="noopener">School of Integrated Circuits, Southeast University</a>
-          &middot; Nanjing, China
         </p>
 
-        <p>
-          I lead a research group on
-          <strong>processor architecture for dependable, high-performance computing</strong>.
-          Parallel and heterogeneous execution improve CPU and NPU throughput but enlarge the state
-          space requiring protection and verification. We develop microarchitectures that pair
-          high-performance execution with independent observation, fault containment and recovery.
-          Their architectural contracts guide <strong>LLM-aided RTL implementation and
-          verification</strong>, allowing simulation and coverage evidence to refine both the
-          implementation and the architecture. My research is informed by a decade at Cambridge,
-          York, Arm and Renesas, including contributions to production automotive and data-centre silicon.
+        <p class="hero__lead">
+          I work on processors that are fast and can be trusted to be right, and on the
+          design automation needed to build them.
+        </p>
+        <p class="hero__text">
+          My group works on three themes: <strong>heterogeneous parallelism</strong>, where
+          big cores, little cores and NPUs run side by side and work for one another;
+          <strong>high-performance microarchitecture</strong>, which draws more from each core
+          and accelerator through runahead execution, vector units and caches; and
+          <strong>agile design and verification</strong>, where LLM agents and FPGA acceleration
+          verify a design as quickly as it is written. We build our systems in RTL, boot Linux on
+          them on FPGA, and have begun taking them to silicon.
         </p>
 
         <div class="hero__links">
-          <a href="mailto:zhejiang.arch@gmail.com">Email</a><span class="sep">/</span>
-          <a href="./publications.html">Publications</a><span class="sep">/</span>
-          <a href="./group.html">Group</a><span class="sep">/</span>
-          <a href="./mentors.html">Mentors</a><span class="sep">/</span>
-          <a href="https://scholar.google.com/citations?hl=en&amp;user=V5e-7hcAAAAJ&amp;view_op=list_works&amp;sortby=pubdate" rel="noopener">Google&nbsp;Scholar</a>
+          <a class="btn btn--primary" href="./research.html">Research programme</a>
+          <a class="btn" href="./publications.html">Publications</a>
+          <a class="btn" href="./group.html">Group</a>
         </div>
       </div>
 
-      <div class="hero__photo">
-        <img alt="Portrait of Zhe Jiang" src="images/zhejiang.jpeg" fetchpriority="high" decoding="async" width="200" height="200">
-      </div>
+      <p class="hero__photo">
+        <img alt="Portrait of Zhe Jiang" src="images/zhejiang.jpeg" fetchpriority="high" decoding="async" width="296" height="296">
+      </p>
+      <dl class="hero__facts">
+        <div>
+          <dt>Where</dt>
+          <dd>School of Integrated Circuits, Southeast University, Nanjing, China</dd>
+        </div>
+        <div>
+          <dt>Email</dt>
+          <dd><a href="mailto:zhejiang.arch@gmail.com">zhejiang.arch@gmail.com</a></dd>
+        </div>
+        <div>
+          <dt>Profile</dt>
+          <dd><a href="https://scholar.google.com/citations?hl=en&amp;user=V5e-7hcAAAAJ&amp;view_op=list_works&amp;sortby=pubdate" rel="noopener">Google&nbsp;Scholar</a></dd>
+        </div>
+      </dl>
     </section>
 
-    <!-- ============== Recruiting / News ================================ -->
-    <section class="section">
-      <div class="callout" role="note" aria-label="Recruiting announcement">
-        <p>
-          <span class="callout__badge">Recruiting</span>
-          <span class="callout__title">Research positions available.</span>
-          The group is recruiting
-          <strong>2027</strong> PhD students,
-          <strong>2027</strong> Master's students
-          (ideally starting from the final year of their undergraduate degree),
-          and <strong>2026</strong> research assistants, postdoctoral fellows,
-          and hardware/software engineers on the following projects:
-        </p>
-        <ul>
-          <li>Dependable architectures for out-of-order CPUs, NPUs and SoCs</li>
-          <li>Parallel and heterogeneous microarchitectures for performance and assurance</li>
-          <li>LLM-aided RTL design and verification</li>
-        </ul>
-        <p class="callout__contact">
-          Prospective applicants should <a href="mailto:zhejiang.arch@gmail.com"><strong>email me</strong></a>
-          with a CV and brief statement of research interests.
-        </p>
+    <!-- ============== Join the group =================================== -->
+    <section class="band" id="join" aria-labelledby="join-title">
+      <div class="band__label">
+        <h2 class="band__title" id="join-title">Join the group</h2>
       </div>
 
-      <p class="note">Please visit my friend Prof.&nbsp;<a href="https://wrwei.github.io/" rel="noopener">Ran&nbsp;Wei</a> &mdash; we collaborate, and apparently, so do our homepages.</p>
+      <div class="band__body">
+        <div class="callout" role="note" aria-label="Recruiting announcement">
+          <div class="callout__main">
+            <span class="badge">Recruiting</span>
+            <p class="callout__title">Research positions available</p>
+            <p>
+              The group is recruiting
+              <strong>2027</strong> PhD students,
+              <strong>2027</strong> Master's students
+              (ideally starting from the final year of their undergraduate degree),
+              and <strong>2026</strong> research assistants, postdoctoral fellows,
+              and hardware/software engineers.
+            </p>
+            <p class="callout__contact">
+              Prospective applicants should email me with a CV and a brief statement of research
+              interests. The <a href="./group.html">group page</a> shows who you would work with.
+            </p>
+            <p class="callout__action"><a class="btn btn--primary" href="mailto:zhejiang.arch@gmail.com">Email me</a></p>
+          </div>
+          <div class="callout__side">
+            <p class="callout__label">Open on three themes</p>
+            <ul class="callout__themes">
+              <li class="t-het">
+                <a href="./research.html#parallelism">Heterogeneous parallelism</a>
+                <span>Big cores, little cores and NPUs that work together</span>
+              </li>
+              <li class="t-uarch">
+                <a href="./research.html#microarchitecture">High-performance microarchitecture</a>
+                <span>Runahead, vector units and caches inside edge CPUs and NPUs</span>
+              </li>
+              <li class="t-agile">
+                <a href="./research.html#agile">Agile design and verification</a>
+                <span>LLM-aided RTL design and FPGA-accelerated verification</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <p class="note">Please visit my friend Prof.&nbsp;<a href="https://wrwei.github.io/" rel="noopener">Ran&nbsp;Wei</a> &mdash; we collaborate, and apparently, so do our homepages.</p>
+      </div>
     </section>
 
     <!-- ============== Short Bio ======================================== -->
-    <section class="section">
-      <h2 class="section__title">Short biography</h2>
-      <p>
-        I am an academic faculty member researching dependable processor architecture and agile
-        hardware development. My group combines parallel and heterogeneous microarchitecture with
-        architecture-guided RTL implementation and verification. My appointments are summarised below:
-      </p>
+    <section class="band" id="biography" aria-labelledby="bio-title">
+      <div class="band__label">
+        <h2 class="band__title" id="bio-title">Short biography</h2>
+      </div>
 
-      <ul class="bio">
+      <div class="band__body">
+        <p class="prose bio__intro">
+          I joined Southeast University in 2024 after ten years in the United Kingdom, spent
+          between academia and the semiconductor industry.
+        </p>
+
+        <ol class="bio">
         <li>
-          <span class="bio__role">Academic Faculty</span>
-          <a class="bio__org" data-org="seu" href="https://www.seu.edu.cn/english/main.htm" rel="noopener">Southeast University</a>
           <span class="bio__period">2024&ndash;present</span>
-          <span class="bio__where">
-            <a href="https://www.seu.edu.cn/english/main.htm" rel="noopener">School of Integrated Circuits</a>,
-            <a href="https://www.seu.edu.cn/english/main.htm" rel="noopener">Southeast University</a>, Nanjing, China.
-          </span>
-          <span class="bio__detail">
-            Leading research on dependable processor architecture, with emphasis on heterogeneous
-            parallelism and architecture-guided RTL design and verification.
-          </span>
+          <div class="bio__main">
+            <h3 class="bio__head">Academic Faculty<span class="bio__org"><a href="https://www.seu.edu.cn/english/main.htm" rel="noopener">Southeast University</a></span></h3>
+            <p class="bio__where"><a href="https://www.seu.edu.cn/english/main.htm" rel="noopener">School of Integrated Circuits</a>,
+              <a href="https://www.seu.edu.cn/english/main.htm" rel="noopener">Southeast University</a>, Nanjing, China.</p>
+            <p class="bio__detail">Leading a <a href="./group.html">research group</a> on heterogeneous parallelism,
+              high-performance microarchitecture, and agile design and verification.</p>
+          </div>
         </li>
 
         <li>
-          <span class="bio__role">Postdoctoral Scholar</span>
-          <a class="bio__org" data-org="cambridge" href="https://www.cam.ac.uk" rel="noopener">University of Cambridge</a>
           <span class="bio__period">2021&ndash;2024</span>
-          <span class="bio__where">
-            <a href="https://www.cl.cam.ac.uk/research/comparch/" rel="noopener">Computer Architecture Group</a>,
-            <a href="https://www.cst.cam.ac.uk" rel="noopener">Department of Computer Science and Technology</a>,
-            <a href="https://www.cam.ac.uk" rel="noopener">University of Cambridge</a>, United Kingdom.
-          </span>
-          <span class="bio__detail">
-            Worked with <a href="https://www.cl.cam.ac.uk/~tmj32/" rel="noopener">Timothy M. Jones</a> and
-            <a href="https://samainsworth.github.io" rel="noopener">Sam Ainsworth</a> on microarchitectural
-            support for the security and reliability of out-of-order superscalar processors.
-          </span>
+          <div class="bio__main">
+            <h3 class="bio__head">Postdoctoral Scholar<span class="bio__org"><a href="https://www.cam.ac.uk" rel="noopener">University of Cambridge</a></span></h3>
+            <p class="bio__where"><a href="https://www.cl.cam.ac.uk/research/comparch/" rel="noopener">Computer Architecture Group</a>,
+              <a href="https://www.cst.cam.ac.uk" rel="noopener">Department of Computer Science and Technology</a>,
+              <a href="https://www.cam.ac.uk" rel="noopener">University of Cambridge</a>, United Kingdom.</p>
+            <p class="bio__detail">Worked with <a href="https://www.cl.cam.ac.uk/~tmj32/" rel="noopener">Timothy M. Jones</a> and
+              <a href="https://samainsworth.github.io" rel="noopener">Sam Ainsworth</a> on microarchitectural
+              support for the security and reliability of out-of-order superscalar processors.</p>
+          </div>
         </li>
 
         <li>
-          <span class="bio__role">Design Engineer</span>
-          <a class="bio__org" data-org="arm" href="https://www.arm.com" rel="noopener">Arm Ltd.</a>
           <span class="bio__period">2020&ndash;2022</span>
-          <span class="bio__where">
-            Department of Central Engineering, <a href="https://www.arm.com" rel="noopener">Arm</a>, United Kingdom.
-          </span>
-          <span class="bio__detail">
-            Worked on the architecture and microarchitecture of server System-on-Chips (SoCs).
-            Our team successfully delivered several many-core (128- and 256-core) SoCs based on
-            <a href="https://www.arm.com/products/silicon-ip-cpu/neoverse/neoverse-n2" rel="noopener">Neoverse</a>
-            processors (<a href="https://www.arm.com/architecture/learn-the-architecture/a-profile" rel="noopener">Armv9</a>),
-            including <em>Genesis</em> (5&nbsp;nm) and <em>Bravo</em> (3&nbsp;nm) for Microsoft's and ByteDance's data centres.
-          </span>
+          <div class="bio__main">
+            <h3 class="bio__head">Design Engineer<span class="bio__org"><a href="https://www.arm.com" rel="noopener">Arm Ltd.</a></span></h3>
+            <p class="bio__where">Department of Central Engineering, <a href="https://www.arm.com" rel="noopener">Arm</a>, United Kingdom.</p>
+            <p class="bio__detail">Worked on the architecture and microarchitecture of server System-on-Chips (SoCs).
+              Our team successfully delivered several many-core (128- and 256-core) SoCs based on
+              <a href="https://www.arm.com/products/silicon-ip-cpu/neoverse/neoverse-n2" rel="noopener">Neoverse</a>
+              processors (<a href="https://www.arm.com/architecture/learn-the-architecture/a-profile" rel="noopener">Armv9</a>),
+              including <em>Genesis</em> (5&nbsp;nm) and <em>Bravo</em> (3&nbsp;nm) for Microsoft's and ByteDance's data centres.</p>
+          </div>
         </li>
 
         <li>
-          <span class="bio__role">Safety Architect</span>
-          <a class="bio__org" data-org="renesas" href="https://www.renesas.com/" rel="noopener">Renesas Electronics</a>
           <span class="bio__period">2018&ndash;2020</span>
-          <span class="bio__where">
-            Functional Safety Competency Centre (FSCC), <a href="https://www.renesas.com/" rel="noopener">Renesas Electronics</a>, United Kingdom.
-          </span>
-          <span class="bio__detail">
-            Worked on the architecture and safety architecture of automotive micro-controllers.
-            Our team successfully delivered several
-            <a href="https://en.wikipedia.org/wiki/Automotive_Safety_Integrity_Level" rel="noopener">ASIL</a>-D
-            micro-controllers for Bosch's and Denso's ECUs, including
-            <a href="https://www.renesas.com/in/en/products/microcontrollers-microprocessors/rh850-automotive-mcus/rh850u2a16-automotive-microcontrollers-features-four-400mhz-cpu-cores-dual-core-lock-step-structure-coming-soon" rel="noopener">RH850/U216 (28&nbsp;nm)</a>
-            &mdash;
-            <a href="https://www.renesas.com/us/en/about/press-room/renesas-electronics-accelerates-automotive-ecu-integration-worlds-first-28nm-cross-domain-flash-mcu" rel="noopener">the <strong>world's first</strong> 28&nbsp;nm cross-domain MCU featuring virtualisation</a>.
-          </span>
+          <div class="bio__main">
+            <h3 class="bio__head">Safety Architect<span class="bio__org"><a href="https://www.renesas.com/" rel="noopener">Renesas Electronics</a></span></h3>
+            <p class="bio__where">Functional Safety Competency Centre (FSCC), <a href="https://www.renesas.com/" rel="noopener">Renesas Electronics</a>, United Kingdom.</p>
+            <p class="bio__detail">Worked on the architecture and safety architecture of automotive micro-controllers.
+              Our team successfully delivered several
+              <a href="https://en.wikipedia.org/wiki/Automotive_Safety_Integrity_Level" rel="noopener">ASIL</a>-D
+              micro-controllers for Bosch's and Denso's ECUs, including
+              <a href="https://www.renesas.com/in/en/products/microcontrollers-microprocessors/rh850-automotive-mcus/rh850u2a16-automotive-microcontrollers-features-four-400mhz-cpu-cores-dual-core-lock-step-structure-coming-soon" rel="noopener">RH850/U216 (28&nbsp;nm)</a>
+              &mdash;
+              <a href="https://www.renesas.com/us/en/about/press-room/renesas-electronics-accelerates-automotive-ecu-integration-worlds-first-28nm-cross-domain-flash-mcu" rel="noopener">the <strong>world's first</strong> 28&nbsp;nm cross-domain MCU featuring virtualisation</a>.</p>
+          </div>
         </li>
 
         <li>
-          <span class="bio__role">PhD Student</span>
-          <a class="bio__org" data-org="york" href="https://www.york.ac.uk" rel="noopener">University of York</a>
           <span class="bio__period">2014&ndash;2018</span>
-          <span class="bio__where">
-            <a href="https://www.cs.york.ac.uk/rts/" rel="noopener">Real-Time Systems Group</a>,
-            <a href="https://www.cs.york.ac.uk" rel="noopener">Department of Computer Science</a>,
-            <a href="https://www.york.ac.uk" rel="noopener">University of York</a>, United Kingdom.
-          </span>
-          <span class="bio__detail">
-            Supervised by <a href="https://scholar.google.com/citations?user=VRCt1_0AAAAJ&amp;hl=en" rel="noopener">Neil Audsley</a>
-            on the architecture and microarchitecture of real-time Networks-on-Chip and
-            input/output (I/O) sub-systems
-            &nbsp;[<a href="https://etheses.whiterose.ac.uk/22608/1/Thesis_Final_V4.pdf" rel="noopener">Thesis: Real-Time I/O System for Many-core Embedded Systems</a>].
-          </span>
+          <div class="bio__main">
+            <h3 class="bio__head">PhD Student<span class="bio__org"><a href="https://www.york.ac.uk" rel="noopener">University of York</a></span></h3>
+            <p class="bio__where"><a href="https://www.cs.york.ac.uk/rts/" rel="noopener">Real-Time Systems Group</a>,
+              <a href="https://www.cs.york.ac.uk" rel="noopener">Department of Computer Science</a>,
+              <a href="https://www.york.ac.uk" rel="noopener">University of York</a>, United Kingdom.</p>
+            <p class="bio__detail">Supervised by <a href="https://scholar.google.com/citations?user=VRCt1_0AAAAJ&amp;hl=en" rel="noopener">Neil Audsley</a>
+              on the architecture and microarchitecture of real-time Networks-on-Chip and
+              input/output (I/O) sub-systems
+              &nbsp;[<a href="https://etheses.whiterose.ac.uk/22608/1/Thesis_Final_V4.pdf" rel="noopener">Thesis: Real-Time I/O System for Many-core Embedded Systems</a>].</p>
+          </div>
         </li>
-      </ul>
+        </ol>
+        <p class="section__more"><a href="./mentors.html">The mentors behind these stages</a></p>
+      </div>
     </section>
 
-    <!-- ============== Research Vision =================================== -->
-    <section class="section">
-      <h2 class="section__title">Research vision</h2>
-      <p>
-        Modern processors obtain performance by executing many operations concurrently and
-        speculatively. Their state is distributed across pipelines, memory hierarchies, accelerators
-        and interconnects, making faults and security violations difficult to observe where they
-        originate. Our research treats dependability as an architectural property: the execution
-        model must specify both useful computation and the evidence required to detect, localise and
-        recover from incorrect behaviour.
-      </p>
+    <!-- ============== Research vision ================================== -->
+    <section class="band" id="research" aria-labelledby="research-title">
+      <div class="band__label">
+        <h2 class="band__title" id="research-title">Research vision</h2>
+      </div>
 
-      <figure class="research-triangle" aria-labelledby="research-triangle-title">
-        <figcaption class="visually-hidden" id="research-triangle-title">
-          Research framework relating architecture, microarchitecture, and LLM-aided design and verification.
-        </figcaption>
+      <div class="band__body">
+        <p class="thesis">
+          The processor is no longer a single core that grows, but a system of different units
+          that work in parallel.
+        </p>
 
-        <div class="research-triangle__canvas">
-          <svg class="research-triangle__outline" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-            <defs>
-              <marker id="research-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto" markerUnits="strokeWidth">
-                <path class="research-triangle__arrowhead" d="M 0 0 L 7 3.5 L 0 7 Z"></path>
-              </marker>
-            </defs>
-            <path class="research-triangle__edge" d="M 44 20 L 19 76" marker-end="url(#research-arrow)"></path>
-            <path class="research-triangle__edge" d="M 29 82 L 71 82" marker-end="url(#research-arrow)"></path>
-            <path class="research-triangle__edge" d="M 81 76 L 56 20" marker-end="url(#research-arrow)"></path>
-          </svg>
-
-          <section class="research-triangle__node research-triangle__node--architecture">
-            <h3>Architecture</h3>
-            <p>Defines performance and dependability contracts</p>
-          </section>
-
-          <section class="research-triangle__node research-triangle__node--microarchitecture">
-            <h3>Microarchitecture</h3>
-            <p>Produces runtime evidence through observation, isolation and recovery</p>
-          </section>
-
-          <section class="research-triangle__node research-triangle__node--development">
-            <h3>LLM-aided design &amp; verification</h3>
-            <p>Produces implementation evidence from RTL, simulation and coverage</p>
-          </section>
-
-          <div class="research-triangle__objective">
-            <strong>Dependable, high-performance processors</strong>
-            <small>Performance &middot; Safety &middot; Security &middot; Reliability</small>
+        <div class="cols">
+          <div>
+            <h3 class="kicker">The problem</h3>
+            <p>
+              For decades a processor improved by enlarging its core. That path now returns less
+              with every generation, so a chip is assembled instead from different units: large
+              and small cores, vector units and NPUs. More is asked of it than speed, too. It must
+              be dependable in vehicles and robots, secure in data centres, efficient enough to
+              run AI at the edge, and designed in months, not years.
+            </p>
           </div>
-
-          <span class="research-triangle__interface research-triangle__interface--contracts">Contracts</span>
-          <span class="research-triangle__interface research-triangle__interface--rtl">RTL + traces</span>
-          <span class="research-triangle__interface research-triangle__interface--evidence">Evidence + constraints</span>
+          <div>
+            <h3 class="kicker">The approach</h3>
+            <p>
+              We work on this system at three levels, which are the group's three themes:
+              <span class="principle">how its different units work together, how each of them is
+              built, and how the whole is designed.</span>
+              Between the units, we study how they share work and watch over one another. Inside
+              each, we look for performance that does not need a larger core. Around both, we
+              build a design flow that verifies a system as quickly as it is written.
+            </p>
+          </div>
         </div>
-      </figure>
+      </div>
 
-      <p>
-        At run time, heterogeneous parallelism produces this evidence. Independent, privileged
-        execution contexts accompany the primary computation and observe selected instructions,
-        dataflows or accelerator stages without duplicating the entire processor. This principle
-        supports fine-grained security analysis in out-of-order cores, privileged error detection in
-        safety-critical processors and targeted protection in NPUs. The microarchitecture integrates
-        observation, isolation and recovery with the pipeline and memory system, preserving throughput
-        while bounding assurance cost.
-      </p>
-      <p>
-        The same evidence requirement extends to implementation. Architectural contracts become
-        specifications, RTL properties and verification goals; compilers, simulators and coverage
-        tools expose deviations from those contracts. LLM-based agents use this executable feedback
-        for RTL generation, UVM construction and debugging. Verification results also identify weak
-        interfaces and under-specified behaviour, returning measured constraints to the next
-        architectural revision.
-      </p>
+      <div class="band__full band__figure">
+      <figure class="arch" aria-labelledby="arch-caption">
+        <p class="arch__rail arch__rail--top">
+          <b>One system</b>
+          <span class="arch__steps">big cores <i>&middot;</i> little cores <i>&middot;</i> vector units <i>&middot;</i> NPUs <i>&middot;</i> working in parallel</span>
+        </p>
+        <div class="arch__row">
+          <article class="arch__block arch__block--het">
+            <div class="arch__head">
+              <span class="arch__index">01</span>
+              <h3 class="arch__title"><a href="./research.html#parallelism">Heterogeneous parallelism</a></h3>
+              <p class="arch__question">How should different computing units work together?</p>
+            </div>
+            <div class="arch__diagram">
+              <svg class="diagram" viewBox="0 0 260 160" role="img" aria-label="Block diagram: a big core, little cores and an NPU working in parallel"><title>Block diagram: a big core, little cores and an NPU working in parallel</title><desc>A big out-of-order core forwards register checkpoints and a log of what it commits through a queue to little in-order cores, which check it, analyse its security and profile it in parallel, and return errors and alerts. The big core offloads work to an NPU and can pre-empt it. All units exchange data through shared caches, memory and I/O.</desc><rect class="d-box" x="4" y="4" width="92" height="70" rx="3"/><text class="d-label" x="50" y="21" text-anchor="middle">Big core</text><text class="d-sub" x="50" y="33" text-anchor="middle">out-of-order</text><rect class="d-cell" x="10" y="44" width="19" height="20" rx="2"/><text class="d-mono" x="19.5" y="57.2" text-anchor="middle">IF</text><rect class="d-cell" x="31" y="44" width="19" height="20" rx="2"/><text class="d-mono" x="40.5" y="57.2" text-anchor="middle">RN</text><rect class="d-cell" x="52" y="44" width="19" height="20" rx="2"/><text class="d-mono" x="61.5" y="57.2" text-anchor="middle">EX</text><rect class="d-cell" x="73" y="44" width="17" height="20" rx="2"/><text class="d-mono" x="81.5" y="57.2" text-anchor="middle">CM</text><path class="d-wire d-wire--key" d="M96 22L114 22"/><path class="d-head d-head--key" d="M119 22L112.5 25.3L112.5 18.7Z"/><rect class="d-box d-box--key" x="119" y="11" width="32" height="22" rx="3"/><path class="d-wire d-wire--key" d="M127 15V29M135 15V29M143 15V29"/><path class="d-wire d-wire--key" d="M151 22L169 22"/><path class="d-head d-head--key" d="M174 22L167.5 25.3L167.5 18.7Z"/><text class="d-mono" x="135" y="45" text-anchor="middle">checkpoints</text><text class="d-mono" x="135" y="55" text-anchor="middle">+ commit log</text><path class="d-wire d-wire--key" d="M174 66L101 66"/><path class="d-head d-head--key" d="M96 66L102.5 62.7L102.5 69.3Z"/><text class="d-mono d-mono--sm" x="135" y="78" text-anchor="middle">errors, alerts</text><rect class="d-group" x="174" y="4" width="82" height="96" rx="3"/><text class="d-label" x="215" y="20" text-anchor="middle">Little cores</text><text class="d-sub" x="215" y="31" text-anchor="middle">in-order</text><rect class="d-box d-box--key" x="179" y="38" width="72" height="17" rx="3"/><text class="d-mono d-mono--sm" x="215" y="49.6" text-anchor="middle">checking</text><rect class="d-box d-box--key" x="179" y="58" width="72" height="17" rx="3"/><text class="d-mono d-mono--sm" x="215" y="69.6" text-anchor="middle">security</text><rect class="d-box d-box--key" x="179" y="78" width="72" height="17" rx="3"/><text class="d-mono d-mono--sm" x="215" y="89.6" text-anchor="middle">profiling</text><rect class="d-box d-box--key" x="4" y="116" width="92" height="40" rx="3"/><text class="d-label" x="50" y="133.5" text-anchor="middle">NPU</text><text class="d-sub" x="50" y="147" text-anchor="middle">accelerator</text><path class="d-wire d-wire--key" d="M50 79L50 111"/><path class="d-head d-head--key" d="M50 116L46.7 109.5L53.3 109.5Z"/><path class="d-head d-head--key" d="M50 74L53.3 80.5L46.7 80.5Z"/><text class="d-mono" x="58" y="98" text-anchor="start">offload, pre-empt</text><rect class="d-box" x="174" y="116" width="82" height="40" rx="3"/><text class="d-label" x="215" y="133.5" text-anchor="middle">Caches, I/O</text><text class="d-sub" x="215" y="147" text-anchor="middle">shared memory</text><path class="d-wire" d="M215 105L215 111"/><path class="d-head" d="M215 116L211.7 109.5L218.3 109.5Z"/><path class="d-head" d="M215 100L218.3 106.5L211.7 106.5Z"/><path class="d-wire" d="M101 136L169 136"/><path class="d-head" d="M174 136L167.5 139.3L167.5 132.7Z"/><path class="d-head" d="M96 136L102.5 132.7L102.5 139.3Z"/><text class="d-mono" x="135" y="131" text-anchor="middle">data</text></svg>
+            </div>
+            <p class="arch__text">Big cores, little cores and NPUs run in parallel and work for one another. Little cores follow a big core through its checkpoints and commit log, to detect errors and to analyse security and performance; CPU and NPU share work that can be offloaded and pre-empted in bounded time.</p>
+            <p class="arch__more"><a href="./publications.html?theme=het">Papers in this theme</a></p>
+          </article>
+          <div class="arch__link">
+            <span class="arch__wire">shared <br>cores and <br>checkpoints</span>
+            <svg class="arch__arrow" viewBox="0 0 60 10" aria-hidden="true"><path d="M7 5H53"/><path class="h" d="M0 5L8 1.5V8.5Z"/><path class="h" d="M60 5L52 1.5V8.5Z"/></svg>
+          </div>
+          <article class="arch__block arch__block--uarch">
+            <div class="arch__head">
+              <span class="arch__index">02</span>
+              <h3 class="arch__title"><a href="./research.html#microarchitecture">High-performance microarchitecture</a></h3>
+              <p class="arch__question">Where does performance come from when the core cannot simply grow?</p>
+            </div>
+            <div class="arch__diagram">
+              <svg class="diagram" viewBox="0 0 260 160" role="img" aria-label="Block diagram: a pipeline with a runahead engine, a vector unit, an accelerator and a cache hierarchy"><title>Block diagram: a pipeline with a runahead engine, a vector unit, an accelerator and a cache hierarchy</title><desc>The main pipeline of an in-order core exchanges checkpoints with a runahead engine that issues prefetches to the cache hierarchy (L1, L1.5 and L2) ahead of the pipeline's own loads. A vector unit and an NPU take the data-parallel work and exchange data with memory and I/O of bounded latency.</desc><rect class="d-box" x="4" y="4" width="112" height="40" rx="3"/><text class="d-label" x="60" y="21.5" text-anchor="middle">Main pipeline</text><text class="d-sub" x="60" y="35" text-anchor="middle">in-order core</text><path class="d-wire d-wire--key" d="M30 49L30 53"/><path class="d-head d-head--key" d="M30 58L26.7 51.5L33.3 51.5Z"/><path class="d-head d-head--key" d="M30 44L33.3 50.5L26.7 50.5Z"/><text class="d-mono" x="38" y="54.5" text-anchor="start">checkpoint</text><rect class="d-box d-box--key" x="4" y="58" width="112" height="40" rx="3"/><text class="d-label" x="60" y="75.5" text-anchor="middle">Runahead engine</text><text class="d-sub" x="60" y="89" text-anchor="middle">runs past stalled loads</text><rect class="d-box d-box--key" x="4" y="116" width="112" height="40" rx="3"/><text class="d-label" x="60" y="133.5" text-anchor="middle">Vector unit, NPU</text><text class="d-sub" x="60" y="147" text-anchor="middle">for data-parallel work</text><rect class="d-box" x="172" y="4" width="84" height="94" rx="3"/><text class="d-label" x="214" y="20" text-anchor="middle">Caches</text><rect class="d-cell" x="180" y="28" width="68" height="18" rx="2"/><text class="d-mono" x="214" y="40.2" text-anchor="middle">L1</text><rect class="d-cell d-cell--key" x="180" y="50" width="68" height="18" rx="2"/><text class="d-mono" x="214" y="62.2" text-anchor="middle">L1.5</text><rect class="d-cell" x="180" y="72" width="68" height="18" rx="2"/><text class="d-mono" x="214" y="84.2" text-anchor="middle">L2</text><rect class="d-box" x="172" y="116" width="84" height="40" rx="3"/><text class="d-label" x="214" y="133.5" text-anchor="middle">Memory, I/O</text><text class="d-sub" x="214" y="147" text-anchor="middle">bounded latency</text><path class="d-wire" d="M214 103L214 111"/><path class="d-head" d="M214 116L210.7 109.5L217.3 109.5Z"/><path class="d-head" d="M214 98L217.3 104.5L210.7 104.5Z"/><path class="d-wire" d="M116 24L167 24"/><path class="d-head" d="M172 24L165.5 27.3L165.5 20.7Z"/><text class="d-mono" x="144" y="19" text-anchor="middle">loads</text><path class="d-wire d-wire--key d-wire--dashed" d="M116 78L167 78"/><path class="d-head d-head--key" d="M172 78L165.5 81.3L165.5 74.7Z"/><text class="d-mono" x="144" y="73" text-anchor="middle">prefetch</text><path class="d-wire" d="M121 136L167 136"/><path class="d-head" d="M172 136L165.5 139.3L165.5 132.7Z"/><path class="d-head" d="M116 136L122.5 132.7L122.5 139.3Z"/><text class="d-mono" x="144" y="131" text-anchor="middle">data</text></svg>
+            </div>
+            <p class="arch__text">Inside each unit, performance has to come without a larger core. A lightweight engine runs ahead of the pipeline to hide memory latency, vector units and accelerators take on data-parallel work, and caches and I/O keep data moving quickly and in bounded time.</p>
+            <p class="arch__more"><a href="./publications.html?theme=uarch">Papers in this theme</a></p>
+          </article>
+          <div class="arch__link">
+            <span class="arch__wire">designs <br>to verify</span>
+            <svg class="arch__arrow" viewBox="0 0 60 10" aria-hidden="true"><path d="M0 5H53"/><path class="h" d="M60 5L52 1.5V8.5Z"/></svg>
+            <svg class="arch__arrow" viewBox="0 0 60 10" aria-hidden="true"><path d="M7 5H60"/><path class="h" d="M0 5L8 1.5V8.5Z"/></svg>
+            <span class="arch__wire">verified <br>RTL</span>
+          </div>
+          <article class="arch__block arch__block--agile">
+            <div class="arch__head">
+              <span class="arch__index">03</span>
+              <h3 class="arch__title"><a href="./research.html#agile">Agile design and verification</a></h3>
+              <p class="arch__question">Can a design be verified as fast as it is written?</p>
+            </div>
+            <div class="arch__diagram">
+              <svg class="diagram" viewBox="0 0 260 160" role="img" aria-label="Block diagram: LLM agents, parallel designs under test and a reference model"><title>Block diagram: LLM agents, parallel designs under test and a reference model</title><desc>LLM agents write RTL and tests for many copies of the design under test on FPGA. Their behaviour is compared with a reference model; the results feed coverage, and coverage holes and mismatches return to the agents for repair.</desc><rect class="d-box d-box--key" x="4" y="10" width="100" height="40" rx="3"/><text class="d-label" x="54" y="27.5" text-anchor="middle">LLM agents</text><text class="d-sub" x="54" y="41" text-anchor="middle">write RTL and tests</text><path class="d-wire" d="M104 30L165 30"/><path class="d-head" d="M170 30L163.5 33.3L163.5 26.7Z"/><text class="d-mono d-mono--sm" x="137" y="25" text-anchor="middle">RTL + tests</text><rect class="d-box" x="180" y="18" width="76" height="40" rx="3"/><rect class="d-box" x="175" y="14" width="76" height="40" rx="3"/><rect class="d-box" x="170" y="10" width="76" height="40" rx="3"/><text class="d-label" x="208" y="27.5" text-anchor="middle">DUT &#215; N</text><text class="d-sub" x="208" y="41" text-anchor="middle">on FPGA</text><path class="d-wire" d="M213 58L213 69"/><path class="d-head" d="M213 74L209.7 67.5L216.3 67.5Z"/><circle class="d-box d-box--key" cx="213" cy="82" r="8"/><text class="d-mono d-mono--key" x="213" y="85.6" text-anchor="middle">=</text><path class="d-wire d-wire--key" d="M213 110L213 95"/><path class="d-head d-head--key" d="M213 90L216.3 96.5L209.7 96.5Z"/><rect class="d-box d-box--key" x="170" y="110" width="86" height="40" rx="3"/><text class="d-label" x="213" y="127.5" text-anchor="middle">Reference</text><text class="d-sub" x="213" y="141" text-anchor="middle">ISS, assertions</text><path class="d-wire" d="M205 82L80 82L80 105"/><path class="d-head" d="M80 110L76.7 103.5L83.3 103.5Z"/><text class="d-mono" x="142" y="77" text-anchor="middle">results</text><rect class="d-box" x="4" y="110" width="100" height="40" rx="3"/><text class="d-label" x="54" y="127.5" text-anchor="middle">Coverage</text><text class="d-sub" x="54" y="141" text-anchor="middle">holes, mismatches</text><path class="d-wire d-wire--key" d="M28 110L28 55"/><path class="d-head d-head--key" d="M28 50L31.3 56.5L24.7 56.5Z"/><text class="d-mono" x="36" y="84" text-anchor="start">repair</text></svg>
+            </div>
+            <p class="arch__text">LLM agents write, debug and verify RTL, while simulators, coverage and assertions decide what is kept. On FPGAs, a reference model guides many copies of a CPU so that verification itself runs in parallel.</p>
+            <p class="arch__more"><a href="./publications.html?theme=agile">Papers in this theme</a></p>
+          </article>
+        </div>
+        <p class="arch__rail arch__rail--bottom">
+          <b>One platform</b>
+          <span class="arch__steps">open RISC-V RTL (BOOM, Rocket, Gemmini) <i>&middot;</i> Linux on FPGA <i>&middot;</i> 28&nbsp;nm silicon</span>
+        </p>
+        <figcaption class="arch__caption" id="arch-caption">
+          The three themes study one system on one platform, and feed one another. Tinted
+          blocks mark where our work sits.
+        </figcaption>
+      </figure>
+      </div>
+
+      <div class="band__body">
+        <p class="prose">
+          The two halves of the programme feed each other. The processors we build are the hardest
+          test cases for our verification tools, and the tools shorten the path to the next
+          processor. The goal is a processor that is fast, looks after itself in the field, and
+          comes from a design flow that verifies itself.
+        </p>
+        <p class="section__more"><a href="./research.html">Read the research programme</a></p>
+      </div>
     </section>
 
     <!-- ============== Footer =========================================== -->
     <footer class="footer">
-      <div>&copy; Zhe Jiang &middot; School of Integrated Circuits, Southeast University.</div>
-      <div>Layout inspired by <a href="https://jonbarron.info/" rel="noopener">Jon Barron's template</a>.</div>
+      <div class="footer__name">Zhe&nbsp;Jiang</div>
+      <div class="footer__body">
+        <nav class="footer__nav" aria-label="Footer"><a href="./index.html" aria-current="page">About</a><a href="./research.html">Research</a><a href="./publications.html">Publications</a><a href="./group.html">Group</a><a href="./awards.html">Awards</a><a href="./service.html">Service</a><a href="./mentors.html">Mentors</a><a href="https://scholar.google.com/citations?hl=en&amp;user=V5e-7hcAAAAJ&amp;view_op=list_works&amp;sortby=pubdate" rel="noopener">Scholar</a><a href="mailto:zhejiang.arch@gmail.com">Email</a></nav>
+        <p class="footer__meta">&copy; Zhe Jiang &middot; School of Integrated Circuits, Southeast University.
+        <br>Layout inspired by <a href="https://jonbarron.info/" rel="noopener">Jon Barron's template</a>.</p>
+      </div>
     </footer>
 
   </main>
 
+  <script src="site.js" defer></script>
   <script data-goatcounter="https://zhejiang7777.goatcounter.com/count"
           async src="https://gc.zgo.at/count.js"></script>
 
