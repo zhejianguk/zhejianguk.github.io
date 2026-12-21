@@ -129,6 +129,7 @@
   --c-grid:      rgba(15, 23, 42, 0.075);   /* masthead drawing grid */
   --c-open:      #16a34a;     /* recruiting status dot */
   --c-open-halo: rgba(22, 163, 74, 0.18);
+  --photo-dim:   1;           /* brightness of photographs */
 
   --c-chip-fg:   #163a63;
   --c-chip-bg:   #eef4fb;
@@ -170,88 +171,90 @@
    button in the navigation and remembered). The two blocks must match. */
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --c-bg:        #0f1216;
-    --c-surface:   #161a20;
-    --c-raised:    #171b21;
-    --c-border:    #272c35;
-    --c-rule:      #39404b;
-    --c-text:      #e7e9ec;
-    --c-muted:     #c2c7cf;
-    --c-soft:      #949ba6;
-    --c-accent:    #f3f4f6;
-    --c-link:      #9cc2f5;
-    --c-hover:     #c5dcfb;
-    --c-mark:      #5a4a12;
-    --c-nav-bg:    rgba(15, 18, 22, 0.9);
-    --c-grid:      rgba(231, 233, 236, 0.06);
-    --c-open:      #4ade80;
-    --c-open-halo: rgba(74, 222, 128, 0.2);
+    --c-bg:        #1b1e23;
+    --c-surface:   #21252b;
+    --c-raised:    #23272e;
+    --c-border:    #31363f;
+    --c-rule:      #454c57;
+    --c-text:      #c9cdd4;
+    --c-muted:     #b0b6bf;
+    --c-soft:      #9299a5;
+    --c-accent:    #dbdfe5;
+    --c-link:      #94b8ea;
+    --c-hover:     #bdd5f6;
+    --c-mark:      #5c4d1a;
+    --c-nav-bg:    rgba(27, 30, 35, 0.9);
+    --c-grid:      rgba(201, 205, 212, 0.05);
+    --c-open:      #52cf82;
+    --c-open-halo: rgba(82, 207, 130, 0.18);
+    --photo-dim:   0.9;
 
-    --c-chip-fg:   #bcd6f5;
-    --c-chip-bg:   #17263a;
-    --c-chip-br:   #2f4a6b;
+    --c-chip-fg:   #b9d0ec;
+    --c-chip-bg:   #1f3046;
+    --c-chip-br:   #385475;
 
-    --c-award-fg:  #f0dca0;
-    --c-award-bg:  #2a2310;
-    --c-award-br:  #5d4c17;
-    --c-award-dot: #d9b441;
-    --c-note-fg:   #c9d6e4;
-    --c-note-bg:   #18212b;
-    --c-note-br:   #2c3b4c;
-    --c-note-dot:  #8db7dc;
+    --c-award-fg:  #e9d6a0;
+    --c-award-bg:  #332b17;
+    --c-award-br:  #65541f;
+    --c-award-dot: #d4b24a;
+    --c-note-fg:   #c3cfdc;
+    --c-note-bg:   #202a35;
+    --c-note-br:   #344456;
+    --c-note-dot:  #8cb2d6;
 
-    --c-het:       #9db0f5;
-    --c-het-bg:    #1a2140;
-    --c-uarch:       #6fd0bd;
-    --c-uarch-bg:    #102a26;
-    --c-agile:     #e8ae6a;
-    --c-agile-bg:  #2c2010;
+    --c-het:       #a5b4ee;
+    --c-het-bg:    #242c4e;
+    --c-uarch:       #76c8b7;
+    --c-uarch-bg:    #18342f;
+    --c-agile:     #dfab70;
+    --c-agile-bg:  #37291a;
 
-    --shadow-sm:   0 1px 2px rgba(0, 0, 0, 0.4);
-    --shadow-md:   0 6px 18px rgba(0, 0, 0, 0.45);
+    --shadow-sm:   0 1px 2px rgba(0, 0, 0, 0.3);
+    --shadow-md:   0 6px 18px rgba(0, 0, 0, 0.32);
     color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
-  --c-bg:        #0f1216;
-  --c-surface:   #161a20;
-  --c-raised:    #171b21;
-  --c-border:    #272c35;
-  --c-rule:      #39404b;
-  --c-text:      #e7e9ec;
-  --c-muted:     #c2c7cf;
-  --c-soft:      #949ba6;
-  --c-accent:    #f3f4f6;
-  --c-link:      #9cc2f5;
-  --c-hover:     #c5dcfb;
-  --c-mark:      #5a4a12;
-  --c-nav-bg:    rgba(15, 18, 22, 0.9);
-  --c-grid:      rgba(231, 233, 236, 0.06);
-  --c-open:      #4ade80;
-  --c-open-halo: rgba(74, 222, 128, 0.2);
+  --c-bg:        #1b1e23;
+  --c-surface:   #21252b;
+  --c-raised:    #23272e;
+  --c-border:    #31363f;
+  --c-rule:      #454c57;
+  --c-text:      #c9cdd4;
+  --c-muted:     #b0b6bf;
+  --c-soft:      #9299a5;
+  --c-accent:    #dbdfe5;
+  --c-link:      #94b8ea;
+  --c-hover:     #bdd5f6;
+  --c-mark:      #5c4d1a;
+  --c-nav-bg:    rgba(27, 30, 35, 0.9);
+  --c-grid:      rgba(201, 205, 212, 0.05);
+  --c-open:      #52cf82;
+  --c-open-halo: rgba(82, 207, 130, 0.18);
+  --photo-dim:   0.9;
 
-  --c-chip-fg:   #bcd6f5;
-  --c-chip-bg:   #17263a;
-  --c-chip-br:   #2f4a6b;
+  --c-chip-fg:   #b9d0ec;
+  --c-chip-bg:   #1f3046;
+  --c-chip-br:   #385475;
 
-  --c-award-fg:  #f0dca0;
-  --c-award-bg:  #2a2310;
-  --c-award-br:  #5d4c17;
-  --c-award-dot: #d9b441;
-  --c-note-fg:   #c9d6e4;
-  --c-note-bg:   #18212b;
-  --c-note-br:   #2c3b4c;
-  --c-note-dot:  #8db7dc;
+  --c-award-fg:  #e9d6a0;
+  --c-award-bg:  #332b17;
+  --c-award-br:  #65541f;
+  --c-award-dot: #d4b24a;
+  --c-note-fg:   #c3cfdc;
+  --c-note-bg:   #202a35;
+  --c-note-br:   #344456;
+  --c-note-dot:  #8cb2d6;
 
-  --c-het:       #9db0f5;
-  --c-het-bg:    #1a2140;
-  --c-uarch:       #6fd0bd;
-  --c-uarch-bg:    #102a26;
-  --c-agile:     #e8ae6a;
-  --c-agile-bg:  #2c2010;
+  --c-het:       #a5b4ee;
+  --c-het-bg:    #242c4e;
+  --c-uarch:       #76c8b7;
+  --c-uarch-bg:    #18342f;
+  --c-agile:     #dfab70;
+  --c-agile-bg:  #37291a;
 
-  --shadow-sm:   0 1px 2px rgba(0, 0, 0, 0.4);
-  --shadow-md:   0 6px 18px rgba(0, 0, 0, 0.45);
+  --shadow-sm:   0 1px 2px rgba(0, 0, 0, 0.3);
+  --shadow-md:   0 6px 18px rgba(0, 0, 0, 0.32);
   color-scheme: dark;
 }
 :root[data-theme="light"] { color-scheme: light; }
@@ -274,6 +277,7 @@
     --c-grid: rgba(15, 23, 42, 0.075);
     --c-open: #16a34a;
     --c-open-halo: rgba(22, 163, 74, 0.18);
+    --photo-dim: 1;
     --c-chip-fg: #163a63;
     --c-chip-bg: #eef4fb;
     --c-chip-br: #a9c2df;
@@ -642,6 +646,7 @@ body { overflow-x: clip; }               /* the mastheads bleed to the window ed
   border-radius: 8px;
   border: 1px solid var(--c-border);
   background: var(--c-surface);
+  filter: brightness(var(--photo-dim));
   box-shadow: var(--shadow-md);
 }
 .hero__facts {
@@ -1579,7 +1584,7 @@ a.tag:hover { text-decoration: none; filter: brightness(0.94); color: var(--tone
   border-radius: 4px;
   border: 1px solid var(--c-border);
   background: var(--c-surface);
-  filter: saturate(0.95);
+  filter: saturate(0.95) brightness(var(--photo-dim));
   margin: 0 auto 14px auto;
   box-shadow: var(--shadow-sm);
 }
@@ -1662,7 +1667,7 @@ a.tag:hover { text-decoration: none; filter: brightness(0.94); color: var(--tone
   border-radius: 8px;
   border: 1px solid var(--c-border);
   background: var(--c-surface);
-  filter: saturate(0.95);
+  filter: saturate(0.95) brightness(var(--photo-dim));
   margin: 0 0 14px 0;
   box-shadow: var(--shadow-sm);
 }
