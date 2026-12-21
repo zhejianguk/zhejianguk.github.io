@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="author" content="江哲">
-  <meta name="description" content="江哲，东南大学集成电路学院教授、博士生导师。课题组以敏捷设计与验证为底座，研究异构并行架构与高性能微架构，做跑得快、靠得住的处理器。">
+  <meta name="description" content="江哲，东南大学集成电路学院教授、博士生导师。课题组面向高性能、高可靠的处理器，研究异构并行架构、高性能微架构，以及敏捷设计与验证方法。">
   <meta name="color-scheme" content="light dark">
 
   <title>江哲 &middot; 计算机体系结构与设计自动化</title>
@@ -18,7 +18,7 @@
   <meta property="og:site_name" content="江哲">
   <meta property="og:locale" content="zh_CN">
   <meta property="og:title" content="江哲 &middot; 计算机体系结构与设计自动化">
-  <meta property="og:description" content="江哲，东南大学集成电路学院教授、博士生导师。课题组以敏捷设计与验证为底座，研究异构并行架构与高性能微架构，做跑得快、靠得住的处理器。">
+  <meta property="og:description" content="江哲，东南大学集成电路学院教授、博士生导师。课题组面向高性能、高可靠的处理器，研究异构并行架构、高性能微架构，以及敏捷设计与验证方法。">
   <meta property="og:url" content="https://zhejianguk.github.io/zh/">
   <meta property="og:image" content="https://zhejianguk.github.io/images/zhejiang.jpeg">
   <meta name="twitter:card" content="summary">
@@ -92,12 +92,12 @@
         </p>
 
         <p class="hero__lead">
-          <span><span class="nb">处理器要跑得快，</span><span class="nb">更要靠得住；</span></span>
-          <span><span class="nb">芯片要造得快，</span><span class="nb">更要验得透。</span></span>
+          <span><span class="nb">面向高性能、</span><span class="nb">高可靠的处理器，</span></span>
+          <span><span class="nb">研究体系结构</span><span class="nb">及敏捷设计与验证方法。</span></span>
         </p>
         <p class="hero__text">
-          团队研究处理器，也研究处理器的设计与验证方法，目前有两个架构方向和一个共同的底座。<strong>异构并行架构</strong>关注大核、小核与 NPU 如何并行运行、相互配合；<strong>高性能微架构</strong>通过超前执行、向量部件与缓存设计，提升单个核和加速器的性能；两者都建立在<strong>敏捷设计与验证</strong>之上，借助开源 RISC-V RTL、大模型智能体与
-          FPGA 加速，缩短从写出设计到确认其正确的距离。团队的设计都用 RTL 实现，在 FPGA 上启动 Linux 运行，首款设计已经流片。
+          团队围绕两个架构方向和一个共同的底座开展研究。<strong>异构并行架构</strong>研究大核、小核与 NPU 的并行运行与协同机制；<strong>高性能微架构</strong>研究超前执行、向量部件与缓存设计，提升单个核和加速器的性能；<strong>敏捷设计与验证</strong>是两者的共同底座，借助开源 RISC-V RTL、大模型智能体与
+          FPGA 加速，缩小设计与验证之间的速度差距。团队的设计均以 RTL 实现，在 FPGA 上启动 Linux 运行，首款设计已流片。
         </p>
 
         <div class="hero__links">
@@ -140,7 +140,7 @@
               课题组招收 <strong>2027 级</strong>博士生、硕士生，欢迎大四同学提前进组；另招 <strong>2026 年</strong>入职的博士后、科研助理与软硬件工程师。
             </p>
             <p class="callout__contact">
-              有意者请将个人简历与研究兴趣简述发至我的邮箱。想认识未来的同门，请移步<a href="./group.html">团队</a>页。
+              有意者请将个人简历与研究兴趣简述发至我的邮箱。课题组现有成员见<a href="./group.html">团队</a>页。
             </p>
             <p class="callout__action"><a class="btn btn--primary" href="mailto:zhejiang.arch@gmail.com">邮件联系</a></p>
           </div>
@@ -163,7 +163,7 @@
           </div>
         </div>
 
-        <p class="note">友情链接：好友兼合作者<a href="https://wrwei.github.io/" rel="noopener">魏然</a>老师。我们一起做研究，连主页都“撞衫”了。</p>
+        <p class="note">友情链接：<a href="https://wrwei.github.io/" rel="noopener">魏然</a>老师，我的好友与合作者，两个主页用的是同一套模板。</p>
       </div>
     </section>
 
@@ -289,7 +289,7 @@
             <div class="arch__diagram">
               <svg class="diagram" viewBox="0 0 260 160" role="img" aria-label="框图：带超前执行引擎、向量部件、加速器和多级缓存的流水线"><title>框图：带超前执行引擎、向量部件、加速器和多级缓存的流水线</title><desc>顺序核的主流水线与超前执行引擎交换检查点；引擎先于流水线自身的访存，向各级缓存（L1、L1.5 与 L2）发出预取。向量部件与 NPU 承担数据并行计算，并与延迟有界的内存和 I/O 交换数据。</desc><rect class="d-box" x="4" y="4" width="112" height="40" rx="3"/><text class="d-label" x="60" y="21.5" text-anchor="middle">主流水线</text><text class="d-sub" x="60" y="35" text-anchor="middle">顺序核</text><path class="d-wire d-wire--key" d="M30 49L30 53"/><path class="d-head d-head--key" d="M30 58L26.7 51.5L33.3 51.5Z"/><path class="d-head d-head--key" d="M30 44L33.3 50.5L26.7 50.5Z"/><text class="d-mono" x="38" y="54.5" text-anchor="start">检查点</text><rect class="d-box d-box--key" x="4" y="58" width="112" height="40" rx="3"/><text class="d-label" x="60" y="75.5" text-anchor="middle">超前执行引擎</text><text class="d-sub" x="60" y="89" text-anchor="middle">越过阻塞访存继续执行</text><rect class="d-box d-box--key" x="4" y="116" width="112" height="40" rx="3"/><text class="d-label" x="60" y="133.5" text-anchor="middle">向量部件、NPU</text><text class="d-sub" x="60" y="147" text-anchor="middle">承担数据并行计算</text><rect class="d-box" x="172" y="4" width="84" height="94" rx="3"/><text class="d-label" x="214" y="20" text-anchor="middle">缓存</text><rect class="d-cell" x="180" y="28" width="68" height="18" rx="2"/><text class="d-mono" x="214" y="40.2" text-anchor="middle">L1</text><rect class="d-cell d-cell--key" x="180" y="50" width="68" height="18" rx="2"/><text class="d-mono" x="214" y="62.2" text-anchor="middle">L1.5</text><rect class="d-cell" x="180" y="72" width="68" height="18" rx="2"/><text class="d-mono" x="214" y="84.2" text-anchor="middle">L2</text><rect class="d-box" x="172" y="116" width="84" height="40" rx="3"/><text class="d-label" x="214" y="133.5" text-anchor="middle">内存、I/O</text><text class="d-sub" x="214" y="147" text-anchor="middle">延迟有界</text><path class="d-wire" d="M214 103L214 111"/><path class="d-head" d="M214 116L210.7 109.5L217.3 109.5Z"/><path class="d-head" d="M214 98L217.3 104.5L210.7 104.5Z"/><path class="d-wire" d="M116 24L167 24"/><path class="d-head" d="M172 24L165.5 27.3L165.5 20.7Z"/><text class="d-mono" x="144" y="19" text-anchor="middle">访存</text><path class="d-wire d-wire--key d-wire--dashed" d="M116 78L167 78"/><path class="d-head d-head--key" d="M172 78L165.5 81.3L165.5 74.7Z"/><text class="d-mono" x="144" y="73" text-anchor="middle">预取</text><path class="d-wire" d="M121 136L167 136"/><path class="d-head" d="M172 136L165.5 139.3L165.5 132.7Z"/><path class="d-head" d="M116 136L122.5 132.7L122.5 139.3Z"/><text class="d-mono" x="144" y="131" text-anchor="middle">数据</text></svg>
             </div>
-            <p class="arch__text">单元内部，性能不能再靠把核做大来换取。轻量引擎先于流水线超前执行，隐藏访存延迟；向量部件与加速器承担数据并行计算；缓存与 I/O 保证数据通路既快，且时间可控。</p>
+            <p class="arch__text">单元内部，性能不能再靠把核做大来换取。轻量引擎先于流水线超前执行，隐藏访存延迟；向量部件与加速器承担数据并行计算；缓存与 I/O 的设计兼顾数据通路的速度与时间可预测性。</p>
             <p class="arch__more"><a href="./publications.html?theme=uarch">本方向论文</a></p>
           </article>
         </div>
@@ -299,7 +299,7 @@
             <span><svg class="arch__varrow" viewBox="0 0 10 30" aria-hidden="true"><path d="M5 7V30"/><path class="h" d="M5 0L1.5 8H8.5Z"/></svg><span class="visually-hidden">取自底座：</span>可启动 Linux 的完整系统</span>
           </li>
           <li class="arch__stand">
-            <span><svg class="arch__varrow" viewBox="0 0 10 30" aria-hidden="true"><path d="M5 0V23"/><path class="h" d="M5 30L1.5 22H8.5Z"/></svg><span class="visually-hidden">提供给底座：</span>最难验的处理器</span>
+            <span><svg class="arch__varrow" viewBox="0 0 10 30" aria-hidden="true"><path d="M5 0V23"/><path class="h" d="M5 30L1.5 22H8.5Z"/></svg><span class="visually-hidden">提供给底座：</span>最难验证的处理器</span>
             <span><svg class="arch__varrow" viewBox="0 0 10 30" aria-hidden="true"><path d="M5 7V30"/><path class="h" d="M5 0L1.5 8H8.5Z"/></svg><span class="visually-hidden">取自底座：</span>经验证的 RTL、FPGA 原型与流片</span>
           </li>
         </ul>
@@ -312,7 +312,7 @@
             <svg class="diagram diagram--wide" viewBox="0 0 618 152" role="img" aria-label="流程图：从架构到流片，大模型智能体与并行校验贯穿其中"><title>流程图：从架构到流片，大模型智能体与并行校验贯穿其中</title><desc>两个方向提出的架构以开源 RISC-V RTL（Rocket、BOOM 与 Gemmini）实现。大模型智能体为 FPGA 上的多个待测设计实例编写 RTL 与测试；待测设计的行为与参考模型逐一比对，结果汇入覆盖率，未覆盖点与不一致之处交回智能体修复。通过验证的设计作为完整系统启动 Linux，并以 28 nm 工艺流片；二者均实测性能、面积、功耗与覆盖率。</desc><rect class="d-box" x="4" y="8" width="124" height="40" rx="3"/><text class="d-label" x="66" y="25.5" text-anchor="middle">开源 RISC-V RTL</text><text class="d-sub" x="66" y="39" text-anchor="middle">Rocket, BOOM, Gemmini</text><path class="d-wire" d="M128 28L149 28"/><path class="d-head" d="M154 28L147.5 31.3L147.5 24.7Z"/><rect class="d-box d-box--key" x="154" y="8" width="100" height="40" rx="3"/><text class="d-label" x="204" y="25.5" text-anchor="middle">大模型智能体</text><text class="d-sub" x="204" y="39" text-anchor="middle">编写 RTL 与测试</text><path class="d-wire" d="M254 28L313 28"/><path class="d-head" d="M318 28L311.5 31.3L311.5 24.7Z"/><text class="d-mono d-mono--sm" x="286" y="23" text-anchor="middle">RTL + 测试</text><rect class="d-box" x="328" y="16" width="76" height="40" rx="3"/><rect class="d-box" x="323" y="12" width="76" height="40" rx="3"/><rect class="d-box" x="318" y="8" width="76" height="40" rx="3"/><text class="d-label" x="356" y="25.5" text-anchor="middle">DUT &#215; N</text><text class="d-sub" x="356" y="39" text-anchor="middle">运行于 FPGA</text><path class="d-wire" d="M404 28L433 28"/><path class="d-head" d="M438 28L431.5 31.3L431.5 24.7Z"/><text class="d-mono d-mono--sm" x="420" y="23" text-anchor="middle">通过</text><rect class="d-box" x="438" y="8" width="80" height="40" rx="3"/><text class="d-label" x="478" y="25.5" text-anchor="middle">完整系统</text><text class="d-sub" x="478" y="39" text-anchor="middle">启动 Linux</text><path class="d-wire" d="M518 28L545 28"/><path class="d-head" d="M550 28L543.5 31.3L543.5 24.7Z"/><rect class="d-box" x="550" y="8" width="64" height="40" rx="3"/><text class="d-label" x="582" y="25.5" text-anchor="middle">流片</text><text class="d-sub" x="582" y="39" text-anchor="middle">28 nm</text><path class="d-wire" d="M361 56L361 67"/><path class="d-head" d="M361 72L357.7 65.5L364.3 65.5Z"/><circle class="d-box d-box--key" cx="361" cy="80" r="8"/><text class="d-mono d-mono--key" x="361" y="83.6" text-anchor="middle">=</text><path class="d-wire d-wire--key" d="M361 108L361 93"/><path class="d-head d-head--key" d="M361 88L364.3 94.5L357.7 94.5Z"/><rect class="d-box d-box--key" x="318" y="108" width="86" height="40" rx="3"/><text class="d-label" x="361" y="125.5" text-anchor="middle">参考模型</text><text class="d-sub" x="361" y="139" text-anchor="middle">ISS、断言</text><path class="d-wire" d="M353 80L236 80L236 103"/><path class="d-head" d="M236 108L232.7 101.5L239.3 101.5Z"/><text class="d-mono" x="295" y="75" text-anchor="middle">结果</text><rect class="d-box" x="154" y="108" width="100" height="40" rx="3"/><text class="d-label" x="204" y="125.5" text-anchor="middle">覆盖率</text><text class="d-sub" x="204" y="139" text-anchor="middle">未覆盖点、不一致</text><path class="d-wire d-wire--key" d="M172 108L172 53"/><path class="d-head d-head--key" d="M172 48L175.3 54.5L168.7 54.5Z"/><text class="d-mono" x="180" y="84" text-anchor="start">修复</text><rect class="d-box" x="4" y="108" width="124" height="40" rx="3"/><text class="d-label" x="66" y="125.5" text-anchor="middle">架构</text><text class="d-sub" x="66" y="139" text-anchor="middle">来自两个方向</text><path class="d-wire" d="M66 108L66 53"/><path class="d-head" d="M66 48L69.3 54.5L62.7 54.5Z"/><text class="d-mono" x="74" y="84" text-anchor="start">设计</text><rect class="d-box" x="438" y="108" width="176" height="40" rx="3"/><text class="d-label" x="526" y="125.5" text-anchor="middle">实测数据</text><text class="d-sub" x="526" y="139" text-anchor="middle">性能、面积、功耗、覆盖率</text><path class="d-wire" d="M478 48L478 103"/><path class="d-head" d="M478 108L474.7 101.5L481.3 101.5Z"/><path class="d-wire" d="M582 48L582 103"/><path class="d-head" d="M582 108L578.7 101.5L585.3 101.5Z"/></svg>
             <svg class="diagram diagram--narrow" viewBox="0 0 260 160" role="img" aria-label="框图：大模型智能体、并行的待测设计与参考模型"><title>框图：大模型智能体、并行的待测设计与参考模型</title><desc>大模型智能体为 FPGA 上的多个待测设计实例编写 RTL 与测试；待测设计的行为与参考模型逐一比对，结果汇入覆盖率，未覆盖点与不一致之处交回智能体修复。</desc><rect class="d-box d-box--key" x="4" y="10" width="100" height="40" rx="3"/><text class="d-label" x="54" y="27.5" text-anchor="middle">大模型智能体</text><text class="d-sub" x="54" y="41" text-anchor="middle">编写 RTL 与测试</text><path class="d-wire" d="M104 30L165 30"/><path class="d-head" d="M170 30L163.5 33.3L163.5 26.7Z"/><text class="d-mono d-mono--sm" x="137" y="25" text-anchor="middle">RTL + 测试</text><rect class="d-box" x="180" y="18" width="76" height="40" rx="3"/><rect class="d-box" x="175" y="14" width="76" height="40" rx="3"/><rect class="d-box" x="170" y="10" width="76" height="40" rx="3"/><text class="d-label" x="208" y="27.5" text-anchor="middle">DUT &#215; N</text><text class="d-sub" x="208" y="41" text-anchor="middle">运行于 FPGA</text><path class="d-wire" d="M213 58L213 69"/><path class="d-head" d="M213 74L209.7 67.5L216.3 67.5Z"/><circle class="d-box d-box--key" cx="213" cy="82" r="8"/><text class="d-mono d-mono--key" x="213" y="85.6" text-anchor="middle">=</text><path class="d-wire d-wire--key" d="M213 110L213 95"/><path class="d-head d-head--key" d="M213 90L216.3 96.5L209.7 96.5Z"/><rect class="d-box d-box--key" x="170" y="110" width="86" height="40" rx="3"/><text class="d-label" x="213" y="127.5" text-anchor="middle">参考模型</text><text class="d-sub" x="213" y="141" text-anchor="middle">ISS、断言</text><path class="d-wire" d="M205 82L80 82L80 105"/><path class="d-head" d="M80 110L76.7 103.5L83.3 103.5Z"/><text class="d-mono" x="142" y="77" text-anchor="middle">结果</text><rect class="d-box" x="4" y="110" width="100" height="40" rx="3"/><text class="d-label" x="54" y="127.5" text-anchor="middle">覆盖率</text><text class="d-sub" x="54" y="141" text-anchor="middle">未覆盖点、不一致</text><path class="d-wire d-wire--key" d="M28 110L28 55"/><path class="d-head d-head--key" d="M28 50L31.3 56.5L24.7 56.5Z"/><text class="d-mono" x="36" y="84" text-anchor="start">修复</text></svg>
           </div>
-          <p class="arch__text">两个方向的共同底座。架构以开源 RISC-V RTL 实现，并连同操作系统在 FPGA 上作为完整系统运行。大模型智能体编写、调试并验证 RTL，去留由仿真器、覆盖率与断言裁决；一个参考模型引导多个 CPU 实例，让验证本身也并行起来。</p>
+          <p class="arch__text">两个方向的共同底座。架构以开源 RISC-V RTL 实现，并连同操作系统在 FPGA 上作为完整系统运行。大模型智能体编写、调试并验证 RTL，结果是否采纳由仿真器、覆盖率与断言决定；一个参考模型引导多个 CPU 实例，让验证本身也并行起来。</p>
           <p class="arch__more"><a href="./publications.html?theme=agile">本方向论文</a></p>
         </article>
         <figcaption class="arch__caption" id="arch-caption">
@@ -323,10 +323,10 @@
 
       <div class="band__body">
         <p class="prose">
-          三层相互支撑。有了底座，架构思想才能落地为可启动 Linux 的处理器，结论才经得起真实系统的检验。反过来，这些处理器是验证工具面对的最难考题，也为工具贡献了方法：在线守护大核的并行校验，用到流片前验证，就是以一个参考模型并行验证多个处理器实例。
+          三层相互支撑。有了底座，架构设计才能实现为可启动 Linux 的处理器，并在真实系统上得到检验。反过来，这些处理器是验证工具最难处理的对象，也为验证提供了方法：用于在线检查大核的并行校验，移到流片前验证，就是用一个参考模型并行验证多个处理器实例。
         </p>
         <p class="prose">
-          未来几年，我们希望做出这样的处理器：一支小团队借助 AI 智能体，用几个月完成设计与验证；它因异构协同而快，并在整个生命周期内持续自检。
+          未来几年，我们希望做出这样的处理器：一支小团队借助 AI 智能体，用几个月就能完成它的设计与验证；它依靠异构单元的协同获得性能，并在整个生命周期内持续自检。
         </p>
         <p class="section__more"><a href="./research.html">详见研究方向</a></p>
       </div>
