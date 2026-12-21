@@ -130,6 +130,7 @@
   --c-open:      #16a34a;     /* recruiting status dot */
   --c-open-halo: rgba(22, 163, 74, 0.18);
   --photo-dim:   1;           /* brightness of photographs */
+  --key-line:    100%;        /* strength of the outlines of highlighted figure blocks */
 
   --c-chip-fg:   #163a63;
   --c-chip-bg:   #eef4fb;
@@ -188,6 +189,7 @@
     --c-open:      #52cf82;
     --c-open-halo: rgba(82, 207, 130, 0.18);
     --photo-dim:   0.9;
+    --key-line:    68%;
 
     --c-chip-fg:   #b9d0ec;
     --c-chip-bg:   #1f3046;
@@ -232,6 +234,7 @@
   --c-open:      #52cf82;
   --c-open-halo: rgba(82, 207, 130, 0.18);
   --photo-dim:   0.9;
+  --key-line:    68%;
 
   --c-chip-fg:   #b9d0ec;
   --c-chip-bg:   #1f3046;
@@ -278,6 +281,7 @@
     --c-open: #16a34a;
     --c-open-halo: rgba(22, 163, 74, 0.18);
     --photo-dim: 1;
+    --key-line: 100%;
     --c-chip-fg: #163a63;
     --c-chip-bg: #eef4fb;
     --c-chip-br: #a9c2df;
@@ -918,6 +922,14 @@ body { overflow-x: clip; }               /* the mastheads bleed to the window ed
 .diagram .d-wire--dashed { stroke-dasharray: 4 3; }
 .diagram .d-head  { fill: var(--c-soft); }
 .diagram .d-head--key { fill: var(--tone); }
+/* Bright outlines glow on a dark page, so the dark scheme draws the
+   highlighted outlines and wires part of the way towards their fill. */
+@supports (color: color-mix(in srgb, red 50%, blue)) {
+  .diagram .d-box--key,
+  .diagram .d-cell--key,
+  .diagram .d-wire--key { stroke: color-mix(in srgb, var(--tone) var(--key-line), var(--tone-bg)); }
+  .diagram .d-head--key { fill: color-mix(in srgb, var(--tone) var(--key-line), var(--tone-bg)); }
+}
 .diagram text { font-family: var(--font-sans); fill: var(--c-text); }
 .diagram .d-label { font-size: 11.5px; font-weight: 650; }
 .diagram .d-sub   { font-size: 9.6px; fill: var(--c-muted); }
