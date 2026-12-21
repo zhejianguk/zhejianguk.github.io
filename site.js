@@ -1,8 +1,8 @@
 /* Site behaviour. Every page is complete without JavaScript, in the colour
    scheme of the system; this script adds the light/dark button and the
-   filters of the publication list. A remembered colour scheme is applied
-   before the first paint by the short script in <head>; here it is only
-   changed and remembered. */
+   filters of the publication list. A scheme chosen with the button lasts for
+   the current visit only: the short script in <head> applies it before the
+   first paint, and a new visit follows the system again. */
 
 /* ---- Light and dark -------------------------------------------------------- */
 (function () {
@@ -12,18 +12,37 @@
   var button = document.getElementById('theme-toggle');
   if (!button) { return; }
 
-  function dark() {
+  var query = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+
+  function system() { return query && query.matches ? 'dark' : 'light'; }
+
+  function current() {
     var chosen = root.getAttribute('data-theme');
-    if (chosen === 'dark' || chosen === 'light') { return chosen === 'dark'; }
-    return !!(window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+    return (chosen === 'dark' || chosen === 'light') ? chosen : system();
+  }
+
+  /* A choice that matches the system is no choice at all: the page goes back
+     to following the system. Any other choice is kept for this visit. */
+  function choose(scheme) {
+    var follow = scheme === system();
+    if (follow) { root.removeAttribute('data-theme'); } else { root.setAttribute('data-theme', scheme); }
+    try {
+      if (follow) { window.sessionStorage.removeItem('theme'); } else { window.sessionStorage.setItem('theme', scheme); }
+    } catch (e) { /* storage blocked */ }
   }
 
   button.hidden = false;
   button.addEventListener('click', function () {
-    var next = dark() ? 'light' : 'dark';
-    root.setAttribute('data-theme', next);
-    try { window.localStorage.setItem('theme', next); } catch (e) { /* private mode */ }
+    choose(current() === 'dark' ? 'light' : 'dark');
   });
+
+  /* When the system changes to the scheme that was chosen, follow it again. */
+  if (query) {
+    var onChange = function () {
+      if (root.getAttribute('data-theme') === system()) { choose(system()); }
+    };
+    if (query.addEventListener) { query.addEventListener('change', onChange); } else if (query.addListener) { query.addListener(onChange); }
+  }
 }());
 
 /* ---- Publication filters -------------------------------------------------- */

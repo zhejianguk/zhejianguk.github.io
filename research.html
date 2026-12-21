@@ -8,7 +8,7 @@
   <meta name="color-scheme" content="light dark">
 
   <title>Research &middot; Zhe Jiang &middot; Computer Architecture &amp; Design Automation</title>
-  <script>(function(){try{var t=window.localStorage.getItem('theme');if(t==='dark'||t==='light'){document.documentElement.setAttribute('data-theme',t)}}catch(e){}})();</script>
+  <script>(function(){var t=null;try{t=window.sessionStorage.getItem('theme')}catch(e){}try{window.localStorage.removeItem('theme')}catch(e){}if(t==='dark'||t==='light'){document.documentElement.setAttribute('data-theme',t)}})();</script>
 
   <link rel="canonical" href="https://zhejianguk.github.io/research.html">
   <meta property="og:type" content="website">
@@ -19,7 +19,7 @@
   <meta property="og:image" content="https://zhejianguk.github.io/images/zhejiang.jpeg">
   <meta name="twitter:card" content="summary">
 
-  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="icon" type="image/png" sizes="64x64" href="favicon.png">
   <link rel="preconnect" href="https://gc.zgo.at" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="fonts/Inter.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="fonts/SourceSerifPro-400.woff2" crossorigin>
@@ -62,7 +62,7 @@
       <span class="page-header__eyebrow">Research programme</span>
       <h1>Processors that are fast, and known to be right</h1>
       <p>
-        My group works on computer architecture around the CPU, and on the design automation that
+        Our group works on computer architecture around the CPU, and on the design automation that
         turns an architecture into verified silicon. This page sets out the question behind the
         work, the approach that unifies it, and the three themes through which we pursue it.
       </p>
