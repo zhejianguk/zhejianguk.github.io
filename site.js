@@ -61,14 +61,7 @@
   var known = themeButtons.map(function (b) { return b.getAttribute('data-theme'); });
   var state = { theme: 'all' };
 
-  /* The Chinese pages (zh/) share this script and count in Chinese. */
-  var zh = /^zh\b/i.test(document.documentElement.lang || '');
-
-  function plural(n) { return zh ? n + ' 篇' : n + (n === 1 ? ' paper' : ' papers'); }
-
-  function showing(shown, total) {
-    return zh ? '显示 ' + shown + ' 篇，共 ' + total + ' 篇' : 'Showing ' + shown + ' of ' + total;
-  }
+  function plural(n) { return n + (n === 1 ? ' paper' : ' papers'); }
 
   function apply() {
     var shown = 0;
@@ -91,7 +84,7 @@
     themeButtons.forEach(function (b) {
       b.setAttribute('aria-pressed', String(b.getAttribute('data-theme') === state.theme));
     });
-    counter.textContent = state.theme === 'all' ? '' : showing(shown, pubs.length);
+    counter.textContent = state.theme === 'all' ? '' : 'Showing ' + shown + ' of ' + pubs.length;
   }
 
   function remember() {

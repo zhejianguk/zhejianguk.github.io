@@ -1993,7 +1993,6 @@ code {
 }
 .navbtn:hover { color: var(--c-accent); border-color: var(--c-rule); background: var(--c-surface); }
 .navbtn[hidden] { display: none; }
-a.navbtn:hover { text-decoration: none; }    /* the link to the other language */
 .navbtn--icon { width: 32px; padding: 0; }
 .icon {
   display: block;
