@@ -1,0 +1,170 @@
+/* Chinese pages (zh/). Loaded after ../stylesheet.css, and restates only what
+   differs when the text is Chinese: the fonts, the leading, and the places
+   where the English pages lean on italics or tight tracking, which Chinese
+   type does not have. Colours, layout and components are the shared ones. */
+
+/* Full-width quotation marks, dashes and ellipses are drawn by the Chinese
+   font. Without this the Latin font, which comes first in the stack, supplies
+   narrow ones that sit badly between Chinese characters. */
+@font-face {
+  font-family: "ZH Punct";
+  font-weight: 400;
+  src: local("PingFang SC Regular"), local("PingFangSC-Regular"),
+       local("Microsoft YaHei"), local("MicrosoftYaHei"),
+       local("Noto Sans CJK SC Regular"), local("NotoSansCJKsc-Regular"),
+       local("Source Han Sans SC Regular"), local("SourceHanSansSC-Regular");
+  unicode-range: U+2014, U+2026, U+201C-201D;
+}
+@font-face {
+  font-family: "ZH Punct";
+  font-weight: 700;
+  src: local("PingFang SC Semibold"), local("PingFangSC-Semibold"),
+       local("Microsoft YaHei Bold"), local("MicrosoftYaHei-Bold"),
+       local("Noto Sans CJK SC Bold"), local("NotoSansCJKsc-Bold"),
+       local("Source Han Sans SC Bold"), local("SourceHanSansSC-Bold");
+  unicode-range: U+2014, U+2026, U+201C-201D;
+}
+
+/* Running text is set in a Hei (sans) face, which every system renders well.
+   Song is kept for the two display statements and Kai for the questions, the
+   Chinese counterparts of the serif and the italic on the English pages. Each
+   stack ends in the Hei faces, so a system without Song or Kai stays clean. */
+:root {
+  --zh-hei: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC",
+            "Source Han Sans SC", "Noto Sans SC", "WenQuanYi Micro Hei";
+  --font-sans:  "ZH Punct", "Inter", -apple-system, "Helvetica Neue", Arial, var(--zh-hei), sans-serif;
+  --font-serif: var(--font-sans);
+  --font-mono:  "JetBrains Mono", "SF Mono", "Menlo", Consolas, var(--zh-hei), monospace;
+  --font-song:  "Source Serif Pro", "Songti SC", "Noto Serif CJK SC", "Source Han Serif SC",
+                "Source Han Serif CN", "STZhongsong", var(--zh-hei), serif;
+  --font-kai:   "Inter", "Kaiti SC", "STKaiti", "KaiTi", "KaiTi_GB2312", "LXGW WenKai", "AR PL UKai CN",
+                var(--zh-hei), serif;
+}
+
+/* English inside a Chinese page (paper lists, names, conference titles)
+   keeps the faces of the English pages. */
+[lang="en"] {
+  --font-serif: "Source Serif Pro", "Charter", "Cambria", Georgia, serif;
+  --font-sans:  "Inter", -apple-system, "Helvetica Neue", Arial, sans-serif;
+  --font-mono:  "JetBrains Mono", "SF Mono", "Menlo", Consolas, monospace;
+}
+[lang="en"] [lang^="zh"] {
+  --font-sans:  "ZH Punct", "Inter", -apple-system, "Helvetica Neue", Arial, var(--zh-hei), sans-serif;
+  --font-serif: var(--font-sans);
+}
+
+body {
+  font-family: var(--font-sans);
+  font-size: 16.5px;
+  line-height: 1.85;
+  font-feature-settings: "kern";
+  line-break: strict;
+}
+
+/* ---------- Headings: no negative tracking, phrase-aware line breaks ----- */
+.band__title,
+.topnav__brand,
+.page-header h1,
+.hero__name,
+.cols__head,
+.arch__title,
+.callout .callout__title,
+.callout .callout__where,
+.bio__head,
+.programme__title,
+.outlook h3,
+.mentor-card__name {
+  letter-spacing: 0.01em;
+}
+h1, h2, h3,
+.hero__lead,
+.thesis,
+.arch__question,
+.programme__question {
+  word-break: auto-phrase;
+}
+.hero__name { letter-spacing: 0.06em; }
+.hero__name .cn { letter-spacing: -0.01em; margin-left: 12px; }
+.page-header h1 { line-height: 1.25; max-width: 16em; }
+.page-header p { line-height: 1.8; max-width: 36em; }
+.topnav__links { gap: 4px 22px; font-size: 0.92rem; }
+
+/* ---------- Display statements, in Song --------------------------------- */
+.hero__lead,
+.thesis {
+  font-family: var(--font-song);
+  font-weight: 700;
+  font-synthesis: none;            /* a Song face is never faked into bold */
+  letter-spacing: 0.02em;
+}
+.hero__lead {
+  font-size: 1.9rem;
+  line-height: 1.5;
+  margin-bottom: 22px;
+  max-width: none;
+}
+.hero__lead > span { display: block; }       /* one clause of the couplet per line */
+.hero__text { max-width: 36em; font-size: 1.03rem; }
+.thesis {
+  font-size: 1.72rem;
+  line-height: 1.55;
+  max-width: 24em;
+}
+
+/* ---------- Where English uses italics ----------------------------------- */
+.principle { font-style: normal; font-weight: 600; }
+.arch__question,
+.programme__question,
+.programme__turn .principle {
+  font-family: var(--font-kai);
+  font-style: normal;
+  font-weight: 400;
+}
+.arch__question { font-size: 1.04rem; line-height: 1.5; }
+.programme__turn .principle { font-size: 1.14rem; line-height: 1.8; }
+em:lang(zh) { font-style: normal; }
+
+/* ---------- Leading of running text -------------------------------------- */
+.prose,
+.bio__detail,
+.mentor-card__text { max-width: 38em; }
+.cols p,
+.programme__body p { line-height: 1.85; }
+.callout { line-height: 1.8; }
+.callout__themes li > span { line-height: 1.6; }
+.arch__text { line-height: 1.75; }
+.outlook p { line-height: 1.8; }
+.bio__detail,
+.member__bio,
+.alumni__detail,
+.mentor-card__text { line-height: 1.8; }
+.arch__caption { line-height: 1.7; }
+
+/* ---------- Small labels -------------------------------------------------- */
+.hero__facts dt,
+.toc__label,
+.filter__label,
+.year-nav__label,
+.page-header__eyebrow,
+.service-table thead th { letter-spacing: 0.12em; }
+.hero__facts dt { font-size: 0.72rem; padding-top: 2px; }
+.arch__link { font-size: 0.74rem; line-height: 1.5; }
+.arch__stand { font-size: 0.78rem; }
+.member__links { margin-left: 0.25em; }
+.member__links a { white-space: nowrap; }
+
+/* A phrase that should not be split across lines (display statements). */
+.nb { display: inline-block; }
+.callout__contact a,
+.page-header p a { white-space: nowrap; }
+
+/* ---------- Narrow screens: the sizes of the shared sheet, restated ------- */
+@media (max-width: 860px) {
+  .hero__lead { font-size: 1.62rem; }
+  .thesis { font-size: 1.5rem; }
+}
+@media (max-width: 760px) {
+  .hero__lead { font-size: 1.46rem; }
+  .thesis { font-size: 1.3rem; line-height: 1.6; }
+  .programme__turn .principle { font-size: 1.06rem; }
+}
