@@ -66,65 +66,38 @@
     <header class="page-header">
       <h1>研究方向</h1>
       <p>
-        课题组面向高性能、高可靠的处理器，研究体系结构及敏捷设计与验证方法。本页介绍研究背景、整体思路、三个方向的主要工作，以及下一步的打算。
+        两个架构方向，共同的底座是敏捷设计与验证。
       </p>
     </header>
 
     <nav class="toc" aria-label="本页内容">
       <span class="toc__label">本页内容</span>
-      <a href="#direction">研究背景</a>
-      <a href="#approach">整体思路</a>
+      <a href="#direction">概述</a>
       <a href="#parallelism">异构并行架构</a>
       <a href="#microarchitecture">高性能微架构</a>
       <a href="#agile">敏捷设计与验证</a>
       <a href="#next">下一步</a>
     </nav>
 
-    <!-- ============== 研究背景 ========================================= -->
+    <!-- ============== 概述 ============================================= -->
     <section class="band programme" id="direction" aria-labelledby="direction-title">
       <div class="band__label">
-        <h2 class="band__title" id="direction-title">研究背景</h2>
+        <h2 class="band__title" id="direction-title">概述</h2>
       </div>
       <div class="band__body">
-      <p class="thesis">
-        <span class="nb">处理器已是多种计算单元</span><span class="nb">并行协作的系统；</span><span class="nb">下一代处理器的瓶颈，</span><span class="nb">在于设计的速度</span><span class="nb">与可信的程度。</span>
-      </p>
-      <div class="cols">
-        <div><p>
-          过去几十年，处理器性能的提升主要靠两条路：一是工艺进步，晶体管每微缩一代，同样的核自然更快；二是把核做大，流水线更宽、指令窗口更深、缓存更大。如今两条路都越走越窄：晶体管微缩带来的速度红利趋于消失，核内每增加一分复杂度，换来的性能却抵不上付出的面积与功耗。于是，芯片转向异构：大核、小核、向量部件与 NPU 各司其职，并行运行。
-        </p></div>
-        <div><p>
-          制约处理器的因素也随之改变。其一，负载的迭代远快于芯片：AI 模型以月为周期更新换代，芯片研发却以年计，其中一半以上的工作量花在验证上；大模型几秒钟就能生成一段 RTL，却没有人能以同样的速度把它验证完。其二，处理器正进入对可信要求更高的场景：高性能 CPU 与 NPU 正在进入汽车和机器人，故障必须在造成危害之前被检测出来；数据中心规模庞大，小概率的静默数据错误也已相当常见。
-        </p></div>
-      </div>
-      <p class="prose programme__turn">
-        <span class="principle">由此，我们关心三个问题：计算单元之间如何协同，单元内部如何构造，以及支撑这一切的设计与验证能有多快。</span>
-      </p>
-      </div>
-    </section>
-
-    <!-- ============== 整体思路 ========================================= -->
-    <section class="band programme" id="approach" aria-labelledby="approach-title">
-      <div class="band__label">
-        <h2 class="band__title" id="approach-title">整体思路</h2>
-      </div>
-      <div class="band__body">
-      <div class="cols">
-        <div><p>
-          我们的研究分层展开。底座是<strong>敏捷设计与验证</strong>：可自由修改的开源 RISC-V 处理器，可启动 Linux 的 FPGA 原型，以及由大模型智能体与 FPGA 并行不断提速的验证流程。有了这一底座，高校课题组才有能力做出完整的处理器，证明其正确，并推向流片。它本身也是一个研究方向，因为芯片研发的时间主要花在验证上。
-        </p></div>
-        <div><p>
-          底座之上是两个架构方向。<strong>异构并行架构</strong>向外，关注计算单元之间：大核、小核与 NPU
-          如何分担任务、交换状态、相互校验。<strong>高性能微架构</strong>向内，关注单元内部：一个核或一个加速器，如何在既定预算内做得更多。没有底座，两个方向只能停留在模拟器上；没有这两个方向，底座也缺少足够复杂的验证对象。
-        </p></div>
-      </div>
+        <p class="prose">
+          晶体管微缩和把核做大都难以再带来明显的性能提升，芯片因此由大核、小核、向量部件与 NPU
+          等不同单元组成。负载以月为周期更新，芯片研发却以年计，其中一半以上的工作量在验证。处理器还在进入汽车、机器人和数据中心，故障必须在造成危害之前被检测出来。
+        </p>
+        <p class="prose">
+          我们研究芯片中各单元如何协同、每个单元如何构造，以及整体如何快速完成设计与验证。
+        </p>
       </div>
       <div class="band__full band__figure">
       <figure class="arch arch--map" aria-labelledby="arch-caption">
         <div class="arch__row">
           <article class="arch__block arch__block--het">
             <h3 class="arch__title"><a href="#parallelism">异构并行架构</a></h3>
-            <p class="arch__question">不同的计算单元，如何协同？</p>
           </article>
           <div class="arch__link">
             <span class="arch__wire"><span class="visually-hidden">两个方向共用：</span>检查点、<br>抢占、<br>共享缓存</span>
@@ -132,7 +105,6 @@
           </div>
           <article class="arch__block arch__block--uarch">
             <h3 class="arch__title"><a href="#microarchitecture">高性能微架构</a></h3>
-            <p class="arch__question">核不能再做大，性能从何而来？</p>
           </article>
         </div>
         <ul class="arch__join">
@@ -147,43 +119,30 @@
         </ul>
         <article class="arch__block arch__block--agile arch__base">
           <h3 class="arch__title"><a href="#agile">敏捷设计与验证</a></h3>
-          <p class="arch__question">设计可以秒级生成，验证能否跟上？</p>
         </article>
         <figcaption class="arch__caption" id="arch-caption">
-          一个底座，两个方向。箭头表示各层之间的相互支撑。
+          箭头表示各层之间的相互支撑。
         </figcaption>
       </figure>
-      </div>
-      <div class="band__body">
-        <p class="prose">
-          贯穿三层的是同一个思路，也是现代处理器中常见的做法：<span class="principle">先推测执行，检验通过后再提交</span>。只有经过检验的结果才被保留。在单元内部，超前执行引擎越过阻塞的访存继续向前执行，计算结果全部丢弃，只留下提前取入缓存的数据；在单元之间，大核全速运行，小核随后重新执行并逐一确认；在设计流程中，大模型给出 RTL 与测试，只有通过仿真、覆盖率与参考模型检验的部分才被采纳。三个层次，用的是同一种结构。
-        </p>
       </div>
     </section>
 
     <!-- ============== 异构并行架构 ===================================== -->
     <section class="band programme programme--het" id="parallelism" aria-labelledby="parallelism-title">
       <div class="band__label">
-        <p class="band__title">向外：单元之间</p>
+        <p class="band__title">单元之间</p>
       </div>
       <div class="band__body">
       <h2 class="programme__title" id="parallelism-title">异构并行架构</h2>
-      <p class="programme__question">不同的计算单元，如何协同？</p>
 
       <div class="programme__grid">
         <div class="programme__body">
           <p>
-            如今的一颗 SoC 上，乱序大核、顺序小核、向量部件与 NPU 并行运行。异构的价值不在单元本身，而在单元之间：任务如何划分，一个单元能为另一个单元做什么，共享的缓存、内存与时间又如何分配。我们在体系结构层面研究这些协同机制，并构建检查点、日志、队列与接口等核间通路，把协同的开销降到足够低。
+            用小核检查大核：小核借助大核的寄存器检查点与访存日志，并行地重新执行大核的工作，检测硬件错误，覆盖 Linux 的用户态与内核态，代价远低于双核锁步所需的冗余大核。同一条通路还让可编程小核在程序运行时完成内存安全检查、返回地址保护和行为监控。
           </p>
           <p>
-            其一，用小核检查大核。小核借助大核的寄存器检查点与访存日志，并行地重新执行大核的工作，在线检测硬件错误。检测范围覆盖 Linux 的用户态与内核态，代价远低于双核锁步所需的那颗冗余大核。同一条通路还支持可编程小核在线分析已提交的指令流，实现内存安全检查、返回地址保护，以及基于自定义计数器的行为监控。
-          </p>
-          <p>
-            其二，CPU 与 NPU 协同。我们研究任务如何卸载，运行中的加速器如何为更紧急的任务让路，使混合关键系统的实时性得到保证。可靠性设计也随任务延伸到 NPU：针对推理流水线各阶段的失效模式，配以相应的检错机制。
-          </p>
-          <p>
-            上述设计均建立在底座之上：以开源 RISC-V RTL 搭建完整系统，通常以 BOOM 为大核、Rocket
-            为小核、Gemmini 为 NPU，在 FPGA 上带操作系统运行；其中首款设计已在 28&nbsp;nm 工艺下流片。
+            在 CPU 与 NPU 之间，我们设计任务卸载机制，并让运行中的加速器为更紧急的任务让路，保证混合关键系统的实时性；同时为 NPU 推理流水线的各个阶段加入检错。每个设计都是用开源 RISC-V RTL 搭建的完整系统，通常采用 BOOM、Rocket 和
+            Gemmini，在 FPGA 上带操作系统运行；首款已以 28&nbsp;nm 工艺流片。
           </p>
           <p class="section__more"><a href="./publications.html?theme=het">本方向论文</a></p>
         </div>
@@ -200,25 +159,20 @@
     <!-- ============== 高性能微架构 ===================================== -->
     <section class="band programme programme--uarch" id="microarchitecture" aria-labelledby="microarchitecture-title">
       <div class="band__label">
-        <p class="band__title">向内：单元内部</p>
+        <p class="band__title">单元内部</p>
       </div>
       <div class="band__body">
       <h2 class="programme__title" id="microarchitecture-title">高性能微架构</h2>
-      <p class="programme__question">核不能再做大，性能从何而来？</p>
 
       <div class="programme__grid">
         <div class="programme__body">
           <p>
-            嵌入式与边缘处理器受面积、能耗与时间预算的严格约束，如今却要承载访存密集型负载与 AI 负载。核不能无限做大，性能需要从微架构中挖掘。针对访存瓶颈，我们让一个轻量引擎先于流水线执行：通过软硬件协同设计，把超前执行（Runahead）引入标量顺序核，以不到 5% 的面积与功耗开销，取得接近双发射乱序核的性能；并为 NPU 设计推测子线程，针对稀疏、不规则的访存提前发起向量取数。
+            边缘处理器的面积、能耗与时间预算固定，却要运行访存密集型负载和 AI 负载。我们通过软硬件协同设计，把超前执行（Runahead）引入标量顺序核，以不到 5%
+            的面积与功耗开销取得接近双发射乱序核的性能；并为 NPU 设计推测子线程，针对稀疏、不规则的访存提前发起向量取数。
           </p>
           <p>
-            针对计算瓶颈，由向量部件与加速器承担处理器核不擅长的运算。面向端侧大模型，我们对数制、算术运算与加速器架构做协同设计，使推理满足边缘设备的内存与能耗约束。
-          </p>
-          <p>
-            边缘场景还要求性能可预测。我们把加速器集成进处理器流水线，并支持指令级抢占；通过容量可调的共享 L1 缓存、L1 与 L2 之间新增的一级缓存，以及时间可预测的 I/O，使数据通路始终可分析，在提升平均性能的同时，保证最坏情况下的时间上界。
-          </p>
-          <p>
-            两个方向互为支撑：单元协同所依赖的检查点、抢占点与共享缓存，本质上都是微架构；而流水线旁的辅助引擎，正是最小尺度上的异构并行。这些设计同样以 RTL 实现于底座之上：超前执行核基于 Rocket 并在 FPGA 上运行，容错 NPU 基于 Gemmini。
+            面向端侧大模型，我们对数制、算术运算与加速器做协同设计。为保证时间可预测，我们把加速器集成进处理器流水线并支持指令级抢占，采用容量可调的共享 L1 缓存、L1 与 L2
+            之间新增的一级缓存，以及时间可预测的 I/O。
           </p>
           <p class="section__more"><a href="./publications.html?theme=uarch">本方向论文</a></p>
         </div>
@@ -235,11 +189,10 @@
     <!-- ============== 底座：敏捷设计与验证 ============================= -->
     <section class="band programme programme--agile" id="agile" aria-labelledby="agile-title">
       <div class="band__label">
-        <p class="band__title">向下：共同底座</p>
+        <p class="band__title">共同底座</p>
       </div>
       <div class="band__body">
       <h2 class="programme__title" id="agile-title">敏捷设计与验证</h2>
-      <p class="programme__question">设计可以秒级生成，验证能否跟上？</p>
 
       <div class="flow">
         <svg class="diagram diagram--wide" viewBox="0 0 618 152" role="img" aria-label="流程图：从架构到流片，大模型智能体与并行校验贯穿其中"><title>流程图：从架构到流片，大模型智能体与并行校验贯穿其中</title><desc>两个方向提出的架构以开源 RISC-V RTL（Rocket、BOOM 与 Gemmini）实现。大模型智能体为 FPGA 上的多个待测设计实例编写 RTL 与测试；待测设计的行为与参考模型逐一比对，结果汇入覆盖率，未覆盖点与不一致之处交回智能体修复。通过验证的设计作为完整系统启动 Linux，并以 28 nm 工艺流片；二者均实测性能、面积、功耗与覆盖率。</desc><rect class="d-box" x="4" y="8" width="124" height="40" rx="3"/><text class="d-label" x="66" y="25.5" text-anchor="middle">开源 RISC-V RTL</text><text class="d-sub" x="66" y="39" text-anchor="middle">Rocket, BOOM, Gemmini</text><path class="d-wire" d="M128 28L149 28"/><path class="d-head" d="M154 28L147.5 31.3L147.5 24.7Z"/><rect class="d-box d-box--key" x="154" y="8" width="100" height="40" rx="3"/><text class="d-label" x="204" y="25.5" text-anchor="middle">大模型智能体</text><text class="d-sub" x="204" y="39" text-anchor="middle">编写 RTL 与测试</text><path class="d-wire" d="M254 28L313 28"/><path class="d-head" d="M318 28L311.5 31.3L311.5 24.7Z"/><text class="d-mono d-mono--sm" x="286" y="23" text-anchor="middle">RTL + 测试</text><rect class="d-box" x="328" y="16" width="76" height="40" rx="3"/><rect class="d-box" x="323" y="12" width="76" height="40" rx="3"/><rect class="d-box" x="318" y="8" width="76" height="40" rx="3"/><text class="d-label" x="356" y="25.5" text-anchor="middle">DUT &#215; N</text><text class="d-sub" x="356" y="39" text-anchor="middle">运行于 FPGA</text><path class="d-wire" d="M404 28L433 28"/><path class="d-head" d="M438 28L431.5 31.3L431.5 24.7Z"/><text class="d-mono d-mono--sm" x="420" y="23" text-anchor="middle">通过</text><rect class="d-box" x="438" y="8" width="80" height="40" rx="3"/><text class="d-label" x="478" y="25.5" text-anchor="middle">完整系统</text><text class="d-sub" x="478" y="39" text-anchor="middle">启动 Linux</text><path class="d-wire" d="M518 28L545 28"/><path class="d-head" d="M550 28L543.5 31.3L543.5 24.7Z"/><rect class="d-box" x="550" y="8" width="64" height="40" rx="3"/><text class="d-label" x="582" y="25.5" text-anchor="middle">流片</text><text class="d-sub" x="582" y="39" text-anchor="middle">28 nm</text><path class="d-wire" d="M361 56L361 67"/><path class="d-head" d="M361 72L357.7 65.5L364.3 65.5Z"/><circle class="d-box d-box--key" cx="361" cy="80" r="8"/><text class="d-mono d-mono--key" x="361" y="83.6" text-anchor="middle">=</text><path class="d-wire d-wire--key" d="M361 108L361 93"/><path class="d-head d-head--key" d="M361 88L364.3 94.5L357.7 94.5Z"/><rect class="d-box d-box--key" x="318" y="108" width="86" height="40" rx="3"/><text class="d-label" x="361" y="125.5" text-anchor="middle">参考模型</text><text class="d-sub" x="361" y="139" text-anchor="middle">ISS、断言</text><path class="d-wire" d="M353 80L236 80L236 103"/><path class="d-head" d="M236 108L232.7 101.5L239.3 101.5Z"/><text class="d-mono" x="295" y="75" text-anchor="middle">结果</text><rect class="d-box" x="154" y="108" width="100" height="40" rx="3"/><text class="d-label" x="204" y="125.5" text-anchor="middle">覆盖率</text><text class="d-sub" x="204" y="139" text-anchor="middle">未覆盖点、不一致</text><path class="d-wire d-wire--key" d="M172 108L172 53"/><path class="d-head d-head--key" d="M172 48L175.3 54.5L168.7 54.5Z"/><text class="d-mono" x="180" y="84" text-anchor="start">修复</text><rect class="d-box" x="4" y="108" width="124" height="40" rx="3"/><text class="d-label" x="66" y="125.5" text-anchor="middle">架构</text><text class="d-sub" x="66" y="139" text-anchor="middle">来自两个方向</text><path class="d-wire" d="M66 108L66 53"/><path class="d-head" d="M66 48L69.3 54.5L62.7 54.5Z"/><text class="d-mono" x="74" y="84" text-anchor="start">设计</text><rect class="d-box" x="438" y="108" width="176" height="40" rx="3"/><text class="d-label" x="526" y="125.5" text-anchor="middle">实测数据</text><text class="d-sub" x="526" y="139" text-anchor="middle">性能、面积、功耗、覆盖率</text><path class="d-wire" d="M478 48L478 103"/><path class="d-head" d="M478 108L474.7 101.5L481.3 101.5Z"/><path class="d-wire" d="M582 48L582 103"/><path class="d-head" d="M582 108L578.7 101.5L585.3 101.5Z"/></svg>
@@ -249,19 +202,14 @@
       <div class="cols">
         <div>
           <p>
-            两个架构方向都依赖同一种能力：把真实的处理器做出来，并证明它是对的。我们以开源 RISC-V 生成器 Rocket、BOOM 与 Gemmini 为起点，实现自己的架构，并连同操作系统在 FPGA 上作为完整系统运行。然而，验证跟不上，敏捷就无从谈起。验证本已占去芯片研发一半以上的工作量，大模型又进一步拉大了差距：RTL 可以秒级生成，看似合理，其正确性却无从保证。
-          </p>
-          <p>
-            为此，我们把大模型的输出一律视为“推测”，只有经可执行的证据确认，才予以“提交”。智能体与仿真器闭环迭代，完成 RTL 调试、UVM 验证平台生成与覆盖率收敛，规模从单个 IP 扩展到总线级子系统；另有智能体负责自动构建参考模型，供设计比对。
+            我们以开源 RISC-V 生成器 Rocket、BOOM 与 Gemmini 为起点，在 FPGA 上把设计作为完整系统运行。验证已占芯片研发一半以上的工作量，而大模型生成 RTL 的速度远快于验证的速度。因此，只有经可执行证据确认的结果才被采纳：智能体与仿真器迭代，完成 RTL 调试、UVM
+            验证平台生成、覆盖率收敛和参考模型构建，规模从单个 IP 到总线级子系统。
           </p>
         </div>
         <div>
           <p>
-            针对处理器验证，我们让验证本身也并行起来：以一个指令集模拟器引导 FPGA 上的多个待测设计实例；重建微架构状态，使 FPGA 上暴露的错误可在仿真中复现；并让多种 CPU 模糊测试工具协同工作，而非各自为战。这与我们在线检错采用的是同一种结构：一个核先行，多个核并行重放，只是从芯片运行时移到了流片之前。
-          </p>
-          <p>
-            同样的闭环也延伸到贴近硬件的系统软件：消除不必要的 <code>unsafe</code> Rust，修复未定义行为。反过来，架构研究也为这一层提供了最有挑战性的验证对象：带校验核的大核、可在任意指令处被抢占的
-            NPU，都远比基准电路难验证。验证工具需要在这样的设计上接受检验。
+            针对处理器，我们用一个指令集模拟器引导 FPGA 上的多个待测设计实例，把 FPGA
+            上出现的错误放到仿真中复现，并让多种 CPU 模糊测试工具协同工作。同样的流程也用于底层系统软件：消除不必要的 <code>unsafe</code> Rust，修复未定义行为。
           </p>
         </div>
       </div>
@@ -275,33 +223,27 @@
         <h2 class="band__title" id="next-title">下一步</h2>
       </div>
       <div class="band__body">
-      <p class="thesis">
-        <span class="nb">我们希望：</span><span class="nb">一支小团队借助 AI 智能体，</span><span class="nb">用几个月完成</span><span class="nb">一款处理器的设计与验证；</span><span class="nb">这款处理器</span><span class="nb">在整个生命周期内</span><span class="nb">都能自检。</span>
-      </p>
       <ul class="outlook">
         <li class="o-agile">
-          <h3>智能体：从修复模块到交付处理器</h3>
+          <h3>由智能体交付完整的处理器</h3>
           <p>
-            目前，智能体已能调通一个模块，或为一个子系统搭建验证平台。下一步是完整的处理器：从设计规范到经过验证的 RTL，每一步都有工程师可审计的证据支撑。衡量进展的标准，不是模型写了多少 RTL，而是其中有多少无需人工复核即可信任。
+            从设计规范到经过验证的 RTL，每一步都有工程师可审计的证据。
           </p>
         </li>
         <li class="o-het">
-          <h3>可信：从外部检查到芯片自检</h3>
+          <h3>能自检的处理器</h3>
           <p>
-            错误检测与安全分析应成为异构芯片的标准配置，代价是若干小核，而不是再加一颗大核。它们应覆盖内核态、NPU 以及单元之间的通路，并从检测走向诊断与恢复，且无需停机，无论是在汽车、机器人还是数据中心中。
+            把错误检测与安全分析做成异构芯片的标准配置，覆盖内核态、NPU 和单元之间的通路，并延伸到诊断与恢复。
           </p>
         </li>
         <li class="o-uarch">
-          <h3>性能：从通用加速到负载定制</h3>
+          <h3>面向负载定制的性能</h3>
           <p>
-            AI 正在走向端侧：大模型需要在汽车与机器人的内存、能耗与时限约束之内运行。我们认为，这样的性能将来自两处：一是由辅助引擎提速的小核，二是算术、存储系统与时序都与目标模型协同设计的
+            让大模型在汽车和机器人的内存、能耗与时限约束内运行，依靠带辅助引擎的小核，以及与模型协同设计的
             NPU。
           </p>
         </li>
       </ul>
-      <p class="prose">
-        三者构成闭环：设计流程越敏捷，架构越能针对负载定制；定制的处理器运行大模型，大模型又参与下一代处理器的设计；而在线检查处理器的并行校验，与流片前验证处理器的方法本是同一种。我们希望把这个闭环真正做通。
-      </p>
       <p class="section__more"><a href="./index.html#join">加入我们</a></p>
       </div>
     </section>

@@ -1181,6 +1181,8 @@ a.tag:hover { text-decoration: none; filter: brightness(0.94); color: var(--tone
   max-width: 30em;
 }
 .programme__title + .cols { margin-top: 26px; }
+.programme__title + .programme__grid,
+.programme__title + .flow { margin-top: 22px; }
 .programme__grid {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 340px;

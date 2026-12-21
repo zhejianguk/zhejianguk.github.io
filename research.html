@@ -63,94 +63,44 @@
   <main class="site" id="main">
 
     <header class="page-header">
-      <h1>Processors that are fast, and known to be right</h1>
+      <h1>Research</h1>
       <p>
-        Our group designs processors, and the methods by which processors are designed and
-        verified. This page sets out where we think the processor is going, how our research
-        is arranged to meet it, as two architecture themes on one foundation, and what we aim
-        to do next.
+        Two architecture themes, built on a shared foundation of agile design and verification.
       </p>
     </header>
 
     <nav class="toc" aria-label="On this page">
       <span class="toc__label">On this page</span>
-      <a href="#direction">Where processors are going</a>
-      <a href="#approach">How the research is built</a>
+      <a href="#direction">Overview</a>
       <a href="#parallelism">Heterogeneous parallel architectures</a>
       <a href="#microarchitecture">High-performance microarchitecture</a>
       <a href="#agile">Agile design &amp; verification</a>
-      <a href="#next">What comes next</a>
+      <a href="#next">Next steps</a>
     </nav>
 
-    <!-- ============== Where processors are going ======================= -->
+    <!-- ============== Overview ======================================== -->
     <section class="band programme" id="direction" aria-labelledby="direction-title">
       <div class="band__label">
-        <h2 class="band__title" id="direction-title">Where processors are going</h2>
+        <h2 class="band__title" id="direction-title">Overview</h2>
       </div>
       <div class="band__body">
-      <p class="thesis">
-        A processor is now a system of different units working in parallel. What limits the
-        next one is how fast it can be designed, and how far it can be trusted.
-      </p>
-      <div class="cols">
-        <div><p>
-          For decades, each generation of transistors made the same core faster, and a larger
-          core made it faster again: a wider pipeline, a deeper instruction window, a bigger
-          cache. Both paths are closing. Shrinking a transistor no longer makes it much faster,
-          and each addition to the core returns less performance for its area and energy. A chip
-          is therefore assembled from different units, big cores, little cores, vector units
-          and NPUs, each good at one kind of work and all running at once.
-        </p></div>
-        <div><p>
-          That changes what holds a processor back. Its workloads now move faster than it
-          does: an AI model is replaced within months, while a chip takes years to design, and
-          more than half of that effort goes into verification. Language models can write RTL
-          in seconds, but nobody can check it at that speed. And the processor is asked to be
-          trusted in new places. High-performance CPUs and NPUs are moving into vehicles and
-          robots, where a fault must be caught before it becomes a hazard, and data centres
-          are large enough for rare silent errors to become routine.
-        </p></div>
-      </div>
-      <p class="prose programme__turn">
-        <span class="principle">Three things will decide the next processor: how its units work
-        together, how each of them is built, and, beneath both, how fast the whole can be
-        designed and verified.</span>
-      </p>
-      </div>
-    </section>
-
-    <!-- ============== How the research is built ======================== -->
-    <section class="band programme" id="approach" aria-labelledby="approach-title">
-      <div class="band__label">
-        <h2 class="band__title" id="approach-title">How the research is built</h2>
-      </div>
-      <div class="band__body">
-      <div class="cols">
-        <div><p>
-          We work in layers. The foundation is <strong>agile design and verification</strong>:
-          open RISC-V processors that we can change, FPGA prototypes that boot Linux, and a
-          verification flow that we are making faster with LLM agents and FPGA parallelism. It
-          is what allows a university group to build a complete processor, show that it is
-          right, and take it to silicon. It is also a research theme in its own right, because
-          verification is where the time goes.
-        </p></div>
-        <div><p>
-          Two architecture themes stand on this foundation. <strong>Heterogeneous parallel
-          architectures</strong> are about what happens between the units of a chip: how a big
-          core, little cores and an NPU share work, exchange state and watch over one another.
-          <strong>High-performance microarchitecture</strong> is about what happens inside each
-          unit: how a core or an accelerator does more within a fixed budget. Without the layer beneath
-          them, both would remain simulator studies; without them, that layer would have
-          nothing hard to verify.
-        </p></div>
-      </div>
+        <p class="prose">
+          Smaller transistors and larger cores no longer buy much performance, so a chip is now
+          built from different units: big cores, little cores, vector units and NPUs. Its
+          workloads change within months, while a chip takes years to design, and more than half
+          of that effort goes into verification. Processors are also moving into vehicles,
+          robots and data centres, where a fault must be caught before it does harm.
+        </p>
+        <p class="prose">
+          We work on how the units of a chip cooperate, how each unit is built, and how the
+          whole is designed and verified quickly.
+        </p>
       </div>
       <div class="band__full band__figure">
       <figure class="arch arch--map" aria-labelledby="arch-caption">
         <div class="arch__row">
           <article class="arch__block arch__block--het">
             <h3 class="arch__title"><a href="#parallelism">Heterogeneous parallel architectures</a></h3>
-            <p class="arch__question">How should different computing units work together?</p>
           </article>
           <div class="arch__link">
             <span class="arch__wire"><span class="visually-hidden">The two themes share </span>checkpoints, <br>pre-emption, <br>shared caches</span>
@@ -158,7 +108,6 @@
           </div>
           <article class="arch__block arch__block--uarch">
             <h3 class="arch__title"><a href="#microarchitecture">High-performance microarchitecture</a></h3>
-            <p class="arch__question">Where does performance come from when the core cannot simply grow?</p>
           </article>
         </div>
         <ul class="arch__join">
@@ -173,24 +122,11 @@
         </ul>
         <article class="arch__block arch__block--agile arch__base">
           <h3 class="arch__title"><a href="#agile">Agile design and verification</a></h3>
-          <p class="arch__question">Can a design be verified as fast as it is written?</p>
         </article>
         <figcaption class="arch__caption" id="arch-caption">
-          Two architecture themes stand on one foundation. The arrows show what each gives the others.
+          The arrows show what each layer gives the others.
         </figcaption>
       </figure>
-      </div>
-      <div class="band__body">
-        <p class="prose">
-          One idea runs through all three layers, and every modern processor already relies
-          on it: <span class="principle">speculate, and commit only what has been checked.</span>
-          Inside a unit, a runahead engine speculates past a stalled load, and nothing it
-          computes is kept except the data it has brought into the cache. Between units, a big
-          core runs at full speed while little cores re-execute its work and confirm it. In
-          the design flow, a language model proposes RTL and tests, and only what simulation,
-          coverage and a reference model confirm is kept. The scale changes from one layer to
-          the next. The structure does not.
-        </p>
       </div>
     </section>
 
@@ -201,39 +137,22 @@
       </div>
       <div class="band__body">
       <h2 class="programme__title" id="parallelism-title">Heterogeneous parallel architectures</h2>
-      <p class="programme__question">How should different computing units work together?</p>
 
       <div class="programme__grid">
         <div class="programme__body">
           <p>
-            A system-on-chip now runs big out-of-order cores, little in-order cores, vector
-            units and NPUs side by side. Its value lies in the interactions: which unit does
-            which work, what one unit can do for another, and what happens when they compete
-            for shared caches, memory and time. We study these interactions in the
-            architecture, and build the paths between units, checkpoints, logs, queues and
-            interfaces, that make cooperation cheap.
+            Little cores check a big core. They follow its register checkpoints and its log of
+            loads and stores, and re-execute its work in parallel to detect hardware errors, in
+            kernel as well as user code under Linux, at a fraction of the cost of the second big
+            core that lockstep requires. The same path lets programmable cores enforce memory
+            safety, protect return addresses and monitor behaviour while the program runs.
           </p>
           <p>
-            Some units work for others. Little cores follow a big core through its register
-            checkpoints and a log of its loads and stores, and re-execute its work in parallel
-            to detect hardware errors. The check covers kernel as well as user code under
-            Linux, and costs a fraction of the second big core that lockstep requires. The
-            same path lets programmable cores analyse the committed instruction stream while
-            the program runs, to enforce memory safety, protect return addresses and monitor
-            behaviour with custom counters.
-          </p>
-          <p>
-            Other units share the work. Between CPU and NPU, we design how tasks are offloaded
-            and how a running accelerator gives way to more urgent ones, so that a
-            mixed-criticality system keeps its timing guarantees. Reliability follows the work
-            onto the NPU, where each stage of the inference pipeline receives a check matched
-            to the way it fails.
-          </p>
-          <p>
-            All of this stands on the foundation. Each design is built as a complete system in
-            open RISC-V RTL, typically with BOOM as the big core, Rocket as the little cores
-            and Gemmini as the NPU. It runs on FPGA under its operating system, and the first
-            has been taped out in 28&nbsp;nm.
+            Between CPU and NPU, we design how tasks are offloaded and how a running accelerator
+            gives way to more urgent ones, so that a mixed-criticality system keeps its timing
+            guarantees, and we add a check to each stage of the NPU's inference pipeline. Each
+            design is a complete system in open RISC-V RTL, typically BOOM, Rocket and Gemmini,
+            running on FPGA under its operating system; the first has been taped out in 28&nbsp;nm.
           </p>
           <p class="section__more"><a href="./publications.html?theme=het">Papers in this theme</a></p>
         </div>
@@ -254,39 +173,21 @@
       </div>
       <div class="band__body">
       <h2 class="programme__title" id="microarchitecture-title">High-performance microarchitecture</h2>
-      <p class="programme__question">Where does performance come from when the core cannot simply grow?</p>
 
       <div class="programme__grid">
         <div class="programme__body">
           <p>
-            Embedded and edge processors live within fixed budgets of area, energy and time,
-            yet are now asked to run memory-bound and AI workloads. Enlarging the core is not
-            an option, so performance has to come from a better microarchitecture. Where the
-            limit is the wait for data, a lightweight engine runs ahead of the pipeline. We
-            bring runahead execution to a scalar in-order core through hardware/software
-            co-design, which takes it close to a two-wide out-of-order core for less than 5%
-            more area and power, and we give an NPU a speculative sub-thread that issues
-            vector loads ahead of sparse, irregular accesses.
+            Edge processors have fixed budgets of area, energy and time, yet now run memory-bound
+            and AI workloads. We bring runahead execution to a scalar in-order core through
+            hardware/software co-design, which takes it close to a two-wide out-of-order core for
+            less than 5% more area and power, and we give an NPU a speculative sub-thread that
+            issues vector loads ahead of sparse, irregular accesses.
           </p>
           <p>
-            Where the limit is the arithmetic, vector units and accelerators take over the
-            work the core does poorly. For language models at the edge, we design the number
-            representation, the arithmetic and the accelerator together, to bring inference
-            within the memory and energy of an edge device.
-          </p>
-          <p>
-            Performance at the edge must also be predictable. We integrate accelerators into
-            the core's pipeline, make them pre-emptible at the level of single instructions,
-            and keep data movement analysable with a resizable shared L1 cache, an additional
-            cache level between L1 and L2, and time-predictable I/O, so that the average case
-            improves without giving up the bound on the worst.
-          </p>
-          <p>
-            This theme supplies what the other depends on. The checkpoints, the pre-emption
-            points and the shared caches that let units cooperate are all microarchitecture,
-            and a helper engine beside a pipeline is a heterogeneous parallel architecture at
-            its smallest scale. These designs, too, are RTL built on the foundation: the runahead core is a
-            Rocket on FPGA, and our fault-tolerant NPU is built on Gemmini.
+            For language models at the edge, we design the number representation, the arithmetic
+            and the accelerator together. For predictable timing, we integrate accelerators into
+            the core's pipeline with instruction-level pre-emption, and use a resizable shared L1
+            cache, an additional cache level between L1 and L2, and time-predictable I/O.
           </p>
           <p class="section__more"><a href="./publications.html?theme=uarch">Papers in this theme</a></p>
         </div>
@@ -307,7 +208,6 @@
       </div>
       <div class="band__body">
       <h2 class="programme__title" id="agile-title">Agile design and verification</h2>
-      <p class="programme__question">Can a design be verified as fast as it is written?</p>
 
       <div class="flow">
         <svg class="diagram diagram--wide" viewBox="0 0 618 152" role="img" aria-label="Flow diagram: from an architecture to silicon, with LLM agents and parallel checking in the loop"><title>Flow diagram: from an architecture to silicon, with LLM agents and parallel checking in the loop</title><desc>An architecture from the two themes is written into open RISC-V RTL (Rocket, BOOM and Gemmini). LLM agents write RTL and tests for many copies of the design under test on FPGA. Their behaviour is compared with a reference model; the results feed coverage, and coverage holes and mismatches return to the agents for repair. A design that passes runs as a full system that boots Linux and goes on to 28 nm silicon, and both are measured for speed, area, power and coverage.</desc><rect class="d-box" x="4" y="8" width="124" height="40" rx="3"/><text class="d-label" x="66" y="25.5" text-anchor="middle">Open RISC-V RTL</text><text class="d-sub" x="66" y="39" text-anchor="middle">Rocket, BOOM, Gemmini</text><path class="d-wire" d="M128 28L149 28"/><path class="d-head" d="M154 28L147.5 31.3L147.5 24.7Z"/><rect class="d-box d-box--key" x="154" y="8" width="100" height="40" rx="3"/><text class="d-label" x="204" y="25.5" text-anchor="middle">LLM agents</text><text class="d-sub" x="204" y="39" text-anchor="middle">write RTL and tests</text><path class="d-wire" d="M254 28L313 28"/><path class="d-head" d="M318 28L311.5 31.3L311.5 24.7Z"/><text class="d-mono d-mono--sm" x="286" y="23" text-anchor="middle">RTL + tests</text><rect class="d-box" x="328" y="16" width="76" height="40" rx="3"/><rect class="d-box" x="323" y="12" width="76" height="40" rx="3"/><rect class="d-box" x="318" y="8" width="76" height="40" rx="3"/><text class="d-label" x="356" y="25.5" text-anchor="middle">DUT &#215; N</text><text class="d-sub" x="356" y="39" text-anchor="middle">on FPGA</text><path class="d-wire" d="M404 28L433 28"/><path class="d-head" d="M438 28L431.5 31.3L431.5 24.7Z"/><text class="d-mono d-mono--sm" x="420" y="23" text-anchor="middle">pass</text><rect class="d-box" x="438" y="8" width="80" height="40" rx="3"/><text class="d-label" x="478" y="25.5" text-anchor="middle">Full system</text><text class="d-sub" x="478" y="39" text-anchor="middle">boots Linux</text><path class="d-wire" d="M518 28L545 28"/><path class="d-head" d="M550 28L543.5 31.3L543.5 24.7Z"/><rect class="d-box" x="550" y="8" width="64" height="40" rx="3"/><text class="d-label" x="582" y="25.5" text-anchor="middle">Silicon</text><text class="d-sub" x="582" y="39" text-anchor="middle">28 nm</text><path class="d-wire" d="M361 56L361 67"/><path class="d-head" d="M361 72L357.7 65.5L364.3 65.5Z"/><circle class="d-box d-box--key" cx="361" cy="80" r="8"/><text class="d-mono d-mono--key" x="361" y="83.6" text-anchor="middle">=</text><path class="d-wire d-wire--key" d="M361 108L361 93"/><path class="d-head d-head--key" d="M361 88L364.3 94.5L357.7 94.5Z"/><rect class="d-box d-box--key" x="318" y="108" width="86" height="40" rx="3"/><text class="d-label" x="361" y="125.5" text-anchor="middle">Reference</text><text class="d-sub" x="361" y="139" text-anchor="middle">ISS, assertions</text><path class="d-wire" d="M353 80L236 80L236 103"/><path class="d-head" d="M236 108L232.7 101.5L239.3 101.5Z"/><text class="d-mono" x="295" y="75" text-anchor="middle">results</text><rect class="d-box" x="154" y="108" width="100" height="40" rx="3"/><text class="d-label" x="204" y="125.5" text-anchor="middle">Coverage</text><text class="d-sub" x="204" y="139" text-anchor="middle">holes, mismatches</text><path class="d-wire d-wire--key" d="M172 108L172 53"/><path class="d-head d-head--key" d="M172 48L175.3 54.5L168.7 54.5Z"/><text class="d-mono" x="180" y="84" text-anchor="start">repair</text><rect class="d-box" x="4" y="108" width="124" height="40" rx="3"/><text class="d-label" x="66" y="125.5" text-anchor="middle">Architecture</text><text class="d-sub" x="66" y="139" text-anchor="middle">from the two themes</text><path class="d-wire" d="M66 108L66 53"/><path class="d-head" d="M66 48L69.3 54.5L62.7 54.5Z"/><text class="d-mono" x="74" y="84" text-anchor="start">design</text><rect class="d-box" x="438" y="108" width="176" height="40" rx="3"/><text class="d-label" x="526" y="125.5" text-anchor="middle">Measurements</text><text class="d-sub" x="526" y="139" text-anchor="middle">speed, area, power, coverage</text><path class="d-wire" d="M478 48L478 103"/><path class="d-head" d="M478 108L474.7 101.5L481.3 101.5Z"/><path class="d-wire" d="M582 48L582 103"/><path class="d-head" d="M582 108L578.7 101.5L585.3 101.5Z"/></svg>
@@ -317,38 +217,20 @@
       <div class="cols">
         <div>
           <p>
-            Both themes above rest on one ability: to build a real processor and know that it
-            is right. We start from open RISC-V generators, Rocket, BOOM and Gemmini, write
-            our architectures into them, and run the result on FPGA as a complete system,
-            operating system included. This is agile only for as long as verification keeps
-            pace, and verification is where the time goes. It already takes more than half the effort of developing a chip,
-            and language models widen the gap: they produce plausible RTL in seconds, with no
-            evidence that it is correct.
-          </p>
-          <p>
-            We therefore treat the output of a language model as speculation, and commit only
-            what executable evidence confirms. Agents iterate with the simulator to debug RTL,
-            generate UVM testbenches and close coverage, and scale from single IP blocks to
-            bus-level subsystems. Other agents write the reference models against which a
-            design is checked.
+            We start from open RISC-V generators, Rocket, BOOM and Gemmini, and run our designs
+            on FPGA as complete systems. Verification already takes more than half the effort of
+            developing a chip, and language models produce RTL far faster than it can be checked.
+            We therefore keep only what executable evidence confirms: agents iterate with the
+            simulator to debug RTL, generate UVM testbenches, close coverage and write reference
+            models, from single IP blocks to bus-level subsystems.
           </p>
         </div>
         <div>
           <p>
-            For processors, we parallelise the checking itself. One instruction-set simulator
-            guides many instances of the design under test on FPGA, microarchitectural state
-            is reconstructed so that a failure seen on FPGA can be replayed in simulation, and
-            different CPU fuzzers are coordinated instead of running in isolation. It is the
-            structure of our error detection in the field, one leader whose work many
-            followers replay in parallel, brought into the lab.
-          </p>
-          <p>
-            The same loop reaches the software closest to the hardware, where it removes
-            unnecessary <code>unsafe</code> Rust and repairs undefined behaviour. And the
-            themes above give this layer its hardest problems: a big core with checkers
-            attached, or an NPU that can be pre-empted at any instruction, is far harder to
-            verify than a benchmark circuit, and it is on such designs that these tools have
-            to work.
+            For processors, one instruction-set simulator guides many instances of the design
+            under test on FPGA, failures seen on FPGA are replayed in simulation, and different
+            CPU fuzzers are coordinated. The same loop removes unnecessary <code>unsafe</code>
+            Rust and repairs undefined behaviour in low-level software.
           </p>
         </div>
       </div>
@@ -356,54 +238,37 @@
       </div>
     </section>
 
-    <!-- ============== What comes next ================================== -->
+    <!-- ============== Next steps ======================================= -->
     <section class="band programme" id="next" aria-labelledby="next-title">
       <div class="band__label">
-        <h2 class="band__title" id="next-title">What comes next</h2>
+        <h2 class="band__title" id="next-title">Next steps</h2>
       </div>
       <div class="band__body">
-      <p class="thesis">
-        We are working towards a processor that a small team and its AI agents can design and
-        verify in months, and that goes on checking itself for as long as it runs.
-      </p>
       <ul class="outlook">
         <li class="o-agile">
-          <h3>From agents that repair a module to agents that deliver a processor</h3>
+          <h3>Agents that deliver a whole processor</h3>
           <p>
-            Today an agent can debug a block or build the testbench of a subsystem. The next
-            step is a whole processor, taken from specification to verified RTL, with every
-            step backed by evidence that an engineer can audit. We will measure progress by
-            how much of that RTL can be trusted without being read again, not by how much of
-            it a model wrote.
+            From specification to verified RTL, with every step backed by evidence that an
+            engineer can audit.
           </p>
         </li>
         <li class="o-het">
-          <h3>From a processor that is checked to one that checks itself</h3>
+          <h3>Processors that check themselves</h3>
           <p>
-            Error detection and security analysis should be an ordinary part of a
-            heterogeneous chip, paid for with little cores and not with a second big one.
-            They should cover the kernel, the NPU and the paths between units, and lead from
-            detection to diagnosis and recovery while the system keeps running, in a vehicle,
-            a robot or a data centre.
+            Error detection and security analysis as a standard part of a heterogeneous chip,
+            covering the kernel, the NPU and the paths between units, and extending to
+            diagnosis and recovery.
           </p>
         </li>
         <li class="o-uarch">
-          <h3>From general-purpose speed to performance built for the workload</h3>
+          <h3>Performance built for the workload</h3>
           <p>
-            AI is moving to the edge, where a language model has to run inside a vehicle or a
-            robot, within its memory, its energy and its deadlines. We expect that
-            performance to come from small cores made fast by helper engines, and from NPUs
-            whose arithmetic, memory system and timing are designed together with the models
-            they run.
+            Language models running within the memory, energy and deadlines of a vehicle or a
+            robot, on small cores with helper engines and NPUs designed together with their
+            models.
           </p>
         </li>
       </ul>
-      <p class="prose">
-        These directions form one loop. A faster design flow allows an architecture to be
-        specialised for each workload. Specialised processors run the models that help to
-        design the next one. And the parallel checking that guards a processor in the field
-        is the same idea that verified it in the lab. Our aim is to close that loop.
-      </p>
       <p class="section__more"><a href="./index.html#join">Join the group</a></p>
       </div>
     </section>

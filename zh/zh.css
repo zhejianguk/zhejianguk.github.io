@@ -146,7 +146,6 @@ em:lang(zh) { font-style: normal; }
 @media (min-width: 900px) {
   .hero__text,
   .prose,
-  .cols p,
   .programme__body p,
   .bio__detail,
   .alumni__detail,
