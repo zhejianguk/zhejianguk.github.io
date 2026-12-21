@@ -28,7 +28,7 @@ BADGES = {
     'Best Paper Award': '最佳论文奖',
     'Best Paper Candidate': '最佳论文提名',
     'Best Paper Award &mdash; well done, Xiangfeng!': '最佳论文奖，祝贺 Xiangfeng！',
-    'First paper by my first student &mdash; congratulations, Jiapeng!': '开山弟子的第一篇论文，祝贺 Jiapeng！',
+    'First paper by my first student &mdash; congratulations, Jiapeng!': '我第一位学生的第一篇论文，祝贺 Jiapeng！',
     'First work supervised at Southeast University &mdash; great job, Ke, Jialin and Yuchen!':
         '在东南大学指导的第一项工作，Ke、Jialin、Yuchen 好样的！',
     'First work supervised by me &mdash; good job, Renshuang!': '我指导的第一项工作，Renshuang 好样的！',

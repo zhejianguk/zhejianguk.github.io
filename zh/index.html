@@ -96,7 +96,8 @@
           <span><span class="nb">芯片要造得快，</span><span class="nb">更要验得透。</span></span>
         </p>
         <p class="hero__text">
-          江哲，东南大学集成电路学院教授、博士生导师，国家优秀青年科学基金（海外）获得者。博士毕业于英国约克大学，先后任瑞萨电子功能安全架构师、Arm 设计工程师，并在剑桥大学从事博士后研究，2024 年回国加入东南大学。课题组以<strong>敏捷设计与验证</strong>为底座，布局<strong>异构并行架构</strong>与<strong>高性能微架构</strong>两个方向，在 MICRO、HPCA、DAC、RTSS 等会议及 TC、TCAD 等期刊发表论文 90 余篇，获 RTSS、CODES+ISSS 最佳论文奖。课题组做研究讲究“眼见为实”：架构落到 RTL，在 FPGA 上跑通 Linux，并已开始流片。
+          团队研究处理器，也研究处理器的设计与验证方法，目前有两个架构方向和一个共同的底座。<strong>异构并行架构</strong>关注大核、小核与 NPU 如何并行运行、相互配合；<strong>高性能微架构</strong>通过超前执行、向量部件与缓存设计，提升单个核和加速器的性能；两者都建立在<strong>敏捷设计与验证</strong>之上，借助开源 RISC-V RTL、大模型智能体与
+          FPGA 加速，缩短从写出设计到确认其正确的距离。团队的设计都用 RTL 实现，在 FPGA 上启动 Linux 运行，首款设计已经流片。
         </p>
 
         <div class="hero__links">
@@ -174,7 +175,7 @@
 
       <div class="band__body">
         <p class="prose bio__intro">
-          旅英十年，辗转于学术界与半导体产业界；2024 年回国，加入东南大学。
+          2024 年加入东南大学；此前在英国读博、工作，先后在半导体企业和高校任职。
         </p>
 
         <ol class="bio">
@@ -217,7 +218,7 @@
             <p class="bio__detail">从事车规微控制器的架构与功能安全架构设计，参与交付多款
               <a href="https://en.wikipedia.org/wiki/Automotive_Safety_Integrity_Level" rel="noopener">ASIL</a>-D
               等级微控制器，应用于博世、电装的 ECU，其中
-              <a href="https://www.renesas.com/in/en/products/microcontrollers-microprocessors/rh850-automotive-mcus/rh850u2a16-automotive-microcontrollers-features-four-400mhz-cpu-cores-dual-core-lock-step-structure-coming-soon" rel="noopener">RH850/U216（28&nbsp;nm）</a>为<a href="https://www.renesas.com/us/en/about/press-room/renesas-electronics-accelerates-automotive-ecu-integration-worlds-first-28nm-cross-domain-flash-mcu" rel="noopener"><strong>全球首款</strong>支持虚拟化的 28&nbsp;nm 跨域 MCU</a>。</p>
+              <a href="https://www.renesas.com/in/en/products/microcontrollers-microprocessors/rh850-automotive-mcus/rh850u2a16-automotive-microcontrollers-features-four-400mhz-cpu-cores-dual-core-lock-step-structure-coming-soon" rel="noopener">RH850/U216（28&nbsp;nm）</a>为<a href="https://www.renesas.com/us/en/about/press-room/renesas-electronics-accelerates-automotive-ecu-integration-worlds-first-28nm-cross-domain-flash-mcu" rel="noopener">全球首款支持虚拟化的 28&nbsp;nm 跨域 MCU</a>。</p>
           </div>
         </li>
 
@@ -234,10 +235,10 @@
       </div>
     </section>
 
-    <!-- ============== 研究布局 ========================================= -->
+    <!-- ============== 研究方向 ========================================= -->
     <section class="band" id="research" aria-labelledby="research-title">
       <div class="band__label">
-        <h2 class="band__title" id="research-title">研究布局</h2>
+        <h2 class="band__title" id="research-title">研究方向</h2>
       </div>
 
       <div class="band__body">
@@ -247,7 +248,7 @@
 
         <div class="cols">
           <div>
-            <h3 class="cols__head">趋势判断</h3>
+            <h3 class="cols__head">研究背景</h3>
             <p>
               摩尔定律放缓，晶体管微缩不再带来单核性能的同步提升，把核做大的边际收益也逐代递减，芯片由此走向大核、小核、向量部件与 NPU 并存的异构形态。负载的演进快于芯片：AI 模型以月为周期迭代，处理器的设计与验证却以年计。与此同时，处理器加速进入汽车、机器人与数据中心，可靠、安全、实时成为硬约束。
             </p>
@@ -325,7 +326,7 @@
           三层相互支撑。有了底座，架构思想才能落地为可启动 Linux 的处理器，结论才经得起真实系统的检验。反过来，这些处理器是验证工具面对的最难考题，也为工具贡献了方法：在线守护大核的并行校验，用到流片前验证，就是以一个参考模型并行验证多个处理器实例。
         </p>
         <p class="prose">
-          未来几年，我们希望做出这样的处理器：一支小团队携手 AI 智能体，数月即可完成设计与验证；它因异构协同而快，并在整个生命周期内持续自检。
+          未来几年，我们希望做出这样的处理器：一支小团队借助 AI 智能体，用几个月完成设计与验证；它因异构协同而快，并在整个生命周期内持续自检。
         </p>
         <p class="section__more"><a href="./research.html">详见研究方向</a></p>
       </div>

@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="author" content="江哲">
-  <meta name="description" content="江哲课题组研究方向：以敏捷设计与验证为底座，布局异构并行架构与高性能微架构，做跑得快、靠得住的处理器。">
+  <meta name="description" content="江哲课题组研究方向：以敏捷设计与验证为底座，研究异构并行架构与高性能微架构，做跑得快、靠得住的处理器。">
   <meta name="color-scheme" content="light dark">
 
   <title>研究 &middot; 江哲 &middot; 计算机体系结构与设计自动化</title>
@@ -18,7 +18,7 @@
   <meta property="og:site_name" content="江哲">
   <meta property="og:locale" content="zh_CN">
   <meta property="og:title" content="研究 &middot; 江哲 &middot; 计算机体系结构与设计自动化">
-  <meta property="og:description" content="江哲课题组研究方向：以敏捷设计与验证为底座，布局异构并行架构与高性能微架构，做跑得快、靠得住的处理器。">
+  <meta property="og:description" content="江哲课题组研究方向：以敏捷设计与验证为底座，研究异构并行架构与高性能微架构，做跑得快、靠得住的处理器。">
   <meta property="og:url" content="https://zhejianguk.github.io/zh/research.html">
   <meta property="og:image" content="https://zhejianguk.github.io/images/zhejiang.jpeg">
   <meta name="twitter:card" content="summary">
@@ -66,24 +66,24 @@
     <header class="page-header">
       <h1><span class="nb">做跑得快、</span><span class="nb">靠得住的处理器</span></h1>
       <p>
-        课题组既研究处理器，也研究处理器的设计与验证方法。本页依次介绍：我们对处理器发展趋势的判断，“一个底座、两个方向”的研究布局，各方向的研究内容，以及下一步的计划。
+        课题组研究处理器，也研究处理器的设计与验证方法。本页介绍研究背景、整体思路、三个方向各自在做的事情，以及下一步的打算。
       </p>
     </header>
 
     <nav class="toc" aria-label="本页内容">
       <span class="toc__label">本页内容</span>
-      <a href="#direction">趋势判断</a>
-      <a href="#approach">研究布局</a>
+      <a href="#direction">研究背景</a>
+      <a href="#approach">整体思路</a>
       <a href="#parallelism">异构并行架构</a>
       <a href="#microarchitecture">高性能微架构</a>
       <a href="#agile">敏捷设计与验证</a>
-      <a href="#next">未来展望</a>
+      <a href="#next">下一步</a>
     </nav>
 
-    <!-- ============== 趋势判断 ========================================= -->
+    <!-- ============== 研究背景 ========================================= -->
     <section class="band programme" id="direction" aria-labelledby="direction-title">
       <div class="band__label">
-        <h2 class="band__title" id="direction-title">趋势判断</h2>
+        <h2 class="band__title" id="direction-title">研究背景</h2>
       </div>
       <div class="band__body">
       <p class="thesis">
@@ -98,15 +98,15 @@
         </p></div>
       </div>
       <p class="prose programme__turn">
-        <span class="principle">决定下一代处理器的，是三个问题：计算单元之间如何协同，单元内部如何构造，以及支撑这一切的设计与验证能有多快。</span>
+        <span class="principle">由此，我们关心三个问题：计算单元之间如何协同，单元内部如何构造，以及支撑这一切的设计与验证能有多快。</span>
       </p>
       </div>
     </section>
 
-    <!-- ============== 研究布局 ========================================= -->
+    <!-- ============== 整体思路 ========================================= -->
     <section class="band programme" id="approach" aria-labelledby="approach-title">
       <div class="band__label">
-        <h2 class="band__title" id="approach-title">研究布局</h2>
+        <h2 class="band__title" id="approach-title">整体思路</h2>
       </div>
       <div class="band__body">
       <div class="cols">
@@ -156,7 +156,7 @@
       </div>
       <div class="band__body">
         <p class="prose">
-          贯穿三层的是同一个思想，也是现代处理器早已习以为常的做法：<span class="principle">大胆推测，小心提交</span>。只有经过检验的结果才被保留，颇有几分“大胆假设，小心求证”的意味。在单元内部，超前执行引擎越过阻塞的访存继续向前执行，计算结果全部丢弃，只留下提前取入缓存的数据；在单元之间，大核全速运行，小核随后重新执行并逐一确认；在设计流程中，大模型给出 RTL 与测试，只有通过仿真、覆盖率与参考模型检验的部分才被采纳。层次不同，尺度各异，结构如一。
+          贯穿三层的是同一个思想，也是现代处理器早已习以为常的做法：<span class="principle">大胆推测，小心提交</span>。只有经过检验的结果才被保留。在单元内部，超前执行引擎越过阻塞的访存继续向前执行，计算结果全部丢弃，只留下提前取入缓存的数据；在单元之间，大核全速运行，小核随后重新执行并逐一确认；在设计流程中，大模型给出 RTL 与测试，只有通过仿真、覆盖率与参考模型检验的部分才被采纳。三个层次，用的是同一种结构。
         </p>
       </div>
     </section>
@@ -269,14 +269,14 @@
       </div>
     </section>
 
-    <!-- ============== 未来展望 ========================================= -->
+    <!-- ============== 下一步 =========================================== -->
     <section class="band programme" id="next" aria-labelledby="next-title">
       <div class="band__label">
-        <h2 class="band__title" id="next-title">未来展望</h2>
+        <h2 class="band__title" id="next-title">下一步</h2>
       </div>
       <div class="band__body">
       <p class="thesis">
-        <span class="nb">我们的目标：</span><span class="nb">一支小团队携手 AI 智能体，</span><span class="nb">数月即可完成</span><span class="nb">一款处理器的设计与验证；</span><span class="nb">而这款处理器，</span><span class="nb">终其一生都在自检。</span>
+        <span class="nb">我们希望：</span><span class="nb">一支小团队借助 AI 智能体，</span><span class="nb">用几个月完成</span><span class="nb">一款处理器的设计与验证；</span><span class="nb">这款处理器</span><span class="nb">在整个生命周期内</span><span class="nb">都能自检。</span>
       </p>
       <ul class="outlook">
         <li class="o-agile">
@@ -300,7 +300,7 @@
         </li>
       </ul>
       <p class="prose">
-        三者构成闭环：设计流程越敏捷，架构越能针对负载定制；定制的处理器运行大模型，大模型又参与下一代处理器的设计；而在线守护处理器的并行校验，与流片前验证它的方法同出一源。我们的目标，是让这个闭环真正转起来。
+        三者构成闭环：设计流程越敏捷，架构越能针对负载定制；定制的处理器运行大模型，大模型又参与下一代处理器的设计；而在线守护处理器的并行校验，与流片前验证它的方法同出一源。我们想做的，是让这个闭环真正转起来。
       </p>
       <p class="section__more"><a href="./index.html#join">加入我们</a></p>
       </div>
