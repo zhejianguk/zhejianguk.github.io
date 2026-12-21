@@ -140,6 +140,20 @@ em:lang(zh) { font-style: normal; }
 .mentor-card__text { line-height: 1.8; }
 .arch__caption { line-height: 1.7; }
 
+/* ---------- Running text is justified, as Chinese text usually is --------
+   Only where the measure is wide: in a narrow column one long Latin word
+   (a conference name, a tool) would leave a line stretched too far. */
+@media (min-width: 900px) {
+  .hero__text,
+  .prose,
+  .cols p,
+  .programme__body p,
+  .bio__detail,
+  .alumni__detail,
+  .mentor-card__text,
+  .page-header p { text-align: justify; text-justify: inter-character; }
+}
+
 /* ---------- Small labels -------------------------------------------------- */
 .hero__facts dt,
 .toc__label,
