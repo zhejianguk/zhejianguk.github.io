@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="author" content="Zhe Jiang">
-  <meta name="description" content="The research programme of Zhe Jiang's group: heterogeneous parallelism and high-performance microarchitecture, built on agile design and verification, for processors that are fast and known to be right.">
+  <meta name="description" content="The research programme of Zhe Jiang's group: heterogeneous parallel architectures and high-performance microarchitecture, built on agile design and verification, for processors that are fast and known to be right.">
   <meta name="color-scheme" content="light dark">
 
   <title>Research &middot; Zhe Jiang &middot; Computer Architecture &amp; Design Automation</title>
@@ -14,7 +14,7 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Zhe Jiang">
   <meta property="og:title" content="Research &middot; Zhe Jiang &middot; Computer Architecture &amp; Design Automation">
-  <meta property="og:description" content="The research programme of Zhe Jiang's group: heterogeneous parallelism and high-performance microarchitecture, built on agile design and verification, for processors that are fast and known to be right.">
+  <meta property="og:description" content="The research programme of Zhe Jiang's group: heterogeneous parallel architectures and high-performance microarchitecture, built on agile design and verification, for processors that are fast and known to be right.">
   <meta property="og:url" content="https://zhejianguk.github.io/research.html">
   <meta property="og:image" content="https://zhejianguk.github.io/images/zhejiang.jpeg">
   <meta name="twitter:card" content="summary">
@@ -72,7 +72,7 @@
       <span class="toc__label">On this page</span>
       <a href="#direction">Where processors are going</a>
       <a href="#approach">How the research is built</a>
-      <a href="#parallelism">Heterogeneous parallelism</a>
+      <a href="#parallelism">Heterogeneous parallel architectures</a>
       <a href="#microarchitecture">High-performance microarchitecture</a>
       <a href="#agile">Agile design &amp; verification</a>
       <a href="#next">What comes next</a>
@@ -131,11 +131,11 @@
           verification is where the time goes.
         </p></div>
         <div><p>
-          Two architecture themes stand on this foundation. <strong>Heterogeneous
-          parallelism</strong> works between the units of a chip: how a big core, little cores
-          and an NPU share work, exchange state and watch over one another.
-          <strong>High-performance microarchitecture</strong> works inside each unit: how a
-          core or an accelerator does more within a fixed budget. Without the layer beneath
+          Two architecture themes stand on this foundation. <strong>Heterogeneous parallel
+          architectures</strong> are about what happens between the units of a chip: how a big
+          core, little cores and an NPU share work, exchange state and watch over one another.
+          <strong>High-performance microarchitecture</strong> is about what happens inside each
+          unit: how a core or an accelerator does more within a fixed budget. Without the layer beneath
           them, both would remain simulator studies; without them, that layer would have
           nothing hard to verify.
         </p></div>
@@ -145,7 +145,7 @@
       <figure class="arch arch--map" aria-labelledby="arch-caption">
         <div class="arch__row">
           <article class="arch__block arch__block--het">
-            <h3 class="arch__title"><a href="#parallelism">Heterogeneous parallelism</a></h3>
+            <h3 class="arch__title"><a href="#parallelism">Heterogeneous parallel architectures</a></h3>
             <p class="arch__question">How should different computing units work together?</p>
           </article>
           <div class="arch__link">
@@ -190,13 +190,13 @@
       </div>
     </section>
 
-    <!-- ============== Heterogeneous parallelism ======================== -->
+    <!-- ============== Heterogeneous parallel architectures ======================== -->
     <section class="band programme programme--het" id="parallelism" aria-labelledby="parallelism-title">
       <div class="band__label">
         <p class="band__title">Between the units</p>
       </div>
       <div class="band__body">
-      <h2 class="programme__title" id="parallelism-title">Heterogeneous parallelism</h2>
+      <h2 class="programme__title" id="parallelism-title">Heterogeneous parallel architectures</h2>
       <p class="programme__question">How should different computing units work together?</p>
 
       <div class="programme__grid">
@@ -234,7 +234,7 @@
           <p class="section__more"><a href="./publications.html?theme=het">Papers in this theme</a></p>
         </div>
 
-        <aside class="aside" aria-label="Heterogeneous parallelism in brief">
+        <aside class="aside" aria-label="Heterogeneous parallel architectures in brief">
           <div>
             <svg class="diagram" viewBox="0 0 260 160" role="img" aria-label="Block diagram: a big core, little cores and an NPU working in parallel"><title>Block diagram: a big core, little cores and an NPU working in parallel</title><desc>A big out-of-order core forwards register checkpoints and a log of what it commits through a queue to little in-order cores, which check it, analyse its security and monitor it in parallel, and return errors and alerts. The big core offloads work to an NPU and can pre-empt it. All units exchange data through shared caches, memory and I/O.</desc><rect class="d-box" x="4" y="4" width="92" height="70" rx="3"/><text class="d-label" x="50" y="21" text-anchor="middle">Big core</text><text class="d-sub" x="50" y="33" text-anchor="middle">out-of-order</text><rect class="d-cell" x="10" y="44" width="19" height="20" rx="2"/><text class="d-mono" x="19.5" y="57.2" text-anchor="middle">IF</text><rect class="d-cell" x="31" y="44" width="19" height="20" rx="2"/><text class="d-mono" x="40.5" y="57.2" text-anchor="middle">RN</text><rect class="d-cell" x="52" y="44" width="19" height="20" rx="2"/><text class="d-mono" x="61.5" y="57.2" text-anchor="middle">EX</text><rect class="d-cell" x="73" y="44" width="17" height="20" rx="2"/><text class="d-mono" x="81.5" y="57.2" text-anchor="middle">CM</text><path class="d-wire d-wire--key" d="M96 22L114 22"/><path class="d-head d-head--key" d="M119 22L112.5 25.3L112.5 18.7Z"/><rect class="d-box d-box--key" x="119" y="11" width="32" height="22" rx="3"/><path class="d-wire d-wire--key" d="M127 15V29M135 15V29M143 15V29"/><path class="d-wire d-wire--key" d="M151 22L169 22"/><path class="d-head d-head--key" d="M174 22L167.5 25.3L167.5 18.7Z"/><text class="d-mono" x="135" y="45" text-anchor="middle">checkpoints</text><text class="d-mono" x="135" y="55" text-anchor="middle">+ commit log</text><path class="d-wire d-wire--key" d="M174 66L101 66"/><path class="d-head d-head--key" d="M96 66L102.5 62.7L102.5 69.3Z"/><text class="d-mono d-mono--sm" x="135" y="78" text-anchor="middle">errors, alerts</text><rect class="d-group" x="174" y="4" width="82" height="96" rx="3"/><text class="d-label" x="215" y="20" text-anchor="middle">Little cores</text><text class="d-sub" x="215" y="31" text-anchor="middle">in-order</text><rect class="d-box d-box--key" x="179" y="38" width="72" height="17" rx="3"/><text class="d-mono d-mono--sm" x="215" y="49.6" text-anchor="middle">checking</text><rect class="d-box d-box--key" x="179" y="58" width="72" height="17" rx="3"/><text class="d-mono d-mono--sm" x="215" y="69.6" text-anchor="middle">security</text><rect class="d-box d-box--key" x="179" y="78" width="72" height="17" rx="3"/><text class="d-mono d-mono--sm" x="215" y="89.6" text-anchor="middle">monitoring</text><rect class="d-box d-box--key" x="4" y="116" width="92" height="40" rx="3"/><text class="d-label" x="50" y="133.5" text-anchor="middle">NPU</text><text class="d-sub" x="50" y="147" text-anchor="middle">accelerator</text><path class="d-wire d-wire--key" d="M50 79L50 111"/><path class="d-head d-head--key" d="M50 116L46.7 109.5L53.3 109.5Z"/><path class="d-head d-head--key" d="M50 74L53.3 80.5L46.7 80.5Z"/><text class="d-mono" x="58" y="98" text-anchor="start">offload, pre-empt</text><rect class="d-box" x="174" y="116" width="82" height="40" rx="3"/><text class="d-label" x="215" y="133.5" text-anchor="middle">Caches, I/O</text><text class="d-sub" x="215" y="147" text-anchor="middle">shared memory</text><path class="d-wire" d="M215 105L215 111"/><path class="d-head" d="M215 116L211.7 109.5L218.3 109.5Z"/><path class="d-head" d="M215 100L218.3 106.5L211.7 106.5Z"/><path class="d-wire" d="M101 136L169 136"/><path class="d-head" d="M174 136L167.5 139.3L167.5 132.7Z"/><path class="d-head" d="M96 136L102.5 132.7L102.5 139.3Z"/><text class="d-mono" x="135" y="131" text-anchor="middle">data</text></svg>
           </div>
@@ -280,8 +280,8 @@
           <p>
             This theme supplies what the other depends on. The checkpoints, the pre-emption
             points and the shared caches that let units cooperate are all microarchitecture,
-            and a helper engine beside a pipeline is heterogeneous parallelism at its smallest
-            scale. These designs, too, are RTL built on the foundation: the runahead core is a
+            and a helper engine beside a pipeline is a heterogeneous parallel architecture at
+            its smallest scale. These designs, too, are RTL built on the foundation: the runahead core is a
             Rocket on FPGA, and our fault-tolerant NPU is built on Gemmini.
           </p>
           <p class="section__more"><a href="./publications.html?theme=uarch">Papers in this theme</a></p>
