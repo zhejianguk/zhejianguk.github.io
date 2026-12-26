@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="author" content="Zhe Jiang">
-  <meta name="description" content="The research programme of Zhe Jiang's group: heterogeneous parallel architectures and high-performance microarchitecture, built on agile design and verification, for processors that are fast and known to be right.">
+  <meta name="description" content="Research in Zhe Jiang's group at Southeast University: heterogeneous parallel architectures, high-performance microarchitecture, and the agile design and verification flow both are built on.">
   <meta name="color-scheme" content="light dark">
 
   <title>Research &middot; Zhe Jiang &middot; Computer Architecture &amp; Design Automation</title>
@@ -14,7 +14,7 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Zhe Jiang">
   <meta property="og:title" content="Research &middot; Zhe Jiang &middot; Computer Architecture &amp; Design Automation">
-  <meta property="og:description" content="The research programme of Zhe Jiang's group: heterogeneous parallel architectures and high-performance microarchitecture, built on agile design and verification, for processors that are fast and known to be right.">
+  <meta property="og:description" content="Research in Zhe Jiang's group at Southeast University: heterogeneous parallel architectures, high-performance microarchitecture, and the agile design and verification flow both are built on.">
   <meta property="og:url" content="https://zhejianguk.github.io/research.html">
   <meta property="og:image" content="https://zhejianguk.github.io/images/zhejiang.jpeg">
   <meta name="twitter:card" content="summary">
@@ -61,9 +61,9 @@
     <header class="page-header">
       <h1>Research</h1>
       <p>
-        Our group works on processor architecture, and on the methods used to design and verify
-        processors. The work is organised into two architecture themes and a third theme, agile
-        design and verification, on which the other two rely.
+        We work on processor architecture, and on the methods used to design and verify
+        processors. There are two architecture themes, and both are built on a third: agile
+        design and verification.
       </p>
     </header>
 
@@ -83,30 +83,28 @@
       </div>
       <div class="band__body">
         <p class="prose">
-          Process scaling and larger cores used to deliver most of the performance gained from
-          one processor generation to the next. Both now give diminishing returns, so a modern
-          chip combines different units: big out-of-order cores, little in-order cores, vector
-          units and NPUs.
+          A new process node and a wider core used to deliver most of the performance gained
+          from one processor generation to the next. Both now give diminishing returns, so
+          performance comes from heterogeneity: a modern SoC combines big out-of-order cores,
+          little in-order cores, vector units and NPUs.
         </p>
         <p class="prose">
-          This has two consequences for our research. One is the cost of design. An AI model may
-          be replaced within months, whereas a chip takes years to design, and verification
-          accounts for more than half of that effort. The other is dependability. These chips
-          are now used in vehicles and robots, where a fault has to be detected before it
-          becomes a hazard, and in data centres large enough for rare silent errors to occur
-          routinely.
+          Such a chip is costly to design, and it has to be dependable once deployed. An AI
+          model may be replaced within months, whereas a chip takes years, with most of the
+          effort going into verification. The chips are used in vehicles and robots, where a
+          fault has to be detected before it becomes a hazard, and in data centres large
+          enough for rare silent errors to occur routinely.
         </p>
         <p class="prose">
-          Our two architecture themes work at different levels.
-          <a href="#parallelism">Heterogeneous parallel architectures</a> is about what happens
-          between the units of a chip: how a big core, little cores and an NPU share work,
-          exchange state and check one another.
-          <a href="#microarchitecture">High-performance microarchitecture</a> is about a single
-          unit, and how a core or an accelerator can do more within a fixed area and power
+          In <a href="#parallelism">heterogeneous parallel architectures</a> we study what
+          happens between the cores and accelerators of an SoC: how a big core, little cores
+          and an NPU share work, exchange state and check one another. In
+          <a href="#microarchitecture">high-performance microarchitecture</a> we work inside a
+          single core or accelerator, on how much more it can do within a fixed area and power
           budget. Both are built on <a href="#agile">agile design and verification</a>: the
-          open RISC-V processors, FPGA prototypes and verification flow that let a university
-          group build a complete processor and take it to silicon. We treat this as a research
-          theme in its own right, because verification is where most of the design time goes.
+          open RISC-V processors, FPGA prototypes and verification flow with which a university
+          group can build a complete processor and take it to silicon. We treat the flow as
+          research in its own right, because verification is where most of the design time goes.
         </p>
       </div>
       <div class="band__full band__figure">
@@ -144,14 +142,15 @@
       </div>
       <div class="band__body">
         <p class="prose">
-          The themes are closely linked. The checkpoints, pre-emption points and shared caches
-          that let units cooperate are microarchitectural mechanisms. Every architecture we
-          propose is built and evaluated as a full system using our design flow, and those
-          systems are in turn the hardest designs our verification tools have to handle. The
-          three themes also share an approach, which is to let something run speculatively and
-          keep only what a check confirms. This applies to a runahead engine inside a core, to
-          checker cores beside a big core, and to LLM-generated RTL that is accepted only after
-          simulation and coverage.
+          The two architecture themes use the same mechanisms. A register checkpoint lets a
+          runahead engine return to the load it ran past, and lets a little core start checking
+          from a known state. Every architecture is built and evaluated as a full system with
+          our design flow, and those systems are in turn the hardest designs our verification
+          tools have to handle. All three themes also rest on one idea, which is to decouple
+          fast, optimistic execution from the check on it. A runahead engine speculates past a
+          stalled load and nothing it computes is committed; a big core commits at full speed while
+          little cores re-execute its work a few microseconds behind; and LLM-generated RTL is
+          merged only after simulation and coverage have passed.
         </p>
       </div>
     </section>
@@ -159,7 +158,7 @@
     <!-- ============== Heterogeneous parallel architectures ======================== -->
     <section class="band programme programme--het" id="parallelism" aria-labelledby="parallelism-title">
       <div class="band__label">
-        <p class="band__title">Between the units</p>
+        <p class="band__title">Across the SoC</p>
       </div>
       <div class="band__body">
       <h2 class="programme__title" id="parallelism-title">Heterogeneous parallel architectures</h2>
@@ -167,40 +166,50 @@
       <div class="programme__grid">
         <div class="programme__body">
           <p>
-            We study how the units of a system-on-chip interact: which unit does which work,
-            what one unit can do for another, and what happens when they compete for caches,
-            memory and time. Much of the design effort goes into the paths between units
-            (checkpoints, logs, queues and interfaces), because these decide what the
-            cooperation costs.
+            We study what the cores and accelerators of an SoC can do for one another: a little
+            core re-executing what a big core has committed, or analysing its instruction
+            stream; a CPU offloading work to an NPU, and pre-empting it when something more
+            urgent arrives. The cost is set by the paths between them, that is, by how state is
+            extracted at commit, logged, queued and delivered. Most of our design effort goes
+            into those paths, which must not lengthen the big core's critical path or stall its
+            commit stage.
           </p>
           <p>
-            Our main line of work uses little cores to check a big core. The little cores follow
-            the big core through its register checkpoints and a log of its loads and stores, and
-            re-execute its instructions in parallel to detect hardware errors
-            (<a href="./publications.html#meek">MEEK</a>, DAC&nbsp;2025). This costs a fraction of the second
-            big core that dual-core lockstep requires. <a href="./publications.html#peek">PEEK</a>
-            (MICRO&nbsp;2026) extends the checking to privileged code, so the kernel is covered as
-            well as user programs under Linux, and <a href="./publications.html#flexstep">FlexStep</a>
-            (DAC&nbsp;2025) brings flexible error detection to multi-core real-time systems.
-            <a href="./publications.html#fireguard">FireGuard</a> (DAC&nbsp;2025) reuses the same path for
-            security: programmable cores analyse the committed instruction stream while the
-            program runs, to enforce memory safety, protect return addresses and monitor
-            behaviour with custom counters.
+            Our main line of work is heterogeneous parallel error detection. Dual-core lockstep
+            detects hardware errors by duplicating the core, which for a big out-of-order core
+            doubles the most expensive part of the chip. We forward the big core's register
+            checkpoints and a log of its loads and stores to little in-order cores, which
+            re-execute the committed instructions in parallel and compare the results.
+            <a href="./publications.html#meek">MEEK</a> (DAC&nbsp;2025) is the first full-RTL
+            implementation on an out-of-order superscalar core: four Rocket cores check a
+            four-wide BOOM, slow it down by 1.4% on SPEC and 4.4% on PARSEC, detect an error
+            within 3&nbsp;&micro;s, and add about a quarter of BOOM's area. <a href="./publications.html#peek">PEEK</a>
+            (MICRO&nbsp;2026) extends the checking to privileged code, where control and status
+            registers, interrupts and kernel locks make naive replay slow or prone to deadlock.
+            It runs Linux with a 1.02&times; slowdown and has been taped out in 28&nbsp;nm.
+            <a href="./publications.html#flexstep">FlexStep</a> (DAC&nbsp;2025) brings the approach to
+            multi-core real-time systems, where the OS can make any core a main core or a
+            checker at a context switch.
           </p>
           <p>
-            We also study how CPUs and NPUs share work: how tasks are offloaded, and how a
-            running accelerator task gives way to a more urgent one so that a mixed-criticality
-            system keeps its timing guarantees (<a href="./publications.html#mesc">MESC</a>,
-            RTSS&nbsp;2024). For the NPU itself, we give each stage of the
-            inference pipeline an error check suited to the way that stage fails
-            (<a href="./publications.html#strix">Strix</a>, DAC&nbsp;2026), and have designed a
-            <a href="./publications.html#bfp-npu">reliable NPU based on block floating point</a>
-            (DAC&nbsp;2026).
+            <a href="./publications.html#fireguard">FireGuard</a> (DAC&nbsp;2025) uses the same
+            commit-stage path for security. Programmable little cores analyse the committed
+            instruction stream while the program runs, to maintain a shadow stack, check memory
+            safety or keep custom performance counters. The lighter analyses cost 2 to 3% in
+            performance on four cores; the heavier ones, such as AddressSanitizer, need more
+            cores.
           </p>
           <p>
-            We build each of these designs as a complete system in open RISC-V RTL, usually with
-            BOOM as the big core, Rocket as the little cores and Gemmini as the NPU. The systems
-            run on FPGA under an operating system, and the first has been taped out in 28&nbsp;nm.
+            A DNN accelerator normally runs without pre-emption, so an urgent task waits behind
+            whatever it is executing. <a href="./publications.html#mesc">MESC</a> (RTSS&nbsp;2024)
+            adds instruction-level pre-emption to an open-source DNN accelerator, with support
+            from the ISA up to the OS kernel, so that a mixed-criticality system keeps its
+            timing guarantees. For reliability, protecting an NPU as a single block means
+            replicating it. <a href="./publications.html#strix">Strix</a> (DAC&nbsp;2026)
+            partitions the NPU along the inference pipeline and guards each part against its
+            dominant failure mode, and our <a href="./publications.html#bfp-npu">block-floating-point
+            NPU</a> (DAC&nbsp;2026) protects the mantissa datapath and the exponent path
+            separately. Both detect an error in under a microsecond, at a slowdown of about 4%.
           </p>
           <p class="section__more"><a href="./publications.html?theme=het">Papers in this theme</a></p>
         </div>
@@ -217,7 +226,7 @@
     <!-- ============== High-performance microarchitecture =============== -->
     <section class="band programme programme--uarch" id="microarchitecture" aria-labelledby="microarchitecture-title">
       <div class="band__label">
-        <p class="band__title">Inside each unit</p>
+        <p class="band__title">Inside a core</p>
       </div>
       <div class="band__body">
       <h2 class="programme__title" id="microarchitecture-title">High-performance microarchitecture</h2>
@@ -225,36 +234,43 @@
       <div class="programme__grid">
         <div class="programme__body">
           <p>
-            Embedded and edge processors have fixed budgets for area, energy and time, but are
-            now expected to run memory-bound and AI workloads. Making the core larger is rarely
-            an option, so the performance has to come from the microarchitecture.
+            Embedded and edge processors have fixed budgets for area, energy and time, yet are
+            now expected to run memory-bound and AI workloads. A larger core is rarely an
+            option, so the performance has to come from the microarchitecture.
           </p>
           <p>
-            A large part of the lost time is spent waiting for data.
-            <a href="./publications.html#mere">MERE</a> (CODES+ISSS&nbsp;2025) brings runahead execution to a
-            scalar in-order core through hardware/software co-design: a lightweight engine runs
-            ahead of the pipeline to hide cache-miss latency, and the core gets close to a
-            two-wide out-of-order core for less than 5% extra area and power.
-            <a href="./publications.html#nvr">NVR</a> (DAC&nbsp;2025) applies a similar idea to NPUs, where a
-            speculative sub-thread issues vector loads ahead of sparse, irregular memory accesses.
+            Much of that performance is lost waiting for memory. An out-of-order core can
+            execute around a cache miss until its reorder buffer fills; a scalar in-order core
+            stalls. <a href="./publications.html#mere">MERE</a> (CODES+ISSS&nbsp;2025) brings
+            runahead execution to such a core through hardware/software co-design. A
+            lightweight engine executes past the miss and prefetches what the pipeline will
+            need, and the core reaches 93.5% of the performance of a two-wide out-of-order core
+            for less than 5% extra area and power. <a href="./publications.html#nvr">NVR</a>
+            (DAC&nbsp;2025) applies the idea to NPUs running sparse models, where a speculative
+            sub-thread issues the irregular loads ahead of time. It cuts cache misses by 90%
+            relative to state-of-the-art general-purpose prefetchers, and runs sparse workloads
+            4&times; faster than an NPU without prefetching.
           </p>
           <p>
-            For LLM inference on edge devices, the limit is more often the arithmetic and the
-            memory footprint. Here we design the number representation, the arithmetic units and
-            the accelerator together, as in the block-floating-point accelerator
-            <a href="./publications.html#bbal">BBAL</a> (DAC&nbsp;2025), to bring inference within the memory
-            and energy of an edge device.
+            For LLM inference on edge devices, the limits are arithmetic and memory footprint.
+            Block floating point is cheap, but aligning every value in a block to the largest
+            exponent discards the small ones and costs accuracy.
+            <a href="./publications.html#bbal">BBAL</a> (DAC&nbsp;2025) introduces a bidirectional
+            block-floating-point format that reduces this error, and builds the
+            processing-element array and nonlinear unit around it. The result is 40% more
+            efficient than a block-floating-point accelerator of similar accuracy.
           </p>
           <p>
-            Many of our target systems also need predictable timing.
+            Many of these systems are real-time, so the worst case matters as much as the
+            average. <a href="./publications.html#hopscotch">Hopscotch</a> (TPDS&nbsp;2024) shares a
+            resizable L1 cache among the cores of a cluster and reassigns its ways to tasks at
+            context switches. An <a href="./publications.html#l15-cache">L1.5 cache</a>
+            (DAC&nbsp;2024) with way-level control lets the dependent tasks of a parallel job hand
+            data to one another. <a href="./publications.html#rota-io">ROTA-I/O</a>
+            (RTSS&nbsp;2024) is an I/O co-processor that stops a timing fault in one I/O task
+            from spreading to the others, and
             <a href="https://ieeexplore.ieee.org/abstract/document/10247830" rel="noopener">BlueFace</a>
-            (DAC&nbsp;2023) integrates an accelerator into the core's pipeline, and our
-            accelerators can be pre-empted at the level of single instructions. To keep data
-            movement analysable, we have built a resizable shared L1 cache
-            (<a href="./publications.html#hopscotch">Hopscotch</a>, TPDS&nbsp;2024), an extra cache level
-            between L1 and L2 (<a href="./publications.html#l15-cache">DAC&nbsp;2024</a>) and time-predictable
-            I/O (<a href="./publications.html#rota-io">ROTA-I/O</a>, RTSS&nbsp;2024). The aim is to improve the
-            average case without losing the bound on the worst case.
+            (DAC&nbsp;2023) integrates an accelerator into the core's pipeline.
           </p>
           <p class="section__more"><a href="./publications.html?theme=uarch">Papers in this theme</a></p>
         </div>
@@ -284,40 +300,47 @@
       <div class="cols">
         <div>
           <p>
-            Both architecture themes depend on being able to build a real processor and check
-            that it is correct. We start from the open RISC-V generators Rocket, BOOM and
-            Gemmini, add our architectures to them, and run the result on FPGA as a complete
-            system, operating system included. The bottleneck is verification, which already
-            takes more than half the effort of developing a chip. LLMs widen the gap, since they
-            produce plausible RTL in seconds with no evidence that it is correct.
+            Both architecture themes need a real processor, and evidence that it is correct. We
+            start from the open RISC-V generators Rocket, BOOM and Gemmini, add our
+            architectures to them, and run the result on FPGA as a complete system, operating
+            system included. The bottleneck is verification, which takes nearly 70% of the
+            effort of developing a chip. LLMs widen the gap, since they produce plausible RTL
+            in seconds with no evidence that it is correct.
           </p>
           <p>
-            We therefore accept LLM output only after it has been checked by execution. In
-            <a href="./publications.html#meic">MEIC</a> (ICCAD&nbsp;2024), agents iterate with the simulator
-            to debug RTL. Our <a href="./publications.html#uvm2">LLM-aided UVM machine</a> (ICCAD&nbsp;2025)
-            generates UVM testbenches and closes coverage for IP blocks, and
-            <a href="./publications.html#uvmarvel">UVMarvel</a> (DAC&nbsp;2026) extends it to bus-level
-            subsystems. <a href="./publications.html#chipmodeler">ChipModeler</a> (DAC&nbsp;2026) has agents
-            write the reference models against which a design is checked.
+            We therefore keep nothing an LLM writes until a tool has executed it. In
+            <a href="./publications.html#meic">MEIC</a> (ICCAD&nbsp;2024), agents iterate with the
+            simulator to debug RTL. <a href="./publications.html#uvm2">UVM&sup2;</a>
+            (ICCAD&nbsp;2025) generates UVM testbenches and refines them against coverage
+            reports, for blocks of up to 1.6K lines.
+            <a href="./publications.html#uvmarvel">UVMarvel</a> (DAC&nbsp;2026) extends this to
+            subsystems connected by AXI, AHB and APB buses, and reaches 96% code coverage in
+            4.5 hours, a job that takes an engineer several days. <a href="./publications.html#chipmodeler">ChipModeler</a>
+            (DAC&nbsp;2026) has agents write the reference models against which a design is
+            checked.
           </p>
         </div>
         <div>
           <p>
             For processors, we parallelise the checking itself. One instruction-set simulator
-            guides many instances of the design under test on FPGA
+            drives many instances of the design under test on FPGA
             (<a href="./publications.html#iss-guided-dut-parallelism">HPCA&nbsp;2027</a>).
-            <a href="./publications.html#prelude">Prelude</a> (DAC&nbsp;2026) reconstructs microarchitectural
-            state so that a failure seen on FPGA can be replayed in simulation, and we coordinate
-            different CPU fuzzers instead of running each in isolation
-            (<a href="./publications.html#lifu">DAC&nbsp;2026</a>). The arrangement is the same as in our
-            run-time error detection, with one leader and many followers that replay its work in
-            parallel.
+            <a href="./publications.html#prelude">Prelude</a> (DAC&nbsp;2026) makes a failure seen
+            on FPGA debuggable. It records only the architectural state and the memory the
+            processor touches, and a short warm-up in simulation rebuilds the microarchitectural
+            state, which is over 30&times; faster on BOOM than earlier snapshot methods. We
+            also coordinate different CPU fuzzers instead of running each in
+            isolation (<a href="./publications.html#lifu">DAC&nbsp;2026</a>). The arrangement is the
+            one we use for run-time error detection, with one leader and many followers that
+            replay its work in parallel.
           </p>
           <p>
-            We use the same loop for the software closest to the hardware, where it removes
-            unnecessary <code>unsafe</code> Rust and repairs undefined behaviour
-            (<a href="./publications.html#thetis-lathe">Thetis-Lathe</a>, TECS&nbsp;2025;
-            <a href="./publications.html#akirarust">AkiraRust</a>, DAC&nbsp;2026).
+            The group also works on system software written in Rust, where
+            <code>unsafe</code> code is the part the compiler cannot check.
+            <a href="./publications.html#thetis-lathe">Thetis-Lathe</a> (TECS&nbsp;2025) finds
+            the places where it has a safe replacement, and
+            <a href="./publications.html#akirarust">AkiraRust</a> (DAC&nbsp;2026) uses LLM agents to
+            repair undefined behaviour.
           </p>
         </div>
       </div>
@@ -335,37 +358,39 @@
         <li class="o-agile">
           <h3>Agents that deliver a whole processor</h3>
           <p>
-            At present an agent can debug a block or build the testbench for a subsystem. The
-            next step is a complete processor, taken from specification to verified RTL, with
-            evidence at every step that an engineer can audit. The measure of progress is how
-            much of the generated RTL an engineer can trust without reading it again.
+            Today an agent can debug a block or build the testbench for a bus-level subsystem.
+            A complete out-of-order processor is far larger, and its hardest bugs lie in the
+            interaction between blocks. We want agents to take one from specification to
+            verified RTL and to leave evidence at each step (tests, coverage, a reference
+            model) that an engineer can audit without reading the RTL again.
           </p>
         </li>
         <li class="o-het">
           <h3>Processors that check themselves</h3>
           <p>
             We want error detection and security analysis to be an ordinary part of a
-            heterogeneous chip, paid for with little cores and not with a second big core. They
-            should cover the kernel, the NPU and the paths between units, and go on from
-            detection to diagnosis and recovery while the system keeps running.
+            heterogeneous SoC, paid for with little cores and not with a second big core.
+            Coverage has to reach the whole chip: the kernel, the NPU and the paths between
+            cores. The system also has to go on from detection to diagnosis and recovery
+            without stopping.
           </p>
         </li>
         <li class="o-uarch">
-          <h3>Performance built for the workload</h3>
+          <h3>Edge processors that run LLMs</h3>
           <p>
-            LLMs are beginning to run inside vehicles and robots, within their memory, energy
-            and deadlines. We expect that performance to come from small cores made faster by
-            helper engines, and from NPUs whose arithmetic, memory system and timing are
-            designed together with the models they run.
+            LLM inference is moving into vehicles and robots, where memory, energy and
+            deadlines are fixed. We expect the performance to come from small cores assisted by
+            engines such as runahead, and from NPUs whose arithmetic, memory hierarchy and
+            timing are designed together with the models they run.
           </p>
         </li>
       </ul>
       <p class="prose">
-        These directions depend on one another. A faster design flow makes it practical to
-        specialise an architecture for a workload, and the specialised processors run the
-        models that help to design the next one. Our goal for the next few years is a processor
-        that a small team and its AI agents can design and verify in months, and that keeps
-        checking itself for as long as it is in service.
+        A faster design flow makes it practical to specialise an architecture for a workload,
+        and the specialised processors run the models that help to design the next one. Our
+        goal for the next few years is a Linux-capable processor that a small team and its LLM
+        agents design and verify in months, with error detection that stays on for the life of
+        the chip.
       </p>
       <p class="section__more"><a href="./index.html#join">Join the group</a></p>
       </div>
