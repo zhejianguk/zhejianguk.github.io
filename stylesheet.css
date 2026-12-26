@@ -937,7 +937,7 @@ body { overflow-x: clip; }               /* the mastheads bleed to the window ed
 .diagram .d-mono--sm { font-size: 8.4px; }
 .diagram .d-mono--key { fill: var(--tone); font-weight: 700; font-size: 10px; }
 
-/* ---------- Tag / chip primitives -------------------------------------- */
+/* ---------- Chip primitive --------------------------------------------- */
 .chip {
   display: inline-block;
   font-family: var(--font-mono);
@@ -958,37 +958,6 @@ body { overflow-x: clip; }               /* the mastheads bleed to the window ed
   background: var(--c-chip-bg);
   border-color: var(--c-chip-br);
 }
-
-/* Theme tag: a dot plus a label, tinted with the theme colour. */
-.tag {
-  --tone: var(--c-soft);
-  --tone-bg: var(--c-surface);
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 1px 8px 1px 7px;
-  border-radius: 4px;
-  background: var(--tone-bg);
-  color: var(--tone);
-  font-family: var(--font-sans);
-  font-size: 0.72rem;
-  font-weight: 600;
-  line-height: 1.6;
-  letter-spacing: 0.005em;
-  white-space: nowrap;
-}
-.tag::before {
-  content: "";
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--tone);
-  flex: 0 0 auto;
-}
-a.tag:hover { text-decoration: none; filter: brightness(0.94); color: var(--tone); }
-.tag--het   { --tone: var(--c-het);   --tone-bg: var(--c-het-bg); }
-.tag--uarch   { --tone: var(--c-uarch);   --tone-bg: var(--c-uarch-bg); }
-.tag--agile { --tone: var(--c-agile); --tone-bg: var(--c-agile-bg); }
 
 /* ---------- Recruiting callout ----------------------------------------- */
 .callout {
@@ -1569,7 +1538,6 @@ a.tag:hover { text-decoration: none; filter: brightness(0.94); color: var(--tone
   font-size: 0.92rem;
   color: var(--c-muted);
 }
-.award-list .tag { margin-left: 4px; vertical-align: 1px; }
 
 /* ---------- Group page -------------------------------------------------- */
 .group-list {
@@ -2027,7 +1995,7 @@ code {
 
 /* ---------- Links in running text ---------------------------------------
    A link inside a sentence carries a thin underline, so that it does not
-   depend on colour alone to be found (WCAG 1.4.1). Navigation, tags, titles
+   depend on colour alone to be found (WCAG 1.4.1). Navigation, titles
    and buttons are recognisable by position and keep their own style. */
 .page-header p a,
 .bio__detail a,
