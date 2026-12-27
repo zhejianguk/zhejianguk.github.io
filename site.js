@@ -1,8 +1,9 @@
 /* Site behaviour. Every page is complete without JavaScript, in the colour
-   scheme of the system; this script adds the light/dark button and the
-   filters of the publication list. A scheme chosen with the button lasts for
-   the current visit only: the short script in <head> applies it before the
-   first paint, and a new visit follows the system again. */
+   scheme of the system; this script adds the light/dark button and narrows
+   the publication list when it is opened for one research theme. A scheme
+   chosen with the button lasts for the current visit only: the short script
+   in <head> applies it before the first paint, and a new visit follows the
+   system again. */
 
 /* ---- Light and dark -------------------------------------------------------- */
 (function () {
@@ -45,82 +46,80 @@
   }
 }());
 
-/* ---- Publication filters -------------------------------------------------- */
-/* The list is complete without JavaScript; this part only reveals the filter
-   bar and hides entries that do not match. */
+/* ---- Publications by theme -------------------------------------------------- */
+/* The publication list has no filter of its own. The "Papers in this theme"
+   links on the home and research pages open it as publications.html?theme=het
+   (or uarch, agile). The list is then narrowed to the papers of that theme,
+   and a line above it says so and leads back to the full list. Any other
+   address, and a browser without JavaScript, gets the full list. */
 (function () {
   'use strict';
 
-  var bar = document.getElementById('pub-filter');
-  if (!bar) { return; }
+  var themes = {
+    het: 'heterogeneous parallel architectures',
+    uarch: 'high-performance microarchitecture',
+    agile: 'agile design and verification'
+  };
+  var nav = document.getElementById('year-nav');
+  var asked = /[?&]theme=([a-z]+)/.exec(location.search);
+  if (!nav || !asked || !themes.hasOwnProperty(asked[1])) { return; }
 
   var pubs = Array.prototype.slice.call(document.querySelectorAll('li.pub'));
   var blocks = Array.prototype.slice.call(document.querySelectorAll('.year-block'));
-  var themeButtons = Array.prototype.slice.call(bar.querySelectorAll('button[data-theme]'));
-  var counter = document.getElementById('pub-count');
-  var known = themeButtons.map(function (b) { return b.getAttribute('data-theme'); });
-  var state = { theme: 'all' };
 
-  function plural(n) { return n + (n === 1 ? ' paper' : ' papers'); }
+  var note = document.createElement('p');
+  var all = document.createElement('a');
+  note.className = 'theme-note';
+  note.appendChild(document.createTextNode('Showing papers on ' + themes[asked[1]] + ' only. '));
+  all.href = location.pathname;
+  all.textContent = 'Show all papers';
+  note.appendChild(all);
 
-  function apply() {
-    var shown = 0;
+  /* Narrow the list to one theme, or show all of it when no theme is given.
+     A year without a paper of the theme goes, with its link in the year row. */
+  function show(theme) {
     pubs.forEach(function (pub) {
-      var themes = (pub.getAttribute('data-theme') || '').split(' ');
-      var ok = state.theme === 'all' || themes.indexOf(state.theme) !== -1;
-      pub.hidden = !ok;
-      if (ok) { shown += 1; }
+      var own = (pub.getAttribute('data-theme') || '').split(' ');
+      pub.hidden = !!theme && own.indexOf(theme) === -1;
     });
-
     blocks.forEach(function (block) {
-      var n = block.querySelectorAll('li.pub:not([hidden])').length;
-      var link = document.querySelector('.year-nav a[href="#' + block.id + '"]');
-      var count = block.querySelector('[data-count]');
-      block.hidden = n === 0;
-      if (link) { link.hidden = n === 0; }
-      if (count) { count.textContent = plural(n); }
+      var empty = !block.querySelector('li.pub:not([hidden])');
+      var link = nav.querySelector('a[href="#' + block.id + '"]');
+      block.hidden = empty;
+      if (link) { link.hidden = empty; }
     });
-
-    themeButtons.forEach(function (b) {
-      b.setAttribute('aria-pressed', String(b.getAttribute('data-theme') === state.theme));
-    });
-    counter.textContent = state.theme === 'all' ? '' : 'Showing ' + shown + ' of ' + pubs.length;
+    if (theme) {
+      nav.parentNode.insertBefore(note, nav);
+    } else if (note.parentNode) {
+      note.parentNode.removeChild(note);
+    }
   }
 
-  function remember() {
-    if (!window.history || !history.replaceState) { return; }
-    var query = state.theme === 'all' ? '' : '?theme=' + state.theme;
-    history.replaceState(null, '', location.pathname + query + location.hash);
+  function showAll() {
+    show(null);
+    if (window.history && history.replaceState) {
+      history.replaceState(null, '', location.pathname + location.hash);
+    }
   }
 
-  themeButtons.forEach(function (b) {
-    b.addEventListener('click', function () {
-      state.theme = b.getAttribute('data-theme');
-      apply();
-      remember();
-    });
-  });
-
-  /* Links such as publications.html?theme=het arrive pre-filtered. */
-  var theme = /[?&]theme=([a-z]+)/.exec(location.search);
-  if (theme && known.indexOf(theme[1]) !== -1) { state.theme = theme[1]; }
-
-  /* A deep link to one paper must stay visible whatever the filter says. */
-  function reveal() {
+  /* A link to one paper must show that paper, whatever the theme. */
+  function paper() {
     var target = location.hash ? document.getElementById(location.hash.slice(1)) : null;
-    if (!target || !target.classList.contains('pub')) { return false; }
-    state.theme = 'all';
-    return true;
+    return target && target.classList.contains('pub') ? target : null;
   }
+
+  if (paper()) { return; }
+  show(asked[1]);
+
+  all.addEventListener('click', function (event) {
+    event.preventDefault();
+    showAll();
+  });
   window.addEventListener('hashchange', function () {
-    if (reveal()) {
-      apply();
-      remember();
-      document.getElementById(location.hash.slice(1)).scrollIntoView();
+    var target = paper();
+    if (target && target.hidden) {
+      showAll();
+      target.scrollIntoView();
     }
   });
-
-  reveal();
-  bar.hidden = false;
-  apply();
 }());
