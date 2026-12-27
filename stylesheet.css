@@ -1461,6 +1461,35 @@ body { overflow-x: clip; }               /* the mastheads bleed to the window ed
   font-variant-numeric: tabular-nums;
 }
 
+/* Conference label: a column of its own on the right of each entry, level
+   with the title, so that the venues can be read down the edge of the list.
+   The chip is the first thing inside .pub__venue in the markup ("DAC, Design
+   Automation Conference, 2026"), and is lifted out of that line here. The
+   column is as wide as the longest label (CODES+ISSS) plus a gap, so every
+   title wraps at one edge. */
+.pubs { --pub-label: 116px; }
+.pubs li.pub { padding-right: var(--pub-label); }
+.pub__venue .chip {
+  position: absolute;
+  top: 19px;
+  right: 0;
+  margin: 0;
+  line-height: 1.6;
+}
+/* A phone has no room for that column. The label goes to the right-hand end
+   of the venue line instead, and the venue name runs around it, so the title
+   and the authors keep the full width. */
+@media (max-width: 600px) {
+  .pubs li.pub { padding-right: 0; }
+  .pub__venue { display: block; line-height: 1.55; }
+  .pub__venue .chip {
+    position: static;
+    float: right;
+    margin: 1px 0 0 14px;
+  }
+  .pub__venue em { margin-right: 6px; }
+}
+
 .pub__badges {
   margin-top: 10px;
   font-family: var(--font-sans);
