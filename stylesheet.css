@@ -943,8 +943,7 @@ body { overflow-x: clip; }               /* the mastheads bleed to the window ed
   vertical-align: 1px;
   white-space: nowrap;
 }
-.pub__venue .chip,
-.award-list .chip {
+.pub__venue .chip {
   color: var(--c-chip-fg);
   background: var(--c-chip-bg);
   border-color: var(--c-chip-br);
